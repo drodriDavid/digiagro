@@ -93,6 +93,8 @@ const EN = {
   "Otros": "Other",
   "Horizonte Europa, 2024–2028": "Horizon Europe, 2024–2028",
   "Plan Estatal de I+D+i, 2023–2026": "Spanish State R&D&I Plan, 2023–2026",
+  "Colaboración Público-Privada, 2024–2027": "Public-Private Collaboration, 2024–2027",
+  "Gemelos digitales para gestionar invernaderos con datos. La UJA desarrolla el gemelo digital interactivo: el invernadero en 3D conectado a sus sensores y actuadores, con alertas, históricos y control a distancia.": "Digital twins for data-driven greenhouse management. The University of Jaén develops the interactive digital twin: the greenhouse in 3D, connected to its sensors and actuators, with alerts, historical data and remote control.",
   "Digitalización multisensorial, modelado 3D y simulación del escenario actual y futuro de entornos naturales. Con drones, sensores espectrales y LiDAR crea modelos 3D de espacios forestales para evaluar su estado de conservación y simular cómo responderán al cambio climático.": "Multisensory digitisation, 3D modelling and simulation of current and future scenarios in natural environments. Using drones, spectral sensors and LiDAR, it builds 3D models of forest areas to assess their conservation status and simulate how they will respond to climate change.",
   "Vídeo de presentación de LivingSoiLL": "LivingSoiLL presentation video",
   "Logotipo de Espacio de Datos Federado de Suelos": "Federated Soil Data Space logo",

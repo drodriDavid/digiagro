@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERGIoT | DIGIAGRO</title>
+<meta name="description" content="SERGIoT (CPP2023-010458): diseño de una estrategia de gemelos digitales para la gestión eficiente de invernaderos. Participación de la Universidad de Jaén: gemelo digital interactivo del invernadero en NVIDIA Omniverse.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#007336">
+<link rel="icon" type="image/svg+xml" href="../assets/marca/digiagro-simbolo.svg">
+<link rel="stylesheet" href="../assets/fuentes/lato.css">
+<link rel="stylesheet" href="../styles.css?v=37">
+<link rel="stylesheet" href="../natureye/natureye.css?v=34">
+<link rel="stylesheet" href="sergiot.css?v=1">
+<link rel="preload" href="media/invernadero-b.webp" as="image">
+</head>
+<body>
+<a class="saltar" href="#proyecto">Saltar al contenido</a>
+
+<div class="franja">
+  <a class="franja-uja" href="https://www.ujaen.es/" rel="noopener"><img src="../assets/logos/marca-uja-blanco.png" alt="UJA, Universidad de Jaén"></a>
+  <a href="https://inuouja.com/" rel="noopener"><img src="../assets/logos-blanco/inuo_logo.png" alt="INUO"></a>
+</div>
+
+<header class="nav" id="nav">
+  <a class="marca" href="../"><img src="../assets/marca/digiagro-principal.svg" alt="DIGIAGRO" width="4508" height="886"></a>
+  <button class="nav-boton" id="nav-boton" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  <nav id="nav-menu" aria-label="Secciones">
+    <a href="#proyecto">Proyecto</a>
+    <a href="#gemelo">Gemelo digital</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#arquitectura">Arquitectura</a>
+    <a href="#plan">Plan de trabajo</a>
+    <a href="#galeria">Imágenes</a>
+    <a href="#equipo">Equipo</a>
+  </nav>
+</header>
+
+<section class="ne-hero sg-hero" id="inicio">
+  <img class="ne-hero-img" src="media/invernadero-b.webp" alt="" width="1332" height="450">
+  <div class="ne-hero-velo"></div>
+  <div class="ne-hero-texto">
+    <p class="ne-ref">Proyecto CPP2023-010458 · 2024–2027</p>
+    <h1 class="ne-logo"><span class="ne-logo-texto">SERG<span>IoT</span></span></h1>
+    <p class="ne-sub">Diseño de una estrategia de gemelos digitales para la gestión eficiente de invernaderos</p>
+    <div class="acciones">
+      <a class="boton ne-boton" href="#gemelo">Ver el gemelo digital</a>
+      <a class="boton boton-claro ne-claro" href="#plan">Plan de trabajo</a>
+    </div>
+  </div>
+  <p class="ne-hero-pie">Invernadero modelado en NVIDIA Omniverse, con cultivos de tomate y fresa.</p>
+</section>
+
+<div class="cifras ne-cifras">
+  <div><b>6</b><span>socios entre empresas y universidades</span></div>
+  <div><b>7</b><span>actividades en el plan de trabajo</span></div>
+  <div><b>36</b><span>meses de duración</span></div>
+  <div><b>2</b><span>invernaderos en el gemelo digital</span></div>
+</div>
+
+<main>
+  <section class="seccion" id="proyecto">
+    <h2 class="titular">El proyecto</h2>
+    <div class="ne-dos">
+      <div class="ne-prosa">
+        <p>SERGIoT busca que los invernaderos se gestionen con datos: sensores que miden el clima y el riego en cada zona, modelos de aprendizaje automático que deciden cuándo ventilar, regar o fertilizar, y un <b>gemelo digital</b> que reproduce el invernadero en 3D y permite verlo, consultarlo y actuar sobre él a distancia.</p>
+        <p>Es un proyecto de colaboración público-privada que coordina la empresa <b>Nutricontrol</b> y en el que participan SIE, Vielca Ingenieros, la Universitat Politècnica de València, la Universidad Católica de Murcia y la Universidad de Jaén. Las pruebas se hacen sobre un invernadero prototipo con sus planos, sensores y actuadores reales.</p>
+        <p>La Universidad de Jaén lidera la parte de <b>simulación interactiva y predictiva</b>: el diseño de los componentes del gemelo digital, la fusión y gestión de los datos de los sensores y la simulación del estado actual y futuro del invernadero. También colabora en los algoritmos de control climático y fertirrigación.</p>
+      </div>
+      <figure class="sg-figura">
+        <a class="ne-amplia" href="media/invernadero-a.webp"><img src="media/invernadero-a.webp" alt="Interior del invernadero A en el gemelo digital, con dos mesas de cultivo de fresa" loading="lazy" width="1332" height="456"></a>
+        <figcaption>Interior de uno de los invernaderos del gemelo digital, visto desde una de sus cámaras virtuales.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion gris" id="gemelo" aria-labelledby="t-gemelo">
+    <h2 class="titular" id="t-gemelo">El gemelo digital del invernadero</h2>
+    <div class="ne-video-bloque">
+      <figure class="ne-video">
+        <video controls playsinline preload="none" poster="media/gemelo-consulta.jpg">
+          <source src="media/gemelo-consulta.mp4" type="video/mp4">
+        </video>
+        <figcaption>El gemelo digital en funcionamiento: se selecciona un invernadero, se consultan sus datos y se pide el tiempo actual y la previsión de cinco días en su ubicación.</figcaption>
+      </figure>
+      <div class="ne-video-texto">
+        <p>El invernadero se ha modelado en 3D a partir de sus planos CAD y se ha integrado, junto con los cultivos, en una escena de <b>NVIDIA Omniverse</b>. Sobre esa escena funciona una aplicación propia que se conecta a las bases de datos del invernadero y a sus sensores y actuadores.</p>
+        <p>Al hacer clic en un invernadero aparecen su información, sus zonas, sus cultivos, sus sensores y su historial. Desde la misma vista se pueden recorrer las cámaras virtuales del interior, recibir alertas y encender o apagar un actuador.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="funciones" aria-labelledby="t-funciones">
+    <h2 class="titular" id="t-funciones">Qué permite hacer</h2>
+    <div class="sg-funciones">
+      <article><h3>Ver el invernadero en 3D</h3><p>Modelo realista del invernadero y de sus cultivos, con cámaras virtuales definidas en cada invernadero para mirar dentro sin estar allí.</p></article>
+      <article><h3>Consultar y modificar datos</h3><p>Información general, zonas, cultivos, sensores y actuadores de cada invernadero, guardada en MySQL y editable desde la propia interfaz.</p></article>
+      <article><h3>Monitorizar en tiempo real</h3><p>Los sensores envían sus medidas por MQTT y los valores se actualizan en pantalla en cuanto llegan. Se probó con un Arduino que enviaba temperatura y humedad.</p></article>
+      <article><h3>Avisar cuando algo se sale de rango</h3><p>Cada medida se compara con las condiciones que necesita el cultivo de esa zona. Si una variable se sale del rango, se genera una alerta y queda registrada.</p></article>
+      <article><h3>Actuar a distancia</h3><p>Ventiladores, riego u otros actuadores se activan desde el gemelo, también por MQTT, y cada activación queda en un historial. Se probó con un motor que hacía de ventilador.</p></article>
+      <article><h3>Tiempo y previsión</h3><p>Condiciones meteorológicas actuales en la ubicación del invernadero y previsión a cinco días, para anticiparse a lo que viene de fuera.</p></article>
+      <article><h3>Históricos y gráficas</h3><p>Las series de los sensores se guardan en MongoDB y se pueden filtrar por tipo de sensor y ver en gráficas de líneas, de área o de dispersión.</p></article>
+      <article><h3>Carga de datos y acceso web</h3><p>Un servidor web recibe ficheros CSV, los limpia y los guarda en la base de datos, y permite usar el gemelo desde el navegador como escritorio remoto.</p></article>
+    </div>
+  </section>
+
+  <section class="seccion gris" id="arquitectura" aria-labelledby="t-arq">
+    <h2 class="titular" id="t-arq">Hacia una plataforma de agentes</h2>
+    <div class="ne-dos">
+      <div class="ne-prosa">
+        <p>El primer gemelo validó la idea dentro de Omniverse. Para gobernar varios invernaderos, más zonas y otros tipos de sensores, la plataforma evoluciona hacia un <b>sistema multiagente</b> alineado con la norma <b>ISO 23247</b>, el marco de referencia para gemelos digitales.</p>
+        <p>Cada función queda en un agente independiente: uno recoge las medidas de los sensores, otro traslada las órdenes a los actuadores, otro mantiene el modelo virtual sincronizado con el invernadero real, otros vigilan que cada cultivo esté en su rango y otro alimenta el visor 3D.</p>
+        <p>Así, añadir un cultivo, una zona o un sensor nuevo es configurar un agente más, sin tocar el resto, y un fallo localizado no detiene todo el gemelo.</p>
+      </div>
+      <ol class="sg-capas" aria-label="Entidades de la norma ISO 23247 aplicadas al invernadero">
+        <li><b>Usuario</b><span>Visor 3D en Omniverse desde el que se observa y se actúa</span></li>
+        <li><b>Gemelo digital</b><span>Modelo virtual sincronizado y lógica de supervisión</span></li>
+        <li><b>Comunicación con dispositivos</b><span>Recogida de medidas y envío de órdenes (MQTT)</span></li>
+        <li><b>Invernadero</b><span>Zonas, cultivos, sensores, actuadores y su controlador</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" id="plan" aria-labelledby="t-plan">
+    <h2 class="titular" id="t-plan">Plan de trabajo</h2>
+    <ol class="sg-plan">
+      <li><span class="sg-n">1</span><div><b>Indicadores y alineación con las normativas europeas para invernaderos</b><small>Vielca Ingenieros</small></div></li>
+      <li><span class="sg-n">2</span><div><b>Modelos de aprendizaje automático generalizables para la gestión del invernadero</b><small>Nutricontrol y UCAM · la UJA colabora en el control climático y la fertirrigación</small></div></li>
+      <li><span class="sg-n">3</span><div><b>Eficiencia energética de los algoritmos de IA para una agricultura sostenible</b><small>Universitat Politècnica de València</small></div></li>
+      <li class="sg-uja"><span class="sg-n">4</span><div><b>Sistemas de simulación interactiva y predictiva para gemelos digitales agrícolas</b><small>Universidad de Jaén, con SIE</small></div></li>
+      <li><span class="sg-n">5</span><div><b>Ensamblaje y puesta en marcha del sistema integrado para invernaderos inteligentes</b><small>Universitat Politècnica de València y Nutricontrol</small></div></li>
+      <li><span class="sg-n">6</span><div><b>Gestión del proyecto y coordinación</b><small>Nutricontrol</small></div></li>
+      <li><span class="sg-n">7</span><div><b>Difusión y transferencia del conocimiento en agrotecnología</b><small>Nutricontrol y SIE</small></div></li>
+    </ol>
+    <h3 class="grupo-equipo">Consorcio</h3>
+    <ul class="sg-socios">
+      <li><b>Nutricontrol</b><span>Coordinador</span></li>
+      <li><b>SIE</b><span>Empresa</span></li>
+      <li><b>Vielca Ingenieros</b><span>Empresa</span></li>
+      <li><b>Universitat Politècnica de València</b><span>Universidad</span></li>
+      <li><b>Universidad Católica de Murcia</b><span>Universidad</span></li>
+      <li><b>Universidad de Jaén</b><span>Universidad</span></li>
+    </ul>
+  </section>
+
+  <section class="seccion gris" id="galeria" aria-labelledby="t-galeria">
+    <h2 class="titular" id="t-galeria">Imágenes del proyecto</h2>
+    <div class="ne-album"><div class="ne-album-fotos">
+      <figure><a class="ne-amplia ne-encaja" href="media/modelo-sketchup.webp"><img src="media/modelo-sketchup.webp" alt="Modelo 3D del invernadero en SketchUp a partir de los planos CAD" loading="lazy"></a><figcaption>Modelo del invernadero a partir de sus planos</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/invernadero-b.webp"><img src="media/invernadero-b.webp" alt="Interior del invernadero B con tomate y lechuga" loading="lazy"></a><figcaption>Invernadero B en Omniverse</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/invernadero-a.webp"><img src="media/invernadero-a.webp" alt="Interior del invernadero A con fresa" loading="lazy"></a><figcaption>Invernadero A en Omniverse</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/ui-camaras.webp"><img src="media/ui-camaras.webp" alt="Panel de gestión de las cámaras virtuales sobre el invernadero" loading="lazy"></a><figcaption>Gestión de las cámaras virtuales</figcaption></figure>
+      <figure><a class="ne-amplia ne-encaja" href="media/interfaz.webp"><img src="media/interfaz.webp" alt="Panel de consulta de la base de datos de un invernadero" loading="lazy"></a><figcaption>Consulta de los datos de un invernadero</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/gemelo-consulta.jpg"><img src="media/gemelo-consulta.jpg" alt="Vista general del gemelo digital con los paneles de consulta y de previsión meteorológica" loading="lazy"></a><figcaption>Vista general del gemelo digital</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section class="seccion" id="equipo">
+    <h2 class="titular">Equipo de la Universidad de Jaén</h2>
+    <div class="personas">
+      <div class="persona"><span class="retrato"><img src="../assets/equipo/juan-manuel-jurado.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Juan Manuel Jurado Rodríguez</b><span class="persona-cargo">Responsable en la UJA</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-8009-9033" rel="noopener" aria-label="ORCID 0000-0002-8009-9033"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-8009-9033</span></a></div></div>
+      <div class="persona"><span class="retrato"><img src="../assets/equipo/david-jurado.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>David Jurado Rodríguez</b><span class="persona-cargo">Investigador doctor</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0003-2408-4926" rel="noopener" aria-label="ORCID 0000-0003-2408-4926"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0003-2408-4926</span></a></div></div>
+      <div class="persona"><span class="retrato"><img src="../assets/equipo/lidia-ortega.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Lidia Ortega Alvarado</b><span class="persona-cargo">Profesora Titular</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-7320-7382" rel="noopener" aria-label="ORCID 0000-0002-7320-7382"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-7320-7382</span></a></div></div>
+      <div class="persona"><span class="retrato" aria-hidden="true">JR</span><div class="persona-texto"><b>Juan Antonio Rodríguez Fernández</b><span class="persona-cargo">Trabajo fin de grado</span><em class="persona-area">Universidad de Jaén</em></div></div>
+    </div>
+    <p class="ne-nota">El primer gemelo digital del invernadero se desarrolló en el trabajo fin de grado de Juan Antonio Rodríguez Fernández (Grado en Ingeniería Informática), dirigido por David Jurado Rodríguez y Lidia Ortega Alvarado.</p>
+  </section>
+</main>
+
+<footer class="pie" id="contacto">
+  <img class="pie-hoja" src="../assets/hoja.svg" alt="">
+  <div class="pie-grid">
+    <div class="pie-uja">
+      <a href="https://www.ujaen.es/" rel="noopener"><img src="../assets/logos/marca-uja-blanco.png" alt="UJA, Universidad de Jaén" width="821" height="200" loading="lazy"></a>
+      <p>Campus Las Lagunillas, s/n<br>23071 Jaén<br>Tel. <a href="tel:+34953212121">953 212 121</a><br><a href="https://www.ujaen.es/" rel="noopener">www.ujaen.es</a></p>
+    </div>
+    <div>
+      <a class="marca" href="../"><img src="../assets/marca/digiagro-principal-blanco.svg" alt="DIGIAGRO" width="4508" height="886" loading="lazy"></a>
+      <p>La participación de la Universidad de Jaén en SERGIoT corre a cargo del Grupo de Informática Gráfica y Geomática, dentro de DIGIAGRO.</p>
+      <p><a href="mailto:inuouja@ujaen.es">inuouja@ujaen.es</a></p>
+    </div>
+  </div>
+</footer>
+<div class="ne-fin">
+  <div class="ne-fin-in">
+    <img src="../natureye/img/financiacion.png" alt="Ministerio de Ciencia, Innovación y Universidades; Cofinanciado por la Unión Europea; Agencia Estatal de Investigación" loading="lazy">
+    <p>Proyecto <b>CPP2023-010458</b> financiado por MICIU/AEI/10.13039/501100011033 y por FEDER, UE.</p>
+  </div>
+</div>
+
+<div class="ne-lupa" id="lupa" hidden>
+  <button type="button" class="ne-lupa-cierra" aria-label="Cerrar">×</button>
+  <button type="button" class="ne-lupa-ant" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="ne-lupa-sig" aria-label="Siguiente">›</button>
+</div>
+
+<script src="../natureye/natureye.js?v=7"></script>
+</body>
+</html>

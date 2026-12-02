@@ -54,3 +54,8 @@
 .sg-socios .sg-coord span { background: var(--verde); color: #fff; }
 @media (max-width: 860px) { .sg-socios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .sg-socios { grid-template-columns: 1fr; } }
+
+/* Sala de control: mosaico a todo el ancho */
+.sg-mosaico { margin: 28px 0 0; }
+.sg-mosaico img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.sg-mosaico figcaption { margin-top: 8px; font-size: .9rem; color: var(--gris); }

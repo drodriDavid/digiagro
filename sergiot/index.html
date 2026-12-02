@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="../assets/fuentes/lato.css">
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
-<link rel="stylesheet" href="sergiot.css?v=4">
-<link rel="preload" href="media/invernadero-b.webp" as="image">
+<link rel="stylesheet" href="sergiot.css?v=5">
+<link rel="preload" href="media/render/exterior.webp" as="image">
 </head>
 <body>
 <a class="saltar" href="#proyecto">Saltar al contenido</a>
@@ -27,18 +27,19 @@
   <button class="nav-boton" id="nav-boton" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   <nav id="nav-menu" aria-label="Secciones">
     <a href="#proyecto">Proyecto</a>
-    <a href="#gemelo">Gemelo digital</a>
+    <a href="#gemelo">Gemelo</a>
     <a href="#omniverse">Omniverse</a>
     <a href="#funciones">Funciones</a>
     <a href="#arquitectura">Arquitectura</a>
-    <a href="#plan">Plan de trabajo</a>
+    <a href="#sala">Isaac Sim</a>
+    <a href="#plan">Plan</a>
     <a href="#galeria">Imágenes</a>
     <a href="#equipo">Equipo</a>
   </nav>
 </header>
 
 <section class="ne-hero sg-hero" id="inicio">
-  <img class="ne-hero-img" src="media/invernadero-b.webp" alt="" width="1332" height="450">
+  <img class="ne-hero-img" src="media/render/exterior.webp" alt="" width="2400" height="1350">
   <div class="ne-hero-velo"></div>
   <div class="ne-hero-texto">
     <p class="ne-ref">Proyecto CPP2023-010458 · 2024–2027</p>
@@ -49,7 +50,7 @@
       <a class="boton boton-claro ne-claro" href="#plan">Plan de trabajo</a>
     </div>
   </div>
-  <p class="ne-hero-pie">Invernadero modelado en NVIDIA Omniverse, con cultivos de tomate y fresa.</p>
+  <p class="ne-hero-pie">Gemelo digital del invernadero de tres naves, renderizado con trazado de rayos en NVIDIA Omniverse.</p>
 </section>
 
 <div class="cifras ne-cifras">
@@ -70,8 +71,8 @@
         <p>La Universidad de Jaén lidera la parte de <b>simulación interactiva y predictiva</b>: el diseño de los componentes del gemelo digital, la fusión y gestión de los datos de los sensores y la simulación del estado actual y futuro del invernadero. También colabora en los algoritmos de control climático y fertirrigación.</p>
       </div>
       <figure class="sg-figura">
-        <a class="ne-amplia" href="media/invernadero-a.webp"><img src="media/invernadero-a.webp" alt="Interior del invernadero A en el gemelo digital, con dos mesas de cultivo de fresa" loading="lazy" width="1332" height="456"></a>
-        <figcaption>Interior de uno de los invernaderos del gemelo digital, visto desde una de sus cámaras virtuales.</figcaption>
+        <a class="ne-amplia" href="media/render/camara-tomate.webp"><img src="media/render/camara-tomate.webp" alt="Fila de tomate entutorado con sus racimos, vista desde su cámara del gemelo" loading="lazy" width="1920" height="1080"></a>
+        <figcaption>Una fila de tomate vista desde la cámara que la sigue en el gemelo digital.</figcaption>
       </figure>
     </div>
   </section>
@@ -142,7 +143,26 @@
     </div>
   </section>
 
-  <section class="seccion gris" id="plan" aria-labelledby="t-plan">
+  <section class="seccion gris" id="sala" aria-labelledby="t-sala">
+    <h2 class="titular" id="t-sala">Sala de control con Isaac Sim</h2>
+    <div class="ne-dos">
+      <div class="ne-prosa">
+        <p>Sobre el mismo modelo, <b>NVIDIA Isaac Sim</b> genera a la vez la imagen de varias cámaras del invernadero: las que siguen cada fila de cultivo, las interiores de cada nave y las exteriores. De cada una saca en el mismo paso la imagen en color, la <b>profundidad</b> y la <b>segmentación por clases</b>: tomate, fresa, sensores, ventiladores, estructura, riego y suelo.</p>
+        <p>Un <b>lidar de 128 canales</b> colgado del techo recorre la nave y produce una nube de puntos de toda la instalación, útil para medir el volumen de la vegetación y detectar cambios entre visitas.</p>
+        <p>Cada fila tiene un <b>sensor de temperatura y humedad</b>. Sus lecturas se simulan con un modelo del clima del invernadero que tiene en cuenta el sol en Jaén según la fecha y la hora, el efecto invernadero, la ventana cenital, los ventiladores y la transpiración de cada cultivo, y se muestran sobre la imagen en la posición real de cada sensor.</p>
+      </div>
+      <figure class="sg-figura">
+        <a class="ne-amplia" href="media/render/lidar.webp"><img src="media/render/lidar.webp" alt="Nube de puntos del lidar de la nave, en perspectiva y en planta, coloreada por altura" loading="lazy"></a>
+        <figcaption>Nube de puntos del lidar dentro de la nave, coloreada por altura.</figcaption>
+      </figure>
+    </div>
+    <figure class="sg-mosaico">
+      <a class="ne-amplia" href="media/render/sala-control.webp"><img src="media/render/sala-control.webp" alt="Mosaico de la sala de control: seis cámaras con segmentación y profundidad, lidar y tabla de sensores" loading="lazy" width="3000" height="750"></a>
+      <figcaption>Sala de control: seis cámaras simultáneas con segmentación y profundidad, el lidar y los 18 sensores de temperatura y humedad con su evolución en 24 horas (datos simulados).</figcaption>
+    </figure>
+  </section>
+
+  <section class="seccion" id="plan" aria-labelledby="t-plan">
     <h2 class="titular" id="t-plan">Plan de trabajo</h2>
     <ol class="sg-plan">
       <li><span class="sg-n">1</span><div><b>Indicadores y alineación con las normativas europeas para invernaderos</b><small>Vielca Ingenieros</small></div></li>
@@ -164,19 +184,23 @@
     </ul>
   </section>
 
-  <section class="seccion" id="galeria" aria-labelledby="t-galeria">
+  <section class="seccion gris" id="galeria" aria-labelledby="t-galeria">
     <h2 class="titular" id="t-galeria">Imágenes del proyecto</h2>
     <div class="ne-album"><div class="ne-album-fotos">
+      <figure><a class="ne-amplia" href="media/render/exterior.webp"><img src="media/render/exterior.webp" alt="Exterior del invernadero de tres naves entre otros invernaderos" loading="lazy"></a><figcaption>El invernadero de tres naves</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/render/aerea.webp"><img src="media/render/aerea.webp" alt="Vista aérea de las tres naves con cubierta de vidrio" loading="lazy"></a><figcaption>Vista aérea de las tres naves</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/render/interior-nave.webp"><img src="media/render/interior-nave.webp" alt="Interior de una nave con tomate entutorado y fresa en canales" loading="lazy"></a><figcaption>Tomate entutorado y fresa en canales</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/render/interior-pasillo.webp"><img src="media/render/interior-pasillo.webp" alt="Pasillo central de una nave con ventiladores en el techo" loading="lazy"></a><figcaption>Pasillo y ventilación</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/render/camara-tomate.webp"><img src="media/render/camara-tomate.webp" alt="Vista desde la cámara que sigue una fila de tomate" loading="lazy"></a><figcaption>Cámara de una fila de tomate</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/render/camara-fresa.webp"><img src="media/render/camara-fresa.webp" alt="Vista desde la cámara que sigue una fila de fresa" loading="lazy"></a><figcaption>Cámara de una fila de fresa</figcaption></figure>
       <figure><a class="ne-amplia ne-encaja" href="media/modelo-sketchup.webp"><img src="media/modelo-sketchup.webp" alt="Modelo 3D del invernadero en SketchUp a partir de los planos CAD" loading="lazy"></a><figcaption>Modelo del invernadero a partir de sus planos</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/invernadero-b.webp"><img src="media/invernadero-b.webp" alt="Interior del invernadero B con tomate y lechuga" loading="lazy"></a><figcaption>Invernadero B en Omniverse</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/invernadero-a.webp"><img src="media/invernadero-a.webp" alt="Interior del invernadero A con fresa" loading="lazy"></a><figcaption>Invernadero A en Omniverse</figcaption></figure>
       <figure><a class="ne-amplia" href="media/ui-camaras.webp"><img src="media/ui-camaras.webp" alt="Panel de gestión de las cámaras virtuales sobre el invernadero" loading="lazy"></a><figcaption>Gestión de las cámaras virtuales</figcaption></figure>
       <figure><a class="ne-amplia ne-encaja" href="media/interfaz.webp"><img src="media/interfaz.webp" alt="Panel de consulta de la base de datos de un invernadero" loading="lazy"></a><figcaption>Consulta de los datos de un invernadero</figcaption></figure>
       <figure><a class="ne-amplia" href="media/gemelo-consulta.jpg"><img src="media/gemelo-consulta.jpg" alt="Vista general del gemelo digital con los paneles de consulta y de previsión meteorológica" loading="lazy"></a><figcaption>Vista general del gemelo digital</figcaption></figure>
     </div></div>
   </section>
 
-  <section class="seccion gris" id="equipo">
+  <section class="seccion" id="equipo">
     <h2 class="titular">Equipo de la Universidad de Jaén</h2>
     <div class="personas">
       <div class="persona"><span class="retrato"><img src="../assets/equipo/juan-manuel-jurado.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Juan Manuel Jurado Rodríguez</b><span class="persona-cargo">Responsable en la UJA</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-8009-9033" rel="noopener" aria-label="ORCID 0000-0002-8009-9033"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-8009-9033</span></a></div></div>

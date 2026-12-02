@@ -28,7 +28,7 @@
 .sg-plan .sg-uja { border-color: var(--verde); background: #f2f8f4; }
 .sg-plan .sg-uja .sg-n { background: var(--verde); color: #fff; }
 
-.sg-socios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.sg-socios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
 .sg-socios li { display: flex; flex-direction: column; padding: 14px 16px; background: var(--fondo); border-radius: 6px; }
 .sg-socios b { color: var(--oscuro); }
 .sg-socios span { color: var(--gris); font-size: .9rem; }
@@ -44,3 +44,11 @@
 .sg-omni span { color: var(--gris); font-size: .92rem; }
 .seccion.gris .sg-socios li { background: #fff; }
 @media (max-width: 560px) { .sg-omni { grid-template-columns: 1fr; } }
+
+/* Logo oficial en la portada, sobre una placa blanca para que se lea sobre la foto */
+.sg-logo { margin: 8px 0 10px; }
+.sg-logo img { display: block; width: min(420px, 78vw); height: auto; background: rgba(255, 255, 255, .94); padding: 14px 22px; border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+
+/* Socios con su logo */
+.sg-socios li { align-items: flex-start; gap: 2px; }
+.sg-socios img { height: 44px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 10px; }

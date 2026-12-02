@@ -36,3 +36,11 @@
 @media (max-width: 860px) {
   .sg-plan li { grid-template-columns: 36px 1fr; padding: 10px 12px; }
 }
+
+/* Piezas de Omniverse */
+.sg-omni { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sg-omni li { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid #dde2dd; border-top: 3px solid #76b900; border-radius: 6px; background: #fff; }
+.sg-omni b { color: var(--oscuro); }
+.sg-omni span { color: var(--gris); font-size: .92rem; }
+.seccion.gris .sg-socios li { background: #fff; }
+@media (max-width: 560px) { .sg-omni { grid-template-columns: 1fr; } }

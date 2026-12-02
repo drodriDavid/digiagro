@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/fuentes/lato.css">
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
-<link rel="stylesheet" href="sergiot.css?v=1">
+<link rel="stylesheet" href="sergiot.css?v=2">
 <link rel="preload" href="media/invernadero-b.webp" as="image">
 </head>
 <body>
@@ -28,6 +28,7 @@
   <nav id="nav-menu" aria-label="Secciones">
     <a href="#proyecto">Proyecto</a>
     <a href="#gemelo">Gemelo digital</a>
+    <a href="#omniverse">Omniverse</a>
     <a href="#funciones">Funciones</a>
     <a href="#arquitectura">Arquitectura</a>
     <a href="#plan">Plan de trabajo</a>
@@ -90,7 +91,26 @@
     </div>
   </section>
 
-  <section class="seccion" id="funciones" aria-labelledby="t-funciones">
+  <section class="seccion" id="omniverse" aria-labelledby="t-omni">
+    <h2 class="titular" id="t-omni">Construido sobre NVIDIA Omniverse</h2>
+    <div class="ne-dos">
+      <div class="ne-prosa">
+        <p><b>NVIDIA Omniverse</b> es una plataforma para crear y conectar mundos 3D y gemelos digitales. Se eligió frente a motores de videojuegos como Unity o Unreal Engine porque está pensada para reproducir instalaciones reales con fidelidad y para conectarlas a sus datos.</p>
+        <p>Toda la escena se describe en <b>OpenUSD</b> (Universal Scene Description), el formato abierto que creó Pixar y que hoy es un estándar de la industria. El invernadero, los cultivos, las cámaras y las luces son capas USD que se pueden ampliar sin rehacer la escena: añadir un cultivo, una zona o un invernadero nuevo es añadir una capa.</p>
+        <p>El render <b>RTX</b> calcula en tiempo real la luz que entra por la cubierta, las sombras y los reflejos del vidrio, de modo que lo que se ve en pantalla se parece al invernadero real. La aplicación del gemelo se ha programado con el <b>Kit SDK</b> de Omniverse, en Python, y se ejecuta en un servidor con GPU NVIDIA RTX que la emite al navegador.</p>
+      </div>
+      <ul class="sg-omni">
+        <li><b>OpenUSD</b><span>Formato abierto de la escena, por capas y ampliable</span></li>
+        <li><b>RTX en tiempo real</b><span>Trazado de rayos para luz, sombras y vidrio</span></li>
+        <li><b>Kit SDK</b><span>Aplicación propia en Python con paneles, cámaras y conexión a datos</span></li>
+        <li><b>Nucleus</b><span>Servidor que guarda la escena y la sincroniza entre usuarios</span></li>
+        <li><b>Conectores</b><span>El modelo llega desde SketchUp, a partir de los planos CAD</span></li>
+        <li><b>Streaming</b><span>El gemelo se usa desde el navegador, sin instalar nada</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion gris" id="funciones" aria-labelledby="t-funciones">
     <h2 class="titular" id="t-funciones">Qué permite hacer</h2>
     <div class="sg-funciones">
       <article><h3>Ver el invernadero en 3D</h3><p>Modelo realista del invernadero y de sus cultivos, con cámaras virtuales definidas en cada invernadero para mirar dentro sin estar allí.</p></article>
@@ -104,7 +124,7 @@
     </div>
   </section>
 
-  <section class="seccion gris" id="arquitectura" aria-labelledby="t-arq">
+  <section class="seccion" id="arquitectura" aria-labelledby="t-arq">
     <h2 class="titular" id="t-arq">Hacia una plataforma de agentes</h2>
     <div class="ne-dos">
       <div class="ne-prosa">
@@ -121,7 +141,7 @@
     </div>
   </section>
 
-  <section class="seccion" id="plan" aria-labelledby="t-plan">
+  <section class="seccion gris" id="plan" aria-labelledby="t-plan">
     <h2 class="titular" id="t-plan">Plan de trabajo</h2>
     <ol class="sg-plan">
       <li><span class="sg-n">1</span><div><b>Indicadores y alineación con las normativas europeas para invernaderos</b><small>Vielca Ingenieros</small></div></li>
@@ -143,7 +163,7 @@
     </ul>
   </section>
 
-  <section class="seccion gris" id="galeria" aria-labelledby="t-galeria">
+  <section class="seccion" id="galeria" aria-labelledby="t-galeria">
     <h2 class="titular" id="t-galeria">Imágenes del proyecto</h2>
     <div class="ne-album"><div class="ne-album-fotos">
       <figure><a class="ne-amplia ne-encaja" href="media/modelo-sketchup.webp"><img src="media/modelo-sketchup.webp" alt="Modelo 3D del invernadero en SketchUp a partir de los planos CAD" loading="lazy"></a><figcaption>Modelo del invernadero a partir de sus planos</figcaption></figure>
@@ -155,14 +175,14 @@
     </div></div>
   </section>
 
-  <section class="seccion" id="equipo">
+  <section class="seccion gris" id="equipo">
     <h2 class="titular">Equipo de la Universidad de Jaén</h2>
     <div class="personas">
       <div class="persona"><span class="retrato"><img src="../assets/equipo/juan-manuel-jurado.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Juan Manuel Jurado Rodríguez</b><span class="persona-cargo">Responsable en la UJA</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-8009-9033" rel="noopener" aria-label="ORCID 0000-0002-8009-9033"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-8009-9033</span></a></div></div>
       <div class="persona"><span class="retrato"><img src="../assets/equipo/david-jurado.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>David Jurado Rodríguez</b><span class="persona-cargo">Investigador doctor</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0003-2408-4926" rel="noopener" aria-label="ORCID 0000-0003-2408-4926"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0003-2408-4926</span></a></div></div>
       <div class="persona"><span class="retrato"><img src="../assets/equipo/lidia-ortega.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Lidia Ortega Alvarado</b><span class="persona-cargo">Profesora Titular</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-7320-7382" rel="noopener" aria-label="ORCID 0000-0002-7320-7382"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-7320-7382</span></a></div></div>
-      <div class="persona"><span class="retrato" aria-hidden="true">SS</span><div class="persona-texto"><b>Silvia María Satorres Martínez</b><span class="persona-cargo">Profesora Titular</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0003-0154-4125" rel="noopener" aria-label="ORCID 0000-0003-0154-4125"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0003-0154-4125</span></a></div></div>
-      <div class="persona"><span class="retrato" aria-hidden="true">EE</span><div class="persona-texto"><b>Elisabet Estévez Estévez</b><span class="persona-cargo">Profesora Titular</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-1721-3059" rel="noopener" aria-label="ORCID 0000-0002-1721-3059"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-1721-3059</span></a></div></div>
+      <div class="persona"><span class="retrato"><img src="../assets/equipo/silvia-satorres.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Silvia María Satorres Martínez</b><span class="persona-cargo">Profesora Titular</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0003-0154-4125" rel="noopener" aria-label="ORCID 0000-0003-0154-4125"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0003-0154-4125</span></a></div></div>
+      <div class="persona"><span class="retrato"><img src="../assets/equipo/elisabet-estevez.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Elisabet Estévez Estévez</b><span class="persona-cargo">Profesora Titular</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-1721-3059" rel="noopener" aria-label="ORCID 0000-0002-1721-3059"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-1721-3059</span></a></div></div>
       <div class="persona"><span class="retrato" aria-hidden="true">JR</span><div class="persona-texto"><b>Juan Antonio Rodríguez Fernández</b><span class="persona-cargo">Trabajo fin de grado</span><em class="persona-area">Universidad de Jaén</em></div></div>
     </div>
     <p class="ne-nota">El primer gemelo digital del invernadero se desarrolló en el trabajo fin de grado de Juan Antonio Rodríguez Fernández (Grado en Ingeniería Informática), dirigido por David Jurado Rodríguez y Lidia Ortega Alvarado.</p>

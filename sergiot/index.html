@@ -28,10 +28,9 @@
   <nav id="nav-menu" aria-label="Secciones">
     <a href="#proyecto">Proyecto</a>
     <a href="#gemelo">Gemelo</a>
-    <a href="#omniverse">Omniverse</a>
-    <a href="#funciones">Funciones</a>
-    <a href="#arquitectura">Arquitectura</a>
     <a href="#sala">Isaac Sim</a>
+    <a href="#robot">Robot</a>
+    <a href="#clima">Clima</a>
     <a href="#plan">Plan</a>
     <a href="#galeria">Imágenes</a>
     <a href="#equipo">Equipo</a>
@@ -162,6 +161,40 @@
     </figure>
   </section>
 
+  <section class="seccion" id="robot" aria-labelledby="t-robot">
+    <h2 class="titular" id="t-robot">Robot de inspección y datos para IA</h2>
+    <div class="ne-dos">
+      <div class="ne-prosa">
+        <p>En el gemelo, un <b>robot móvil</b> simulado con física recorre los pasillos de la nave con una cámara en un mástil. Mientras avanza, reconoce cada tomate y su grado de madurez y lleva un <b>inventario de cosecha</b> por fila: cuántos frutos están maduros, cuántos pintones y cuántos verdes.</p>
+        <p>Con el mismo modelo se genera un <b>conjunto de imágenes sintéticas etiquetadas</b> para entrenar modelos de visión: 240 imágenes con 48.626 objetos anotados (tomate maduro, pintón y verde, hoja y tallo), con su caja, su máscara y su profundidad. Cada imagen cambia la posición de la cámara, la luz del sol, el cielo y el tono de los frutos para que la red aprenda a reconocerlos en cualquier condición.</p>
+      </div>
+      <figure class="sg-figura">
+        <video controls playsinline muted preload="none" poster="media/render/robot.jpg" style="width:100%;border-radius:6px">
+          <source src="media/render/robot.mp4" type="video/mp4">
+        </video>
+        <figcaption>Recorrido del robot por un pasillo: su cámara con los frutos detectados y una vista que lo sigue.</figcaption>
+      </figure>
+    </div>
+    <figure class="sg-mosaico">
+      <a class="ne-amplia" href="media/render/dataset.webp"><img src="media/render/dataset.webp" alt="Doce imágenes sintéticas de tomateras con las cajas de los frutos coloreadas por madurez" loading="lazy"></a>
+      <figcaption>Muestras del conjunto de imágenes sintéticas, con los frutos etiquetados por madurez.</figcaption>
+    </figure>
+  </section>
+
+  <section class="seccion gris" id="clima" aria-labelledby="t-clima">
+    <h2 class="titular" id="t-clima">Microclima en 3D con NVIDIA Warp</h2>
+    <div class="ne-dos">
+      <div class="ne-prosa">
+        <p>El gemelo simula en 3D cómo se reparten la <b>temperatura y el aire</b> dentro de la nave, con <b>NVIDIA Warp</b> en la tarjeta gráfica. Tiene en cuenta los doce ventiladores con su orientación real, la ventana cenital, el sol que entra por la cubierta y la transpiración de las plantas, y se ajusta con las lecturas de los sensores.</p>
+        <p>Así se puede comparar qué pasa al encender los ventiladores o abrir la ventana antes de hacerlo en el invernadero real: los ventiladores no bajan la temperatura, pero mezclan el aire y reducen las diferencias entre zonas; la ventana cenital la baja unos tres grados en la zona de cultivo.</p>
+      </div>
+      <figure class="sg-figura">
+        <a class="ne-amplia" href="media/render/clima.webp"><img src="media/render/clima.webp" alt="Mapas de temperatura y corrientes de aire a 1,5 m en cuatro escenarios de ventiladores y ventana" loading="lazy"></a>
+        <figcaption>Temperatura y corrientes de aire a 1,5 m de altura en cuatro escenarios de ventiladores y ventana.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="seccion" id="plan" aria-labelledby="t-plan">
     <h2 class="titular" id="t-plan">Plan de trabajo</h2>
     <ol class="sg-plan">
@@ -191,6 +224,7 @@
       <figure><a class="ne-amplia" href="media/render/aerea.webp"><img src="media/render/aerea.webp" alt="Vista aérea de las tres naves con cubierta de vidrio" loading="lazy"></a><figcaption>Vista aérea de las tres naves</figcaption></figure>
       <figure><a class="ne-amplia" href="media/render/interior-nave.webp"><img src="media/render/interior-nave.webp" alt="Interior de una nave con tomate entutorado y fresa en canales" loading="lazy"></a><figcaption>Tomate entutorado y fresa en canales</figcaption></figure>
       <figure><a class="ne-amplia" href="media/render/interior-pasillo.webp"><img src="media/render/interior-pasillo.webp" alt="Pasillo central de una nave con ventiladores en el techo" loading="lazy"></a><figcaption>Pasillo y ventilación</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/render/fila-tomate.webp"><img src="media/render/fila-tomate.webp" alt="Fila de tomate con racimos en distintos estados de maduración" loading="lazy"></a><figcaption>Fila de tomate en producción</figcaption></figure>
       <figure><a class="ne-amplia" href="media/render/camara-tomate.webp"><img src="media/render/camara-tomate.webp" alt="Vista desde la cámara que sigue una fila de tomate" loading="lazy"></a><figcaption>Cámara de una fila de tomate</figcaption></figure>
       <figure><a class="ne-amplia" href="media/render/camara-fresa.webp"><img src="media/render/camara-fresa.webp" alt="Vista desde la cámara que sigue una fila de fresa" loading="lazy"></a><figcaption>Cámara de una fila de fresa</figcaption></figure>
       <figure><a class="ne-amplia ne-encaja" href="media/modelo-sketchup.webp"><img src="media/modelo-sketchup.webp" alt="Modelo 3D del invernadero en SketchUp a partir de los planos CAD" loading="lazy"></a><figcaption>Modelo del invernadero a partir de sus planos</figcaption></figure>

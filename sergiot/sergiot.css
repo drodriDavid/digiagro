@@ -53,3 +53,6 @@
 .sg-mosaico { margin: 28px 0 0; }
 .sg-mosaico img { width: 100%; height: auto; display: block; border-radius: 6px; }
 .sg-mosaico figcaption { margin-top: 8px; font-size: .9rem; color: var(--gris); }
+.sg-video-omni{margin:2.2rem 0 0}
+.sg-video-omni video{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#0d2a1c}
+.sg-video-omni figcaption{margin-top:.6rem;font-size:.92rem;color:#4a5a52}

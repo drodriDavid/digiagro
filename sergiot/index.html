@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
 <link rel="stylesheet" href="sergiot.css?v=16">
-<link rel="preload" href="media/render/portada.webp?v=6" as="image">
+<link rel="preload" href="media/video/portada.webp?v=1" as="image">
 </head>
 <body>
 <a class="saltar" href="#proyecto">Saltar al contenido</a>
@@ -27,30 +27,32 @@
   <button class="nav-boton" id="nav-boton" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   <nav id="nav-menu" aria-label="Secciones">
     <a href="#proyecto">Proyecto</a>
-    <a href="#gemelo">Gemelo</a>
-    <a href="#cerca">De cerca</a>
+    <a href="#video">Vídeo</a>
+    <a href="#cultivo">Cultivo</a>
+    <a href="#vision">Visión</a>
+    <a href="#sensores">Sensores</a>
     <a href="#sala">Isaac Sim</a>
-    <a href="#robot">Robot</a>
     <a href="#clima">Clima</a>
+    <a href="#robot">Robot</a>
+    <a href="#gemelo">Aplicación</a>
     <a href="#plan">Plan</a>
-    <a href="#galeria">Imágenes</a>
     <a href="#equipo">Equipo</a>
   </nav>
 </header>
 
 <section class="ne-hero sg-hero" id="inicio">
-  <img class="ne-hero-img" src="media/render/portada.webp?v=6" alt="" width="3840" height="2160">
+  <img class="ne-hero-img" src="media/video/portada.webp?v=1" alt="" width="3200" height="1800">
   <div class="ne-hero-velo"></div>
   <div class="ne-hero-texto">
     <p class="ne-ref">Proyecto CPP2023-010458 · 2024–2027</p>
     <h1 class="sg-logo"><img src="media/logo-sergiot-claro.png" alt="SERGIoT" width="1081" height="360"></h1>
     <p class="ne-sub">Diseño de una estrategia de gemelos digitales para la gestión eficiente de invernaderos</p>
     <div class="acciones">
-      <a class="boton ne-boton" href="#gemelo">Ver el gemelo digital</a>
+      <a class="boton ne-boton" href="#video">Ver el vídeo</a>
       <a class="boton boton-claro ne-claro" href="#plan">Plan de trabajo</a>
     </div>
   </div>
-  <p class="ne-hero-pie">Interior del gemelo digital: tomate entutorado y fresa en canales, renderizado con trazado de rayos en NVIDIA Omniverse.</p>
+  <p class="ne-hero-pie">Tomate entutorado en el gemelo digital, renderizado con trazado de rayos en NVIDIA Omniverse.</p>
 </section>
 
 <div class="cifras ne-cifras">
@@ -63,22 +65,156 @@
 <main>
   <section class="seccion" id="proyecto">
     <h2 class="titular">El proyecto</h2>
-    <div class="ne-dos">
-      <div class="ne-prosa">
+    <div class="ne-prosa sg-prosa-ancha">
         <p>SERGIoT busca que los invernaderos se gestionen con datos: sensores que miden el clima y el riego en cada zona, modelos de aprendizaje automático que deciden cuándo ventilar, regar o fertilizar, y un <b>gemelo digital</b> que reproduce el invernadero en 3D y permite verlo, consultarlo y actuar sobre él a distancia.</p>
         <p>Es un proyecto de colaboración público-privada que coordina la empresa <b>Nutricontrol</b> y en el que participan SIE, Vielca Ingenieros, la Universitat Politècnica de València, la Universidad Católica de Murcia y la Universidad de Jaén. Las pruebas se hacen sobre un invernadero prototipo con sus planos, sensores y actuadores reales.</p>
         <p>El objetivo es reducir el impacto ambiental de la agricultura intensiva automatizando los procesos agronómicos del invernadero: usar menos agua y nutrientes sin perder calidad ni cosecha, mejorar el rendimiento con prácticas basadas en datos e inteligencia artificial (hasta un 20 % más, según la propuesta), ahorrar energía y ofrecer a agricultores y técnicos una interfaz sencilla para decidir. Todo se apoya en tres pilares: datos en tiempo real, modelos de IA generalizables y eficientes, y una visualización interactiva en 4D.</p>
         <p>La Universidad de Jaén lidera la parte de <b>simulación interactiva y predictiva</b>: el diseño de los componentes del gemelo digital, la fusión y gestión de los datos de los sensores y la simulación del estado actual y futuro del invernadero. También colabora en los algoritmos de control climático y fertirrigación.</p>
-      </div>
-      <figure class="sg-figura">
-        <a class="ne-amplia" href="media/cerca/racimo-1.webp"><img src="media/cerca/racimo-1.webp" alt="Racimo de tomates maduros entre las hojas, en primer plano" loading="lazy" width="2560" height="1440"></a>
-        <figcaption>Racimo de tomate en el gemelo digital, renderizado con trazado de rayos.</figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="seccion gris" id="gemelo" aria-labelledby="t-gemelo">
-    <h2 class="titular" id="t-gemelo">El gemelo digital del invernadero</h2>
+  <section class="seccion gris" id="video" aria-labelledby="t-video">
+    <h2 class="titular" id="t-video">El gemelo en movimiento</h2>
+    <p class="sg-intro">Minuto y medio por dentro del invernadero virtual: el cultivo de cerca, la visión artificial que clasifica cada fruto por su madurez, la red de sensores, las cámaras de Isaac Sim, el lidar, la simulación del clima, el robot de inspección y los datos sintéticos. Todo está renderizado con trazado de rayos en NVIDIA Omniverse; las imágenes de esta página son fotogramas del mismo vídeo.</p>
+    <figure class="sg-video-omni">
+      <video controls playsinline preload="none" poster="media/render/video-gemelo.jpg?v=2">
+        <source src="media/render/video-gemelo.mp4?v=2" type="video/mp4">
+      </video>
+      <figcaption>Vídeo en 1080p. <a href="media/render/video-gemelo-4k.mp4?v=2">Ver en 4K</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="seccion" id="cultivo" aria-labelledby="t-cultivo">
+    <h2 class="titular" id="t-cultivo">El cultivo, de cerca</h2>
+    <p class="sg-intro">Cada tomatera, fresa, caja y trampa del gemelo es un modelo 3D detallado. Las hojas dejan pasar la luz, los frutos tienen su piel y su brillo, y el vidrio difuso de la cubierta reparte el sol como en el invernadero real. Al pulsar una imagen se ve a tamaño completo.</p>
+    <div class="sg-carrusel" aria-roledescription="carrusel" aria-label="Fotogramas del cultivo en el gemelo digital">
+      <div class="sg-carrusel-mando"><span class="sg-carrusel-cuenta" aria-live="polite"></span><button type="button" class="sg-carrusel-ant" aria-label="Anterior">‹</button><button type="button" class="sg-carrusel-sig" aria-label="Siguiente">›</button></div>
+      <div class="sg-carrusel-pista sg-tres" tabindex="0">
+        <figure><a class="ne-amplia" href="media/video/racimos-1.webp?v=1"><img src="media/video/racimos-1.webp?v=1" alt="Fila de tomate entutorado con racimos maduros a la altura de la cámara" loading="lazy" width="2560" height="1440"></a><figcaption>Tomate en cultivo vertical, con racimos en distintos estados de maduración.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/racimo.webp?v=1"><img src="media/video/racimo.webp?v=1" alt="Racimo de tomates maduros entre las hojas, con el fondo desenfocado" loading="lazy" width="2560" height="1440"></a><figcaption>Un racimo de cerca: cada fruto tiene su cáliz, su piel y su brillo.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/tomates.webp?v=1"><img src="media/video/tomates.webp?v=1" alt="Tomates maduros colgando entre hojas" loading="lazy" width="2560" height="1440"></a><figcaption>Frutos maduros listos para la cosecha.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/fresa-1.webp?v=1"><img src="media/video/fresa-1.webp?v=1" alt="Dos fresas maduras colgando de su pedúnculo junto al canal" loading="lazy" width="2560" height="1440"></a><figcaption>Fresas modeladas con sus aquenios, su cáliz y su pedúnculo.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/fresa-2.webp?v=1"><img src="media/video/fresa-2.webp?v=1" alt="Fresa verde y fresas maduras junto al borde del canal" loading="lazy" width="2560" height="1440"></a><figcaption>La fresa en distintos grados de maduración.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/fresa-3.webp?v=1"><img src="media/video/fresa-3.webp?v=1" alt="Fila de fresa en canal elevado con frutos colgando por fuera" loading="lazy" width="2560" height="1440"></a><figcaption>Fresa en canal elevado: cultivo sin suelo con riego por fila.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/fresa-4.webp?v=1"><img src="media/video/fresa-4.webp?v=1" alt="Fresas colgando a lo largo del canal elevado" loading="lazy" width="2560" height="1440"></a><figcaption>Los frutos cuelgan por fuera del canal, como en el invernadero real.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/racimos-2.webp?v=1"><img src="media/video/racimos-2.webp?v=1" alt="Fila de tomate vista de lado con racimos a varias alturas" loading="lazy" width="2560" height="1440"></a><figcaption>Las tomateras crecen guiadas por sus hilos desde el canal.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/cosecha.webp?v=1"><img src="media/video/cosecha.webp?v=1" alt="Cajas llenas de tomates sobre el carro de los tubos de calefacción" loading="lazy" width="2560" height="1440"></a><figcaption>Cosecha: cajas sobre el carro que rueda por los tubos de calefacción.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/trampa.webp?v=1"><img src="media/video/trampa.webp?v=1" alt="Trampa cromática amarilla con insectos atrapados" loading="lazy" width="2560" height="1440"></a><figcaption>Control de plagas con trampas cromáticas colgadas sobre el cultivo.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion gris" id="vision" aria-labelledby="t-vision">
+    <h2 class="titular" id="t-vision">Visión artificial</h2>
+    <p class="sg-intro">Las cámaras de cultivo recorren las filas y un modelo de visión reconoce cada tomate y su grado de madurez: maduro, pintón o verde. Con eso se lleva un recuento por fila y se sabe qué zona está lista para cosechar.</p>
+    <div class="sg-carrusel" aria-roledescription="carrusel" aria-label="Fotogramas de la detección de frutos">
+      <div class="sg-carrusel-mando"><span class="sg-carrusel-cuenta" aria-live="polite"></span><button type="button" class="sg-carrusel-ant" aria-label="Anterior">‹</button><button type="button" class="sg-carrusel-sig" aria-label="Siguiente">›</button></div>
+      <div class="sg-carrusel-pista " tabindex="0">
+        <figure><a class="ne-amplia" href="media/video/vision-pasillo-2.webp?v=1"><img src="media/video/vision-pasillo-2.webp?v=1" alt="Pasillo de la nave con los tomates detectados y un panel con el recuento por madurez" loading="lazy" width="2560" height="1440"></a><figcaption>Detección en el pasillo: cada fruto con su clase y el recuento de la cámara.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/vision-racimo-1.webp?v=1"><img src="media/video/vision-racimo-1.webp?v=1" alt="Racimo de tomates con un recuadro y una etiqueta de madurez sobre cada fruto" loading="lazy" width="2560" height="1440"></a><figcaption>Madurez fruto a fruto: el modelo clasifica cada tomate del racimo.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/vision-pasillo-1.webp?v=1"><img src="media/video/vision-pasillo-1.webp?v=1" alt="Vista del pasillo con los frutos detectados a ambos lados" loading="lazy" width="2560" height="1440"></a><figcaption>La cámara avanza por el pasillo y actualiza el recuento en tiempo real.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/vision-racimo-2.webp?v=1"><img src="media/video/vision-racimo-2.webp?v=1" alt="Primer plano de tomates maduros con su etiqueta de confianza" loading="lazy" width="2560" height="1440"></a><figcaption>Cada detección lleva su confianza, de 0 a 1.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="sensores" aria-labelledby="t-sensores">
+    <h2 class="titular" id="t-sensores">Red de sensores</h2>
+    <p class="sg-intro">Cada fila tiene un sensor de temperatura y humedad con su protector de radiación. El gemelo muestra la lectura de cada uno sobre la propia fila, calcula el déficit de presión de vapor y avisa cuando una zona se sale del rango de su cultivo. Las lecturas se simulan con un modelo del clima del invernadero que tiene en cuenta el sol en Jaén según la fecha y la hora, el efecto invernadero, la ventana cenital, los ventiladores y la transpiración de cada cultivo.</p>
+    <div class="sg-carrusel" aria-roledescription="carrusel" aria-label="Fotogramas de la red de sensores">
+      <div class="sg-carrusel-mando"><span class="sg-carrusel-cuenta" aria-live="polite"></span><button type="button" class="sg-carrusel-ant" aria-label="Anterior">‹</button><button type="button" class="sg-carrusel-sig" aria-label="Siguiente">›</button></div>
+      <div class="sg-carrusel-pista " tabindex="0">
+        <figure><a class="ne-amplia" href="media/video/sensores-3.webp?v=1"><img src="media/video/sensores-3.webp?v=1" alt="Nave con las lecturas de temperatura y humedad sobre cada fila y un panel con la curva de 24 horas" loading="lazy" width="2560" height="1440"></a><figcaption>Lecturas por fila y la curva de temperatura del día en el panel de la nave.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/sensores-2.webp?v=1"><img src="media/video/sensores-2.webp?v=1" alt="Fila de tomate con etiquetas de temperatura, humedad y déficit de presión de vapor" loading="lazy" width="2560" height="1440"></a><figcaption>Temperatura, humedad y DPV de cada sensor, con alerta en la fresa.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/video/sensor.webp?v=1"><img src="media/video/sensor.webp?v=1" alt="Sensor de temperatura y humedad con su protector de radiación y un piloto verde" loading="lazy" width="2560" height="1440"></a><figcaption>El sensor de cada fila, con su protector de radiación.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion gris" id="sala" aria-labelledby="t-sala">
+    <h2 class="titular" id="t-sala">Sala de control con Isaac Sim</h2>
+    <div class="ne-prosa sg-prosa-ancha">
+      <p>Sobre el mismo modelo, <b>NVIDIA Isaac Sim</b> genera a la vez la imagen de las cámaras del invernadero: las que siguen cada fila de cultivo y las interiores de cada nave. De cada una saca en el mismo paso la <b>profundidad</b> y la <b>segmentación por clases</b>, fruto a fruto: tomate maduro, pintón y verde, hoja, tallo, fresa, sensores, ventiladores, estructura y suelo. Es la información que necesita un modelo de visión para aprender a reconocer el cultivo.</p>
+    </div>
+    <div class="sg-visor" data-base="media/isaac/" data-cam="interior_C3" data-capa="render" data-v="1">
+      <div class="sg-visor-barra">
+        <div class="sg-visor-grupo" role="group" aria-label="Cámara">
+          <button type="button" data-cam="interior_C3" data-pie="Cámara interior de la nave 1, con tomate entutorado arriba y fresa en canales abajo.">Nave 1</button>
+          <button type="button" data-cam="interior_C4" data-pie="Cámara del pasillo de la nave 1, con los ventiladores y las trampas cromáticas.">Pasillo</button>
+          <button type="button" data-cam="cultivo_tomate" data-pie="Cámara que sigue la fila 2 de tomate entutorado.">Fila de tomate</button>
+          <button type="button" data-cam="cultivo_fresa" data-pie="Cámara que sigue la fila 16 de fresa en canal elevado.">Fila de fresa</button>
+        </div>
+        <div class="sg-visor-grupo" role="group" aria-label="Capa">
+          <button type="button" data-capa="render">Imagen</button>
+          <button type="button" data-capa="sem">Segmentación</button>
+          <button type="button" data-capa="prof">Profundidad</button>
+        </div>
+      </div>
+      <div class="sg-visor-img"><a class="ne-amplia" href="media/isaac/interior_C3_render.webp?v=1"><img src="media/isaac/interior_C3_render.webp?v=1" alt="" width="1920" height="1080" loading="lazy"></a></div>
+      <p class="sg-visor-pie"></p>
+      <p class="sg-leyenda" aria-label="Clases de la segmentación"><span style="--c:#e83428">Tomate maduro</span><span style="--c:#ff961e">Pintón</span><span style="--c:#aae63c">Verde</span><span style="--c:#288c46">Hoja</span><span style="--c:#6e5a28">Tallo</span><span style="--c:#f768a1">Fresa</span><span style="--c:#ffcc00">Sensor</span><span style="--c:#009eff">Ventilador</span><span style="--c:#a0a4b0">Estructura</span><span style="--c:#8c6239">Suelo</span></p>
+    </div>
+    <div class="ne-dos sg-lidar">
+      <figure class="sg-video-ancho">
+        <video controls playsinline muted loop preload="none" poster="media/video/lidar-1.webp?v=1">
+          <source src="media/isaac/lidar.mp4" type="video/mp4">
+        </video>
+        <figcaption>Nube de puntos del lidar dentro de la nave, coloreada por clase.</figcaption>
+      </figure>
+      <div class="ne-prosa">
+        <p>Un <b>lidar de 128 canales</b> colgado del techo recorre la nave y produce una nube de puntos de toda la instalación. Cada punto lleva la clase del objeto que toca, de modo que se puede medir el volumen de la vegetación fila a fila, contar frutos o detectar cambios entre dos visitas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="clima" aria-labelledby="t-clima">
+    <h2 class="titular" id="t-clima">Microclima en 3D con NVIDIA Warp</h2>
+    <div class="ne-prosa sg-prosa-ancha">
+        <p>El gemelo simula en 3D cómo se reparten la <b>temperatura y el aire</b> dentro de la nave, con <b>NVIDIA Warp</b> en la tarjeta gráfica. Tiene en cuenta los doce ventiladores con su orientación real, la ventana cenital, el sol que entra por la cubierta y la transpiración de las plantas, y se ajusta con las lecturas de los sensores.</p>
+        <p>Así se puede comparar qué pasa al encender los ventiladores o abrir la ventana antes de hacerlo en el invernadero real: los ventiladores no bajan la temperatura, pero mezclan el aire y reducen las diferencias entre zonas; la ventana cenital la baja unos tres grados en la zona de cultivo.</p>
+    </div>
+    <div class="sg-carrusel" aria-roledescription="carrusel" aria-label="Escenarios de la simulación de clima">
+      <div class="sg-carrusel-mando"><span class="sg-carrusel-cuenta" aria-live="polite"></span><button type="button" class="sg-carrusel-ant" aria-label="Anterior">‹</button><button type="button" class="sg-carrusel-sig" aria-label="Siguiente">›</button></div>
+      <div class="sg-carrusel-pista" tabindex="0">
+        <figure><a class="ne-amplia" href="media/clima/clima_1.webp"><img src="media/clima/clima_1.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores apagados y ventana cerrada" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores apagados y ventana cerrada</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/clima/clima_2.webp"><img src="media/clima/clima_2.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores encendidos y ventana cerrada" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores encendidos y ventana cerrada</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/clima/clima_3.webp"><img src="media/clima/clima_3.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores apagados y ventana cenital al 50 %" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores apagados y ventana cenital al 50 %</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/clima/clima_4.webp"><img src="media/clima/clima_4.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores encendidos y ventana cenital al 50 %" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores encendidos y ventana cenital al 50 %</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion gris" id="robot" aria-labelledby="t-robot">
+    <h2 class="titular" id="t-robot">Robot de inspección y datos para IA</h2>
+    <div class="ne-dos">
+      <div class="ne-prosa">
+        <p>En el gemelo, un <b>robot móvil</b> simulado con física recorre los pasillos de la nave con una cámara en un mástil. Mientras avanza, reconoce cada tomate y su grado de madurez y lleva un <b>inventario de cosecha</b> por fila: cuántos frutos están maduros, cuántos pintones y cuántos verdes.</p>
+        <p>Con el mismo modelo se genera un <b>conjunto de imágenes sintéticas etiquetadas</b> para entrenar modelos de visión: 240 imágenes con 48.626 objetos anotados (tomate maduro, pintón y verde, hoja y tallo), con su caja, su máscara y su profundidad. Cada imagen cambia la posición de la cámara, la luz del sol, el cielo y el tono de los frutos para que la red aprenda a reconocerlos en cualquier condición.</p>
+      </div>
+      <figure class="sg-figura">
+        <video controls playsinline muted preload="none" poster="media/render/robot.jpg" style="width:100%;border-radius:6px">
+          <source src="media/render/robot.mp4" type="video/mp4">
+        </video>
+        <figcaption>Recorrido del robot por un pasillo: su cámara con los frutos detectados y una vista que lo sigue.</figcaption>
+      </figure>
+    </div>
+    <div class="sg-carrusel" aria-roledescription="carrusel" aria-label="Imágenes del conjunto de datos sintético">
+      <div class="sg-carrusel-mando"><span class="sg-carrusel-cuenta" aria-live="polite"></span><button type="button" class="sg-carrusel-ant" aria-label="Anterior">‹</button><button type="button" class="sg-carrusel-sig" aria-label="Siguiente">›</button></div>
+      <div class="sg-carrusel-pista sg-tres sg-43" tabindex="0">
+        <figure><a class="ne-amplia" href="media/dataset/dataset_1.webp"><img src="media/dataset/dataset_1.webp" alt="Imagen sintética de la fila 2 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 2: 38 maduros, 31 pintones y 28 verdes etiquetados</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/dataset/dataset_2.webp"><img src="media/dataset/dataset_2.webp" alt="Imagen sintética de la fila 6 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 6: 41 maduros, 24 pintones y 18 verdes etiquetados</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/dataset/dataset_3.webp"><img src="media/dataset/dataset_3.webp" alt="Imagen sintética de la fila 3 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 3: 24 maduros, 21 pintones y 19 verdes etiquetados</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/dataset/dataset_4.webp"><img src="media/dataset/dataset_4.webp" alt="Imagen sintética de la fila 5 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 5: 30 maduros, 28 pintones y 28 verdes etiquetados</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/dataset/dataset_5.webp"><img src="media/dataset/dataset_5.webp" alt="Imagen sintética de la fila 4 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 4: 11 maduros, 19 pintones y 18 verdes etiquetados</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/dataset/dataset_6.webp"><img src="media/dataset/dataset_6.webp" alt="Imagen sintética de la fila 5 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 5: 40 maduros, 27 pintones y 23 verdes etiquetados</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/dataset/dataset_7.webp"><img src="media/dataset/dataset_7.webp" alt="Imagen sintética de la fila 3 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 3: 11 maduros, 18 pintones y 15 verdes etiquetados</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/dataset/dataset_8.webp"><img src="media/dataset/dataset_8.webp" alt="Imagen sintética de la fila 1 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 1: 14 maduros, 26 pintones y 34 verdes etiquetados</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="gemelo" aria-labelledby="t-gemelo">
+    <h2 class="titular" id="t-gemelo">La aplicación del gemelo</h2>
     <div class="ne-video-bloque">
       <figure class="ne-video">
         <video controls playsinline preload="none" poster="media/gemelo-consulta.jpg">
@@ -93,7 +229,7 @@
     </div>
   </section>
 
-  <section class="seccion" id="omniverse" aria-labelledby="t-omni">
+  <section class="seccion gris" id="omniverse" aria-labelledby="t-omni">
     <h2 class="titular" id="t-omni">Construido sobre NVIDIA Omniverse</h2>
     <div class="ne-dos">
       <div class="ne-prosa">
@@ -109,32 +245,6 @@
         <li><b>Conectores</b><span>El modelo llega desde SketchUp, a partir de los planos CAD</span></li>
         <li><b>Streaming</b><span>El gemelo se usa desde el navegador, sin instalar nada</span></li>
       </ul>
-    </div>
-    <figure class="sg-video-omni">
-      <video controls playsinline preload="none" poster="media/render/video-gemelo.jpg?v=2">
-        <source src="media/render/video-gemelo.mp4?v=2" type="video/mp4">
-      </video>
-      <figcaption>Recorrido de minuto y medio por el gemelo, renderizado con trazado de rayos: visión artificial que clasifica cada fruto por su madurez, el cultivo de cerca, la red de sensores, las cámaras de Isaac Sim con su segmentación y profundidad, el lidar, la simulación del clima, el robot de inspección y los datos sintéticos. <a href="media/render/video-gemelo-4k.mp4?v=2">Ver en 4K</a></figcaption>
-    </figure>
-  </section>
-
-  <section class="seccion gris" id="cerca" aria-labelledby="t-cerca">
-    <h2 class="titular" id="t-cerca">El gemelo de cerca</h2>
-    <p class="sg-intro">Cada tomatera, fresa, sensor y caja del gemelo es un modelo 3D detallado. Las hojas dejan pasar la luz, los frutos tienen su piel y su brillo, y el vidrio difuso de la cubierta reparte el sol como en el invernadero real. Todas las imágenes están renderizadas en 4K con trazado de rayos; al pulsar una se ve a tamaño completo.</p>
-    <div class="sg-carrusel" aria-roledescription="carrusel" aria-label="Primeros planos del gemelo digital">
-      <div class="sg-carrusel-mando"><span class="sg-carrusel-cuenta" aria-live="polite"></span><button type="button" class="sg-carrusel-ant" aria-label="Anterior">‹</button><button type="button" class="sg-carrusel-sig" aria-label="Siguiente">›</button></div>
-      <div class="sg-carrusel-pista sg-tres" tabindex="0">
-        <figure><a class="ne-amplia" href="media/cerca/racimo-1.webp"><img src="media/cerca/racimo-1.webp" alt="Racimo de tomates maduros entre las hojas, en primer plano" loading="lazy" width="1920" height="1080"></a><figcaption>Racimo de tomate maduro entre las hojas</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/racimo-2.webp"><img src="media/cerca/racimo-2.webp" alt="Tomates de un racimo con su cáliz y el desenfoque del fondo" loading="lazy" width="1920" height="1080"></a><figcaption>Frutos con su cáliz y su brillo</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/fresa-1.webp"><img src="media/cerca/fresa-1.webp" alt="Fresas maduras y una verde colgando por fuera del canalón" loading="lazy" width="1920" height="1080"></a><figcaption>Fresas colgando por fuera del canalón</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/fresa-2.webp"><img src="media/cerca/fresa-2.webp" alt="Fresas en distintos grados de maduración sobre el borde del canalón" loading="lazy" width="1920" height="1080"></a><figcaption>Fresa verde y madura en la misma planta</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/fresa-3.webp"><img src="media/cerca/fresa-3.webp" alt="Fila de fresa en canal elevado con los frutos colgando" loading="lazy" width="1920" height="1080"></a><figcaption>Fila de fresa en canal elevado</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/sensor.webp"><img src="media/cerca/sensor.webp" alt="Sensor de temperatura y humedad con su protector de radiación de platos" loading="lazy" width="1920" height="1080"></a><figcaption>Sensor de temperatura y humedad con su protector de radiación</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/racimos.webp"><img src="media/cerca/racimos.webp" alt="Fila de tomate entutorado con racimos a la altura de la vista" loading="lazy" width="1920" height="1080"></a><figcaption>Racimos a la altura de la vista</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/carro.webp"><img src="media/cerca/carro.webp" alt="Carro de cosecha con cajas llenas de tomates sobre los tubos de calefacción" loading="lazy" width="1920" height="1080"></a><figcaption>Carro de cosecha sobre los tubos de calefacción</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/trampa.webp"><img src="media/cerca/trampa.webp" alt="Trampa cromática amarilla con insectos atrapados" loading="lazy" width="1920" height="1080"></a><figcaption>Trampa cromática para el control de plagas</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/cerca/pasillo.webp"><img src="media/cerca/pasillo.webp" alt="Pasillo entre dos filas de tomate con el carro de cosecha al fondo" loading="lazy" width="1920" height="1080"></a><figcaption>Pasillo de trabajo entre dos filas</figcaption></figure>
-      </div>
     </div>
   </section>
 
@@ -169,90 +279,7 @@
     </div>
   </section>
 
-  <section class="seccion" id="sala" aria-labelledby="t-sala">
-    <h2 class="titular" id="t-sala">Sala de control con Isaac Sim</h2>
-    <div class="ne-prosa sg-prosa-ancha">
-      <p>Sobre el mismo modelo, <b>NVIDIA Isaac Sim</b> genera a la vez la imagen de las cámaras del invernadero: las que siguen cada fila de cultivo y las interiores de cada nave. De cada una saca en el mismo paso la <b>profundidad</b> y la <b>segmentación por clases</b>, fruto a fruto: tomate maduro, pintón y verde, hoja, tallo, fresa, sensores, ventiladores, estructura y suelo. Es la información que necesita un modelo de visión para aprender a reconocer el cultivo.</p>
-      <p>Cada fila tiene un <b>sensor de temperatura y humedad</b>. Sus lecturas se simulan con un modelo del clima del invernadero que tiene en cuenta el sol en Jaén según la fecha y la hora, el efecto invernadero, la ventana cenital, los ventiladores y la transpiración de cada cultivo.</p>
-    </div>
-    <div class="sg-visor" data-base="media/isaac/" data-cam="interior_C3" data-capa="render" data-v="1">
-      <div class="sg-visor-barra">
-        <div class="sg-visor-grupo" role="group" aria-label="Cámara">
-          <button type="button" data-cam="interior_C3" data-pie="Cámara interior de la nave 1, con tomate entutorado arriba y fresa en canales abajo.">Nave 1</button>
-          <button type="button" data-cam="interior_C4" data-pie="Cámara del pasillo de la nave 1, con los ventiladores y las trampas cromáticas.">Pasillo</button>
-          <button type="button" data-cam="cultivo_tomate" data-pie="Cámara que sigue la fila 2 de tomate entutorado.">Fila de tomate</button>
-          <button type="button" data-cam="cultivo_fresa" data-pie="Cámara que sigue la fila 16 de fresa en canal elevado.">Fila de fresa</button>
-        </div>
-        <div class="sg-visor-grupo" role="group" aria-label="Capa">
-          <button type="button" data-capa="render">Imagen</button>
-          <button type="button" data-capa="sem">Segmentación</button>
-          <button type="button" data-capa="prof">Profundidad</button>
-        </div>
-      </div>
-      <div class="sg-visor-img"><a class="ne-amplia" href="media/isaac/interior_C3_render.webp?v=1"><img src="media/isaac/interior_C3_render.webp?v=1" alt="" width="1920" height="1080" loading="lazy"></a></div>
-      <p class="sg-visor-pie"></p>
-      <p class="sg-leyenda" aria-label="Clases de la segmentación"><span style="--c:#e83428">Tomate maduro</span><span style="--c:#ff961e">Pintón</span><span style="--c:#aae63c">Verde</span><span style="--c:#288c46">Hoja</span><span style="--c:#6e5a28">Tallo</span><span style="--c:#f768a1">Fresa</span><span style="--c:#ffcc00">Sensor</span><span style="--c:#009eff">Ventilador</span><span style="--c:#a0a4b0">Estructura</span><span style="--c:#8c6239">Suelo</span></p>
-    </div>
-    <div class="ne-dos sg-lidar">
-      <figure class="sg-video-ancho">
-        <video controls playsinline muted loop preload="none" poster="media/isaac/lidar.jpg">
-          <source src="media/isaac/lidar.mp4" type="video/mp4">
-        </video>
-        <figcaption>Nube de puntos del lidar dentro de la nave, coloreada por clase.</figcaption>
-      </figure>
-      <div class="ne-prosa">
-        <p>Un <b>lidar de 128 canales</b> colgado del techo recorre la nave y produce una nube de puntos de toda la instalación. Cada punto lleva la clase del objeto que toca, de modo que se puede medir el volumen de la vegetación fila a fila, contar frutos o detectar cambios entre dos visitas.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion gris" id="robot" aria-labelledby="t-robot">
-    <h2 class="titular" id="t-robot">Robot de inspección y datos para IA</h2>
-    <div class="ne-dos">
-      <div class="ne-prosa">
-        <p>En el gemelo, un <b>robot móvil</b> simulado con física recorre los pasillos de la nave con una cámara en un mástil. Mientras avanza, reconoce cada tomate y su grado de madurez y lleva un <b>inventario de cosecha</b> por fila: cuántos frutos están maduros, cuántos pintones y cuántos verdes.</p>
-        <p>Con el mismo modelo se genera un <b>conjunto de imágenes sintéticas etiquetadas</b> para entrenar modelos de visión: 240 imágenes con 48.626 objetos anotados (tomate maduro, pintón y verde, hoja y tallo), con su caja, su máscara y su profundidad. Cada imagen cambia la posición de la cámara, la luz del sol, el cielo y el tono de los frutos para que la red aprenda a reconocerlos en cualquier condición.</p>
-      </div>
-      <figure class="sg-figura">
-        <video controls playsinline muted preload="none" poster="media/render/robot.jpg" style="width:100%;border-radius:6px">
-          <source src="media/render/robot.mp4" type="video/mp4">
-        </video>
-        <figcaption>Recorrido del robot por un pasillo: su cámara con los frutos detectados y una vista que lo sigue.</figcaption>
-      </figure>
-    </div>
-    <div class="sg-carrusel" aria-roledescription="carrusel" aria-label="Imágenes del conjunto de datos sintético">
-      <div class="sg-carrusel-mando"><span class="sg-carrusel-cuenta" aria-live="polite"></span><button type="button" class="sg-carrusel-ant" aria-label="Anterior">‹</button><button type="button" class="sg-carrusel-sig" aria-label="Siguiente">›</button></div>
-      <div class="sg-carrusel-pista sg-tres sg-43" tabindex="0">
-        <figure><a class="ne-amplia" href="media/dataset/dataset_1.webp"><img src="media/dataset/dataset_1.webp" alt="Imagen sintética de la fila 2 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 2: 38 maduros, 31 pintones y 28 verdes etiquetados</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/dataset/dataset_2.webp"><img src="media/dataset/dataset_2.webp" alt="Imagen sintética de la fila 6 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 6: 41 maduros, 24 pintones y 18 verdes etiquetados</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/dataset/dataset_3.webp"><img src="media/dataset/dataset_3.webp" alt="Imagen sintética de la fila 3 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 3: 24 maduros, 21 pintones y 19 verdes etiquetados</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/dataset/dataset_4.webp"><img src="media/dataset/dataset_4.webp" alt="Imagen sintética de la fila 5 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 5: 30 maduros, 28 pintones y 28 verdes etiquetados</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/dataset/dataset_5.webp"><img src="media/dataset/dataset_5.webp" alt="Imagen sintética de la fila 4 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 4: 11 maduros, 19 pintones y 18 verdes etiquetados</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/dataset/dataset_6.webp"><img src="media/dataset/dataset_6.webp" alt="Imagen sintética de la fila 5 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 5: 40 maduros, 27 pintones y 23 verdes etiquetados</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/dataset/dataset_7.webp"><img src="media/dataset/dataset_7.webp" alt="Imagen sintética de la fila 3 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 3: 11 maduros, 18 pintones y 15 verdes etiquetados</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/dataset/dataset_8.webp"><img src="media/dataset/dataset_8.webp" alt="Imagen sintética de la fila 1 con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 1: 14 maduros, 26 pintones y 34 verdes etiquetados</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion" id="clima" aria-labelledby="t-clima">
-    <h2 class="titular" id="t-clima">Microclima en 3D con NVIDIA Warp</h2>
-    <div class="ne-prosa sg-prosa-ancha">
-        <p>El gemelo simula en 3D cómo se reparten la <b>temperatura y el aire</b> dentro de la nave, con <b>NVIDIA Warp</b> en la tarjeta gráfica. Tiene en cuenta los doce ventiladores con su orientación real, la ventana cenital, el sol que entra por la cubierta y la transpiración de las plantas, y se ajusta con las lecturas de los sensores.</p>
-        <p>Así se puede comparar qué pasa al encender los ventiladores o abrir la ventana antes de hacerlo en el invernadero real: los ventiladores no bajan la temperatura, pero mezclan el aire y reducen las diferencias entre zonas; la ventana cenital la baja unos tres grados en la zona de cultivo.</p>
-    </div>
-    <div class="sg-carrusel" aria-roledescription="carrusel" aria-label="Escenarios de la simulación de clima">
-      <div class="sg-carrusel-mando"><span class="sg-carrusel-cuenta" aria-live="polite"></span><button type="button" class="sg-carrusel-ant" aria-label="Anterior">‹</button><button type="button" class="sg-carrusel-sig" aria-label="Siguiente">›</button></div>
-      <div class="sg-carrusel-pista" tabindex="0">
-        <figure><a class="ne-amplia" href="media/clima/clima_1.webp"><img src="media/clima/clima_1.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores apagados y ventana cerrada" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores apagados y ventana cerrada</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/clima/clima_2.webp"><img src="media/clima/clima_2.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores encendidos y ventana cerrada" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores encendidos y ventana cerrada</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/clima/clima_3.webp"><img src="media/clima/clima_3.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores apagados y ventana cenital al 50 %" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores apagados y ventana cenital al 50 %</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/clima/clima_4.webp"><img src="media/clima/clima_4.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores encendidos y ventana cenital al 50 %" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores encendidos y ventana cenital al 50 %</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion gris" id="plan" aria-labelledby="t-plan">
+  <section class="seccion" id="plan" aria-labelledby="t-plan">
     <h2 class="titular" id="t-plan">Plan de trabajo</h2>
     <ol class="sg-plan">
       <li><span class="sg-n">1</span><div><b>Indicadores y alineación con las normativas europeas para invernaderos</b><small>Vielca Ingenieros</small></div></li>
@@ -265,7 +292,7 @@
     </ol>
   </section>
 
-  <section class="seccion" id="consorcio" aria-labelledby="t-consorcio">
+  <section class="seccion gris" id="consorcio" aria-labelledby="t-consorcio">
     <h2 class="titular" id="t-consorcio">Consorcio</h2>
     <p class="sg-consorcio-nota">Coordinado por Nutricontrol</p>
     <div class="enlaces sg-consorcio">
@@ -276,20 +303,6 @@
       <a class="enlace-logo" href="https://www.ucam.edu/" rel="noopener" aria-label="Universidad Católica de Murcia"><img src="media/socios/ucam.png" alt="" loading="lazy"><span class="pr-url">ucam.edu</span></a>
       <a class="enlace-logo" href="https://www.ujaen.es/" rel="noopener" aria-label="Universidad de Jaén"><img src="media/socios/uja.png" alt="" loading="lazy"><span class="pr-url">ujaen.es</span></a>
     </div>
-  </section>
-
-  <section class="seccion gris" id="galeria" aria-labelledby="t-galeria">
-    <h2 class="titular" id="t-galeria">Imágenes del proyecto</h2>
-    <div class="ne-album"><div class="ne-album-fotos">
-      <figure><a class="ne-amplia" href="media/render/interior-nave.webp?v=6"><img src="media/render/interior-nave.webp?v=6" alt="Interior de una nave con tomate entutorado y fresa en canales" loading="lazy"></a><figcaption>Tomate entutorado y fresa en canales</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/render/interior-pasillo.webp?v=6"><img src="media/render/interior-pasillo.webp?v=6" alt="Pasillo central de una nave con ventiladores en el techo" loading="lazy"></a><figcaption>Pasillo y ventilación</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/render/camara-tomate.webp?v=6"><img src="media/render/camara-tomate.webp?v=6" alt="Vista desde la cámara que sigue una fila de tomate" loading="lazy"></a><figcaption>Cámara de una fila de tomate</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/render/camara-fresa.webp?v=6"><img src="media/render/camara-fresa.webp?v=6" alt="Vista desde la cámara que sigue una fila de fresa" loading="lazy"></a><figcaption>Cámara de una fila de fresa</figcaption></figure>
-      <figure><a class="ne-amplia ne-encaja" href="media/modelo-sketchup.webp"><img src="media/modelo-sketchup.webp" alt="Modelo 3D del invernadero en SketchUp a partir de los planos CAD" loading="lazy"></a><figcaption>Modelo del invernadero a partir de sus planos</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/ui-camaras.webp"><img src="media/ui-camaras.webp" alt="Panel de gestión de las cámaras virtuales sobre el invernadero" loading="lazy"></a><figcaption>Gestión de las cámaras virtuales</figcaption></figure>
-      <figure><a class="ne-amplia ne-encaja" href="media/interfaz.webp"><img src="media/interfaz.webp" alt="Panel de consulta de la base de datos de un invernadero" loading="lazy"></a><figcaption>Consulta de los datos de un invernadero</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/gemelo-consulta.jpg"><img src="media/gemelo-consulta.jpg" alt="Vista general del gemelo digital con los paneles de consulta y de previsión meteorológica" loading="lazy"></a><figcaption>Vista general del gemelo digital</figcaption></figure>
-    </div></div>
   </section>
 
   <section class="seccion" id="equipo">

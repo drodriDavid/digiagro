@@ -81,22 +81,7 @@
 .sg-video-ancho figcaption{margin-top:.6rem;font-size:.92rem;color:#4a5a52}
 
 /* Carrusel de imágenes sueltas */
-.sg-carrusel{position:relative;margin-top:1.6rem}
-.sg-carrusel-pista{display:grid;grid-auto-flow:column;grid-auto-columns:88%;column-gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
   scroll-behavior:smooth;padding-bottom:.4rem;scrollbar-width:thin;outline:none}
-.sg-carrusel-pista:focus-visible{box-shadow:0 0 0 3px #8FD400;border-radius:6px}
-@media (min-width:800px){.sg-carrusel-pista{grid-auto-columns:calc((100% - 14px) / 2)}}
-@media (min-width:1200px){.sg-carrusel-pista.sg-tres{grid-auto-columns:calc((100% - 28px) / 3)}}
-.sg-carrusel figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column}
-.sg-carrusel figure a{display:block;border-radius:6px;overflow:hidden;background:#0d2a1c}
-.sg-carrusel figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s ease}
-.sg-carrusel figure a:hover img{transform:scale(1.03)}
-.sg-carrusel figcaption{margin-top:.5rem;font-size:.92rem;color:#3d4d45;line-height:1.4}
-.sg-carrusel-mando{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;margin-bottom:.6rem}
-.sg-carrusel-mando button{width:42px;height:42px;border-radius:50%;border:1px solid #b9cfc2;background:#fff;color:#007336;font-size:1.3rem;line-height:1;cursor:pointer}
-.sg-carrusel-mando button:disabled{opacity:.35;cursor:default}
-.sg-carrusel-mando button:focus-visible{outline:3px solid #8FD400;outline-offset:2px}
-.sg-carrusel-cuenta{font-size:.9rem;color:#4a5a52;min-width:3.5em;text-align:right}
 @media (prefers-reduced-motion:reduce){.sg-carrusel-pista{scroll-behavior:auto}.sg-carrusel figure img{transition:none}}
 .sg-intro{max-width:72ch;margin:0 0 .4rem;color:#3d4d45;line-height:1.6}
 .sg-prosa-ancha{max-width:80ch}
@@ -106,8 +91,53 @@
 .sg-visor[data-capa="render"] .sg-leyenda{display:none}
 .sg-lidar{align-items:center;margin-top:1rem}
 .sg-43 figure img{aspect-ratio:4/3}
-.sg-carrusel figure a.ne-amplia,.sg-cerca a.ne-amplia,.sg-visor-img a.ne-amplia{height:auto;max-height:none;aspect-ratio:auto}
-.sg-carrusel figure img,.sg-visor-img img{height:auto!important;max-height:none!important;aspect-ratio:16/9;object-fit:cover}
 .sg-43 figure img{aspect-ratio:4/3!important}
-.sg-carrusel-pista{scrollbar-width:none}.sg-carrusel-pista::-webkit-scrollbar{display:none}
 .sg-visor{max-width:980px;margin-left:auto;margin-right:auto}.sg-lidar .sg-video-ancho{margin-top:0}
+/* maduración: el mismo racimo en cinco etapas, con un deslizador */
+.sg-madurez{max-width:980px;margin:1.6rem auto 0}
+.sg-madurez-img{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#dfe7e2}
+.sg-madurez-img img{position:absolute;inset:0;width:100%;height:100%!important;max-height:none!important;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.sg-madurez-img img.activa{opacity:1}
+.sg-madurez-mando{display:grid;grid-template-columns:1fr auto;gap:.4rem 1.2rem;align-items:center;margin-top:.9rem}
+.sg-madurez-mando input{width:100%;accent-color:#007336;margin:0}
+.sg-madurez-etapas{display:flex;justify-content:space-between;font-size:.82rem;color:#5f6b64;grid-column:1}
+.sg-madurez-etapas span{cursor:pointer}.sg-madurez-etapas span.activa{color:#007336;font-weight:700}
+.sg-madurez-cuenta{grid-row:1/3;grid-column:2;display:flex;gap:.9rem;font-size:.9rem;color:#1d3a2b}
+.sg-madurez-cuenta b{display:block;font-size:1.5rem;line-height:1.1}
+.sg-madurez-cuenta span{display:flex;flex-direction:column;align-items:flex-start;padding-left:.6rem;border-left:4px solid var(--c)}
+@media (max-width:640px){.sg-madurez-mando{grid-template-columns:1fr}.sg-madurez-cuenta{grid-row:auto;grid-column:1}.sg-madurez-etapas{font-size:.7rem}}
+
+/* galerías: rejilla editorial (una destacada y el resto en fila), cada imagen con su pie; al pulsar se amplía */
+.sg-galeria{display:grid;gap:22px 18px;margin-top:1.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sg-galeria figure{margin:0;display:flex;flex-direction:column}
+.sg-galeria figure a.ne-amplia{display:block;border-radius:6px;overflow:hidden;background:#0d2a1c;height:auto;max-height:none;aspect-ratio:auto}
+.sg-galeria figure img{display:block;width:100%;height:auto!important;max-height:none!important;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
+.sg-galeria figure a:hover img{transform:scale(1.025)}
+.sg-galeria.sg-43 figure img{aspect-ratio:4/3}
+.sg-galeria figcaption{margin-top:.55rem;font-size:.9rem;line-height:1.45;color:#3d4d45}
+.sg-galeria.sg-destacada figure:first-child{grid-column:1/-1}
+.sg-galeria.sg-destacada figure:first-child figcaption{font-size:1rem}
+@media (min-width:900px){
+  .sg-galeria.sg-destacada{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sg-galeria.sg-destacada figure:first-child{grid-column:1/3;grid-row:1/3}
+  .sg-galeria.sg-destacada figure:first-child img{aspect-ratio:auto;height:100%!important}
+  .sg-galeria.sg-destacada figure:first-child a.ne-amplia{flex:1}
+  .sg-galeria.sg-cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:560px){.sg-galeria{grid-template-columns:1fr}.sg-galeria.sg-cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.sg-galeria figure img{transition:none}}
+
+/* consorcio: tarjeta por socio con logotipo, tipo de entidad y papel en el proyecto */
+.sg-socios{display:grid;gap:16px;margin-top:1.6rem;grid-template-columns:1fr}
+@media (min-width:760px){.sg-socios{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.sg-socios{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sg-socio{display:flex;flex-direction:column;gap:14px;padding:22px 22px 20px;background:#fff;border:1px solid #d9e4dd;border-radius:10px;text-decoration:none;color:#1d3a2b;transition:border-color .2s,box-shadow .2s}
+.sg-socio:hover{border-color:#007336;box-shadow:0 6px 18px rgba(0,60,30,.08)}
+.sg-socio:focus-visible{outline:3px solid #8FD400;outline-offset:2px}
+.sg-socio-logo{height:64px;display:flex;align-items:center}
+.sg-socio-logo img{height:50px;max-width:200px;width:auto;object-fit:contain;object-position:left center}
+.sg-socio-texto{display:flex;flex-direction:column;gap:4px}
+.sg-socio-texto b{font-size:1.05rem;line-height:1.25}
+.sg-socio-texto small{font-size:.82rem;color:#007336;font-weight:700}
+.sg-socio-texto span{font-size:.92rem;line-height:1.5;color:#3d4d45;margin-top:4px}
+.sg-socio-coord{border-top:4px solid #007336}

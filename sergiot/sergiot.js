@@ -26,30 +26,21 @@
   });
 })();
 
-// Carrusel: tira horizontal con desplazamiento por pasos; flechas, teclado y arrastre táctil nativo (scroll-snap).
+
+// Maduración: un deslizador cambia la etapa del racimo y el recuento por clase.
 (function () {
-  document.querySelectorAll('.sg-carrusel').forEach(function (c) {
-    var pista = c.querySelector('.sg-carrusel-pista');
-    var ant = c.querySelector('.sg-carrusel-ant'), sig = c.querySelector('.sg-carrusel-sig');
-    var cuenta = c.querySelector('.sg-carrusel-cuenta');
-    var items = pista.children;
-    function paso() { return items.length ? items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(pista).columnGap || 0) : pista.clientWidth; }
-    function actual() { return Math.round(pista.scrollLeft / paso()); }
-    function estado() {
-      var i = actual();
-      if (cuenta) cuenta.textContent = (i + 1) + ' / ' + items.length;
-      if (ant) ant.disabled = pista.scrollLeft <= 2;
-      if (sig) sig.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2;
+  document.querySelectorAll('.sg-madurez').forEach(function (m) {
+    var imgs = m.querySelectorAll('.sg-madurez-img img'), r = m.querySelector('input[type=range]');
+    var et = m.querySelectorAll('.sg-madurez-etapas span'), datos = JSON.parse(m.dataset.cuentas || '[]');
+    var cu = m.querySelectorAll('.sg-madurez-cuenta b');
+    function pinta(k) {
+      imgs.forEach(function (x, i) { x.classList.toggle('activa', i === k); });
+      et.forEach(function (x, i) { x.classList.toggle('activa', i === k); });
+      if (datos[k]) cu.forEach(function (x, i) { x.textContent = datos[k][i]; });
+      r.value = k; r.setAttribute('aria-valuetext', et[k] ? et[k].textContent : '');
     }
-    function ir(d) { pista.scrollBy({ left: d * paso(), behavior: 'smooth' }); }
-    if (ant) ant.addEventListener('click', function () { ir(-1); });
-    if (sig) sig.addEventListener('click', function () { ir(1); });
-    pista.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); }
-    });
-    pista.addEventListener('scroll', function () { window.requestAnimationFrame(estado); }, { passive: true });
-    window.addEventListener('resize', estado);
-    estado();
+    r.addEventListener('input', function () { pinta(+r.value); });
+    et.forEach(function (x, i) { x.addEventListener('click', function () { pinta(i); }); });
+    pinta(+r.value);
   });
 })();

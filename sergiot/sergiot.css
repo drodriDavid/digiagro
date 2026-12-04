@@ -56,3 +56,58 @@
 .sg-video-omni{margin:2.2rem 0 0}
 .sg-video-omni video{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#0d2a1c}
 .sg-video-omni figcaption{margin-top:.6rem;font-size:.92rem;color:#4a5a52}
+
+/* El gemelo de cerca: primeros planos 4K a sangre */
+.sg-cerca{display:grid;gap:14px;margin-top:1.6rem}
+.sg-cerca figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:#0d2a1c}
+.sg-cerca img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.sg-cerca figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.1rem .8rem;color:#fff;font-size:.95rem;
+  background:linear-gradient(transparent,rgba(6,24,16,.78))}
+.sg-cerca-1{grid-template-columns:1fr}
+@media (min-width:800px){.sg-cerca-2{grid-template-columns:1fr 1fr}.sg-cerca-3{grid-template-columns:repeat(3,1fr)}}
+
+/* Visor de Isaac Sim */
+.sg-visor{margin-top:1.8rem}
+.sg-visor-barra{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;margin-bottom:.8rem}
+.sg-visor-grupo{display:flex;flex-wrap:wrap;gap:.35rem}
+.sg-visor button{font:inherit;font-size:.9rem;padding:.45rem .9rem;border-radius:999px;border:1px solid #b9cfc2;background:#fff;color:#1d3a2b;cursor:pointer}
+.sg-visor button[aria-pressed="true"]{background:#007336;border-color:#007336;color:#fff}
+.sg-visor button:focus-visible{outline:3px solid #8FD400;outline-offset:2px}
+.sg-visor-img{border-radius:6px;overflow:hidden;background:#0d2a1c}
+.sg-visor-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sg-visor-pie{margin-top:.6rem;font-size:.92rem;color:#4a5a52}
+.sg-video-ancho{margin:1.8rem 0 0}
+.sg-video-ancho video{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#06160f}
+.sg-video-ancho figcaption{margin-top:.6rem;font-size:.92rem;color:#4a5a52}
+
+/* Carrusel de imágenes sueltas */
+.sg-carrusel{position:relative;margin-top:1.6rem}
+.sg-carrusel-pista{display:grid;grid-auto-flow:column;grid-auto-columns:88%;column-gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;padding-bottom:.4rem;scrollbar-width:thin;outline:none}
+.sg-carrusel-pista:focus-visible{box-shadow:0 0 0 3px #8FD400;border-radius:6px}
+@media (min-width:800px){.sg-carrusel-pista{grid-auto-columns:calc((100% - 14px) / 2)}}
+@media (min-width:1200px){.sg-carrusel-pista.sg-tres{grid-auto-columns:calc((100% - 28px) / 3)}}
+.sg-carrusel figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column}
+.sg-carrusel figure a{display:block;border-radius:6px;overflow:hidden;background:#0d2a1c}
+.sg-carrusel figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s ease}
+.sg-carrusel figure a:hover img{transform:scale(1.03)}
+.sg-carrusel figcaption{margin-top:.5rem;font-size:.92rem;color:#3d4d45;line-height:1.4}
+.sg-carrusel-mando{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;margin-bottom:.6rem}
+.sg-carrusel-mando button{width:42px;height:42px;border-radius:50%;border:1px solid #b9cfc2;background:#fff;color:#007336;font-size:1.3rem;line-height:1;cursor:pointer}
+.sg-carrusel-mando button:disabled{opacity:.35;cursor:default}
+.sg-carrusel-mando button:focus-visible{outline:3px solid #8FD400;outline-offset:2px}
+.sg-carrusel-cuenta{font-size:.9rem;color:#4a5a52;min-width:3.5em;text-align:right}
+@media (prefers-reduced-motion:reduce){.sg-carrusel-pista{scroll-behavior:auto}.sg-carrusel figure img{transition:none}}
+.sg-intro{max-width:72ch;margin:0 0 .4rem;color:#3d4d45;line-height:1.6}
+.sg-prosa-ancha{max-width:80ch}
+.sg-leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.7rem 0 0;font-size:.88rem;color:#3d4d45}
+.sg-leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.sg-leyenda span::before{content:"";width:.85rem;height:.85rem;border-radius:3px;background:var(--c)}
+.sg-visor[data-capa="render"] .sg-leyenda{display:none}
+.sg-lidar{align-items:center;margin-top:1rem}
+.sg-43 figure img{aspect-ratio:4/3}
+.sg-carrusel figure a.ne-amplia,.sg-cerca a.ne-amplia,.sg-visor-img a.ne-amplia{height:auto;max-height:none;aspect-ratio:auto}
+.sg-carrusel figure img,.sg-visor-img img{height:auto!important;max-height:none!important;aspect-ratio:16/9;object-fit:cover}
+.sg-43 figure img{aspect-ratio:4/3!important}
+.sg-carrusel-pista{scrollbar-width:none}.sg-carrusel-pista::-webkit-scrollbar{display:none}
+.sg-visor{max-width:980px;margin-left:auto;margin-right:auto}.sg-lidar .sg-video-ancho{margin-top:0}

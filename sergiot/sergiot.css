@@ -158,3 +158,7 @@
 .sg-3d-vistas button:hover{border-color:#007336}
 .sg-3d:not(.activo) .sg-3d-vistas{opacity:.5;pointer-events:none}
 .sg-3d-ayuda{font-size:.85rem;color:#5f6b64;margin:.5rem 0 0}
+.sg-sub{font-size:1.25rem;margin:2.6rem 0 .4rem;color:#14261c}
+.sg-visor-img a.ne-amplia{height:auto;max-height:none;aspect-ratio:auto}
+.sg-visor-img img{height:auto!important;max-height:none!important;aspect-ratio:16/9;object-fit:cover}
+#nav-menu a{white-space:nowrap}

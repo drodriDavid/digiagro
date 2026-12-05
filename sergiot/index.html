@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/fuentes/lato.css">
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
-<link rel="stylesheet" href="sergiot.css?v=18">
+<link rel="stylesheet" href="sergiot.css?v=20">
 <link rel="preload" href="media/video/portada.webp?v=1" as="image">
 </head>
 <body>
@@ -30,11 +30,9 @@
     <a href="#video">Vídeo</a>
     <a href="#modelo3d">3D</a>
     <a href="#cultivo">Cultivo</a>
-    <a href="#vision">Visión</a>
+    <a href="#madurez">Madurez</a>
     <a href="#sensores">Sensores</a>
     <a href="#sala">Isaac Sim</a>
-    <a href="#clima">Clima</a>
-    <a href="#robot">Robot</a>
     <a href="#gemelo">Aplicación</a>
     <a href="#plan">Plan</a>
     <a href="#equipo">Equipo</a>
@@ -135,6 +133,25 @@
     </div>
   </section>
 
+  <section class="seccion" id="madurez" aria-labelledby="t-madurez">
+    <h2 class="titular" id="t-madurez">Así madura el fruto</h2>
+    <p class="sg-intro">El mismo racimo en cinco momentos, de verde a maduro. La segmentación de Isaac Sim separa cada tomate de las hojas y el tallo; el color de cada fruto dice en qué punto está. El recuadro de cada tomate se mantiene de una etapa a otra: el gemelo sigue a cada fruto mientras madura.</p>
+    <div class="sg-madurez" data-cuentas='[[0, 0, 20], [0, 3, 17], [9, 11, 0], [19, 1, 0], [20, 0, 0]]'>
+      <div class="sg-madurez-img">
+        <img src="media/madurez/etapa_0.webp?v=1" alt="Racimo de tomate en la etapa «verde», con cada fruto detectado y clasificado" width="2560" height="1440">
+        <img src="media/madurez/etapa_1.webp?v=1" alt="Racimo de tomate en la etapa «inicio de color», con cada fruto detectado y clasificado" loading="lazy" width="2560" height="1440">
+        <img src="media/madurez/etapa_2.webp?v=1" alt="Racimo de tomate en la etapa «pintón», con cada fruto detectado y clasificado" loading="lazy" width="2560" height="1440">
+        <img src="media/madurez/etapa_3.webp?v=1" alt="Racimo de tomate en la etapa «rojo claro», con cada fruto detectado y clasificado" loading="lazy" width="2560" height="1440">
+        <img src="media/madurez/etapa_4.webp?v=1" alt="Racimo de tomate en la etapa «maduro», con cada fruto detectado y clasificado" loading="lazy" width="2560" height="1440">
+      </div>
+      <div class="sg-madurez-mando">
+        <input type="range" min="0" max="4" step="1" value="0" aria-label="Etapa de maduración">
+        <div class="sg-madurez-etapas"><span>Verde</span><span>Inicio de color</span><span>Pintón</span><span>Rojo claro</span><span>Maduro</span></div>
+        <div class="sg-madurez-cuenta" aria-live="polite"><span style="--c:#e8483c"><b>0</b>maduros</span><span style="--c:#f5a623"><b>0</b>pintones</span><span style="--c:#7ec85a"><b>20</b>verdes</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="seccion" id="sensores" aria-labelledby="t-sensores">
     <h2 class="titular" id="t-sensores">Red de sensores</h2>
     <p class="sg-intro">Cada fila tiene un sensor de temperatura y humedad con su protector de radiación. El gemelo muestra la lectura de cada uno sobre la propia fila, calcula el déficit de presión de vapor y avisa cuando una zona se sale del rango de su cultivo. Las lecturas se simulan con un modelo del clima del invernadero que tiene en cuenta el sol en Jaén según la fecha y la hora, el efecto invernadero, la ventana cenital, los ventiladores y la transpiración de cada cultivo.</p>
@@ -143,6 +160,13 @@
       <figure><a class="ne-amplia" href="media/video/sensores-2.webp?v=1"><img src="media/video/sensores-2.webp?v=1" alt="Fila de tomate con etiquetas de temperatura, humedad y déficit de presión de vapor" loading="lazy" width="2560" height="1440"></a><figcaption>Temperatura, humedad y DPV de cada sensor, con alerta en la fresa.</figcaption></figure>
       <figure><a class="ne-amplia" href="media/video/sensor.webp?v=1"><img src="media/video/sensor.webp?v=1" alt="Sensor de temperatura y humedad con su protector de radiación y un piloto verde" loading="lazy" width="2560" height="1440"></a><figcaption>El sensor de cada fila, con su protector de radiación.</figcaption></figure>
     </div>
+      <h3 class="sg-sub">Del dato a la alerta</h3>
+    <p class="sg-intro">Las lecturas se procesan en el propio gemelo: se comparan con el exterior, se guardan las series de cada fila y se calcula el déficit de presión de vapor, que avisa cuando la planta transpira de más.</p>
+    <div class="sg-galeria sg-destacada" aria-label="Procesamiento de los datos de los sensores">
+      <figure><a class="ne-amplia" href="media/sensores/datos_3.webp?v=1"><img src="media/sensores/datos_3.webp?v=1" alt="Déficit de presión de vapor de las 18 filas durante 24 horas, con el umbral de alerta y las alertas marcadas" loading="lazy" width="1920" height="1080"></a><figcaption>Del dato al indicador: el DPV de cada fila y las alertas del mediodía.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/sensores/datos_1.webp?v=1"><img src="media/sensores/datos_1.webp?v=1" alt="Temperatura exterior, interior y radiación solar durante 24 horas" loading="lazy" width="1920" height="1080"></a><figcaption>Del exterior al invernadero: el modelo de clima del gemelo.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/sensores/datos_2.webp?v=1"><img src="media/sensores/datos_2.webp?v=1" alt="Mapa de calor con la temperatura de las 18 filas a lo largo del día" loading="lazy" width="1920" height="1080"></a><figcaption>Dieciocho series, una lectura cada cinco minutos.</figcaption></figure>
+    </div>
   </section>
 
   <section class="seccion gris" id="sala" aria-labelledby="t-sala">
@@ -150,13 +174,16 @@
     <div class="ne-prosa sg-prosa-ancha">
       <p>Sobre el mismo modelo, <b>NVIDIA Isaac Sim</b> genera a la vez la imagen de las cámaras del invernadero: las que siguen cada fila de cultivo y las interiores de cada nave. De cada una saca en el mismo paso la <b>profundidad</b> y la <b>segmentación por clases</b>, fruto a fruto: tomate maduro, pintón y verde, hoja, tallo, fresa, sensores, ventiladores, estructura y suelo. Es la información que necesita un modelo de visión para aprender a reconocer el cultivo.</p>
     </div>
-    <div class="sg-visor" data-base="media/isaac/" data-cam="interior_C3" data-capa="render" data-v="1">
+    <div class="sg-visor" data-base="media/isaac/" data-cam="interior_C3" data-capa="render" data-v="2">
       <div class="sg-visor-barra">
         <div class="sg-visor-grupo" role="group" aria-label="Cámara">
           <button type="button" data-cam="interior_C3" data-pie="Cámara interior de la nave 1, con tomate entutorado arriba y fresa en canales abajo.">Nave 1</button>
           <button type="button" data-cam="interior_C4" data-pie="Cámara del pasillo de la nave 1, con los ventiladores y las trampas cromáticas.">Pasillo</button>
           <button type="button" data-cam="cultivo_tomate" data-pie="Cámara que sigue la fila 2 de tomate entutorado.">Fila de tomate</button>
-          <button type="button" data-cam="cultivo_fresa" data-pie="Cámara que sigue la fila 16 de fresa en canal elevado.">Fila de fresa</button>
+          <button type="button" data-cam="cultivo_fresa" data-pie="Cámara que sigue la fila 16 de fresa en canal elevado, con el pimiento al fondo.">Fila de fresa</button>
+          <button type="button" data-cam="racimo_cerca" data-pie="Primer plano de un racimo: cada tomate con su clase de madurez.">Racimo</button>
+          <button type="button" data-cam="pimiento_cerca" data-pie="Primer plano de una mata de pimiento entutorada en seto.">Pimiento</button>
+          <button type="button" data-cam="lechuga_cerca" data-pie="Primer plano de la fila de lechuga en canal.">Lechuga</button>
         </div>
         <div class="sg-visor-grupo" role="group" aria-label="Capa">
           <button type="button" data-capa="render">Imagen</button>
@@ -164,9 +191,9 @@
           <button type="button" data-capa="prof">Profundidad</button>
         </div>
       </div>
-      <div class="sg-visor-img"><a class="ne-amplia" href="media/isaac/interior_C3_render.webp?v=1"><img src="media/isaac/interior_C3_render.webp?v=1" alt="" width="1920" height="1080" loading="lazy"></a></div>
+      <div class="sg-visor-img"><a class="ne-amplia" href="media/isaac/interior_C3_render.webp?v=2"><img src="media/isaac/interior_C3_render.webp?v=2" alt="" width="1920" height="1080" loading="lazy"></a></div>
       <p class="sg-visor-pie"></p>
-      <p class="sg-leyenda" aria-label="Clases de la segmentación"><span style="--c:#e83428">Tomate maduro</span><span style="--c:#ff961e">Pintón</span><span style="--c:#aae63c">Verde</span><span style="--c:#288c46">Hoja</span><span style="--c:#6e5a28">Tallo</span><span style="--c:#f768a1">Fresa</span><span style="--c:#ffcc00">Sensor</span><span style="--c:#009eff">Ventilador</span><span style="--c:#a0a4b0">Estructura</span><span style="--c:#8c6239">Suelo</span></p>
+      <p class="sg-leyenda" aria-label="Clases de la segmentación"><span style="--c:#e83428">Tomate maduro</span><span style="--c:#ff961e">Pintón</span><span style="--c:#aae63c">Verde</span><span style="--c:#288c46">Hoja</span><span style="--c:#6e5a28">Tallo</span><span style="--c:#f768a1">Fresa</span><span style="--c:#963cc8">Pimiento</span><span style="--c:#00c8a0">Lechuga</span><span style="--c:#ffcc00">Sensor</span><span style="--c:#009eff">Ventilador</span><span style="--c:#a0a4b0">Estructura</span><span style="--c:#8c6239">Suelo</span></p>
     </div>
     <div class="ne-dos sg-lidar">
       <figure class="sg-video-ancho">
@@ -355,7 +382,7 @@
 </div>
 
 <script src="../natureye/natureye.js?v=7"></script>
-<script src="sergiot.js?v=3"></script>
+<script src="sergiot.js?v=4"></script>
 <script type="module" src="visor3d.js?v=1"></script>
 </body>
 </html>

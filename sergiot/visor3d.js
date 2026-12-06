@@ -6,6 +6,7 @@ import { OrbitControls } from '../natureye/vendor/OrbitControls.js';
 const caja = document.querySelector('.sg-3d');
 if (caja) {
   const base = caja.dataset.base;
+  const ver = caja.dataset.v ? '?v=' + caja.dataset.v : '';   // evita la caché al cambiar la escena
   const boton = caja.querySelector('.sg-3d-cargar');
   const estado = caja.querySelector('.sg-3d-estado');
   boton.addEventListener('click', () => { boton.disabled = true; iniciar().catch(e => { estado.textContent = 'No se ha podido cargar el modelo 3D.'; console.error(e); }); });
@@ -13,8 +14,8 @@ if (caja) {
   async function iniciar() {
     estado.textContent = 'Cargando el modelo…';
     const [meta, bin] = await Promise.all([
-      fetch(base + 'escena.json').then(r => r.json()),
-      fetch(base + 'escena.bin').then(r => r.arrayBuffer()),
+      fetch(base + 'escena.json' + ver).then(r => r.json()),
+      fetch(base + 'escena.bin' + ver).then(r => r.arrayBuffer()),
     ]);
     const lienzo = caja.querySelector('.sg-3d-lienzo');
     const render = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -40,7 +41,7 @@ if (caja) {
     function textura(id, alfa) {
       const k = id + (alfa ? 'a' : '');
       if (!texCache[k]) {
-        const t = cargador.load(base + 'tex/' + id + (alfa ? '.png' : '.jpg'));
+        const t = cargador.load(base + 'tex/' + id + (alfa ? '.png' : '.jpg') + ver);
         t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
         if (!alfa) t.colorSpace = THREE.SRGBColorSpace;
         texCache[k] = t;

@@ -163,3 +163,7 @@
 .sg-visor-img a.ne-amplia{height:auto;max-height:none;aspect-ratio:auto}
 .sg-visor-img img{height:auto!important;max-height:none!important;aspect-ratio:16/9;object-fit:cover}
 #nav-menu a{white-space:nowrap}
+
+.sg-galeria.sg-graficas figure a.ne-amplia{background:#fff;border:1px solid #dfe5e1}
+.sg-galeria.sg-graficas figure img{aspect-ratio:auto!important;object-fit:contain}
+.sg-nota{margin-top:1.2rem;font-size:.88rem;color:#5f6b64}

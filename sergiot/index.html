@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/fuentes/lato.css">
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
-<link rel="stylesheet" href="sergiot.css?v=21">
+<link rel="stylesheet" href="sergiot.css?v=22">
 <link rel="preload" as="image" href="media/video/portada-1600.webp?v=4" imagesrcset="media/video/portada-1600.webp?v=4 1600w, media/video/portada.webp?v=4 3200w" imagesizes="100vw">
 </head>
 <body>
@@ -33,6 +33,7 @@
     <a href="#madurez">Madurez</a>
     <a href="#sensores">Sensores</a>
     <a href="#sala">Isaac Sim</a>
+    <a href="#escenarios">Escenarios</a>
     <a href="#plan">Plan</a>
     <a href="#equipo">Equipo</a>
   </nav>
@@ -205,7 +206,19 @@
     </div>
   </section>
 
-  <section class="seccion gris" id="robot" aria-labelledby="t-robot">
+  <section class="seccion gris" id="escenarios" aria-labelledby="t-escenarios">
+    <h2 class="titular" id="t-escenarios">Escenarios del cultivo</h2>
+    <p class="sg-intro">Con los datos de los sensores del gemelo se simulan decisiones de manejo antes de tomarlas en el invernadero: cuánta agua y abono ahorra regar según la demanda, cómo cambia el clima el ritmo de las plagas, cuándo llegará la cosecha y qué cuesta ventilar.</p>
+    <div class="sg-galeria sg-dos sg-graficas" aria-label="Resultados de los escenarios del cultivo">
+      <figure><a class="ne-amplia" href="media/escenarios/riego.webp"><img src="media/escenarios/riego.webp" alt="Gráfica de barras del agua consumida por cultivo con riego programado, riego según la demanda y riego con recirculación" loading="lazy" width="1276" height="635"></a><figcaption>Agua: regar lo que pide el cultivo ahorra un 39 %, y un 45 % si además se recircula el drenaje. Con él se pierde también menos abono.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/escenarios/plagas.webp"><img src="media/escenarios/plagas.webp" alt="Gráfica de los días que tardan en completar una generación la polilla del tomate y la mosca blanca, y horas de riesgo de hongos, en tres escenarios de clima" loading="lazy" width="1618" height="636"></a><figcaption>Plagas: con más calor la polilla del tomate y la mosca blanca crecen más rápido; la calefacción nocturna también quita las horas de riesgo de hongos.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/escenarios/cosecha.webp"><img src="media/escenarios/cosecha.webp" alt="Gráfica de barras de los tomates que llegan a maduro cada semana, con el clima actual y con calefacción nocturna" loading="lazy" width="1300" height="612"></a><figcaption>Cosecha: a partir de la madurez de cada tomate y del calor acumulado, el gemelo prevé cuántos estarán maduros cada semana.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/escenarios/energia.webp"><img src="media/escenarios/energia.webp" alt="Gráfica de la temperatura y la humedad en el cultivo y el consumo eléctrico en los cuatro escenarios de ventilación" loading="lazy" width="1678" height="622"></a><figcaption>Energía: abrir la ventana baja 3 °C sin gastar nada; los ventiladores consumen y apenas cambian la temperatura, aunque mueven y secan algo el aire.</figcaption></figure>
+    </div>
+    <p class="sg-nota">Escenarios simulados con modelos agronómicos sencillos y coeficientes de referencia; se ajustarán con los datos reales del invernadero.</p>
+  </section>
+
+  <section class="seccion" id="robot" aria-labelledby="t-robot">
     <h2 class="titular" id="t-robot">Robot de inspección y datos para IA</h2>
     <div class="ne-dos">
       <div class="ne-prosa">
@@ -229,7 +242,7 @@
   </section>
 
 
-  <section class="seccion" id="omniverse" aria-labelledby="t-omni">
+  <section class="seccion gris" id="omniverse" aria-labelledby="t-omni">
     <h2 class="titular" id="t-omni">Construido sobre NVIDIA Omniverse</h2>
     <div class="ne-dos">
       <div class="ne-prosa">
@@ -244,7 +257,7 @@
     </div>
   </section>
 
-  <section class="seccion gris" id="funciones" aria-labelledby="t-funciones">
+  <section class="seccion" id="funciones" aria-labelledby="t-funciones">
     <h2 class="titular" id="t-funciones">Qué permite hacer</h2>
     <div class="sg-funciones">
       <article><h3>Ver el invernadero en 3D</h3><p>Con cámaras virtuales para mirar dentro sin estar allí.</p></article>
@@ -256,7 +269,7 @@
     </div>
   </section>
 
-  <section class="seccion" id="arquitectura" aria-labelledby="t-arq">
+  <section class="seccion gris" id="arquitectura" aria-labelledby="t-arq">
     <h2 class="titular" id="t-arq">Hacia una plataforma de agentes</h2>
     <div class="ne-dos">
       <div class="ne-prosa">
@@ -271,7 +284,7 @@
     </div>
   </section>
 
-  <section class="seccion gris" id="plan" aria-labelledby="t-plan">
+  <section class="seccion" id="plan" aria-labelledby="t-plan">
     <h2 class="titular" id="t-plan">Plan de trabajo</h2>
     <ol class="sg-plan">
       <li><span class="sg-n">1</span><div><b>Indicadores y alineación con las normativas europeas para invernaderos</b><small>Vielca Ingenieros</small></div></li>
@@ -284,7 +297,7 @@
     </ol>
   </section>
 
-  <section class="seccion" id="consorcio" aria-labelledby="t-consorcio">
+  <section class="seccion gris" id="consorcio" aria-labelledby="t-consorcio">
     <h2 class="titular" id="t-consorcio">Consorcio</h2>
     <p class="sg-intro">Seis socios, tres empresas y tres universidades, en un proyecto de colaboración público-privada.</p>
     <div class="sg-socios">
@@ -297,7 +310,7 @@
     </div>
   </section>
 
-  <section class="seccion gris" id="equipo">
+  <section class="seccion" id="equipo">
     <h2 class="titular">Equipo de la Universidad de Jaén</h2>
     <div class="personas">
       <div class="persona"><span class="retrato"><img src="../assets/equipo/juan-manuel-jurado.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Juan Manuel Jurado Rodríguez</b><span class="persona-cargo">Responsable en la UJA</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-8009-9033" rel="noopener" aria-label="ORCID 0000-0002-8009-9033"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-8009-9033</span></a></div></div>

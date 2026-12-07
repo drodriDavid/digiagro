@@ -167,3 +167,5 @@
 .sg-galeria.sg-graficas figure a.ne-amplia{background:#fff;border:1px solid #dfe5e1}
 .sg-galeria.sg-graficas figure img{aspect-ratio:auto!important;object-fit:contain}
 .sg-nota{margin-top:1.2rem;font-size:.88rem;color:#5f6b64}
+
+.sg-escena { margin: 8px 0 22px; align-items: center; }

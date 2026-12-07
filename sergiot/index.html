@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/fuentes/lato.css">
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
-<link rel="stylesheet" href="sergiot.css?v=22">
+<link rel="stylesheet" href="sergiot.css?v=23">
 <link rel="preload" as="image" href="media/video/portada-1600.webp?v=4" imagesrcset="media/video/portada-1600.webp?v=4 1600w, media/video/portada.webp?v=4 3200w" imagesizes="100vw">
 </head>
 <body>
@@ -209,6 +209,23 @@
   <section class="seccion gris" id="escenarios" aria-labelledby="t-escenarios">
     <h2 class="titular" id="t-escenarios">Escenarios del cultivo</h2>
     <p class="sg-intro">Con los datos de los sensores del gemelo se simulan decisiones de manejo antes de tomarlas en el invernadero: cuánta agua y abono ahorra regar según la demanda, cómo cambia el clima el ritmo de las plagas, cuándo llegará la cosecha y qué cuesta ventilar.</p>
+    <div class="ne-dos sg-escena">
+      <div class="ne-prosa">
+        <p>Cada escenario se ve también <b>dentro de la escena</b>, renderizada con trazado de rayos como el resto del gemelo. No se dibuja nada encima: es lo que se vería en el invernadero.</p>
+        <p><b>Un día</b>: el sol recorre la nave hora a hora con la radiación simulada. <b>Riego</b>: con riego por calendario el drenaje moja el suelo y deja charcos bajo las filas; regando según la demanda o recirculando, el suelo queda seco. <b>Plagas</b>: la trampa amarilla a las 8 semanas tiene más o menos moscas blancas según el clima. <b>Cosecha</b>: con calefacción nocturna los tomates maduran antes.</p>
+      </div>
+      <figure class="sg-figura">
+        <video controls playsinline muted preload="none" poster="media/escenarios/render-poster.jpg?v=1" style="width:100%;border-radius:6px">
+          <source src="media/escenarios/escenarios-render.mp4?v=1" type="video/mp4">
+        </video>
+        <figcaption>Los escenarios renderizados en la escena: un día, riego, plagas y maduración.</figcaption>
+      </figure>
+    </div>
+    <div class="sg-galeria sg-tres" aria-label="Escenarios renderizados en la escena del invernadero">
+      <figure><a class="ne-amplia" href="media/escenarios/render-riego_comparativa.webp?v=1"><img src="media/escenarios/render-riego_comparativa.webp?v=1" alt="Suelo bajo las filas de cultivo con riego por calendario, según la demanda y recirculando el drenaje: con el primero hay tierra mojada y charcos" loading="lazy" width="1920" height="1080"></a><figcaption>Riego: el drenaje que se tira se ve en el suelo.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/escenarios/render-plagas_comparativa.webp?v=1"><img src="media/escenarios/render-plagas_comparativa.webp?v=1" alt="Trampa cromática amarilla con moscas blancas pegadas a las 8 semanas con el clima actual, ventilando al mediodía y con calefacción nocturna" loading="lazy" width="1920" height="1080"></a><figcaption>Plagas: capturas en la trampa amarilla a las 8 semanas.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/escenarios/render-cosecha_s2.webp?v=1"><img src="media/escenarios/render-cosecha_s2.webp?v=1" alt="Fila de tomate dentro de dos semanas con el clima actual y con calefacción nocturna: con calefacción hay más tomates rojos" loading="lazy" width="1920" height="1080"></a><figcaption>Cosecha: la fila 2 dentro de 2 semanas, sin y con calefacción.</figcaption></figure>
+    </div>
     <div class="sg-galeria sg-dos sg-graficas" aria-label="Resultados de los escenarios del cultivo">
       <figure><a class="ne-amplia" href="media/escenarios/riego.webp"><img src="media/escenarios/riego.webp" alt="Gráfica de barras del agua consumida por cultivo con riego programado, riego según la demanda y riego con recirculación" loading="lazy" width="1276" height="635"></a><figcaption>Agua: regar lo que pide el cultivo ahorra un 39 %, y un 45 % si además se recircula el drenaje. Con él se pierde también menos abono.</figcaption></figure>
       <figure><a class="ne-amplia" href="media/escenarios/plagas.webp"><img src="media/escenarios/plagas.webp" alt="Gráfica de los días que tardan en completar una generación la polilla del tomate y la mosca blanca, y horas de riesgo de hongos, en tres escenarios de clima" loading="lazy" width="1618" height="636"></a><figcaption>Plagas: con más calor la polilla del tomate y la mosca blanca crecen más rápido; la calefacción nocturna también quita las horas de riesgo de hongos.</figcaption></figure>

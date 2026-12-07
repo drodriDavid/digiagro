@@ -374,7 +374,7 @@ if (caja) {
         ${esc.riego !== 'fijo' ? `<div><dt>Ahorro frente al calendario</dt><dd>${fmt(G.riego.ahorro_pct[esc.riego], 0)} %</dd></div>` : ''}</dl>
         <p>${esc.riego === 'fijo' ? 'Cuatro riegos a hora fija: sobra agua y el drenaje moja el suelo.' : esc.riego === 'demanda' ? 'Riega cuando la radiación acumulada lo pide.' : 'Riega a demanda y reutiliza el drenaje: el suelo queda seco.'} Las gotas se ven en la hora de cada riego.</p>`;
       const E = G.maduracion.escenarios, c = panel.querySelector('[data-kpi=cosecha]'), a1 = rojos(E[0], esc.sem), a2 = rojos(E[1], esc.sem);
-      c.innerHTML = `<dl><div><dt>Tomates rojos en la nave</dt><dd>${a1.toLocaleString('es-ES')} <small>clima actual</small></dd></div>
+      c.innerHTML = `<dl><div><dt>Tomates rojos en las 6 filas</dt><dd>${a1.toLocaleString('es-ES')} <small>clima actual</small></dd></div>
         <div><dt></dt><dd>${a2.toLocaleString('es-ES')} <small>con calefacción ${a2 > a1 ? '+' + (a2 - a1).toLocaleString('es-ES') : ''}</small></dd></div></dl>
         <p>Los frutos del modelo cambian de color con el tiempo térmico (${fmt(E[esc.clima].gd_dia, 2)} °C·día al día).</p>`;
     }
@@ -398,7 +398,7 @@ if (caja) {
       sol.intensity = elv > 0 ? 0.3 + 2.6 * g : 0; sol.color.setHSL(0.09, 0.8, 0.82 + 0.12 * g);
       cielo.intensity = 0.45 + 0.85 * Math.min(1, g * 1.6);
       escena.background.copy(FONDO_NOCHE).lerp(FONDO_DIA, Math.min(1, g * 2)); escena.fog.color.copy(escena.background);
-      subreloj.textContent = modo === 'vivo' ? (vivoOk ? 'En directo desde el nodo de borde' : 'Sin conexión con el servidor del gemelo') : elv > 0 ? `Sol a ${fmt(elv, 0)}°, ${fmt(E.rad[n], 0)} W/m² fuera` : 'Noche';
+      subreloj.textContent = modo === 'vivo' ? (vivoOk ? 'En directo: nodo de borde simulado' : 'Sin conexión con el servidor del gemelo') : elv > 0 ? `Sol a ${fmt(elv, 0)}°, ${fmt(E.rad[n], 0)} W/m² fuera` : 'Noche';
       // campo
       const key = esc.vent >= 0 ? 'v' + esc.vent : Math.round(T * 4);
       if (forzar || key !== ultCampo) {

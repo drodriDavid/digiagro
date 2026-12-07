@@ -205,6 +205,7 @@ if (caja) {
 
     const panel = el('aside', 'sg-g-panel'); panel.setAttribute('aria-label', 'Panel del gemelo');
     panel.innerHTML = `
+      <div class="sg-g-seg sg-g-modo" role="group" aria-label="Origen de los datos"><button type="button" data-modo="sim" aria-pressed="true">Día simulado</button><button type="button" data-modo="vivo" aria-pressed="false">En directo</button></div>
       <section class="sg-g-ahora" aria-live="polite"></section>
       <details open><summary>Capas</summary>
         <label><input type="checkbox" data-capa="sensores" checked> Sensores con su lectura</label>
@@ -228,7 +229,8 @@ if (caja) {
         <label class="sg-g-sem">Semanas desde hoy <output>0</output><input type="range" min="0" max="4" step="1" value="0" data-sem></label>
         <div class="sg-g-kpi" data-kpi="cosecha"></div>
       </details>
-      <details><summary>Alertas del día <span class="sg-g-num"></span></summary><ol class="sg-g-alertas"></ol></details>`;
+      <details><summary>Alertas del día <span class="sg-g-num"></span></summary><ol class="sg-g-alertas"></ol></details>
+      <details class="sg-g-solovivo" hidden open><summary>Alertas en directo</summary><ol class="sg-g-alertas" data-vivo><li>Sin alertas recibidas.</li></ol></details>`;
     caja.querySelector('.sg-3d-marco').appendChild(panel);
 
     const tiempo = el('div', 'sg-g-tiempo');
@@ -236,6 +238,7 @@ if (caja) {
       <div class="sg-g-pista"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="287" step="0.1" value="96" aria-label="Hora del día"></div>
       <select aria-label="Velocidad"><option value="0.5">Lento</option><option value="1" selected>Normal</option><option value="2.5">Rápido</option></select>`;
     lienzo.after(tiempo);
+    if (matchMedia('(max-width: 600px)').matches) panel.querySelectorAll('details[open]:not(.sg-g-solovivo)').forEach(d => d.open = false);
     const play = tiempo.querySelector('.sg-g-play'), barra = tiempo.querySelector('input'), velSel = tiempo.querySelector('select');
     const ahoraBox = panel.querySelector('.sg-g-ahora');
 
@@ -281,8 +284,8 @@ if (caja) {
       pintaFicha();
     }
     function estadoSensor(si, n) {
-      const S = G.sensores[si], [lo, hi] = G.dpv_cultivo[S.cultivo] || [0.3, 1.3];
-      const t = S.T[n], hr = S.HR[n], d = S.DPV[n], pr = rocio(t, hr);
+      const S = G.sensores[si], [lo, hi] = G.dpv_cultivo[S.cultivo] || [0.3, 1.3], v = modo === 'vivo' ? VIVO[S.id] : null;
+      const t = v ? v.T_C : S.T[n], hr = v ? v.HR_pct : S.HR[n], d = v ? v.DPV_kPa : S.DPV[n], pr = rocio(t, hr);
       const nivel = t - pr < 1 ? 'mal' : (d < lo || d > hi) ? 'aviso' : 'bien';
       return { t, hr, d, pr, nivel, lo, hi };
     }
@@ -292,7 +295,7 @@ if (caja) {
       const txt = { bien: 'Dentro de rango', aviso: e.d < e.lo ? 'Aire demasiado húmedo para el cultivo' : 'Aire demasiado seco para el cultivo', mal: 'Riesgo de condensación en hoja' }[e.nivel];
       ficha.innerHTML = `<button type="button" class="sg-g-cierra" aria-label="Cerrar">×</button>
         <h4>${S.id.replace('_', ' ')} <span>${S.cultivo}</span></h4>
-        <p class="sg-g-nivel ${e.nivel}">${txt}</p>
+        <p class="sg-g-nivel ${e.nivel}">${txt}</p>${modo === 'vivo' ? `<p class="sg-g-pie">${VIVO[S.id] ? `Dato recibido hace ${VIVO[S.id].hace_s} s por MQTT; el nodo descartó ${VIVO[S.id].descartadas} lecturas erróneas en este periodo.` : 'Sin datos de este sensor.'}</p>` : ''}
         <dl><div><dt>Temperatura</dt><dd>${fmt(e.t)} °C</dd></div><div><dt>Humedad</dt><dd>${fmt(e.hr, 0)} %</dd></div>
         <div><dt>DPV</dt><dd>${fmt(e.d, 2)} kPa</dd></div><div><dt>Punto de rocío</dt><dd>${fmt(e.pr)} °C</dd></div></dl>
         <canvas width="520" height="150" aria-label="Evolución del DPV en el día"></canvas>
@@ -303,6 +306,7 @@ if (caja) {
       g.fillStyle = 'rgba(0,115,54,.12)'; g.fillRect(0, Y(e.hi), W, Y(e.lo) - Y(e.hi));
       g.strokeStyle = '#1d3a2b'; g.lineWidth = 2.5; g.beginPath(); S.DPV.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke();
       g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(n), 0); g.lineTo(X(n), H); g.stroke();
+      if (modo === 'vivo') { g.fillStyle = '#c0392b'; (HIST[S.id] || []).forEach(([tt, v]) => { g.beginPath(); g.arc(X(tt), Y(v), 3.5, 0, 7); g.fill(); }); }
       g.fillStyle = '#5f6b64'; g.font = '20px Lato, sans-serif'; ['0 h', '6 h', '12 h', '18 h'].forEach((s, i) => g.fillText(s, X(i * 72) + 4, H - 10));
     }
 
@@ -394,7 +398,7 @@ if (caja) {
       sol.intensity = elv > 0 ? 0.3 + 2.6 * g : 0; sol.color.setHSL(0.09, 0.8, 0.82 + 0.12 * g);
       cielo.intensity = 0.45 + 0.85 * Math.min(1, g * 1.6);
       escena.background.copy(FONDO_NOCHE).lerp(FONDO_DIA, Math.min(1, g * 2)); escena.fog.color.copy(escena.background);
-      subreloj.textContent = elv > 0 ? `Sol a ${fmt(elv, 0)}°, ${fmt(E.rad[n], 0)} W/m² fuera` : 'Noche';
+      subreloj.textContent = modo === 'vivo' ? (vivoOk ? 'En directo desde el nodo de borde' : 'Sin conexión con el servidor del gemelo') : elv > 0 ? `Sol a ${fmt(elv, 0)}°, ${fmt(E.rad[n], 0)} W/m² fuera` : 'Noche';
       // campo
       const key = esc.vent >= 0 ? 'v' + esc.vent : Math.round(T * 4);
       if (forzar || key !== ultCampo) {
@@ -411,10 +415,11 @@ if (caja) {
       const R = G.riego[esc.riego], regando = R.pulsos.some(p => T >= p && T < p + 6);
       riegoActivo = regando;
       // panel «ahora»
-      const tin = G.sensores.reduce((s, S) => s + S.T[n], 0) / G.sensores.length, hin = G.sensores.reduce((s, S) => s + S.HR[n], 0) / G.sensores.length;
-      const act = ALERTAS.filter(a => n >= a.ini && n <= a.fin).length;
-      ahoraBox.innerHTML = `<h4>Ahora en la nave</h4><dl>
-        <div><dt>Dentro</dt><dd>${fmt(tin)} °C <small>${fmt(hin, 0)} %</small></dd></div><div><dt>Fuera</dt><dd>${fmt(E.T[n])} °C <small>${fmt(E.HR[n], 0)} %</small></dd></div>
+      const es = G.sensores.map((_, si) => estadoSensor(si, n));
+      const tin = es.reduce((s, x) => s + x.t, 0) / es.length, hin = es.reduce((s, x) => s + x.hr, 0) / es.length;
+      const act = modo === 'vivo' ? es.filter(x => x.nivel !== 'bien').length : ALERTAS.filter(a => n >= a.ini && n <= a.fin).length;
+      ahoraBox.innerHTML = `<h4>${modo === 'vivo' ? 'En directo' : 'Ahora en la nave'}</h4><dl>
+        <div><dt>Dentro</dt><dd>${fmt(tin)} °C <small>${fmt(hin, 0)} %</small></dd></div><div><dt>Fuera${modo === 'vivo' ? ' (simulado)' : ''}</dt><dd>${fmt(E.T[n])} °C <small>${fmt(E.HR[n], 0)} %</small></dd></div>
         <div><dt>Ventiladores</dt><dd>${ventOn ? 'Encendidos' : 'Apagados'}</dd></div><div><dt>Ventana</dt><dd>${esc.vent >= 0 ? (G.campo.vent[esc.vent].ventana ? 'Abierta al 50 %' : 'Cerrada') : (E.ventana[n] > 0 ? 'Abierta' : 'Cerrada')}</dd></div>
         <div><dt>Riego</dt><dd>${regando ? 'Regando' : 'En espera'}</dd></div><div><dt>Alertas activas</dt><dd class="${act ? 'hay' : ''}">${act}</dd></div></dl>`;
       if (fichaSi >= 0) pintaFicha();
@@ -454,20 +459,49 @@ if (caja) {
     }
     function tam() {
       const w = lienzo.clientWidth, h = lienzo.clientHeight;
-      render.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      render.setSize(w, h, false); cam.aspect = w / h; cam.fov = Math.min(72, 48 / Math.min(1, cam.aspect / 1.2)); cam.updateProjectionMatrix();
     }
     new ResizeObserver(tam).observe(lienzo); tam();
 
     const pv = new THREE.Vector3();
     function etiquetas() {
       const w = lienzo.clientWidth, h = lienzo.clientHeight;
-      ETQ.forEach(q => {
-        pv.copy(q.p).project(cam);
-        const fuera = pv.z > 1 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05;
-        q.b.style.visibility = fuera ? 'hidden' : '';
-        if (!fuera) q.b.style.transform = `translate(${(pv.x + 1) / 2 * w}px, ${(1 - pv.y) / 2 * h}px) translate(-50%, -100%)`;
-      });
+      const puestas = [];                     // las etiquetas que se pisan con otra más cercana se ocultan
+      ETQ.map(q => { pv.copy(q.p).project(cam); return { q, x: (pv.x + 1) / 2 * w, y: (1 - pv.y) / 2 * h, z: pv.z, fuera: pv.z > 1 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05 }; })
+        .sort((a, b) => a.z - b.z).forEach(e => {
+          const bw = e.q.b.offsetWidth || 60, bh = e.q.b.offsetHeight || 20;
+          const choca = puestas.some(p => Math.abs(p.x - e.x) < (bw + p.w) / 2 + 2 && Math.abs(p.y - e.y) < bh + 2);
+          const oculta = e.fuera || choca || (e.x < 170 && e.y < 75);      // tampoco debajo del reloj
+          e.q.b.style.visibility = oculta ? 'hidden' : '';
+          if (!oculta) { puestas.push({ x: e.x, y: e.y, w: bw }); e.q.b.style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%)`; }
+        });
     }
+
+    // ---------- en directo: el servicio del gemelo recibe por MQTT lo que publica el nodo de borde
+    let modo = 'sim', VIVO = {}, HIST = {}, vivoOk = false, temporizador = null;
+    const listaVivo = panel.querySelector('[data-vivo]'), soloVivo = panel.querySelector('.sg-g-solovivo');
+    const horaMadrid = (s) => { const p = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(s * 1000)); const g = k => +p.find(x => x.type === k).value; return (g('hour') * 60 + g('minute') + g('second') / 60) / 5; };
+    async function sondea() {
+      try {
+        const r = await fetch('directo/estado', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status);
+        const d = await r.json(); vivoOk = true; VIVO = {};
+        for (const [id, x] of Object.entries(d.sensores)) if (x.ultima && x.hace_s < 180) {
+          VIVO[id] = { ...x.ultima, hace_s: x.hace_s };
+          const h = (HIST[id] ||= []), tt = horaMadrid(x.ultima.ts); if (!h.length || h[h.length - 1][0] !== tt) h.push([tt, x.ultima.DPV_kPa]); if (h.length > 400) h.shift();
+        }
+        if (!Object.keys(VIVO).length) vivoOk = false;
+        listaVivo.innerHTML = d.alertas.length ? d.alertas.slice(0, 15).map(a => `<li><button type="button" data-s="${a.sensor}"><b>${hhmm(horaMadrid(a.ts))}</b> ${{ DPV_alto: 'DPV alto', DPV_bajo: 'DPV bajo', condensacion: 'Riesgo de condensación' }[a.tipo] || a.tipo} <small>(${a.sensor.replace('_', ' ')}, ${fmt(a.T_C)} °C, ${fmt(a.HR_pct, 0)} %)</small></button></li>`).join('') : '<li>Sin alertas recibidas.</li>';
+        listaVivo.querySelectorAll('button').forEach(b => b.onclick = () => { const si = G.sensores.findIndex(S => S.id === b.dataset.s); if (si >= 0) abreFicha(si, true); });
+        T = horaMadrid(d.ahora); barra.value = T;
+      } catch (e) { vivoOk = false; VIVO = {}; }
+      actualiza(true);
+    }
+    panel.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => {
+      modo = b.dataset.modo; panel.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const vivo = modo === 'vivo'; soloVivo.hidden = !vivo; barra.disabled = vivo; play.disabled = vivo; velSel.disabled = vivo; tiempo.classList.toggle('vivo', vivo);
+      clearInterval(temporizador);
+      if (vivo) { pausa(); if (esc.vent >= 0) { selV.value = '-1'; esc.vent = -1; pintaKpi(); } sondea(); temporizador = setInterval(sondea, 5000); } else actualiza(true);
+    }));
 
     if (location.search.includes('depura')) window.__gemelo = { VEN, FRUTOS, ALERTAS, CHARCOS, fija };
     suelo(); madura(); pintaKpi(); actualiza(true);
@@ -476,7 +510,7 @@ if (caja) {
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     render.setAnimationLoop((ahora) => {
       const dt = Math.min(0.05, (ahora - prev) / 1000); prev = ahora;
-      if (corre) { T += dt * 8 * vel; if (T > 287) T = 0; barra.value = T; actualiza(false); }
+      if (corre && modo !== 'vivo') { T += dt * 8 * vel; if (T > 287) T = 0; barra.value = T; actualiza(false); }
       if (anim) anim(ahora);
       VEN.forEach(v => { v.vel += (v.obj - v.vel) * Math.min(1, dt * 0.8); v.ang += v.vel * dt; v.piv.quaternion.setFromAxisAngle(v.eje, v.ang); });
       if (capaAire.visible && !quieto) mueveAire(dt);

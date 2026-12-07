@@ -230,3 +230,11 @@
 .sg-3d.activo .sg-3d-marco{grid-template-areas:"l p" "t p";row-gap:.6rem}
 .sg-3d.activo .sg-3d-lienzo{grid-area:l}.sg-3d.activo .sg-g-panel{grid-area:p}.sg-3d.activo .sg-g-tiempo{grid-area:t;margin-top:0}
 @media (max-width:900px){.sg-3d.activo .sg-3d-marco{grid-template-areas:"l" "t" "p"}}
+.sg-g-modo{margin-bottom:.6rem}
+.sg-g-tiempo.vivo .sg-g-pista,.sg-g-tiempo.vivo select,.sg-g-tiempo.vivo .sg-g-play{opacity:.45}
+@media (max-width:600px){
+.sg-3d.activo .sg-3d-lienzo{aspect-ratio:4/5}
+.sg-g-etq{font-size:.68rem;padding:.15rem .35rem;border-left-width:3px}
+.sg-g-reloj{left:.5rem;top:.5rem;padding:.25rem .5rem}.sg-g-reloj span{font-size:.7rem}
+.sg-g-tiempo{gap:.4rem}.sg-g-tiempo select{font-size:.78rem;padding:.25rem}
+}

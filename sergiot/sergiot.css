@@ -169,3 +169,64 @@
 .sg-nota{margin-top:1.2rem;font-size:.88rem;color:#5f6b64}
 
 .sg-escena { margin: 8px 0 22px; align-items: center; }
+/* gemelo interactivo */
+.sg-3d{max-width:1280px}
+.sg-3d-marco{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+.sg-3d.activo .sg-3d-marco{grid-template-columns:minmax(0,1fr) 300px}
+.sg-g-hud{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sg-g-reloj{position:absolute;left:.8rem;top:.7rem;background:rgba(255,255,255,.88);border-radius:6px;padding:.35rem .7rem;line-height:1.15}
+.sg-g-reloj b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;color:#1d3a2b}
+.sg-g-reloj span{font-size:.78rem;color:#5f6b64}
+.sg-g-leyenda{position:absolute;left:.8rem;bottom:.7rem;background:rgba(255,255,255,.88);border-radius:6px;padding:.35rem .6rem;font-size:.75rem;color:#33463b;width:170px}
+.sg-g-leyenda i{display:block;height:8px;border-radius:2px;margin:.2rem 0;background:linear-gradient(90deg,#3168a8,#5cadc4 35%,#ecdc78 55%,#eb9240 75%,#be3028)}
+.sg-g-leyenda small{display:flex;justify-content:space-between}
+.sg-g-etq{position:absolute;left:0;top:0;pointer-events:auto;font:inherit;font-size:.74rem;line-height:1.1;border:0;border-radius:5px;padding:.22rem .45rem;background:#fff;color:#1d3a2b;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap;border-left:4px solid #2e8b57}
+.sg-g-etq span{margin-left:.35rem;color:#5f6b64}
+.sg-g-etq.aviso{border-left-color:#d9a21b}.sg-g-etq.mal{border-left-color:#c0392b}
+.sg-g-etq:focus-visible{outline:3px solid #8FD400}
+.sg-g-ficha{position:absolute;right:.7rem;top:.7rem;width:min(290px,60%);background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:.7rem .8rem;font-size:.85rem;color:#1d3a2b}
+.sg-g-ficha h4{margin:0 0 .2rem;font-size:1rem}.sg-g-ficha h4 span{font-weight:400;color:#5f6b64;margin-left:.3rem}
+.sg-g-ficha canvas{width:100%;height:auto;display:block;margin-top:.4rem}
+.sg-g-cierra{position:absolute;right:.4rem;top:.2rem;border:0;background:none;font-size:1.3rem;cursor:pointer;color:#5f6b64}
+.sg-g-nivel{margin:.1rem 0 .4rem;font-weight:700}.sg-g-nivel.bien{color:#2e7d4f}.sg-g-nivel.aviso{color:#9a6c00}.sg-g-nivel.mal{color:#b03a2e}
+.sg-g-pie{margin:.3rem 0 0;font-size:.74rem;color:#5f6b64}
+.sg-g-panel dl,.sg-g-ficha dl{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .6rem;margin:0}
+.sg-g-panel dl div,.sg-g-ficha dl div{min-width:0}
+.sg-g-panel dt,.sg-g-ficha dt{font-size:.72rem;color:#5f6b64}
+.sg-g-panel dd,.sg-g-ficha dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.sg-g-panel dd small{font-weight:400;color:#5f6b64}
+.sg-g-panel dd.hay{color:#b03a2e}
+.sg-g-panel{display:none;font-size:.88rem;color:#1d3a2b;background:#f5f8f6;border:1px solid #dbe6df;border-radius:8px;padding:.7rem;height:0;min-height:100%;overflow:auto;box-sizing:border-box}
+.sg-3d.activo .sg-g-panel{display:block}
+.sg-g-ahora h4{margin:0 0 .4rem;font-size:.95rem}
+.sg-g-panel details{border-top:1px solid #dbe6df;padding:.5rem 0}
+.sg-g-panel summary{font-weight:700;cursor:pointer}
+.sg-g-panel details>*:not(summary){margin-top:.45rem}
+.sg-g-panel label{display:block}
+.sg-g-panel select{width:100%;font:inherit;padding:.3rem;border:1px solid #b9cfc2;border-radius:5px;background:#fff}
+.sg-g-panel p{font-size:.78rem;color:#5f6b64;margin:.35rem 0 0}
+.sg-g-seg{display:flex;border:1px solid #b9cfc2;border-radius:6px;overflow:hidden}
+.sg-g-seg button{flex:1;font:inherit;font-size:.78rem;padding:.35rem .2rem;border:0;background:#fff;color:#1d3a2b;cursor:pointer}
+.sg-g-seg button+button{border-left:1px solid #b9cfc2}
+.sg-g-seg button[aria-pressed=true]{background:#007336;color:#fff}
+.sg-g-sem input{width:100%}.sg-g-sem output{font-weight:700;margin-left:.3rem}
+.sg-g-alertas{list-style:none;padding:0;margin:0;max-height:220px;overflow:auto}
+.sg-g-alertas button{font:inherit;font-size:.78rem;text-align:left;width:100%;border:0;background:none;padding:.3rem 0;color:#1d3a2b;cursor:pointer;border-bottom:1px solid #e3ebe6}
+.sg-g-alertas button:hover{color:#007336}.sg-g-alertas small{color:#5f6b64}
+.sg-g-tiempo{display:none;align-items:center;gap:.6rem;margin-top:.6rem}
+.sg-3d.activo .sg-g-tiempo{display:flex}
+.sg-g-play{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#007336;cursor:pointer;display:grid;place-items:center}
+.sg-g-play span{width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.sg-g-play.on span{width:12px;height:14px;border:0;margin:0;border-left:4px solid #fff;border-right:4px solid #fff}
+.sg-g-play:focus-visible{outline:3px solid #8FD400;outline-offset:2px}
+.sg-g-pista{position:relative;flex:1;height:42px}
+.sg-g-pista canvas{position:absolute;inset:0;width:100%;height:100%;background:#f5f8f6;border-radius:6px}
+.sg-g-pista input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.sg-g-pista input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:42px;background:#c0392b;border-radius:2px}
+.sg-g-pista input::-moz-range-thumb{width:4px;height:42px;background:#c0392b;border:0;border-radius:2px}
+.sg-g-tiempo select{font:inherit;font-size:.85rem;padding:.3rem;border:1px solid #b9cfc2;border-radius:5px;background:#fff}
+@media (max-width:900px){.sg-3d.activo .sg-3d-marco{grid-template-columns:1fr}.sg-g-panel{height:auto;min-height:0;max-height:none}}
+@media (max-width:600px){.sg-g-etq span{display:none}.sg-g-ficha{left:.4rem;right:.4rem;width:auto;top:auto;bottom:.4rem;padding:.5rem .6rem;font-size:.78rem;max-height:75%;overflow:auto}.sg-g-ficha canvas,.sg-g-ficha .sg-g-pie{display:none}.sg-g-ficha dl{grid-template-columns:repeat(4,1fr)}.sg-g-reloj b{font-size:1.1rem}.sg-g-leyenda{display:none}}
+.sg-3d.activo .sg-3d-marco{grid-template-areas:"l p" "t p";row-gap:.6rem}
+.sg-3d.activo .sg-3d-lienzo{grid-area:l}.sg-3d.activo .sg-g-panel{grid-area:p}.sg-3d.activo .sg-g-tiempo{grid-area:t;margin-top:0}
+@media (max-width:900px){.sg-3d.activo .sg-3d-marco{grid-template-areas:"l" "t" "p"}}

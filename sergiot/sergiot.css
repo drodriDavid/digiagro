@@ -287,3 +287,63 @@
 .sg-enc-t{display:block;font-weight:700;margin:16px 0}
 .sg-enc-t textarea{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #8b958f;border-radius:8px;font:inherit;font-weight:400}
 .sg-enc-gracias{text-align:center;font-size:1.2rem}
+
+/* Proyecto: texto y estado actual a dos columnas */
+.titular.titular,.titular+.sg-intro{text-align:left}
+.sg-estado h3{font-size:1.15rem;font-weight:900;color:var(--oscuro);margin:0 0 .5rem}
+.sg-estado dl{margin:0}
+.sg-estado dl div{display:grid;grid-template-columns:8.5rem 1fr;gap:.2rem 1rem;padding:.65rem 0;border-top:1px solid #d6ded9}
+.sg-estado dt{font-weight:700;color:var(--verde)}
+.sg-estado dd{margin:0;line-height:1.5;color:#3d4d45}
+.sg-opina{margin:1rem 0 0}.sg-opina a{color:var(--verde);font-weight:700}
+.sg-3d{max-width:none}.sg-3d:not(.activo) .sg-3d-vistas,.sg-3d:not(.activo) .sg-3d-ayuda{display:none}
+.sg-3d-portada img{filter:none}
+.sg-plan li{background:#fff}
+.sg-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Vídeos: portada limpia con botón */
+.sg-play{position:relative}
+.sg-play button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
+.sg-play button[hidden]{display:none}
+.sg-play button::before{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:#007336;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.sg-play button::after{content:"";position:absolute;left:50%;top:50%;margin:-15px 0 0 -9px;border-left:25px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.sg-play button:hover::before{background:#005f2c}
+.sg-play button:focus-visible{outline:3px solid #8FD400;outline-offset:2px}
+
+/* Gráficas y tablas en la propia página */
+.sg-galeria.sg-una{grid-template-columns:1fr}
+.sg-lineas{display:grid;gap:2rem 2.4rem;margin-top:2rem}
+@media (min-width:900px){.sg-lineas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sg-lin,.sg-bar{margin:0;min-width:0}.sg-lin figcaption b,.sg-bar figcaption b{color:var(--oscuro);font-size:1.05rem}
+.sg-lin figcaption span,.sg-bar figcaption span{color:#5f6b64;font-size:.9rem}
+.sg-lin-lee{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin:.35rem 0 .3rem;font-size:.92rem;color:#3d4d45;min-height:1.6em;font-variant-numeric:tabular-nums}
+.sg-lin-lee span::before{content:"";display:inline-block;width:16px;height:3px;margin-right:.4rem;vertical-align:middle;background:var(--c)}
+.sg-lin-svg{touch-action:pan-y;cursor:crosshair}.sg-lin-svg svg{display:block}.sg-lin-svg text{font-size:12.5px;fill:#4a5a52}
+.sg-bar{max-width:860px;margin-top:2rem}
+.sg-bar dl{margin:.6rem 0 0}
+.sg-bar dl div{display:grid;grid-template-columns:11rem 1fr;column-gap:1rem;row-gap:2px;align-items:center;padding:.55rem 0;border-top:1px solid #d6ded9}
+.sg-bar dt{grid-row:1/span 3;color:var(--oscuro)}
+.sg-bar dd{grid-column:2;margin:0;display:flex;align-items:center;gap:.5rem;font-size:.9rem;line-height:1.25;font-variant-numeric:tabular-nums;padding-right:4.2rem;white-space:nowrap}
+.sg-bar i{flex:none;width:var(--w);height:13px;background:var(--c);border-radius:0 4px 4px 0}
+.sg-tabla{overflow-x:auto;max-width:860px;margin-top:1.2rem}
+.sg-tabla table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sg-tabla th,.sg-tabla td{padding:.6rem .8rem .6rem 0;text-align:left;border-bottom:1px solid #cbd3ce}
+.sg-tabla thead th{font-size:.9rem;color:#4a5a52}.sg-tabla td{font-weight:700;color:var(--oscuro)}.sg-tabla tbody th{font-weight:400}
+.sg-nota{max-width:860px;margin:.8rem 0 0;font-size:.92rem;line-height:1.5;color:#4a5a52}
+.sg-galeria figcaption b{color:var(--oscuro)}
+@media (max-width:560px){
+.sg-estado dl div{grid-template-columns:1fr}
+.sg-bar dl div{grid-template-columns:1fr}.sg-bar dt{grid-row:auto}.sg-bar dd{grid-column:1}
+.sg-galeria.sg-destacada,.sg-galeria.sg-tres{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.sg-galeria.sg-tres figure:first-child{grid-column:1/-1}
+
+.sg-tabla table{font-size:.88rem}.sg-tabla th,.sg-tabla td{padding-right:.5rem}
+}
+
+/* Encuesta: extremos de la escala en cada pregunta */
+.sg-enc>p:first-of-type{margin-bottom:1.4rem}
+.sg-enc-n{flex-wrap:wrap}.sg-enc-n label{flex:1 0 44px}
+.sg-enc-n::after{content:"En desacuerdo";order:2;flex:1 0 45%;font-size:.8rem;color:#5f6b64}
+.sg-enc-n::before{content:"De acuerdo";order:3;flex:1 0 45%;text-align:right;font-size:.8rem;color:#5f6b64}
+.titular.titular::after{margin-left:0;left:0;transform:none}
+.sg-visor,.sg-madurez{margin-left:0;margin-right:0;max-width:none}

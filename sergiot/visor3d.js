@@ -377,7 +377,7 @@ if (caja) {
 
     const tiempo = el('div', 'sg-g-tiempo');
     tiempo.innerHTML = `<button type="button" class="sg-g-play" aria-label="Reproducir el día"><span></span></button>
-      <div class="sg-g-pista"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="287" step="0.1" value="96" aria-label="Hora del día"></div>
+      <div class="sg-g-pista"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="287" step="0.1" value="138" aria-label="Hora del día"></div>
       <select aria-label="Velocidad"><option value="0.5">Lento</option><option value="1" selected>Normal</option><option value="2.5">Rápido</option></select>`;
     lienzo.after(tiempo);
     if (matchMedia('(max-width: 600px)').matches) panel.querySelectorAll('details[open]:not(.sg-g-solovivo)').forEach(d => d.open = false);
@@ -580,7 +580,7 @@ if (caja) {
     }
 
     // ---------- tiempo
-    let T = 96, corre = false, vel = 1;       // T en pasos de 5 min
+    let T = 138, corre = false, vel = 1;       // T en pasos de 5 min
     const pausa = () => { corre = false; play.classList.remove('on'); play.setAttribute('aria-label', 'Reproducir el día'); };
     play.addEventListener('click', () => { if (!demo) finDemo = -1; corre = !corre; play.classList.toggle('on', corre); play.setAttribute('aria-label', corre ? 'Pausar' : 'Reproducir el día'); });
     barra.addEventListener('input', () => { fija(+barra.value); });

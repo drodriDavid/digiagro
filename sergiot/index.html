@@ -3,15 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SERGIoT | DIGIAGRO</title>
+<title>SERGIoT: gemelo digital del invernadero | Universidad de Jaén</title>
 <meta name="description" content="SERGIoT (CPP2023-010458): diseño de una estrategia de gemelos digitales para la gestión eficiente de invernaderos. Participación de la Universidad de Jaén: gemelo digital interactivo del invernadero en NVIDIA Omniverse.">
+<link rel="canonical" href="https://digiagro.ujaen.es/sergiot/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="DIGIAGRO, Universidad de Jaén">
+<meta property="og:title" content="SERGIoT: gemelo digital del invernadero">
+<meta property="og:description" content="Recorre en 3D un invernadero virtual y prueba decisiones de riego, ventilación y cosecha desde el navegador.">
+<meta property="og:url" content="https://digiagro.ujaen.es/sergiot/">
+<meta property="og:image" content="https://digiagro.ujaen.es/sergiot/media/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pasillo entre filas de tomate del gemelo digital, con el logotipo de SERGIoT">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#007336">
 <link rel="icon" type="image/svg+xml" href="../assets/marca/digiagro-simbolo.svg">
 <link rel="stylesheet" href="../assets/fuentes/lato.css">
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
-<link rel="stylesheet" href="sergiot.css?v=32">
+<link rel="stylesheet" href="sergiot.css?v=33">
 <link rel="preload" as="image" href="media/video/portada-1600.webp?v=4" imagesrcset="media/video/portada-1600.webp?v=4 1600w, media/video/portada.webp?v=4 3200w" imagesizes="100vw">
 </head>
 <body>
@@ -61,15 +73,26 @@
 <main>
   <section class="seccion" id="proyecto" aria-labelledby="t-proyecto">
     <h2 class="titular" id="t-proyecto">El proyecto</h2>
-    <div class="ne-prosa sg-prosa-ancha">
+    <div class="ne-dos sg-proy">
+    <div class="ne-prosa">
       <p>SERGIoT busca que los invernaderos se gestionen con datos: <b>sensores</b> que miden el clima y el riego, <b>modelos de IA</b> que ayudan a decidir cuándo ventilar, regar o abonar, y un <b>gemelo digital</b> que reproduce el invernadero en 3D. El objetivo es gastar menos agua, nutrientes y energía con la misma cosecha.</p>
       <p>Lo coordina <b>Nutricontrol</b>. La Universidad de Jaén lidera la <b>simulación interactiva y predictiva</b>: el gemelo digital, sus datos y su visualización, que es lo que enseña esta página.</p>
+    </div>
+    <div class="sg-estado">
+      <h3 id="estado">Qué es real y qué es simulado hoy</h3>
+      <dl>
+        <div><dt>La nave</dt><dd>Modelo 3D a partir de los planos del invernadero prototipo.</dd></div>
+        <div><dt>Las lecturas</dt><dd>Simuladas. El envío, el guardado y los avisos ya funcionan como lo harán con los sensores.</dd></div>
+        <div><dt>Los escenarios</dt><dd>Modelos con coeficientes de referencia, sin ajustar todavía con medidas de campo.</dd></div>
+        <div><dt>Siguiente paso</dt><dd>Conectar los datos del invernadero y ajustar con ellos los modelos.</dd></div>
+      </dl>
+    </div>
     </div>
     <h3 class="sg-sub" id="funciones">Qué permite hacer el gemelo</h3>
     <div class="sg-funciones">
       <article><h4><a href="#gemelo">Ver el invernadero por dentro</a></h4><p>La nave en 3D, planta a planta, desde el navegador y sin instalar nada.</p></article>
       <article><h4><a href="#sensores">Seguir sus datos</a></h4><p>Lecturas de temperatura y humedad por fila, histórico y avisos cuando un cultivo se sale de su rango.</p></article>
-      <article><h4><a href="#vision">Contar y clasificar la cosecha</a></h4><p>La visión artificial reconoce cada tomate y su madurez.</p></article>
+      <article><h4><a href="#vision">Contar y clasificar la cosecha</a></h4><p>La visión artificial localiza los tomates y clasifica su madurez.</p></article>
       <article><h4><a href="#escenarios">Probar antes de decidir</a></h4><p>Qué pasa con el agua, el clima, las plagas y la cosecha según cómo se maneje la nave.</p></article>
     </div>
   </section>
@@ -78,7 +101,7 @@
     <h2 class="titular" id="t-gemelo">El gemelo digital</h2>
     <div id="modelo3d">
     <h3 class="sg-sub">Recorre la nave en 3D</h3>
-    <p class="sg-intro">Un tramo de la nave 1 unido a la simulación de un día de diciembre. Pulsa <b>Riego</b>, <b>Ventilación</b>, <b>Cosecha</b> o <b>Plagas</b> para ver cada escenario en marcha, o un sensor para abrir su ficha. En el modo <b>En directo</b> las lecturas llegan al momento.</p>
+    <p class="sg-intro">Un tramo de la nave 1 unido a la simulación de un día de diciembre. Pulsa <b>Riego</b>, <b>Ventilación</b>, <b>Cosecha</b> o <b>Plagas</b> para ver cada escenario en marcha, o un sensor para abrir su ficha. El modo <b>En directo</b> muestra las lecturas según llegan.</p>
     <div class="sg-3d" data-base="media/visor3d/" data-v="3">
       <div class="sg-3d-marco">
       <div class="sg-3d-lienzo">
@@ -100,14 +123,15 @@
         <button type="button" data-nombre="sensores" data-vista="0.9,3.2,-1.2,0.0,2.2,-3.4">Sensores</button>
         <button type="button" data-nombre="ventiladores" data-vista="1.4,3.6,2.6,-1.2,4.9,0.9">Ventiladores</button>
       </div>
-      <p class="sg-3d-ayuda">Arrastra para girar, usa la rueda o pellizca para acercar y arrastra con el botón derecho o con dos dedos para desplazarte. Los datos son de la simulación del gemelo (modelos sin calibrar con datos de campo).</p>
+      <p class="sg-3d-ayuda">Arrastra para girar, usa la rueda o pellizca para acercar y arrastra con el botón derecho o con dos dedos para desplazarte. Todos los datos son simulados.</p>
     </div>
     </div>
-    <p class="sg-accion"><a class="sg-ver3d" href="encuesta.html">¿Lo has probado? Danos tu opinión en 3 minutos</a></p>
+    <p class="sg-opina">¿Lo has probado? <a href="encuesta.html">Danos tu opinión</a>: son 3 minutos y es anónimo.</p>
     <h3 class="sg-sub" id="video">Míralo en vídeo</h3>
     <p class="sg-intro">Dos minutos y medio por dentro del invernadero virtual, renderizado con trazado de rayos.</p>
     <figure class="sg-video-omni">
-      <video controls playsinline preload="none" poster="media/render/video-gemelo.jpg?v=4">
+      <video controls playsinline preload="none" poster="media/render/video-gemelo.jpg?v=4" aria-label="recorrido por el invernadero virtual">
+        <source src="media/render/video-gemelo-movil.mp4?v=1" type="video/mp4" media="(max-width: 900px)">
         <source src="media/render/video-gemelo-4k.mp4?v=6" type="video/mp4">
       </video>
     </figure>
@@ -129,10 +153,12 @@
     <h3 class="sg-sub" id="sensores">Red de sensores</h3>
     <p class="sg-intro">Un sensor de temperatura y humedad por fila. Con cada lectura se calcula el déficit de presión de vapor (DPV), que indica si la planta transpira bien, y salta un aviso si el cultivo se sale de su rango. Las lecturas llegan por MQTT y quedan guardadas; hasta que se instalen los sensores del invernadero, las genera un nodo simulado.</p>
     <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="vivo">Ver las lecturas en directo</a></p>
-    <div class="sg-galeria sg-destacada" aria-label="Red de sensores y procesamiento de sus datos">
+    <div class="sg-galeria sg-una" aria-label="Red de sensores">
       <figure><a class="ne-amplia" href="media/video/sensores-3.webp?v=4"><img src="media/video/sensores-3-m.webp?v=4" srcset="media/video/sensores-3-m.webp?v=4 1280w, media/video/sensores-3.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Nave con las lecturas de temperatura y humedad sobre cada fila y un panel con la curva de 24 horas" loading="lazy" width="2560" height="1440"></a><figcaption>Lecturas por fila y la curva de temperatura del día en el panel de la nave.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/sensores/datos_3.webp?v=1"><img src="media/sensores/datos_3.webp?v=1" alt="Déficit de presión de vapor de las 18 filas durante 24 horas, con el umbral de alerta y las alertas marcadas" loading="lazy" width="1920" height="1080"></a><figcaption>Del dato al indicador: el DPV de cada fila y las alertas del mediodía.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/sensores/datos_1.webp?v=1"><img src="media/sensores/datos_1.webp?v=1" alt="Temperatura exterior, interior y radiación solar durante 24 horas" loading="lazy" width="1920" height="1080"></a><figcaption>Del exterior al invernadero: el modelo de clima del gemelo.</figcaption></figure>
+    </div>
+    <div class="sg-lineas">
+      <figure class="sg-lin" data-g="clima"><figcaption><b>Temperatura en un día de diciembre</b> <span>°C</span></figcaption><p class="sg-lin-lee"></p><div class="sg-lin-svg" role="img" aria-label="Temperatura durante 24 horas: dentro de la nave llega a 21,3 °C de media y fuera a 15,0 °C"></div></figure>
+      <figure class="sg-lin" data-g="dpv"><figcaption><b>Déficit de presión de vapor (DPV)</b> <span>kPa; la banda va de la fila más baja a la más alta</span></figcaption><p class="sg-lin-lee"></p><div class="sg-lin-svg" role="img" aria-label="Déficit de presión de vapor durante 24 horas: supera el aviso de 1,3 kPa en algunas filas a primera hora de la tarde, con un máximo de 1,38"></div></figure>
     </div>
     <h3 class="sg-sub" id="vision">Visión artificial</h3>
     <p class="sg-intro">Las cámaras virtuales generan imágenes ya etiquetadas, que sirven para entrenar modelos que reconozcan el cultivo.</p>
@@ -147,7 +173,7 @@
       <p class="sg-intro">Cada tomate se localiza y se clasifica como maduro, pintón o verde, y se lleva el recuento por fila.</p>
     <div class="sg-galeria sg-tres" aria-label="Fotogramas de la detección de frutos">
       <figure><a class="ne-amplia" href="media/video/vision-pasillo-2.webp?v=4"><img src="media/video/vision-pasillo-2-m.webp?v=4" srcset="media/video/vision-pasillo-2-m.webp?v=4 1280w, media/video/vision-pasillo-2.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Pasillo de la nave con los tomates detectados y un panel con el recuento por madurez" loading="lazy" width="2560" height="1440"></a><figcaption>Detección en el pasillo: cada fruto con su clase y el recuento de la cámara.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/video/vision-racimo-1.webp?v=4"><img src="media/video/vision-racimo-1-m.webp?v=4" srcset="media/video/vision-racimo-1-m.webp?v=4 1280w, media/video/vision-racimo-1.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Racimo de tomates con un recuadro y una etiqueta de madurez sobre cada fruto" loading="lazy" width="2560" height="1440"></a><figcaption>Madurez fruto a fruto: el modelo clasifica cada tomate del racimo.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/video/vision-racimo-1.webp?v=4"><img src="media/video/vision-racimo-1-m.webp?v=4" srcset="media/video/vision-racimo-1-m.webp?v=4 1280w, media/video/vision-racimo-1.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Racimo de tomates con un recuadro y una etiqueta de madurez sobre cada fruto" loading="lazy" width="2560" height="1440"></a><figcaption>Madurez fruto a fruto dentro del racimo.</figcaption></figure>
       <figure><a class="ne-amplia" href="media/video/vision-racimo-2.webp?v=4"><img src="media/video/vision-racimo-2-m.webp?v=4" srcset="media/video/vision-racimo-2-m.webp?v=4 1280w, media/video/vision-racimo-2.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Primer plano de tomates maduros con su etiqueta de confianza" loading="lazy" width="2560" height="1440"></a><figcaption>Cada detección lleva su confianza, de 0 a 1.</figcaption></figure>
     </div>
     </div>
@@ -171,7 +197,7 @@
     </div>
     <div class="sg-panel" id="sala" role="tabpanel" aria-labelledby="p-sala">
       <h3 class="sg-sub">Cámaras y lidar</h3>
-      <p class="sg-intro"><b>NVIDIA Isaac Sim</b> da tres capas de cada cámara: la imagen, la <b>segmentación por clases</b> y la <b>profundidad</b>. Un <b>lidar de 128 canales</b> recorre además la nave, y cada punto lleva la clase de lo que toca.</p>
+      <p class="sg-intro"><b>NVIDIA Isaac Sim</b> da tres capas de cada cámara: la imagen, la <b>segmentación por clases</b> y la <b>profundidad</b>.</p>
     <div class="sg-visor" data-base="media/isaac/" data-cam="interior_C3" data-capa="render" data-v="3">
       <div class="sg-visor-barra">
         <div class="sg-visor-grupo" role="group" aria-label="Cámara">
@@ -196,7 +222,7 @@
     </div>
     <div class="ne-dos sg-lidar">
       <figure class="sg-video-ancho">
-        <video controls playsinline muted loop preload="none" poster="media/video/lidar-1-m.webp?v=4">
+        <video controls playsinline muted loop preload="none" poster="media/video/lidar-1-m.webp?v=4" aria-label="nube de puntos del lidar">
           <source src="media/isaac/lidar-web.mp4" type="video/mp4">
         </video>
         <figcaption>Nube de puntos del lidar dentro de la nave, coloreada por clase.</figcaption>
@@ -214,7 +240,7 @@
           <p>Debajo, cuatro vistas de las filas con los frutos marcados por madurez: así son los <b>datos etiquetados</b> para entrenar modelos de visión.</p>
         </div>
         <figure class="sg-figura">
-        <video controls playsinline muted preload="none" poster="media/render/robot.jpg?v=3" style="width:100%;border-radius:6px">
+        <video controls playsinline muted preload="none" poster="media/render/robot.jpg?v=3" style="width:100%;border-radius:6px" aria-label="recorrido del robot de inspección">
           <source src="media/render/robot.mp4?v=3" type="video/mp4">
         </video>
         <figcaption>Recorrido del robot por un pasillo: su cámara con los frutos detectados y una vista que lo sigue.</figcaption>
@@ -240,49 +266,56 @@
     </div>
     <div class="sg-panel" id="riego" role="tabpanel" aria-labelledby="p-riego">
       <h3 class="sg-sub">Riego</h3>
-      <p class="sg-intro"><b>¿Cuánta agua se ahorra regando solo lo que pide el cultivo?</b> Un 39 %, y un 45 % si además se recircula el drenaje. Con él se pierde también menos abono.</p>
+      <p class="sg-intro"><b>¿Cuánta agua se ahorra regando solo lo que pide el cultivo?</b> Un 39 %, y un 45 % si además se recircula el drenaje. Al tirar menos drenaje, también se pierde menos abono.</p>
       <dl class="sg-res"><div><dt>Por calendario</dt><dd>411 L/día</dd></div><div><dt>Según la demanda</dt><dd>252 L/día</dd></div><div><dt>Recirculando</dt><dd>225 L/día</dd></div></dl>
       <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="riego">Ver el riego en 3D</a></p>
-      <div class="sg-galeria sg-dos sg-graficas">
-        <figure><a class="ne-amplia" href="media/escenarios/render-riego_comparativa.webp?v=1"><img src="media/escenarios/render-riego_comparativa.webp?v=1" alt="Suelo bajo las filas de cultivo con riego por calendario, según la demanda y recirculando el drenaje: con el primero hay tierra mojada y charcos" loading="lazy" width="1920" height="1080"></a><figcaption>Así queda el suelo: regando por calendario, el drenaje moja la tierra y deja charcos.</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/escenarios/riego.webp"><img src="media/escenarios/riego.webp" alt="Gráfica de barras del agua consumida por cultivo con riego programado, riego según la demanda y riego con recirculación" loading="lazy" width="1276" height="635"></a><figcaption>Agua consumida por cada cultivo con las tres estrategias.</figcaption></figure>
+      <div class="sg-galeria sg-tres" aria-label="El suelo de la nave con cada riego">
+        <figure><a class="ne-amplia" href="media/escenarios/r-riego-fijo.webp?v=1"><img src="media/escenarios/r-riego-fijo.webp?v=1" alt="Suelo con tierra mojada y charcos bajo las filas" loading="lazy" width="1280" height="720"></a><figcaption><b>Por calendario.</b> 198 L de drenaje al día: tierra mojada y charcos.</figcaption></figure><figure><a class="ne-amplia" href="media/escenarios/r-riego-demanda.webp?v=1"><img src="media/escenarios/r-riego-demanda.webp?v=1" alt="Suelo casi seco bajo las filas" loading="lazy" width="1280" height="720"></a><figcaption><b>Según la demanda.</b> 37 L de drenaje al día.</figcaption></figure><figure><a class="ne-amplia" href="media/escenarios/r-riego-recircula.webp?v=1"><img src="media/escenarios/r-riego-recircula.webp?v=1" alt="Suelo seco bajo las filas" loading="lazy" width="1280" height="720"></a><figcaption><b>Recirculando.</b> 11 L de drenaje al día; el resto se reutiliza.</figcaption></figure>
       </div>
+      <figure class="sg-bar"><figcaption><b>Agua consumida por cultivo</b> <span>litros por m² y día</span></figcaption><p class="sg-leyenda"><span style="--c:#8a9590">Por calendario</span><span style="--c:#007336">Según la demanda</span><span style="--c:#7fb800">Recirculando</span></p><dl><div><dt>Tomate vertical</dt><dd style="--c:#8a9590;--w:100.0%"><i></i><span class="sg-oculto">Por calendario: </span>2,88</dd><dd style="--c:#007336;--w:61.1%"><i></i><span class="sg-oculto">Según la demanda: </span>1,76</dd><dd style="--c:#7fb800;--w:54.9%"><i></i><span class="sg-oculto">Recirculando: </span>1,58</dd></div><div><dt>Pimiento</dt><dd style="--c:#8a9590;--w:88.9%"><i></i><span class="sg-oculto">Por calendario: </span>2,56</dd><dd style="--c:#007336;--w:54.5%"><i></i><span class="sg-oculto">Según la demanda: </span>1,57</dd><dd style="--c:#7fb800;--w:48.6%"><i></i><span class="sg-oculto">Recirculando: </span>1,40</dd></div><div><dt>Fresa</dt><dd style="--c:#8a9590;--w:61.8%"><i></i><span class="sg-oculto">Por calendario: </span>1,78</dd><dd style="--c:#007336;--w:37.8%"><i></i><span class="sg-oculto">Según la demanda: </span>1,09</dd><dd style="--c:#7fb800;--w:33.7%"><i></i><span class="sg-oculto">Recirculando: </span>0,97</dd></div><div><dt>Lechuga</dt><dd style="--c:#8a9590;--w:60.8%"><i></i><span class="sg-oculto">Por calendario: </span>1,75</dd><dd style="--c:#007336;--w:37.2%"><i></i><span class="sg-oculto">Según la demanda: </span>1,07</dd><dd style="--c:#7fb800;--w:33.3%"><i></i><span class="sg-oculto">Recirculando: </span>0,96</dd></div><div><dt>Tomate joven</dt><dd style="--c:#8a9590;--w:42.0%"><i></i><span class="sg-oculto">Por calendario: </span>1,21</dd><dd style="--c:#007336;--w:25.7%"><i></i><span class="sg-oculto">Según la demanda: </span>0,74</dd><dd style="--c:#7fb800;--w:22.9%"><i></i><span class="sg-oculto">Recirculando: </span>0,66</dd></div></dl></figure>
     </div>
     <div class="sg-panel" id="clima" role="tabpanel" aria-labelledby="p-clima">
       <h3 class="sg-sub">Ventilación</h3>
       <p class="sg-intro"><b>¿Qué conviene, abrir la ventana o encender los ventiladores?</b> Al mediodía, la ventana cenital baja unos 3 °C sin gastar energía. Los ventiladores consumen 24 kWh al día y mueven más el aire, pero apenas cambian la temperatura. El aire de la nave se simula en 3D con <b>NVIDIA Warp</b>.</p>
-      <dl class="sg-res"><div><dt>Todo cerrado</dt><dd>21,0 °C</dd></div><div><dt>Solo ventiladores</dt><dd>21,1 °C</dd></div><div><dt>Solo ventana al 50 %</dt><dd>18,0 °C</dd></div><div><dt>Las dos cosas</dt><dd>18,1 °C</dd></div></dl>
+      <div class="sg-tabla"><table>
+        <thead><tr><th scope="col">A las 13:30, junto al cultivo</th><th scope="col">Temperatura</th><th scope="col">Humedad</th><th scope="col">Consumo al día</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Todo cerrado</th><td>21,0 °C</td><td>49 %</td><td>0 kWh</td></tr>
+          <tr><th scope="row">Solo ventiladores</th><td>21,1 °C</td><td>48 %</td><td>24 kWh</td></tr>
+          <tr><th scope="row">Solo ventana al 50 %</th><td>18,0 °C</td><td>54 %</td><td>0 kWh</td></tr>
+          <tr><th scope="row">Las dos cosas</th><td>18,1 °C</td><td>53 %</td><td>24 kWh</td></tr>
+        </tbody>
+      </table></div>
       <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="vent">Ver el aire en 3D</a></p>
-      <div class="sg-galeria sg-tres sg-graficas">
-        <figure><a class="ne-amplia" href="media/clima/clima_1.webp"><img src="media/clima/clima_1.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores apagados y ventana cerrada" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores apagados y ventana cerrada</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/clima/clima_4.webp"><img src="media/clima/clima_4.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores encendidos y ventana cenital al 50 %" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores encendidos y ventana cenital al 50 %</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/escenarios/energia.webp"><img src="media/escenarios/energia.webp" alt="Gráfica de la temperatura y la humedad en el cultivo y el consumo eléctrico en los cuatro escenarios de ventilación" loading="lazy" width="1678" height="622"></a><figcaption>Temperatura, humedad y consumo en los cuatro casos.</figcaption></figure>
+      <div class="sg-galeria sg-dos sg-graficas">
+        <figure><a class="ne-amplia" href="media/clima/mapa_1.webp?v=1"><img src="media/clima/mapa_1.webp?v=1" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores apagados y ventana cerrada" loading="lazy" width="1790" height="793"></a><figcaption><b>Todo cerrado.</b> El calor se acumula en una zona de la nave.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/clima/mapa_4.webp?v=1"><img src="media/clima/mapa_4.webp?v=1" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores encendidos y ventana cenital al 50 %" loading="lazy" width="1790" height="793"></a><figcaption><b>Ventiladores y ventana.</b> La nave se enfría y el aire se mueve más. Temperatura y corrientes a 1,5 m de altura.</figcaption></figure>
       </div>
     </div>
     <div class="sg-panel" id="plagas" role="tabpanel" aria-labelledby="p-plagas">
       <h3 class="sg-sub">Plagas</h3>
-      <p class="sg-intro"><b>¿Cómo cambia el clima el ritmo de las plagas?</b> Con más calor crían más rápido. Ventilar al mediodía las frena; la calefacción nocturna las acelera, aunque elimina las horas de riesgo de hongos. Estos son los días que tarda una generación de mosca blanca:</p>
-      <dl class="sg-res"><div><dt>Clima actual</dt><dd>68 días</dd></div><div><dt>Ventilando al mediodía</dt><dd>91 días</dd></div><div><dt>Con calefacción nocturna</dt><dd>52 días</dd></div></dl>
+      <p class="sg-intro"><b>¿Cómo cambia el clima el ritmo de las plagas?</b> Con más calor crían más rápido. Ventilar al mediodía las frena; la calefacción nocturna las acelera, aunque elimina las horas de riesgo de hongos.</p>
       <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="plagas">Ver las plagas en 3D</a></p>
-      <div class="sg-galeria sg-dos sg-graficas">
-        <figure><a class="ne-amplia" href="media/escenarios/render-plagas_comparativa.webp?v=1"><img src="media/escenarios/render-plagas_comparativa.webp?v=1" alt="Trampa cromática amarilla con moscas blancas pegadas a las 8 semanas con el clima actual, ventilando al mediodía y con calefacción nocturna" loading="lazy" width="1920" height="1080"></a><figcaption>Moscas blancas en la trampa amarilla a las 8 semanas.</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/escenarios/plagas.webp"><img src="media/escenarios/plagas.webp" alt="Gráfica de los días que tardan en completar una generación la polilla del tomate y la mosca blanca, y horas de riesgo de hongos, en tres escenarios de clima" loading="lazy" width="1618" height="636"></a><figcaption>Días por generación de la polilla del tomate y la mosca blanca, y horas de riesgo de hongos.</figcaption></figure>
+      <div class="sg-galeria sg-tres" aria-label="Trampa amarilla a las 8 semanas">
+        <figure><a class="ne-amplia" href="media/escenarios/r-plagas-0.webp?v=1"><img src="media/escenarios/r-plagas-0.webp?v=1" alt="Primer plano de la trampa amarilla: 133 moscas blancas en la trampa a las 8 semanas." loading="lazy" width="1280" height="720"></a><figcaption><b>Clima actual.</b> 133 moscas blancas en la trampa a las 8 semanas.</figcaption></figure><figure><a class="ne-amplia" href="media/escenarios/r-plagas-1.webp?v=1"><img src="media/escenarios/r-plagas-1.webp?v=1" alt="Primer plano de la trampa amarilla: 82 moscas blancas." loading="lazy" width="1280" height="720"></a><figcaption><b>Ventilando al mediodía.</b> 82 moscas blancas.</figcaption></figure><figure><a class="ne-amplia" href="media/escenarios/r-plagas-2.webp?v=1"><img src="media/escenarios/r-plagas-2.webp?v=1" alt="Primer plano de la trampa amarilla: 239 moscas blancas." loading="lazy" width="1280" height="720"></a><figcaption><b>Con calefacción nocturna.</b> 239 moscas blancas.</figcaption></figure>
       </div>
+      <figure class="sg-bar"><figcaption><b>Días que tarda una generación</b> <span>más días, menos plaga</span></figcaption><p class="sg-leyenda"><span style="--c:#2f6db5">Polilla del tomate</span><span style="--c:#c8741a">Mosca blanca</span></p><dl><div><dt>Clima actual</dt><dd style="--c:#2f6db5;--w:78.0%"><i></i><span class="sg-oculto">Polilla del tomate: </span>71 días</dd><dd style="--c:#c8741a;--w:74.7%"><i></i><span class="sg-oculto">Mosca blanca: </span>68 días</dd></div><div><dt>Ventilando al mediodía</dt><dd style="--c:#2f6db5;--w:94.5%"><i></i><span class="sg-oculto">Polilla del tomate: </span>86 días</dd><dd style="--c:#c8741a;--w:100.0%"><i></i><span class="sg-oculto">Mosca blanca: </span>91 días</dd></div><div><dt>Con calefacción nocturna</dt><dd style="--c:#2f6db5;--w:63.7%"><i></i><span class="sg-oculto">Polilla del tomate: </span>58 días</dd><dd style="--c:#c8741a;--w:57.1%"><i></i><span class="sg-oculto">Mosca blanca: </span>52 días</dd></div></dl></figure>
+      <p class="sg-nota">Horas al día con riesgo de hongos: 0,7 con el clima actual, 0,7 ventilando al mediodía y ninguna con calefacción nocturna. Las capturas parten de 20 moscas por trampa, que se multiplican por 10 en cada generación.</p>
     </div>
     <div class="sg-panel" id="cosecha" role="tabpanel" aria-labelledby="p-cosecha">
       <h3 class="sg-sub">Cosecha</h3>
       <p class="sg-intro"><b>¿Cuándo estarán maduros los tomates?</b> El gemelo parte de la madurez de cada fruto y del calor acumulado. Con calefacción nocturna, la cosecha se adelanta una semana. Estos son los tomates que maduran en las dos primeras semanas en las seis filas:</p>
       <dl class="sg-res"><div><dt>Clima actual</dt><dd>4.947</dd></div><div><dt>Con calefacción nocturna</dt><dd>5.778</dd></div></dl>
       <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="cosecha">Ver la cosecha en 3D</a></p>
-      <div class="sg-galeria sg-dos sg-graficas">
-        <figure><a class="ne-amplia" href="media/escenarios/render-cosecha_s2.webp?v=1"><img src="media/escenarios/render-cosecha_s2.webp?v=1" alt="Fila de tomate dentro de dos semanas con el clima actual y con calefacción nocturna: con calefacción hay más tomates rojos" loading="lazy" width="1920" height="1080"></a><figcaption>La fila 2 dentro de dos semanas, sin calefacción y con ella.</figcaption></figure>
-        <figure><a class="ne-amplia" href="media/escenarios/cosecha.webp"><img src="media/escenarios/cosecha.webp" alt="Gráfica de barras de los tomates que llegan a maduro cada semana, con el clima actual y con calefacción nocturna" loading="lazy" width="1300" height="612"></a><figcaption>Tomates que llegan a maduro cada semana.</figcaption></figure>
+      <div class="sg-galeria sg-dos" aria-label="La fila 2 dentro de dos semanas">
+        <figure><a class="ne-amplia" href="media/escenarios/r-cosecha-actual.webp?v=1"><img src="media/escenarios/r-cosecha-actual.webp?v=1" alt="Fila de tomate dentro de dos semanas con el clima actual" loading="lazy" width="1280" height="720"></a><figcaption><b>Clima actual.</b> La fila 2 dentro de dos semanas.</figcaption></figure><figure><a class="ne-amplia" href="media/escenarios/r-cosecha-calef.webp?v=1"><img src="media/escenarios/r-cosecha-calef.webp?v=1" alt="La misma fila de tomate con calefacción nocturna, con más frutos rojos" loading="lazy" width="1280" height="720"></a><figcaption><b>Con calefacción nocturna.</b> La misma fila, con más frutos ya rojos.</figcaption></figure>
       </div>
+      <figure class="sg-bar"><figcaption><b>Tomates que llegan a maduro cada semana</b></figcaption><p class="sg-leyenda"><span style="--c:#2f6db5">Clima actual</span><span style="--c:#c8741a">Con calefacción nocturna</span></p><dl><div><dt>Semana 1</dt><dd style="--c:#2f6db5;--w:76.6%"><i></i><span class="sg-oculto">Clima actual: </span>2.541</dd><dd style="--c:#c8741a;--w:100.0%"><i></i><span class="sg-oculto">Con calefacción nocturna: </span>3.317</dd></div><div><dt>Semana 2</dt><dd style="--c:#2f6db5;--w:72.5%"><i></i><span class="sg-oculto">Clima actual: </span>2.406</dd><dd style="--c:#c8741a;--w:74.2%"><i></i><span class="sg-oculto">Con calefacción nocturna: </span>2.461</dd></div><div><dt>Semana 3</dt><dd style="--c:#2f6db5;--w:42.0%"><i></i><span class="sg-oculto">Clima actual: </span>1.393</dd><dd style="--c:#c8741a;--w:53.6%"><i></i><span class="sg-oculto">Con calefacción nocturna: </span>1.778</dd></div><div><dt>Semana 4</dt><dd style="--c:#2f6db5;--w:40.5%"><i></i><span class="sg-oculto">Clima actual: </span>1.345</dd><dd style="--c:#c8741a;--w:54.7%"><i></i><span class="sg-oculto">Con calefacción nocturna: </span>1.813</dd></div><div><dt>Semana 5</dt><dd style="--c:#2f6db5;--w:41.0%"><i></i><span class="sg-oculto">Clima actual: </span>1.360</dd><dd style="--c:#c8741a;--w:12.3%"><i></i><span class="sg-oculto">Con calefacción nocturna: </span>407</dd></div><div><dt>Semana 6</dt><dd style="--c:#2f6db5;--w:22.0%"><i></i><span class="sg-oculto">Clima actual: </span>731</dd><dd style="--c:#c8741a;--w:0.0%"><i></i><span class="sg-oculto">Con calefacción nocturna: </span>0</dd></div></dl></figure>
     </div>
     <h3 class="sg-sub" id="escenarios-video">Los escenarios en vídeo</h3>
     <p class="sg-intro">Un día completo de sol, el riego, las plagas y la maduración, renderizados dentro de la propia escena.</p>
     <figure class="sg-video-omni">
-      <video controls playsinline muted preload="none" poster="media/escenarios/render-poster.jpg?v=1">
+      <video controls playsinline muted preload="none" poster="media/escenarios/render-poster.jpg?v=1" aria-label="los escenarios en la nave">
         <source src="media/escenarios/escenarios-render.mp4?v=1" type="video/mp4">
       </video>
     </figure>
@@ -380,6 +413,7 @@
 
 <script src="../natureye/natureye.js?v=7"></script>
 <script src="sergiot.js?v=5"></script>
-<script type="module" src="visor3d.js?v=10"></script>
+<script src="graficas.js?v=1"></script>
+<script type="module" src="visor3d.js?v=11"></script>
 </body>
 </html>

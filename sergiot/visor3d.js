@@ -677,9 +677,36 @@ if (caja) {
     }
     function tam() {
       const w = lienzo.clientWidth, h = lienzo.clientHeight;
+      if (!w || !h) return;
+      render.setPixelRatio(Math.min(window.devicePixelRatio, 2, Math.max(1, Math.sqrt(5e6 / (w * h)))));      // en pantallas muy grandes, como mucho unos 5 megapíxeles
       render.setSize(w, h, false); cam.aspect = w / h; cam.fov = Math.min(72, 48 / Math.min(1, cam.aspect / 1.2)); cam.updateProjectionMatrix();
     }
     new ResizeObserver(tam).observe(lienzo); tam();
+
+    // ---------- ampliar: el visor pasa a una ventana emergente que ocupa toda la pantalla (en iPhone, toda la página)
+    const amplia = el('button', 'sg-g-amplia'); amplia.type = 'button'; lienzo.appendChild(amplia);
+    const ventana = el('dialog', 'sg-g-ventana'); ventana.setAttribute('aria-label', 'Gemelo digital ampliado');
+    const hueco = el('div'); let grande = false;
+    const rotula = () => {
+      amplia.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${grande ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg><span>${grande ? 'Reducir' : 'Ampliar'}</span>`;
+    };
+    function abreGrande() {
+      hueco.style.height = caja.offsetHeight + 'px';
+      caja.before(hueco); hueco.after(ventana); ventana.appendChild(caja); ventana.showModal();
+      document.documentElement.classList.add('sg-sin-scroll'); grande = true; rotula(); amplia.focus({ preventScroll: true });
+      if (caja.requestFullscreen) caja.requestFullscreen().catch(() => {});      // si el navegador no lo permite, queda la ventana
+    }
+    function cierraGrande() {
+      if (!grande) return;
+      grande = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      if (ventana.open) ventana.close();
+      hueco.replaceWith(caja); ventana.remove();
+      document.documentElement.classList.remove('sg-sin-scroll'); rotula(); amplia.focus({ preventScroll: true }); lienzo.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+    rotula();
+    amplia.addEventListener('click', () => grande ? cierraGrande() : abreGrande());
+    ventana.addEventListener('close', cierraGrande);
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) cierraGrande(); });
 
     const pv = new THREE.Vector3();
     function etiquetas() {
@@ -689,7 +716,7 @@ if (caja) {
         .sort((a, b) => a.z - b.z).forEach(e => {
           const bw = e.q.b.offsetWidth || 60, bh = e.q.b.offsetHeight || 20;
           const choca = puestas.some(p => Math.abs(p.x - e.x) < (bw + p.w) / 2 + 2 && Math.abs(p.y - e.y) < bh + 2);
-          const oculta = e.fuera || choca || demo === 'vent' || demo === 'plagas' || (demo && e.x < 360 && e.y > h - 150) || (e.x < 170 && e.y < 75);      // tampoco debajo del reloj
+          const oculta = e.fuera || choca || demo === 'vent' || demo === 'plagas' || (demo && e.x < 360 && e.y > h - 150) || (e.x < 170 && e.y < 75) || (e.x > w - 150 && e.y < 75);      // tampoco debajo del reloj ni del botón de ampliar
           e.q.b.style.visibility = oculta ? 'hidden' : '';
           if (!oculta) { puestas.push({ x: e.x, y: e.y, w: bw }); e.q.b.style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%)`; }
         });

@@ -271,3 +271,19 @@
 .sg-tec .sg-capas li{background:#f3f7f4}
 @media (max-width:860px){.sg-tec{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.sg-pest{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}.sg-pest button{text-align:left;font-size:.95rem}.sg-res{display:grid;grid-template-columns:1fr 1fr}.sg-res dd{font-size:1.4rem}}
+
+/* Encuesta de uso */
+.sg-enc{max-width:760px;margin:0 auto}
+.sg-enc-p{border:0;border-top:1px solid var(--linea);margin:0;padding:16px 0}
+.sg-enc-p legend{float:left;width:100%;padding:0;margin-bottom:10px;font-weight:700}
+.sg-enc-n{clear:both;display:flex;gap:8px;max-width:340px}
+.sg-enc-n label{flex:1;cursor:pointer}
+.sg-enc-n input{position:absolute;opacity:0}
+.sg-enc-n span{display:grid;place-items:center;height:44px;border:1px solid var(--verde);border-radius:8px;color:var(--verde);font-weight:700}
+.sg-enc-n input:checked+span{background:var(--verde);color:#fff}
+.sg-enc-n input:focus-visible+span{outline:3px solid var(--marron);outline-offset:2px}
+.sg-enc-perfil label{clear:both;display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.sg-enc-escala{color:var(--gris);font-size:.95rem;margin:14px 0}
+.sg-enc-t{display:block;font-weight:700;margin:16px 0}
+.sg-enc-t textarea{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #8b958f;border-radius:8px;font:inherit;font-weight:400}
+.sg-enc-gracias{text-align:center;font-size:1.2rem}

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/fuentes/lato.css">
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
-<link rel="stylesheet" href="sergiot.css?v=30">
+<link rel="stylesheet" href="sergiot.css?v=31">
 <link rel="preload" as="image" href="media/video/portada-1600.webp?v=4" imagesrcset="media/video/portada-1600.webp?v=4 1600w, media/video/portada.webp?v=4 3200w" imagesizes="100vw">
 </head>
 <body>
@@ -27,14 +27,11 @@
   <button class="nav-boton" id="nav-boton" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   <nav id="nav-menu" aria-label="Secciones">
     <a href="#proyecto">Proyecto</a>
-    <a href="#video">Vídeo</a>
-    <a href="#modelo3d">3D</a>
-    <a href="#cultivo">Cultivo</a>
-    <a href="#madurez">Madurez</a>
-    <a href="#sensores">Sensores</a>
-    <a href="#sala">Isaac Sim</a>
+    <a href="#gemelo">Gemelo 3D</a>
+    <a href="#datos">Sensores y visión</a>
     <a href="#escenarios">Escenarios</a>
-    <a href="#plan">Plan</a>
+    <a href="#tecnologia">Tecnología</a>
+    <a href="#consorcio">Socios y plan</a>
     <a href="#equipo">Equipo</a>
   </nav>
 </header>
@@ -47,8 +44,8 @@
     <h1 class="sg-logo"><img src="media/logo-sergiot-claro.png" alt="SERGIoT" width="1081" height="360"></h1>
     <p class="ne-sub">Diseño de una estrategia de gemelos digitales para la gestión eficiente de invernaderos</p>
     <div class="acciones">
-      <a class="boton ne-boton" href="#video">Ver el vídeo</a>
-      <a class="boton boton-claro ne-claro" href="#plan">Plan de trabajo</a>
+      <a class="boton ne-boton" href="#modelo3d">Recorrer el gemelo en 3D</a>
+      <a class="boton boton-claro ne-claro" href="#video">Ver el vídeo</a>
     </div>
   </div>
   <p class="ne-hero-pie">Tomate entutorado en el gemelo digital, renderizado con trazado de rayos en NVIDIA Omniverse.</p>
@@ -56,33 +53,32 @@
 
 <div class="cifras ne-cifras">
   <div><b>6</b><span>socios entre empresas y universidades</span></div>
-  <div><b>7</b><span>actividades en el plan de trabajo</span></div>
+  <div><b>4</b><span>cultivos modelados planta a planta</span></div>
   <div><b>36</b><span>meses de duración</span></div>
   <div><b>2</b><span>invernaderos en el gemelo digital</span></div>
 </div>
 
 <main>
-  <section class="seccion" id="proyecto">
-    <h2 class="titular">El proyecto</h2>
+  <section class="seccion" id="proyecto" aria-labelledby="t-proyecto">
+    <h2 class="titular" id="t-proyecto">El proyecto</h2>
     <div class="ne-prosa sg-prosa-ancha">
-        <p>SERGIoT busca que los invernaderos se gestionen con datos: <b>sensores</b> que miden clima y riego, <b>modelos de IA</b> que deciden cuándo ventilar, regar o fertilizar, y un <b>gemelo digital</b> que reproduce el invernadero en 3D para verlo, consultarlo y actuar a distancia. El objetivo: menos agua, nutrientes y energía con la misma cosecha.</p>
-        <p>Lo coordina <b>Nutricontrol</b> con SIE, Vielca Ingenieros, la UPV, la UCAM y la Universidad de Jaén, que lidera la <b>simulación interactiva y predictiva</b>: el gemelo digital, sus datos y su visualización.</p>
+      <p>SERGIoT busca que los invernaderos se gestionen con datos: <b>sensores</b> que miden el clima y el riego, <b>modelos de IA</b> que ayudan a decidir cuándo ventilar, regar o abonar, y un <b>gemelo digital</b> que reproduce el invernadero en 3D. El objetivo es gastar menos agua, nutrientes y energía con la misma cosecha.</p>
+      <p>Lo coordina <b>Nutricontrol</b>. La Universidad de Jaén lidera la <b>simulación interactiva y predictiva</b>: el gemelo digital, sus datos y su visualización, que es lo que enseña esta página.</p>
+    </div>
+    <h3 class="sg-sub" id="funciones">Qué permite hacer el gemelo</h3>
+    <div class="sg-funciones">
+      <article><h4><a href="#gemelo">Ver el invernadero por dentro</a></h4><p>La nave en 3D, planta a planta, desde el navegador y sin instalar nada.</p></article>
+      <article><h4><a href="#sensores">Seguir sus datos</a></h4><p>Lecturas de temperatura y humedad por fila, histórico y avisos cuando un cultivo se sale de su rango.</p></article>
+      <article><h4><a href="#vision">Contar y clasificar la cosecha</a></h4><p>La visión artificial reconoce cada tomate y su madurez.</p></article>
+      <article><h4><a href="#escenarios">Probar antes de decidir</a></h4><p>Qué pasa con el agua, el clima, las plagas y la cosecha según cómo se maneje la nave.</p></article>
     </div>
   </section>
 
-  <section class="seccion gris" id="video" aria-labelledby="t-video">
-    <h2 class="titular" id="t-video">El gemelo en movimiento</h2>
-    <p class="sg-intro">Dos minutos y medio por dentro del invernadero virtual, renderizado con trazado de rayos en NVIDIA Omniverse.</p>
-    <figure class="sg-video-omni">
-      <video controls playsinline preload="none" poster="media/render/video-gemelo.jpg?v=4">
-        <source src="media/render/video-gemelo-4k.mp4?v=6" type="video/mp4">
-      </video>
-    </figure>
-  </section>
-
-  <section class="seccion" id="modelo3d" aria-labelledby="t-3d">
-    <h2 class="titular" id="t-3d">La nave en 3D</h2>
-    <p class="sg-intro">Un tramo de la nave 1 unido a la simulación: reproduce un día de diciembre y mira cómo cambian el sol, las lecturas de los sensores y el aire dentro de la nave. Pulsa Riego, Ventilación, Cosecha o Plagas sobre el modelo para ver cada escenario en marcha, o un sensor para abrir su ficha.</p>
+  <section class="seccion gris" id="gemelo" aria-labelledby="t-gemelo">
+    <h2 class="titular" id="t-gemelo">El gemelo digital</h2>
+    <div id="modelo3d">
+    <h3 class="sg-sub">Recorre la nave en 3D</h3>
+    <p class="sg-intro">Un tramo de la nave 1 unido a la simulación de un día de diciembre. Pulsa <b>Riego</b>, <b>Ventilación</b>, <b>Cosecha</b> o <b>Plagas</b> para ver cada escenario en marcha, o un sensor para abrir su ficha. En el modo <b>En directo</b> las lecturas llegan al momento.</p>
     <div class="sg-3d" data-base="media/visor3d/" data-v="3">
       <div class="sg-3d-marco">
       <div class="sg-3d-lienzo">
@@ -106,11 +102,16 @@
       </div>
       <p class="sg-3d-ayuda">Arrastra para girar, usa la rueda o pellizca para acercar y arrastra con el botón derecho o con dos dedos para desplazarte. Los datos son de la simulación del gemelo (modelos sin calibrar con datos de campo).</p>
     </div>
-  </section>
-
-  <section class="seccion gris" id="cultivo" aria-labelledby="t-cultivo">
-    <h2 class="titular" id="t-cultivo">El cultivo, de cerca</h2>
-    <p class="sg-intro">Tomate, pimiento, lechuga y fresa modelados planta a planta. Pulsa una imagen para verla a tamaño completo.</p>
+    </div>
+    <h3 class="sg-sub" id="video">Míralo en vídeo</h3>
+    <p class="sg-intro">Dos minutos y medio por dentro del invernadero virtual, renderizado con trazado de rayos.</p>
+    <figure class="sg-video-omni">
+      <video controls playsinline preload="none" poster="media/render/video-gemelo.jpg?v=4">
+        <source src="media/render/video-gemelo-4k.mp4?v=6" type="video/mp4">
+      </video>
+    </figure>
+    <h3 class="sg-sub" id="cultivo">Los cultivos, de cerca</h3>
+    <p class="sg-intro">Tomate, pimiento, lechuga y fresa, modelados planta a planta. Pulsa una imagen para ampliarla.</p>
     <div class="sg-galeria sg-destacada" aria-label="Fotogramas del cultivo en el gemelo digital">
       <figure><a class="ne-amplia" href="media/video/pasillo-cine.webp?v=4"><img src="media/video/pasillo-cine-m.webp?v=4" srcset="media/video/pasillo-cine-m.webp?v=4 1280w, media/video/pasillo-cine.webp?v=4 2560w" sizes="(min-width: 900px) 66vw, 100vw" alt="Pasillo entre filas de tomate entutorado con racimos maduros, raíles de calefacción y suelo de tierra" loading="lazy" width="2560" height="1440"></a><figcaption>Tomate en cultivo vertical, sobre sustrato y con riego por goteo en cada planta.</figcaption></figure>
       <figure><a class="ne-amplia" href="media/video/racimo-cine.webp?v=4"><img src="media/video/racimo-cine-m.webp?v=4" srcset="media/video/racimo-cine-m.webp?v=4 1280w, media/video/racimo-cine.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Racimo de tomates maduros entre las hojas, con el fondo desenfocado" loading="lazy" width="2560" height="1440"></a><figcaption>Un racimo de cerca: cada fruto tiene su cáliz, su piel y su brillo.</figcaption></figure>
@@ -121,19 +122,37 @@
     </div>
   </section>
 
-  <section class="seccion" id="vision" aria-labelledby="t-vision">
-    <h2 class="titular" id="t-vision">Visión artificial</h2>
-    <p class="sg-intro">Un modelo de visión reconoce cada tomate y su madurez, y lleva el recuento de cada fila.</p>
+  <section class="seccion" id="datos" aria-labelledby="t-datos">
+    <h2 class="titular" id="t-datos">Sensores y visión</h2>
+    <p class="sg-intro">Lo que el gemelo sabe del cultivo: el clima que miden sus sensores y lo que ven sus cámaras y su robot.</p>
+    <h3 class="sg-sub" id="sensores">Red de sensores</h3>
+    <p class="sg-intro">Un sensor de temperatura y humedad por fila. Con cada lectura se calcula el déficit de presión de vapor (DPV), que indica si la planta transpira bien, y salta un aviso si el cultivo se sale de su rango. Las lecturas llegan por MQTT y quedan guardadas; hasta que se instalen los sensores del invernadero, las genera un nodo simulado.</p>
+    <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="vivo">Ver las lecturas en directo</a></p>
+    <div class="sg-galeria sg-destacada" aria-label="Red de sensores y procesamiento de sus datos">
+      <figure><a class="ne-amplia" href="media/video/sensores-3.webp?v=4"><img src="media/video/sensores-3-m.webp?v=4" srcset="media/video/sensores-3-m.webp?v=4 1280w, media/video/sensores-3.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Nave con las lecturas de temperatura y humedad sobre cada fila y un panel con la curva de 24 horas" loading="lazy" width="2560" height="1440"></a><figcaption>Lecturas por fila y la curva de temperatura del día en el panel de la nave.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/sensores/datos_3.webp?v=1"><img src="media/sensores/datos_3.webp?v=1" alt="Déficit de presión de vapor de las 18 filas durante 24 horas, con el umbral de alerta y las alertas marcadas" loading="lazy" width="1920" height="1080"></a><figcaption>Del dato al indicador: el DPV de cada fila y las alertas del mediodía.</figcaption></figure>
+      <figure><a class="ne-amplia" href="media/sensores/datos_1.webp?v=1"><img src="media/sensores/datos_1.webp?v=1" alt="Temperatura exterior, interior y radiación solar durante 24 horas" loading="lazy" width="1920" height="1080"></a><figcaption>Del exterior al invernadero: el modelo de clima del gemelo.</figcaption></figure>
+    </div>
+    <h3 class="sg-sub" id="vision">Visión artificial</h3>
+    <p class="sg-intro">Las cámaras virtuales generan imágenes ya etiquetadas, que sirven para entrenar modelos que reconozcan el cultivo.</p>
+    <div class="sg-pest" role="tablist" aria-label="Visión artificial" hidden>
+      <button type="button" role="tab" id="p-deteccion" aria-controls="deteccion">Detección de frutos</button>
+      <button type="button" role="tab" id="p-madurez" aria-controls="madurez">Maduración</button>
+      <button type="button" role="tab" id="p-sala" aria-controls="sala">Cámaras y lidar</button>
+      <button type="button" role="tab" id="p-robot" aria-controls="robot">Robot de inspección</button>
+    </div>
+    <div class="sg-panel" id="deteccion" role="tabpanel" aria-labelledby="p-deteccion">
+      <h3 class="sg-sub">Detección de frutos</h3>
+      <p class="sg-intro">Cada tomate se localiza y se clasifica como maduro, pintón o verde, y se lleva el recuento por fila.</p>
     <div class="sg-galeria sg-tres" aria-label="Fotogramas de la detección de frutos">
       <figure><a class="ne-amplia" href="media/video/vision-pasillo-2.webp?v=4"><img src="media/video/vision-pasillo-2-m.webp?v=4" srcset="media/video/vision-pasillo-2-m.webp?v=4 1280w, media/video/vision-pasillo-2.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Pasillo de la nave con los tomates detectados y un panel con el recuento por madurez" loading="lazy" width="2560" height="1440"></a><figcaption>Detección en el pasillo: cada fruto con su clase y el recuento de la cámara.</figcaption></figure>
       <figure><a class="ne-amplia" href="media/video/vision-racimo-1.webp?v=4"><img src="media/video/vision-racimo-1-m.webp?v=4" srcset="media/video/vision-racimo-1-m.webp?v=4 1280w, media/video/vision-racimo-1.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Racimo de tomates con un recuadro y una etiqueta de madurez sobre cada fruto" loading="lazy" width="2560" height="1440"></a><figcaption>Madurez fruto a fruto: el modelo clasifica cada tomate del racimo.</figcaption></figure>
       <figure><a class="ne-amplia" href="media/video/vision-racimo-2.webp?v=4"><img src="media/video/vision-racimo-2-m.webp?v=4" srcset="media/video/vision-racimo-2-m.webp?v=4 1280w, media/video/vision-racimo-2.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Primer plano de tomates maduros con su etiqueta de confianza" loading="lazy" width="2560" height="1440"></a><figcaption>Cada detección lleva su confianza, de 0 a 1.</figcaption></figure>
     </div>
-  </section>
-
-  <section class="seccion gris" id="madurez" aria-labelledby="t-madurez">
-    <h2 class="titular" id="t-madurez">Así madura el fruto</h2>
-    <p class="sg-intro">El mismo racimo de verde a maduro. El gemelo sigue a cada fruto y lo clasifica por su color.</p>
+    </div>
+    <div class="sg-panel" id="madurez" role="tabpanel" aria-labelledby="p-madurez">
+      <h3 class="sg-sub">Maduración</h3>
+      <p class="sg-intro">El mismo racimo, de verde a maduro. Mueve el control para ver cómo cambia el recuento.</p>
     <div class="sg-madurez" data-cuentas='[[0, 0, 20], [0, 3, 17], [9, 11, 0], [19, 1, 0], [20, 0, 0]]'>
       <div class="sg-madurez-img">
         <img src="media/madurez/etapa_0-m.webp?v=2" alt="Racimo de tomate en la etapa «verde», con cada fruto detectado y clasificado" width="2560" height="1440">
@@ -148,24 +167,10 @@
         <div class="sg-madurez-cuenta" aria-live="polite"><span style="--c:#e8483c"><b>0</b>maduros</span><span style="--c:#f5a623"><b>0</b>pintones</span><span style="--c:#7ec85a"><b>20</b>verdes</span></div>
       </div>
     </div>
-  </section>
-
-  <section class="seccion" id="sensores" aria-labelledby="t-sensores">
-    <h2 class="titular" id="t-sensores">Red de sensores</h2>
-    <p class="sg-intro">Un sensor de temperatura y humedad por fila. El gemelo calcula el déficit de presión de vapor y avisa cuando un cultivo se sale de su rango.</p>
-    <div class="sg-galeria sg-destacada" aria-label="Red de sensores y procesamiento de sus datos">
-      <figure><a class="ne-amplia" href="media/video/sensores-3.webp?v=4"><img src="media/video/sensores-3-m.webp?v=4" srcset="media/video/sensores-3-m.webp?v=4 1280w, media/video/sensores-3.webp?v=4 2560w" sizes="(min-width: 900px) 40vw, 100vw" alt="Nave con las lecturas de temperatura y humedad sobre cada fila y un panel con la curva de 24 horas" loading="lazy" width="2560" height="1440"></a><figcaption>Lecturas por fila y la curva de temperatura del día en el panel de la nave.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/sensores/datos_3.webp?v=1"><img src="media/sensores/datos_3.webp?v=1" alt="Déficit de presión de vapor de las 18 filas durante 24 horas, con el umbral de alerta y las alertas marcadas" loading="lazy" width="1920" height="1080"></a><figcaption>Del dato al indicador: el DPV de cada fila y las alertas del mediodía.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/sensores/datos_1.webp?v=1"><img src="media/sensores/datos_1.webp?v=1" alt="Temperatura exterior, interior y radiación solar durante 24 horas" loading="lazy" width="1920" height="1080"></a><figcaption>Del exterior al invernadero: el modelo de clima del gemelo.</figcaption></figure>
     </div>
-    
-  </section>
-
-  <section class="seccion gris" id="sala" aria-labelledby="t-sala">
-    <h2 class="titular" id="t-sala">Sala de control con Isaac Sim</h2>
-    <div class="ne-prosa sg-prosa-ancha">
-      <p><b>NVIDIA Isaac Sim</b> genera de cada cámara la imagen, la <b>segmentación por clases</b> y la <b>profundidad</b>: lo que necesita un modelo de visión para aprender a reconocer el cultivo.</p>
-    </div>
+    <div class="sg-panel" id="sala" role="tabpanel" aria-labelledby="p-sala">
+      <h3 class="sg-sub">Cámaras y lidar</h3>
+      <p class="sg-intro"><b>NVIDIA Isaac Sim</b> da tres capas de cada cámara: la imagen, la <b>segmentación por clases</b> y la <b>profundidad</b>. Un <b>lidar de 128 canales</b> recorre además la nave, y cada punto lleva la clase de lo que toca.</p>
     <div class="sg-visor" data-base="media/isaac/" data-cam="interior_C3" data-capa="render" data-v="3">
       <div class="sg-visor-barra">
         <div class="sg-visor-grupo" role="group" aria-label="Cámara">
@@ -199,114 +204,127 @@
         <p>Un <b>lidar de 128 canales</b> recorre la nave: cada punto lleva la clase de lo que toca, para medir la vegetación o contar frutos.</p>
       </div>
     </div>
-  </section>
-
-  <section class="seccion" id="clima" aria-labelledby="t-clima">
-    <h2 class="titular" id="t-clima">Microclima en 3D con NVIDIA Warp</h2>
-    <p class="sg-intro">Con <b>NVIDIA Warp</b> el gemelo simula en 3D la temperatura y el aire de la nave: la ventana cenital la baja unos tres grados; los ventiladores igualan las zonas.</p>
-    <div class="sg-galeria sg-dos" aria-label="Escenarios de la simulación de clima">
-      <figure><a class="ne-amplia" href="media/clima/clima_1.webp"><img src="media/clima/clima_1.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores apagados y ventana cerrada" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores apagados y ventana cerrada</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/clima/clima_4.webp"><img src="media/clima/clima_4.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores encendidos y ventana cenital al 50 %" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores encendidos y ventana cenital al 50 %</figcaption></figure>
     </div>
-  </section>
-
-  <section class="seccion gris" id="escenarios" aria-labelledby="t-escenarios">
-    <h2 class="titular" id="t-escenarios">Escenarios del cultivo</h2>
-    <p class="sg-intro">Con los datos de los sensores del gemelo se simulan decisiones de manejo antes de tomarlas en el invernadero: cuánta agua y abono ahorra regar según la demanda, cómo cambia el clima el ritmo de las plagas, cuándo llegará la cosecha y qué cuesta ventilar.</p>
-    <div class="ne-dos sg-escena">
-      <div class="ne-prosa">
-        <p>Cada escenario se ve también <b>dentro de la escena</b>, renderizada con trazado de rayos como el resto del gemelo. No se dibuja nada encima: es lo que se vería en el invernadero.</p>
-        <p><b>Un día</b>: el sol recorre la nave hora a hora con la radiación simulada. <b>Riego</b>: con riego por calendario el drenaje moja el suelo y deja charcos bajo las filas; regando según la demanda o recirculando, el suelo queda seco. <b>Plagas</b>: la trampa amarilla a las 8 semanas tiene más o menos moscas blancas según el clima. <b>Cosecha</b>: con calefacción nocturna los tomates maduran antes.</p>
-      </div>
-      <figure class="sg-figura">
-        <video controls playsinline muted preload="none" poster="media/escenarios/render-poster.jpg?v=1" style="width:100%;border-radius:6px">
-          <source src="media/escenarios/escenarios-render.mp4?v=1" type="video/mp4">
-        </video>
-        <figcaption>Los escenarios renderizados en la escena: un día, riego, plagas y maduración.</figcaption>
-      </figure>
-    </div>
-    <div class="sg-galeria sg-tres" aria-label="Escenarios renderizados en la escena del invernadero">
-      <figure><a class="ne-amplia" href="media/escenarios/render-riego_comparativa.webp?v=1"><img src="media/escenarios/render-riego_comparativa.webp?v=1" alt="Suelo bajo las filas de cultivo con riego por calendario, según la demanda y recirculando el drenaje: con el primero hay tierra mojada y charcos" loading="lazy" width="1920" height="1080"></a><figcaption>Riego: el drenaje que se tira se ve en el suelo.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/escenarios/render-plagas_comparativa.webp?v=1"><img src="media/escenarios/render-plagas_comparativa.webp?v=1" alt="Trampa cromática amarilla con moscas blancas pegadas a las 8 semanas con el clima actual, ventilando al mediodía y con calefacción nocturna" loading="lazy" width="1920" height="1080"></a><figcaption>Plagas: capturas en la trampa amarilla a las 8 semanas.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/escenarios/render-cosecha_s2.webp?v=1"><img src="media/escenarios/render-cosecha_s2.webp?v=1" alt="Fila de tomate dentro de dos semanas con el clima actual y con calefacción nocturna: con calefacción hay más tomates rojos" loading="lazy" width="1920" height="1080"></a><figcaption>Cosecha: la fila 2 dentro de 2 semanas, sin y con calefacción.</figcaption></figure>
-    </div>
-    <div class="sg-galeria sg-dos sg-graficas" aria-label="Resultados de los escenarios del cultivo">
-      <figure><a class="ne-amplia" href="media/escenarios/riego.webp"><img src="media/escenarios/riego.webp" alt="Gráfica de barras del agua consumida por cultivo con riego programado, riego según la demanda y riego con recirculación" loading="lazy" width="1276" height="635"></a><figcaption>Agua: regar lo que pide el cultivo ahorra un 39 %, y un 45 % si además se recircula el drenaje. Con él se pierde también menos abono.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/escenarios/plagas.webp"><img src="media/escenarios/plagas.webp" alt="Gráfica de los días que tardan en completar una generación la polilla del tomate y la mosca blanca, y horas de riesgo de hongos, en tres escenarios de clima" loading="lazy" width="1618" height="636"></a><figcaption>Plagas: con más calor la polilla del tomate y la mosca blanca crecen más rápido; la calefacción nocturna también quita las horas de riesgo de hongos.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/escenarios/cosecha.webp"><img src="media/escenarios/cosecha.webp" alt="Gráfica de barras de los tomates que llegan a maduro cada semana, con el clima actual y con calefacción nocturna" loading="lazy" width="1300" height="612"></a><figcaption>Cosecha: a partir de la madurez de cada tomate y del calor acumulado, el gemelo prevé cuántos estarán maduros cada semana.</figcaption></figure>
-      <figure><a class="ne-amplia" href="media/escenarios/energia.webp"><img src="media/escenarios/energia.webp" alt="Gráfica de la temperatura y la humedad en el cultivo y el consumo eléctrico en los cuatro escenarios de ventilación" loading="lazy" width="1678" height="622"></a><figcaption>Energía: abrir la ventana baja 3 °C sin gastar nada; los ventiladores consumen y apenas cambian la temperatura, aunque mueven y secan algo el aire.</figcaption></figure>
-    </div>
-    <p class="sg-nota">Escenarios simulados con modelos agronómicos sencillos y coeficientes de referencia; se ajustarán con los datos reales del invernadero.</p>
-  </section>
-
-  <section class="seccion" id="robot" aria-labelledby="t-robot">
-    <h2 class="titular" id="t-robot">Robot de inspección y datos para IA</h2>
-    <div class="ne-dos">
-      <div class="ne-prosa">
-        <p>Un <b>robot móvil</b> simulado con física recorre los pasillos, reconoce cada tomate y lleva el <b>inventario de cosecha</b> por fila.</p>
-        <p>El recorrido se calcula con física en <b>Isaac Sim</b> y la imagen se genera con <b>trazado de rayos</b> sobre la misma escena realista del resto de la página. Cada fruto se cuenta una sola vez aunque aparezca en varios fotogramas.</p>
-        <p>Debajo, vistas de las filas con las cajas de cada fruto por madurez: así se preparan <b>datos etiquetados</b> para entrenar modelos de visión.</p>
-      </div>
-      <figure class="sg-figura">
+    <div class="sg-panel" id="robot" role="tabpanel" aria-labelledby="p-robot">
+      <h3 class="sg-sub">Robot de inspección</h3>
+      <div class="ne-dos">
+        <div class="ne-prosa">
+          <p>Un <b>robot móvil</b> simulado con física recorre los pasillos y lleva el <b>inventario de cosecha</b> de cada fila. Cada fruto se cuenta una sola vez, aunque salga en varios fotogramas.</p>
+          <p>Debajo, cuatro vistas de las filas con los frutos marcados por madurez: así son los <b>datos etiquetados</b> para entrenar modelos de visión.</p>
+        </div>
+        <figure class="sg-figura">
         <video controls playsinline muted preload="none" poster="media/render/robot.jpg?v=3" style="width:100%;border-radius:6px">
           <source src="media/render/robot.mp4?v=3" type="video/mp4">
         </video>
         <figcaption>Recorrido del robot por un pasillo: su cámara con los frutos detectados y una vista que lo sigue.</figcaption>
       </figure>
-    </div>
+      </div>
     <div class="sg-galeria sg-cuatro sg-43" aria-label="Vistas de las filas con los frutos marcados por madurez">
       <figure><a class="ne-amplia" href="media/dataset/dataset_1.webp?v=2"><img src="media/dataset/dataset_1.webp?v=2" alt="Fila 2 de tomate en la imagen con trazado de rayos, con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 2: 13 maduros, 6 pintones y 9 verdes marcados</figcaption></figure>
       <figure><a class="ne-amplia" href="media/dataset/dataset_2.webp?v=2"><img src="media/dataset/dataset_2.webp?v=2" alt="Fila 2 de tomate en la imagen con trazado de rayos, con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 2: 10 maduros, 6 pintones y 3 verdes marcados</figcaption></figure>
       <figure><a class="ne-amplia" href="media/dataset/dataset_3.webp?v=2"><img src="media/dataset/dataset_3.webp?v=2" alt="Fila 6 de tomate en la imagen con trazado de rayos, con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 6: 18 maduros, 28 pintones y 36 verdes marcados</figcaption></figure>
       <figure><a class="ne-amplia" href="media/dataset/dataset_4.webp?v=2"><img src="media/dataset/dataset_4.webp?v=2" alt="Fila 6 de tomate en la imagen con trazado de rayos, con las cajas de los frutos por madurez" loading="lazy" width="1280" height="960"></a><figcaption>Fila 6: 10 maduros, 23 pintones y 46 verdes marcados</figcaption></figure>
     </div>
+    </div>
   </section>
 
-
-  <section class="seccion gris" id="omniverse" aria-labelledby="t-omni">
-    <h2 class="titular" id="t-omni">Construido sobre NVIDIA Omniverse</h2>
-    <div class="ne-dos">
-      <div class="ne-prosa">
-        <p>Elegimos <b>NVIDIA Omniverse</b> porque está pensado para reproducir instalaciones reales con fidelidad y conectarlas a sus datos. La escena está en <b>OpenUSD</b>, por capas: añadir un cultivo o un invernadero es añadir una capa.</p>
+  <section class="seccion gris" id="escenarios" aria-labelledby="t-escenarios">
+    <h2 class="titular" id="t-escenarios">Escenarios</h2>
+    <p class="sg-intro">Decisiones de manejo probadas en el gemelo antes de tomarlas en el invernadero, para una nave y un día de diciembre. Son simulaciones con modelos agronómicos sencillos y coeficientes de referencia, que se ajustarán con los datos reales.</p>
+    <div class="sg-pest" role="tablist" aria-label="Escenarios del cultivo" hidden>
+      <button type="button" role="tab" id="p-riego" aria-controls="riego">Riego</button>
+      <button type="button" role="tab" id="p-clima" aria-controls="clima">Ventilación</button>
+      <button type="button" role="tab" id="p-plagas" aria-controls="plagas">Plagas</button>
+      <button type="button" role="tab" id="p-cosecha" aria-controls="cosecha">Cosecha</button>
+    </div>
+    <div class="sg-panel" id="riego" role="tabpanel" aria-labelledby="p-riego">
+      <h3 class="sg-sub">Riego</h3>
+      <p class="sg-intro"><b>¿Cuánta agua se ahorra regando solo lo que pide el cultivo?</b> Un 39 %, y un 45 % si además se recircula el drenaje. Con él se pierde también menos abono.</p>
+      <dl class="sg-res"><div><dt>Por calendario</dt><dd>411 L/día</dd></div><div><dt>Según la demanda</dt><dd>252 L/día</dd></div><div><dt>Recirculando</dt><dd>225 L/día</dd></div></dl>
+      <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="riego">Ver el riego en 3D</a></p>
+      <div class="sg-galeria sg-dos sg-graficas">
+        <figure><a class="ne-amplia" href="media/escenarios/render-riego_comparativa.webp?v=1"><img src="media/escenarios/render-riego_comparativa.webp?v=1" alt="Suelo bajo las filas de cultivo con riego por calendario, según la demanda y recirculando el drenaje: con el primero hay tierra mojada y charcos" loading="lazy" width="1920" height="1080"></a><figcaption>Así queda el suelo: regando por calendario, el drenaje moja la tierra y deja charcos.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/escenarios/riego.webp"><img src="media/escenarios/riego.webp" alt="Gráfica de barras del agua consumida por cultivo con riego programado, riego según la demanda y riego con recirculación" loading="lazy" width="1276" height="635"></a><figcaption>Agua consumida por cada cultivo con las tres estrategias.</figcaption></figure>
       </div>
-      <ul class="sg-omni">
+    </div>
+    <div class="sg-panel" id="clima" role="tabpanel" aria-labelledby="p-clima">
+      <h3 class="sg-sub">Ventilación</h3>
+      <p class="sg-intro"><b>¿Qué conviene, abrir la ventana o encender los ventiladores?</b> Al mediodía, la ventana cenital baja unos 3 °C sin gastar energía. Los ventiladores consumen 24 kWh al día y mueven más el aire, pero apenas cambian la temperatura. El aire de la nave se simula en 3D con <b>NVIDIA Warp</b>.</p>
+      <dl class="sg-res"><div><dt>Todo cerrado</dt><dd>21,0 °C</dd></div><div><dt>Solo ventiladores</dt><dd>21,1 °C</dd></div><div><dt>Solo ventana al 50 %</dt><dd>18,0 °C</dd></div><div><dt>Las dos cosas</dt><dd>18,1 °C</dd></div></dl>
+      <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="vent">Ver el aire en 3D</a></p>
+      <div class="sg-galeria sg-tres sg-graficas">
+        <figure><a class="ne-amplia" href="media/clima/clima_1.webp"><img src="media/clima/clima_1.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores apagados y ventana cerrada" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores apagados y ventana cerrada</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/clima/clima_4.webp"><img src="media/clima/clima_4.webp" alt="Mapa de temperatura y corrientes de aire a 1,5 m: ventiladores encendidos y ventana cenital al 50 %" loading="lazy" width="1920" height="1080"></a><figcaption>Ventiladores encendidos y ventana cenital al 50 %</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/escenarios/energia.webp"><img src="media/escenarios/energia.webp" alt="Gráfica de la temperatura y la humedad en el cultivo y el consumo eléctrico en los cuatro escenarios de ventilación" loading="lazy" width="1678" height="622"></a><figcaption>Temperatura, humedad y consumo en los cuatro casos.</figcaption></figure>
+      </div>
+    </div>
+    <div class="sg-panel" id="plagas" role="tabpanel" aria-labelledby="p-plagas">
+      <h3 class="sg-sub">Plagas</h3>
+      <p class="sg-intro"><b>¿Cómo cambia el clima el ritmo de las plagas?</b> Con más calor crían más rápido. Ventilar al mediodía las frena; la calefacción nocturna las acelera, aunque elimina las horas de riesgo de hongos. Estos son los días que tarda una generación de mosca blanca:</p>
+      <dl class="sg-res"><div><dt>Clima actual</dt><dd>68 días</dd></div><div><dt>Ventilando al mediodía</dt><dd>91 días</dd></div><div><dt>Con calefacción nocturna</dt><dd>52 días</dd></div></dl>
+      <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="plagas">Ver las plagas en 3D</a></p>
+      <div class="sg-galeria sg-dos sg-graficas">
+        <figure><a class="ne-amplia" href="media/escenarios/render-plagas_comparativa.webp?v=1"><img src="media/escenarios/render-plagas_comparativa.webp?v=1" alt="Trampa cromática amarilla con moscas blancas pegadas a las 8 semanas con el clima actual, ventilando al mediodía y con calefacción nocturna" loading="lazy" width="1920" height="1080"></a><figcaption>Moscas blancas en la trampa amarilla a las 8 semanas.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/escenarios/plagas.webp"><img src="media/escenarios/plagas.webp" alt="Gráfica de los días que tardan en completar una generación la polilla del tomate y la mosca blanca, y horas de riesgo de hongos, en tres escenarios de clima" loading="lazy" width="1618" height="636"></a><figcaption>Días por generación de la polilla del tomate y la mosca blanca, y horas de riesgo de hongos.</figcaption></figure>
+      </div>
+    </div>
+    <div class="sg-panel" id="cosecha" role="tabpanel" aria-labelledby="p-cosecha">
+      <h3 class="sg-sub">Cosecha</h3>
+      <p class="sg-intro"><b>¿Cuándo estarán maduros los tomates?</b> El gemelo parte de la madurez de cada fruto y del calor acumulado. Con calefacción nocturna, la cosecha se adelanta una semana. Estos son los tomates que maduran en las dos primeras semanas en las seis filas:</p>
+      <dl class="sg-res"><div><dt>Clima actual</dt><dd>4.947</dd></div><div><dt>Con calefacción nocturna</dt><dd>5.778</dd></div></dl>
+      <p class="sg-accion"><a class="sg-ver3d" href="#modelo3d" data-ver3d="cosecha">Ver la cosecha en 3D</a></p>
+      <div class="sg-galeria sg-dos sg-graficas">
+        <figure><a class="ne-amplia" href="media/escenarios/render-cosecha_s2.webp?v=1"><img src="media/escenarios/render-cosecha_s2.webp?v=1" alt="Fila de tomate dentro de dos semanas con el clima actual y con calefacción nocturna: con calefacción hay más tomates rojos" loading="lazy" width="1920" height="1080"></a><figcaption>La fila 2 dentro de dos semanas, sin calefacción y con ella.</figcaption></figure>
+        <figure><a class="ne-amplia" href="media/escenarios/cosecha.webp"><img src="media/escenarios/cosecha.webp" alt="Gráfica de barras de los tomates que llegan a maduro cada semana, con el clima actual y con calefacción nocturna" loading="lazy" width="1300" height="612"></a><figcaption>Tomates que llegan a maduro cada semana.</figcaption></figure>
+      </div>
+    </div>
+    <h3 class="sg-sub" id="escenarios-video">Los escenarios en vídeo</h3>
+    <p class="sg-intro">Un día completo de sol, el riego, las plagas y la maduración, renderizados dentro de la propia escena.</p>
+    <figure class="sg-video-omni">
+      <video controls playsinline muted preload="none" poster="media/escenarios/render-poster.jpg?v=1">
+        <source src="media/escenarios/escenarios-render.mp4?v=1" type="video/mp4">
+      </video>
+    </figure>
+  </section>
+
+  <section class="seccion" id="tecnologia" aria-labelledby="t-tec">
+    <h2 class="titular" id="t-tec">Tecnología</h2>
+    <div class="ne-dos sg-tec">
+      <div>
+        <h3 class="sg-sub" id="omniverse">Construido sobre NVIDIA Omniverse</h3>
+        <p class="sg-intro">Omniverse está pensado para reproducir instalaciones reales con fidelidad y conectarlas a sus datos. La escena va por capas: añadir un cultivo o un invernadero es añadir una capa.</p>
+        <ul class="sg-omni">
         <li><b>OpenUSD</b><span>Formato abierto de la escena, por capas y ampliable</span></li>
         <li><b>RTX en tiempo real</b><span>Trazado de rayos para luz, sombras y vidrio</span></li>
         <li><b>Kit SDK</b><span>Aplicación propia en Python con paneles, cámaras y conexión a datos</span></li>
         <li><b>Streaming</b><span>El gemelo se usa desde el navegador, sin instalar nada</span></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="seccion" id="funciones" aria-labelledby="t-funciones">
-    <h2 class="titular" id="t-funciones">Qué permite hacer</h2>
-    <div class="sg-funciones">
-      <article><h3>Ver el invernadero en 3D</h3><p>Con cámaras virtuales para mirar dentro sin estar allí.</p></article>
-      <article><h3>Consultar sus datos</h3><p>Zonas, cultivos, sensores, actuadores e historial, editables desde la propia interfaz.</p></article>
-      <article><h3>Monitorizar en tiempo real</h3><p>Las medidas llegan por MQTT y se actualizan en pantalla al momento.</p></article>
-      <article><h3>Avisar fuera de rango</h3><p>Cada medida se compara con lo que necesita el cultivo de su zona.</p></article>
-      <article><h3>Actuar a distancia</h3><p>Ventiladores o riego se activan desde el gemelo y quedan registrados.</p></article>
-      <article><h3>Anticiparse al tiempo</h3><p>Condiciones actuales y previsión a cinco días en la ubicación del invernadero.</p></article>
-    </div>
-  </section>
-
-  <section class="seccion gris" id="arquitectura" aria-labelledby="t-arq">
-    <h2 class="titular" id="t-arq">Hacia una plataforma de agentes</h2>
-    <div class="ne-dos">
-      <div class="ne-prosa">
-        <p>Para gobernar varios invernaderos, la plataforma evoluciona hacia un <b>sistema multiagente</b> según la norma <b>ISO 23247</b>: cada función es un agente independiente, y añadir un sensor o un cultivo es configurar uno más.</p>
       </div>
-      <ol class="sg-capas" aria-label="Entidades de la norma ISO 23247 aplicadas al invernadero">
+      <div>
+        <h3 class="sg-sub" id="arquitectura">Hacia una plataforma de agentes</h3>
+        <p class="sg-intro">Para gobernar varios invernaderos, la plataforma evoluciona hacia un <b>sistema multiagente</b> según la norma <b>ISO 23247</b>: añadir un sensor o un cultivo será configurar un agente más.</p>
+        <ol class="sg-capas" aria-label="Entidades de la norma ISO 23247 aplicadas al invernadero">
         <li><b>Usuario</b><span>Visor 3D en Omniverse desde el que se observa y se actúa</span></li>
         <li><b>Gemelo digital</b><span>Modelo virtual sincronizado y lógica de supervisión</span></li>
         <li><b>Comunicación con dispositivos</b><span>Recogida de medidas y envío de órdenes (MQTT)</span></li>
         <li><b>Invernadero</b><span>Zonas, cultivos, sensores, actuadores y su controlador</span></li>
       </ol>
+      </div>
     </div>
   </section>
 
-  <section class="seccion" id="plan" aria-labelledby="t-plan">
-    <h2 class="titular" id="t-plan">Plan de trabajo</h2>
+  <section class="seccion gris" id="consorcio" aria-labelledby="t-consorcio">
+    <h2 class="titular" id="t-consorcio">Socios y plan de trabajo</h2>
+    <p class="sg-intro">Tres empresas y tres universidades en un proyecto de colaboración público-privada de 36 meses.</p>
+    <div class="sg-socios">
+      <a class="sg-socio sg-socio-coord" href="https://nutricontrol.com/es/home/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/nutricontrol.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Nutricontrol</b><small>Empresa · coordinador</small><span>Coordina el proyecto, desarrolla con la UCAM los modelos de aprendizaje automático para gestionar el invernadero y lleva la puesta en marcha y la difusión.</span></span></a>
+      <a class="sg-socio" href="https://www.ujaen.es/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/uja.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Universidad de Jaén</b><small>Universidad</small><span>Lidera la simulación interactiva y predictiva: el gemelo digital del invernadero, sus datos y su visualización en 3D.</span></span></a>
+      <a class="sg-socio" href="https://www.upv.es/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/upv.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Universitat Politècnica de València</b><small>Universidad</small><span>Hace eficientes en energía los algoritmos de IA y ensambla el sistema integrado con Nutricontrol.</span></span></a>
+      <a class="sg-socio" href="https://www.ucam.edu/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/ucam.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Universidad Católica de Murcia</b><small>Universidad</small><span>Desarrolla con Nutricontrol los modelos de aprendizaje automático generalizables para la gestión del invernadero.</span></span></a>
+      <a class="sg-socio" href="https://www.sie.es/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/sie.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>SIE</b><small>Empresa</small><span>Colabora con la Universidad de Jaén en la simulación del gemelo digital y con Nutricontrol en la transferencia del conocimiento.</span></span></a>
+      <a class="sg-socio" href="https://www.vielca.com/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/vielca.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Vielca Ingenieros</b><small>Empresa</small><span>Define los indicadores del proyecto y su alineación con las normativas europeas para invernaderos.</span></span></a>
+    </div>
+    <h3 class="sg-sub" id="plan">Las siete actividades</h3>
     <ol class="sg-plan">
       <li><span class="sg-n">1</span><div><b>Indicadores y alineación con las normativas europeas para invernaderos</b><small>Vielca Ingenieros</small></div></li>
       <li><span class="sg-n">2</span><div><b>Modelos de aprendizaje automático generalizables para la gestión del invernadero</b><small>Nutricontrol y UCAM · la UJA colabora en el control climático y la fertirrigación</small></div></li>
@@ -318,21 +336,8 @@
     </ol>
   </section>
 
-  <section class="seccion gris" id="consorcio" aria-labelledby="t-consorcio">
-    <h2 class="titular" id="t-consorcio">Consorcio</h2>
-    <p class="sg-intro">Seis socios, tres empresas y tres universidades, en un proyecto de colaboración público-privada.</p>
-    <div class="sg-socios">
-      <a class="sg-socio sg-socio-coord" href="https://nutricontrol.com/es/home/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/nutricontrol.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Nutricontrol</b><small>Empresa · coordinador</small><span>Coordina el proyecto, desarrolla con la UCAM los modelos de aprendizaje automático para gestionar el invernadero y lleva la puesta en marcha y la difusión.</span></span></a>
-      <a class="sg-socio" href="https://www.ujaen.es/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/uja.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Universidad de Jaén</b><small>Universidad</small><span>Lidera la simulación interactiva y predictiva: el gemelo digital del invernadero, sus datos y su visualización en 3D.</span></span></a>
-      <a class="sg-socio" href="https://www.upv.es/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/upv.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Universitat Politècnica de València</b><small>Universidad</small><span>Hace eficientes en energía los algoritmos de IA y ensambla el sistema integrado con Nutricontrol.</span></span></a>
-      <a class="sg-socio" href="https://www.ucam.edu/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/ucam.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Universidad Católica de Murcia</b><small>Universidad</small><span>Desarrolla con Nutricontrol los modelos de aprendizaje automático generalizables para la gestión del invernadero.</span></span></a>
-      <a class="sg-socio" href="https://www.sie.es/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/sie.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>SIE</b><small>Empresa</small><span>Colabora con la Universidad de Jaén en la simulación del gemelo digital y con Nutricontrol en la transferencia del conocimiento.</span></span></a>
-      <a class="sg-socio" href="https://www.vielca.com/" rel="noopener"><span class="sg-socio-logo"><img src="media/socios/vielca.png" alt="" loading="lazy"></span><span class="sg-socio-texto"><b>Vielca Ingenieros</b><small>Empresa</small><span>Define los indicadores del proyecto y su alineación con las normativas europeas para invernaderos.</span></span></a>
-    </div>
-  </section>
-
-  <section class="seccion" id="equipo">
-    <h2 class="titular">Equipo de la Universidad de Jaén</h2>
+  <section class="seccion" id="equipo" aria-labelledby="t-equipo">
+    <h2 class="titular" id="t-equipo">Equipo de la Universidad de Jaén</h2>
     <div class="personas">
       <div class="persona"><span class="retrato"><img src="../assets/equipo/juan-manuel-jurado.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>Juan Manuel Jurado Rodríguez</b><span class="persona-cargo">Responsable en la UJA</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0002-8009-9033" rel="noopener" aria-label="ORCID 0000-0002-8009-9033"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0002-8009-9033</span></a></div></div>
       <div class="persona"><span class="retrato"><img src="../assets/equipo/david-jurado.webp" alt="" loading="lazy"></span><div class="persona-texto"><b>David Jurado Rodríguez</b><span class="persona-cargo">Investigador doctor</span><em class="persona-area">Universidad de Jaén</em><a class="persona-orcid" href="https://orcid.org/0000-0003-2408-4926" rel="noopener" aria-label="ORCID 0000-0003-2408-4926"><svg viewBox="0 0 256 256" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg><span>0000-0003-2408-4926</span></a></div></div>
@@ -373,7 +378,7 @@
 </div>
 
 <script src="../natureye/natureye.js?v=7"></script>
-<script src="sergiot.js?v=4"></script>
+<script src="sergiot.js?v=5"></script>
 <script type="module" src="visor3d.js?v=10"></script>
 </body>
 </html>

@@ -239,3 +239,8 @@
 .sg-g-tiempo{gap:.4rem}.sg-g-tiempo select{font-size:.78rem;padding:.25rem}
 }
 .sg-g-hist canvas{display:block;width:100%;height:130px}.sg-g-hist a{display:block;font-size:.8rem;color:#007336}
+.sg-g-demos{position:absolute;left:.8rem;bottom:.7rem;width:min(330px,calc(100% - 1rem));display:grid;gap:.4rem}
+.sg-g-demo{position:relative;background:rgba(255,255,255,.94);border-radius:6px;padding:.5rem .6rem;color:#1d3a2b}
+.sg-g-demo p{margin:0 1.4rem .4rem 0;font-size:.8rem;line-height:1.3;min-height:3.1em}.sg-g-demo p b{display:block;font-size:.92rem;font-variant-numeric:tabular-nums}
+.sg-g-leyenda{bottom:auto;top:4.2rem}
+@media (max-width:600px){.sg-g-demos{left:.5rem;bottom:.4rem;width:calc(100% - 1rem);gap:.3rem}.sg-g-demo{padding:.35rem .5rem}.sg-g-demo p{font-size:.72rem;margin-bottom:.3rem}.sg-g-demo p b{font-size:.8rem}.sg-g-demos .sg-g-seg button{font-size:.72rem;padding:.45rem .1rem}}

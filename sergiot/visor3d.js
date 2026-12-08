@@ -94,10 +94,12 @@ if (caja) {
       return { ...v, piv, eje: new THREE.Vector3(...v.eje).normalize(), ang: 0, vel: 0 };
     });
     let tierra = null;
+    const PIQ = [], GOT = [], TAC = [];      // piquetas, tuberías de goteo y tacos: de ahí sale el agua
     for (const k of meta.estaticas) {
       const d = meta.mallas[k]; const g = geometria(d); const m = new THREE.Mesh(g, mats[d.m]);
       m.castShadow = false; m.receiveShadow = true;
       if (d.n === 'Tierra') tierra = m;
+      if (d.n === 'Piquetas') PIQ.push(m); if (d.n === 'Goteo') GOT.push(m); if (d.n === 'Tacos') TAC.push(m);
       g.computeBoundingBox(); const bb = g.boundingBox, cen = bb.getCenter(new THREE.Vector3()), rad = bb.getSize(new THREE.Vector3()).length() / 2;
       const v = VEN.find(v => cen.distanceTo(v.piv.position) + rad < v.r * 1.25);
       if (v) { m.position.copy(v.piv.position).negate(); v.piv.add(m); } else grupo.add(m);
@@ -105,13 +107,27 @@ if (caja) {
 
     // plantas (instancias); se guardan los frutos de tomate para la maduración
     const M = new THREE.Matrix4();
+    // las plantas se mecen con el aire: el desplazamiento crece con la altura sobre la base (en metros)
+    const viento = { t: { value: 0 }, a: { value: 0 } };
+    const meceYa = new Set();
+    function mece(mat) {
+      if (meceYa.has(mat)) return; meceYa.add(mat);
+      mat.onBeforeCompile = (sh) => {
+        sh.uniforms.uVt = viento.t; sh.uniforms.uVa = viento.a;
+        sh.vertexShader = 'uniform float uVt, uVa;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+          #ifdef USE_INSTANCING
+          { float esc = length(instanceMatrix[0].xyz), h = clamp(position.y * esc, 0.0, 2.5), f = instanceMatrix[3].z * 2.3 + instanceMatrix[3].x;
+            transformed.x += uVa * h * (sin(uVt * 2.6 + f) + 0.5 * sin(uVt * 5.3 + f * 2.0 + h * 2.0)) / esc; transformed.z += uVa * 0.5 * h * sin(uVt * 3.4 + f * 1.7) / esc; }
+          #endif`);
+      };
+    }
     const FRUTOS = [];                       // {im, v, k}
     const matFruto = {};                     // v -> k -> material
     for (const [ruta, pr] of Object.entries(meta.protos)) {
       const mv = ruta.match(/Plantas\/Proto_(\d)/); const v = mv ? +mv[1] : -1;
       for (const k of pr.mallas) {
         const d = meta.mallas[k];
-        const im = new THREE.InstancedMesh(geometria(d), mats[d.m], pr.inst.length);
+        const im = new THREE.InstancedMesh(geometria(d), mats[d.m], pr.inst.length); mece(mats[d.m]);
         pr.inst.forEach((a, j) => { M.fromArray(a); im.setMatrixAt(j, M); });
         im.castShadow = true; im.receiveShadow = true; grupo.add(im);
         const mt = d.n.match(/^Tomates(\d)$/);
@@ -153,47 +169,108 @@ if (caja) {
       const i = Math.floor(fi), k = Math.floor(fk), a = fi - i, b = fk - k, i2 = Math.min(i + 1, NI - 1), k2 = Math.min(k + 1, NK - 1);
       return arr[i * NK + k] * (1 - a) * (1 - b) + arr[i2 * NK + k] * a * (1 - b) + arr[i * NK + k2] * (1 - a) * b + arr[i2 * NK + k2] * a * b;
     }
-    // partículas: trazos cortos que siguen el viento del corte (velocidad exagerada x4 para que se vea)
-    const NP = 1800, TRAZO = 0.16;
-    const pp = new Float32Array(NP * 6), vida = new Float32Array(NP), alto = new Float32Array(NP);
-    const nace = (n) => { pp[n * 6] = x0 + Math.random() * (x1 - x0); pp[n * 6 + 2] = z0 + Math.random() * (z1 - z0); alto[n] = C.y + (Math.random() - 0.5) * 0.5; vida[n] = 2 + Math.random() * 4; };
+    // trazos con volumen (una línea de un píxel no se ve): cada uno es una aguja orientada con el aire
+    const EJEZ = new THREE.Vector3(0, 0, 1), vD = new THREE.Vector3(), vP = new THREE.Vector3(), vS = new THREE.Vector3(), qT = new THREE.Quaternion(), mT = new THREE.Matrix4(), cT = new THREE.Color();
+    const aguja = new THREE.ConeGeometry(1, 1, 5).rotateX(-Math.PI / 2).translate(0, 0, 0.5);        // la punta ancha va delante
+    function trazos(n, opacidad) {
+      const im = new THREE.InstancedMesh(aguja, new THREE.MeshBasicMaterial({ transparent: true, opacity: opacidad, depthWrite: false, toneMapped: false }), n);
+      im.frustumCulled = false; im.renderOrder = 3; im.visible = false; for (let i = 0; i < n; i++) im.setColorAt(i, cT.set(0xffffff)); escena.add(im); return im;
+    }
+    function pon(im, i, x, y, z, dx, dy, dz, largo, radio) {
+      vD.set(-dx, -dy, -dz).normalize(); qT.setFromUnitVectors(EJEZ, vD); im.setMatrixAt(i, mT.compose(vP.set(x, y, z), qT, vS.set(radio, radio, largo)));
+    }
+    // aire a 1,5 m: sigue el campo de Warp (velocidad x4) y se colorea con su temperatura
+    const NP = 800, capaAire = trazos(NP, 0.85), px = new Float32Array(NP), pz = new Float32Array(NP), vida = new Float32Array(NP), alto = new Float32Array(NP);
+    const nace = (n) => { px[n] = x0 + Math.random() * (x1 - x0); pz[n] = z0 + Math.random() * (z1 - z0); alto[n] = C.y + (Math.random() - 0.5) * 0.9; vida[n] = 2 + Math.random() * 4; };
     for (let n = 0; n < NP; n++) nace(n);
-    const gp = new THREE.BufferGeometry(); gp.setAttribute('position', new THREE.BufferAttribute(pp, 3));
-    const capaAire = new THREE.LineSegments(gp, new THREE.LineBasicMaterial({ color: 0x0b4f80, transparent: true, opacity: 0.9, depthWrite: false }));
-    capaAire.renderOrder = 3; capaAire.visible = false; capaAire.frustumCulled = false; escena.add(capaAire);
     function mueveAire(dt) {
       for (let n = 0; n < NP; n++) {
-        let x = pp[n * 6], z = pp[n * 6 + 2];
-        const u = muestra(campoAct.u, x, z), w = muestra(campoAct.w, x, z), sp = Math.hypot(u, w) + 1e-6;
-        x += u * dt * 4; z += w * dt * 4; vida[n] -= dt;
-        if (vida[n] < 0 || x < x0 || x > x1 || z < z0 || z > z1) { nace(n); x = pp[n * 6]; z = pp[n * 6 + 2]; }
-        const L = TRAZO * Math.min(1, sp / 0.25 + 0.25);
-        pp[n * 6] = x; pp[n * 6 + 1] = alto[n]; pp[n * 6 + 2] = z;
-        pp[n * 6 + 3] = x - u / sp * L; pp[n * 6 + 4] = alto[n]; pp[n * 6 + 5] = z - w / sp * L;
+        let u = muestra(campoAct.u, px[n], pz[n]), w = muestra(campoAct.w, px[n], pz[n]);
+        px[n] += u * dt * 4; pz[n] += w * dt * 4; vida[n] -= dt;
+        if (vida[n] < 0 || px[n] < x0 || px[n] > x1 || pz[n] < z0 || pz[n] > z1) { nace(n); u = muestra(campoAct.u, px[n], pz[n]); w = muestra(campoAct.w, px[n], pz[n]); }
+        const sp = Math.hypot(u, w), f = Math.min(1, sp / 0.25);
+        pon(capaAire, n, px[n], alto[n], pz[n], u + 1e-5, 0, w, 0.05 + 0.36 * f, 0.005 + 0.015 * f);
+        const c = color((muestra(campoAct.T, px[n], pz[n]) - 8) / 14); capaAire.setColorAt(n, cT.setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace));
       }
-      gp.attributes.position.needsUpdate = true;
+      capaAire.instanceMatrix.needsUpdate = true; capaAire.instanceColor.needsUpdate = true;
+    }
+    // esquema de lo que hacen los equipos: chorro de los ventiladores (azul) y aire caliente que sale por la cenital (naranja)
+    const NCH = 420, capaChorro = trazos(NCH, 0.8), NS = 260, capaSale = trazos(NS, 0.8);
+    const CH = Array.from({ length: NCH }, () => ({ e: 9 })), SA = Array.from({ length: NS }, () => ({ y: 99 }));
+    for (let i = 0; i < NCH; i++) capaChorro.setColorAt(i, cT.set(0x1768b3));
+    for (let i = 0; i < NS; i++) capaSale.setColorAt(i, cT.set(0xe0661c));
+    const marco = (v) => { const a = new THREE.Vector3(0, 1, 0).cross(v.eje).normalize(); return [a, new THREE.Vector3().crossVectors(v.eje, a)]; };
+    VEN.forEach(v => v.marco = marco(v));
+    function mueveEquipos(dt, ventilan, abierta) {
+      capaChorro.visible = ventilan && VEN.length > 0; capaSale.visible = abierta;
+      if (capaChorro.visible) {
+        CH.forEach((c, i) => {
+          c.e += dt;
+          if (c.e > 1.8) { const v = VEN[i % VEN.length], a = Math.random() * 6.283, q = Math.sqrt(Math.random()) * v.r; c.e = Math.random() * (c.e > 5 ? 1.8 : 0.2); c.v = v; c.a = Math.cos(a) * q; c.b = Math.sin(a) * q; }
+          const v = c.v, [m1, m2] = v.marco, d = 2.6 * c.e - 0.45 * c.e * c.e, ab = 1 + d * 0.8, k = 1 - c.e / 1.8;
+          pon(capaChorro, i, v.c[0] + v.eje.x * d + (m1.x * c.a + m2.x * c.b) * ab, v.c[1] - 0.09 * d * d + (m1.y * c.a + m2.y * c.b) * ab, v.c[2] + v.eje.z * d + (m1.z * c.a + m2.z * c.b) * ab, v.eje.x, -0.18 * d, v.eje.z, 0.15 + 0.45 * k, 0.005 + 0.02 * k);
+        });
+        capaChorro.instanceMatrix.needsUpdate = true;
+      }
+      if (abierta) {
+        SA.forEach((c, i) => {
+          if (c.y > 8.4) { c.y = 3 + Math.random() * (c.y > 90 ? 5.4 : 0.8); c.x = -2.4 + Math.random() * 4.8; c.z = -4 + Math.random() * 8; c.v = 0.8 + Math.random() * 0.6; }
+          c.y += c.v * dt; pon(capaSale, i, c.x + 0.12 * Math.sin(c.y * 2 + i), c.y, c.z, 0.24 * Math.cos(c.y * 2 + i), 1, 0, 0.4, 0.022);
+        });
+        capaSale.instanceMatrix.needsUpdate = true;
+      }
     }
 
     // ---------- riego: suelo mojado, charcos bajo las filas y gotas durante los pulsos
     const FILAS_X = [-0.53, 2.02, -2.15, -0.29, 2.19, -1.93];
     const charcos = new THREE.Group(); escena.add(charcos);
-    const matCharco = new THREE.MeshStandardMaterial({ color: 0x3a3226, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.78, depthWrite: false });
+    const matCharco = new THREE.MeshStandardMaterial({ color: 0x4f7f9c, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.8, depthWrite: false });
     let semilla = 7; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
     const CHARCOS = [];
     for (const x of FILAS_X) for (let z = -4.0; z < 4.0; z += 0.32) {
       const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), matCharco);
       m.rotation.x = -Math.PI / 2; m.position.set(x + (azar() - 0.5) * 0.18, 0.026, z + azar() * 0.2);
-      const r = 0.05 + azar() * 0.12; m.scale.set(r * (1 + azar() * 0.8), r, 1); m.userData.u = azar(); m.visible = false;
+      const r = 0.08 + azar() * 0.14; m.scale.set(r * (1 + azar() * 0.8), r, 1); m.userData = { u: azar(), s: m.scale.clone() }; m.visible = false;
       charcos.add(m); CHARCOS.push(m);
     }
     const tierraBase = tierra ? { c: tierra.material.color.clone(), r: tierra.material.roughness } : null;
     if (tierra) tierra.material = tierra.material.clone();
-    const NG = 500, gotas = new Float32Array(NG * 3), gv = new Float32Array(NG);
-    for (let n = 0; n < NG; n++) { const f = FILAS_X[n % 6]; gotas[n * 3] = f; gotas[n * 3 + 1] = -1; gotas[n * 3 + 2] = -4 + Math.random() * 8; }
-    const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(gotas, 3));
-    const capaGotas = new THREE.Points(gg, new THREE.PointsMaterial({ color: 0x3d8fd1, size: 0.035, transparent: true, opacity: 0.9, depthWrite: false }));
-    capaGotas.frustumCulled = false; escena.add(capaGotas);
     const ALTO_FILA = [1.25, 1.45, 1.25, 0.44, 0.65, 0.44];
+    // un gotero por piqueta del modelo (los vértices de cada una van juntos en z)
+    const GOTEROS = [];
+    PIQ.forEach((m) => {
+      const a = m.geometry.attributes.position, v = []; for (let i = 0; i < a.count; i++) v.push([a.getX(i), a.getY(i), a.getZ(i)]);
+      v.sort((p, q) => p[2] - q[2]); let g = [];
+      const cierra = () => { if (g.length) { const n = g.length; GOTEROS.push([g.reduce((t, p) => t + p[0], 0) / n, Math.max(...g.map(p => p[1])), g.reduce((t, p) => t + p[2], 0) / n]); } g = []; };
+      v.forEach(p => { if (g.length && p[2] - g[g.length - 1][2] > 0.04) cierra(); g.push(p); }); cierra();
+    });
+    const TUBOS = GOT.map(m => { const b = m.geometry.boundingBox; return [b.max.x - 0.008, b.min.y + 0.009]; });
+    const matAgua = new THREE.MeshStandardMaterial({ color: 0x3fa4ec, emissive: 0x1470c0, emissiveIntensity: 0.55, roughness: 0.1, transparent: true, opacity: 0.92 });
+    const bola = new THREE.SphereGeometry(1, 8, 6);
+    const agua = (n) => { const im = new THREE.InstancedMesh(bola, matAgua, n); im.frustumCulled = false; for (let i = 0; i < n; i++) im.setMatrixAt(i, mT.makeScale(0, 0, 0)); escena.add(im); return im; };
+    const coloca = (im, i, x, y, z, a, b, c) => im.setMatrixAt(i, mT.compose(vP.set(x, y, z), qT.identity(), vS.set(a, b, c)));
+    const NGO = GOTEROS.length * 2, imGotero = agua(NGO), faseG = Float32Array.from({ length: NGO }, () => Math.random());
+    const NB = 22, imTubo = agua(TUBOS.length * NB), imRec = agua(FILAS_X.length * NB);
+    const ND = 420, imDren = agua(ND), DR = Array.from({ length: ND }, (_, i) => ({ f: i % 6, y: -1, v: 0, z: 0, x: 0 }));
+    const NO = 70, ondas = new THREE.InstancedMesh(new THREE.RingGeometry(0.8, 1, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xd5ecfb, transparent: true, opacity: 0.75, depthWrite: false }), NO);
+    ondas.frustumCulled = false; escena.add(ondas); const ON = Array.from({ length: NO }, () => ({ e: 1, x: 0, z: 0 })); let sigOnda = 0;
+    // colector que recoge el drenaje bajo cada canal (solo al recircular)
+    const colector = new THREE.Group(); colector.visible = false; escena.add(colector);
+    const matCol = new THREE.MeshStandardMaterial({ color: 0x9fd0ea, roughness: 0.2, transparent: true, opacity: 0.45, depthWrite: false });
+    FILAS_X.forEach((x, k) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 8.2, 14, 1, true).rotateX(Math.PI / 2), matCol); m.position.set(x, ALTO_FILA[k] - 0.29, 0); colector.add(m); });
+    const matGoteo = GOT.length ? GOT[0].material.clone() : null, matTaco = TAC.length ? TAC[0].material.clone() : null, colTaco = matTaco && matTaco.color.clone();
+    if (matGoteo) { matGoteo.emissive = new THREE.Color(0x1b78c8); matGoteo.emissiveIntensity = 0; GOT.forEach(m => m.material = matGoteo); } if (matTaco) TAC.forEach(m => m.material = matTaco);
+
+    // ---------- mosca blanca (tamaño exagerado): más o menos insectos según lo rápido que se desarrollan
+    const NM = 1400, moscas = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: 0xf8e27a, toneMapped: false }), NM);
+    moscas.frustumCulled = false; moscas.visible = false; escena.add(moscas);
+    const MO = Array.from({ length: NM }, (_, i) => ({ x: (i % 2 ? 2.02 : -0.53) + (Math.random() < 0.5 ? -1 : 1) * (0.55 + Math.random() * 0.45), y: 1.5 + Math.random() * 1.7, z: -4 + Math.random() * 8, f: Math.random() * 99, q: Math.random() < 0.45 }));
+    function mueveMoscas(t) {
+      MO.forEach((m, i) => { const a = m.q ? 0.01 : 0.16, k = t * (0.9 + (i % 7) * 0.12) + m.f, ala = m.q ? 1 : 0.6 + 0.5 * Math.abs(Math.sin(t * 22 + m.f)); coloca(moscas, i, m.x + a * Math.sin(k * 1.7), m.y + a * Math.sin(k * 2.3 + 1), m.z + a * Math.cos(k * 1.3), 0.024 * ala, 0.015, 0.02); });
+      moscas.instanceMatrix.needsUpdate = true;
+    }
+
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ---------- interfaz
     const hud = el('div', 'sg-g-hud');
@@ -201,6 +278,10 @@ if (caja) {
       <div class="sg-g-leyenda" hidden><span>Aire a 1,5 m</span><i></i><small><span>8 °C</span><span>15</span><span>22 °C</span></small></div>`;
     lienzo.appendChild(hud);
     const reloj = hud.querySelector('.sg-g-reloj b'), subreloj = hud.querySelector('.sg-g-reloj span'), leyenda = hud.querySelector('.sg-g-leyenda');
+    const demos = el('div', 'sg-g-demos');
+    demos.innerHTML = `<div class="sg-g-demo" hidden><button type="button" class="sg-g-cierra" aria-label="Cerrar la demostración">×</button><p aria-live="off"></p><div class="sg-g-seg" role="group" aria-label="Opciones"></div></div>
+      <div class="sg-g-seg" role="group" aria-label="Ver un escenario en el 3D"><button type="button" data-demo="riego" aria-pressed="false">Riego</button><button type="button" data-demo="vent" aria-pressed="false">Ventilación</button><button type="button" data-demo="cosecha" aria-pressed="false">Cosecha</button><button type="button" data-demo="plagas" aria-pressed="false">Plagas</button></div>`;
+    lienzo.appendChild(demos);
     const ficha = el('div', 'sg-g-ficha'); ficha.hidden = true; lienzo.appendChild(ficha);
 
     const panel = el('aside', 'sg-g-panel'); panel.setAttribute('aria-label', 'Panel del gemelo');
@@ -228,6 +309,10 @@ if (caja) {
         </div>
         <label class="sg-g-sem">Semanas desde hoy <output>0</output><input type="range" min="0" max="4" step="1" value="0" data-sem></label>
         <div class="sg-g-kpi" data-kpi="cosecha"></div>
+      </details>
+      <details><summary>Plagas</summary>
+        <select data-plaga aria-label="Clima para las plagas"></select>
+        <div class="sg-g-kpi" data-kpi="plagas"></div>
       </details>
       <details><summary>Alertas del día <span class="sg-g-num"></span></summary><ol class="sg-g-alertas"></ol></details>
       <details class="sg-g-solovivo" hidden open><summary>Alertas en directo</summary><ol class="sg-g-alertas" data-vivo><li>Sin alertas recibidas.</li></ol></details>
@@ -331,18 +416,68 @@ if (caja) {
     new ResizeObserver(pintaPista).observe(cvT);
 
     // ---------- estado de los escenarios
-    const esc = { vent: -1, riego: 'fijo', clima: 0, sem: 0 };
+    const esc = { vent: -1, riego: 'fijo', clima: 0, sem: 0, plaga: 0 };
     const selV = panel.querySelector('[data-esc=vent]');
     G.campo.vent.forEach((v, i) => selV.add(new Option(v.nombre, i)));
-    selV.addEventListener('change', () => { esc.vent = +selV.value; if (esc.vent >= 0 && !panel.querySelector('[data-capa=aire]').checked) { panel.querySelector('[data-capa=aire]').click(); } actualiza(true); pintaKpi(); });
-    panel.querySelectorAll('[data-riego]').forEach(b => b.addEventListener('click', () => {
-      esc.riego = b.dataset.riego; panel.querySelectorAll('[data-riego]').forEach(x => x.setAttribute('aria-pressed', x === b)); suelo(); pintaKpi();
-    }));
-    panel.querySelectorAll('[data-clima]').forEach(b => b.addEventListener('click', () => {
-      esc.clima = +b.dataset.clima; panel.querySelectorAll('[data-clima]').forEach(x => x.setAttribute('aria-pressed', x === b)); madura(); pintaKpi();
-    }));
+    const selP = panel.querySelector('[data-plaga]'); G.plagas.forEach((v, i) => selP.add(new Option(v.escenario, i)));
+    const marca = (q, v) => panel.querySelectorAll(`[data-${q}]`).forEach(x => x.setAttribute('aria-pressed', x.dataset[q] === String(v)));
+    selV.addEventListener('change', () => elige('vent', +selV.value));
+    selP.addEventListener('change', () => elige('plagas', +selP.value));
+    panel.querySelectorAll('[data-riego]').forEach(b => b.addEventListener('click', () => elige('riego', b.dataset.riego)));
+    panel.querySelectorAll('[data-clima]').forEach(b => b.addEventListener('click', () => elige('cosecha', +b.dataset.clima)));
     const sem = panel.querySelector('[data-sem]'), semOut = panel.querySelector('.sg-g-sem output');
-    sem.addEventListener('input', () => { esc.sem = +sem.value; semOut.textContent = sem.value; madura(); pintaKpi(); });
+    const ponSem = (v) => { esc.sem = v; sem.value = v; semOut.textContent = v; madura(); pintaKpi(); pintaDemo(); };
+    sem.addEventListener('input', () => { pasoSem = 0; ponSem(+sem.value); });
+
+    // ---------- demostraciones: cada escenario lleva la cámara a su sitio y se ve en marcha
+    let demo = '', finDemo = -1, pasoSem = 0, lejos = true;
+    const cajaD = demos.querySelector('.sg-g-demo'), txtD = cajaD.querySelector('p'), opD = cajaD.querySelector('.sg-g-seg');
+    const OPC = {
+      riego: [['fijo', 'Calendario'], ['demanda', 'A demanda'], ['recircula', 'Recirculando']],
+      vent: [[0, 'Todo cerrado'], [1, 'Ventiladores'], [2, 'Ventana'], [3, 'Los dos']],
+      cosecha: [[0, 'Clima actual'], [1, 'Con calefacción']],
+      plagas: [[0, 'Clima actual'], [1, 'Ventilando'], [2, 'Con calefacción']],
+    };
+    const VISTA_D = { riego: [-0.02, 1.6, 0.85, -0.5, 1.3, 0.2], riego2: [-1.4, 1.2, 1.9, -0.45, 0.45, 0.3], vent: [5.6, 3.4, 7.4, 0, 3.3, 0], cosecha: [0.55, 2.2, 1.0, -0.5, 2.0, -0.2], plagas: [1.1, 2.35, 1.9, -0.4, 2.0, -0.2] };
+    function cierraDemo() { demo = ''; finDemo = -1; pasoSem = 0; cajaD.hidden = true; moscas.visible = false; demos.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+    function elige(d, v) {
+      if (modo === 'vivo') panel.querySelector('[data-modo=sim]').click();
+      const nueva = demo !== d; cierraDemo(); pausa();
+      if (d === 'vent') { esc.vent = v; selV.value = v; if (v < 0) { pintaKpi(); actualiza(true); return; } }
+      if (d === 'riego') { esc.riego = v; marca('riego', v); }
+      if (d === 'cosecha') { esc.clima = v; marca('clima', v); }
+      if (d === 'plagas') { esc.plaga = v; selP.value = v; }
+      // cada demostración enseña solo lo suyo: al salir de la ventilación se quitan el escenario y el aire
+      if (d !== 'vent' && esc.vent >= 0) { esc.vent = -1; selV.value = -1; const c = panel.querySelector('[data-capa=aire]'); if (c.checked) c.click(); }
+      if (d === 'riego') DR.forEach((g, i) => { g.y = -1; coloca(imDren, i, 0, -1, 0, 0, 0, 0); }), ON.forEach(o => o.e = 1);
+      demo = d; cajaD.hidden = false; ficha.hidden = true; fichaSi = -1;
+      demos.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.demo === d));
+      opD.innerHTML = OPC[d].map(([k, t]) => `<button type="button" data-op="${k}" aria-pressed="${String(k) === String(v)}">${t}</button>`).join('');
+      opD.querySelectorAll('button').forEach((b, i) => b.onclick = () => elige(d, OPC[d][i][0]));
+      if (nueva || d === 'riego') vuela(VISTA_D[d === 'riego' && !nueva ? 'riego2' : d]);
+      lejos = !(d === 'riego' && nueva);                    // el riego empieza de cerca, en los goteros, y luego enseña el suelo
+      const r = lienzo.getBoundingClientRect(); if (r.top < -40 || r.bottom > innerHeight + r.height * 0.5) lienzo.scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' });
+      pintaKpi();
+      if (d === 'riego') { const p = G.riego[v].pulsos; fija(p[0]); finDemo = p[p.length - 1] + 6.5; play.click(); }        // todos los riegos del día seguidos
+      if (d === 'vent') { const c = panel.querySelector('[data-capa=aire]'); if (!c.checked) c.click(); fija(150); }          // los escenarios son de mediodía
+      if (d === 'cosecha') { fija(144); ponSem(0); pasoSem = 1.6; }
+      if (d === 'plagas') { fija(144); moscas.count = Math.min(NM, Math.round(1000 * G.plagas[0].gen_mosca_dias / G.plagas[v].gen_mosca_dias)); moscas.visible = true; }
+      pintaDemo();
+    }
+    demos.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => { const d = b.dataset.demo; if (demo === d) cierraDemo(); else elige(d, { riego: esc.riego, vent: esc.vent < 0 ? 1 : esc.vent, cosecha: esc.clima, plagas: esc.plaga }[d]); }));
+    cajaD.querySelector('.sg-g-cierra').onclick = cierraDemo;
+    function avanceRiego() { const p = G.riego[esc.riego].pulsos; return p.reduce((a, x) => a + Math.min(1, Math.max(0, (T - x) / 6)), 0) / p.length; }
+    function pintaDemo() {
+      if (!demo) return; let h = '';
+      if (demo === 'riego') {
+        const R = G.riego[esc.riego], n = R.pulsos.filter(p => T >= p).length, a = avanceRiego();
+        h = `<b>${riegoActivo ? 'Regando' : 'En espera'}: riego ${n} de ${R.pulsos.length}</b> ${fmt(R.nave_L_dia * a, 0)} L gastados en la nave. ${{ fijo: 'El drenaje cae al suelo y lo encharca.', demanda: 'Casi no sobra agua.', recircula: 'El tubo bajo el canal recoge el drenaje y lo devuelve.' }[esc.riego]}`;
+      }
+      if (demo === 'vent') { const k = G.campo.vent[esc.vent].kpi, d = k.T_cultivo - G.campo.vent[0].kpi.T_cultivo; h = `<b>${fmt(k.T_cultivo)} °C en el cultivo</b> ${esc.vent ? `(${d < 0 ? '−' : '+'}${fmt(Math.abs(d))} °C), ` : ''}aire a ${fmt(k.v_aire_ms, 2)} m/s. ${['Casi no se mueve.', 'Azul: chorro de los ventiladores.', 'Naranja: aire caliente que sale por la ventana cenital.', 'Azul: ventiladores. Naranja: aire caliente que sale.'][esc.vent]}`; }
+      if (demo === 'cosecha') h = `<b>${esc.sem ? `Dentro de ${esc.sem} semana${esc.sem > 1 ? 's' : ''}` : 'Hoy'}</b> ${rojos(G.maduracion.escenarios[esc.clima], esc.sem).toLocaleString('es-ES')} tomates rojos en las 6 filas de la nave.`;
+      if (demo === 'plagas') h = `<b>Mosca blanca: una generación cada ${fmt(G.plagas[esc.plaga].gen_mosca_dias, 0)} días</b> Se dibujan más insectos cuanto más rápido se desarrollan; no es un recuento real.`;
+      if (txtD.innerHTML !== h) txtD.innerHTML = h;
+    }
     panel.querySelectorAll('[data-capa]').forEach(c => c.addEventListener('change', () => {
       const on = c.checked;
       if (c.dataset.capa === 'temp') { capaT.visible = on; leyenda.hidden = !on; actualiza(true); }
@@ -350,10 +485,11 @@ if (caja) {
       if (c.dataset.capa === 'sensores') ETQ.forEach(e => e.b.hidden = !on);
     }));
 
-    function suelo() {
-      const D = G.riego, f = Math.min(1, D[esc.riego].drenaje_L_m2 / D.fijo.drenaje_L_m2);
+    function suelo() {                        // el suelo se va mojando con cada riego del día
+      const D = G.riego, f = Math.min(1, D[esc.riego].drenaje_L_m2 / D.fijo.drenaje_L_m2) * avanceRiego();
       if (tierra && tierraBase) { tierra.material.color.copy(tierraBase.c).multiplyScalar(1 - 0.45 * Math.sqrt(f)); tierra.material.roughness = tierraBase.r - (tierraBase.r - 0.35) * f; }
-      CHARCOS.forEach(m => m.visible = m.userData.u < f * 0.75 - 0.05);
+      CHARCOS.forEach(m => { const k = (f * 0.95 - 0.05 - m.userData.u) * 5; m.visible = k > 0; if (k > 0) m.scale.copy(m.userData.s).multiplyScalar(0.4 + 0.9 * Math.min(1, k)); });
+      colector.visible = esc.riego === 'recircula';
     }
     function madura() {
       const D = G.maduracion, gd = D.escenarios[esc.clima].gd_dia * 7 * esc.sem;
@@ -378,7 +514,8 @@ if (caja) {
       const R = G.riego[esc.riego], r = panel.querySelector('[data-kpi=riego]');
       r.innerHTML = `<dl><div><dt>Agua al día en la nave</dt><dd>${fmt(R.nave_L_dia, 0)} L</dd></div><div><dt>Drenaje que se tira</dt><dd>${fmt(R.drenaje_L_m2, 2)} L/m²</dd></div>
         ${esc.riego !== 'fijo' ? `<div><dt>Ahorro frente al calendario</dt><dd>${fmt(G.riego.ahorro_pct[esc.riego], 0)} %</dd></div>` : ''}</dl>
-        <p>${esc.riego === 'fijo' ? 'Cuatro riegos a hora fija: sobra agua y el drenaje moja el suelo.' : esc.riego === 'demanda' ? 'Riega cuando la radiación acumulada lo pide.' : 'Riega a demanda y reutiliza el drenaje: el suelo queda seco.'} Las gotas se ven en la hora de cada riego.</p>`;
+        <p>${esc.riego === 'fijo' ? 'Cuatro riegos a hora fija: sobra agua y el drenaje moja el suelo.' : esc.riego === 'demanda' ? 'Riega cuando la radiación acumulada lo pide.' : 'Riega a demanda y reutiliza el drenaje: el suelo queda seco.'} El agua se dibuja más grande de lo real para que se vea.</p>`;
+      const P = G.plagas[esc.plaga]; panel.querySelector('[data-kpi=plagas]').innerHTML = `<dl><div><dt>Mosca blanca</dt><dd>${fmt(P.gen_mosca_dias, 0)} días <small>por generación</small></dd></div><div><dt>Polilla del tomate</dt><dd>${fmt(P.gen_tuta_dias, 0)} días <small>por generación</small></dd></div><div><dt>Horas con riesgo de hongos</dt><dd>${fmt(P.horas_hongos)} h al día</dd></div></dl>`;
       const E = G.maduracion.escenarios, c = panel.querySelector('[data-kpi=cosecha]'), a1 = rojos(E[0], esc.sem), a2 = rojos(E[1], esc.sem);
       c.innerHTML = `<dl><div><dt>Tomates rojos en las 6 filas</dt><dd>${a1.toLocaleString('es-ES')} <small>clima actual</small></dd></div>
         <div><dt></dt><dd>${a2.toLocaleString('es-ES')} <small>con calefacción ${a2 > a1 ? '+' + (a2 - a1).toLocaleString('es-ES') : ''}</small></dd></div></dl>
@@ -388,7 +525,7 @@ if (caja) {
     // ---------- tiempo
     let T = 96, corre = false, vel = 1;       // T en pasos de 5 min
     const pausa = () => { corre = false; play.classList.remove('on'); play.setAttribute('aria-label', 'Reproducir el día'); };
-    play.addEventListener('click', () => { corre = !corre; play.classList.toggle('on', corre); play.setAttribute('aria-label', corre ? 'Pausar' : 'Reproducir el día'); });
+    play.addEventListener('click', () => { if (!demo) finDemo = -1; corre = !corre; play.classList.toggle('on', corre); play.setAttribute('aria-label', corre ? 'Pausar' : 'Reproducir el día'); });
     barra.addEventListener('input', () => { fija(+barra.value); });
     velSel.addEventListener('change', () => vel = +velSel.value);
     function fija(t) { T = t; barra.value = t; actualiza(true); }
@@ -402,7 +539,7 @@ if (caja) {
       const g = Math.max(0, E.rad[n]) / Math.max(...E.rad), e = THREE.MathUtils.degToRad(Math.max(elv, 3)), a = THREE.MathUtils.degToRad(az);
       sol.position.set(-Math.sin(a) * Math.cos(e) * 14, Math.sin(e) * 14, Math.cos(a) * Math.cos(e) * 14);
       sol.intensity = elv > 0 ? 0.3 + 2.6 * g : 0; sol.color.setHSL(0.09, 0.8, 0.82 + 0.12 * g);
-      cielo.intensity = 0.45 + 0.85 * Math.min(1, g * 1.6);
+      cielo.intensity = Math.max(0.45 + 0.85 * Math.min(1, g * 1.6), demo === 'riego' ? 1.5 : 0);
       escena.background.copy(FONDO_NOCHE).lerp(FONDO_DIA, Math.min(1, g * 2)); escena.fog.color.copy(escena.background);
       subreloj.textContent = modo === 'vivo' ? (vivoOk ? (vivoSim ? 'En directo: nodo de borde simulado' : 'En directo: sensores del invernadero') : 'Sin conexión con el servidor del gemelo') : elv > 0 ? `Sol a ${fmt(elv, 0)}°, ${fmt(E.rad[n], 0)} W/m² fuera` : 'Noche';
       // campo
@@ -419,7 +556,7 @@ if (caja) {
       ETQ.forEach((q, si) => { const s = estadoSensor(si, n); q.b.className = 'sg-g-etq ' + s.nivel; q.b.innerHTML = `<b>${fmt(s.t)} °C</b><span>${fmt(s.hr, 0)} %</span>`; q.b.setAttribute('aria-label', `${G.sensores[si].id}, ${G.sensores[si].cultivo}: ${fmt(s.t)} grados, ${fmt(s.hr, 0)} % de humedad`); });
       // riego
       const R = G.riego[esc.riego], regando = R.pulsos.some(p => T >= p && T < p + 6);
-      riegoActivo = regando;
+      riegoActivo = regando; suelo(); pintaDemo();
       // panel «ahora»
       const es = G.sensores.map((_, si) => estadoSensor(si, n));
       const tin = es.reduce((s, x) => s + x.t, 0) / es.length, hin = es.reduce((s, x) => s + x.hr, 0) / es.length;
@@ -431,14 +568,32 @@ if (caja) {
       if (fichaSi >= 0) pintaFicha();
     }
     let riegoActivo = false;
-    function mueveGotas(dt) {
-      capaGotas.visible = riegoActivo || gotas.some((_, i) => i % 3 === 1 && gotas[i] > 0);
-      for (let n = 0; n < NG; n++) {
-        const k = n % 6; let y = gotas[n * 3 + 1];
-        if (y <= 0.03) { if (riegoActivo && Math.random() < dt * 3) { y = ALTO_FILA[k] - 0.02; gv[n] = 0; gotas[n * 3 + 2] = -4 + Math.random() * 8; } else { gotas[n * 3 + 1] = -1; continue; } }
-        gv[n] += 9.8 * dt * 0.35; y -= gv[n] * dt; gotas[n * 3 + 1] = y;
+    let tAgua = 0, humTaco = 0, caudal = 0;
+    function mueveAgua(dt) {
+      caudal += ((riegoActivo ? 1 : 0) - caudal) * Math.min(1, dt * 4); humTaco += ((riegoActivo ? 1 : 0.25) - humTaco) * Math.min(1, dt * (riegoActivo ? 1.2 : 0.25)); tAgua += dt;
+      if (matGoteo) matGoteo.emissiveIntensity = 0.7 * caudal; if (matTaco) matTaco.color.copy(colTaco).multiplyScalar(1 - 0.5 * humTaco);
+      const hay = caudal > 0.03; imGotero.visible = imTubo.visible = hay; imRec.visible = hay && colector.visible;
+      if (hay) {
+        for (let i = 0; i < NGO; i++) {          // gota que se forma en la piqueta, engorda y cae al taco
+          const g = GOTEROS[i >> 1], f = (faseG[i] = (faseG[i] + dt * 1.1) % 1), c = Math.max(0, f - 0.45) / 0.55, r = 0.0075 * Math.min(1, f / 0.4) * caudal;
+          coloca(imGotero, i, g[0] + (i & 1 ? 0.013 : -0.013), g[1] - 0.004 - 0.05 * c * c, g[2], r, r * (1 + c), r);
+        }
+        TUBOS.forEach(([x, y], k) => { for (let i = 0; i < NB; i++) coloca(imTubo, k * NB + i, x, y, 4.15 - ((i / NB * 8.3 + tAgua * 0.9) % 8.3), 0.012 * caudal, 0.012 * caudal, 0.06); });
+        if (imRec.visible) FILAS_X.forEach((x, k) => { for (let i = 0; i < NB; i++) coloca(imRec, k * NB + i, x, ALTO_FILA[k] - 0.297, -4.05 + ((i / NB * 8.1 + tAgua * 0.6) % 8.1), 0.026 * caudal, 0.022 * caudal, 0.1); });
+        [imGotero, imTubo, imRec].forEach(m => m.instanceMatrix.needsUpdate = true);
       }
-      gg.attributes.position.needsUpdate = true;
+      // drenaje que sobra: cae del canal al suelo, en proporción a lo que tira cada estrategia
+      const n = esc.riego === 'recircula' ? 0 : Math.round(ND * Math.min(1, G.riego[esc.riego].drenaje_L_m2 / G.riego.fijo.drenaje_L_m2));
+      DR.forEach((d, i) => {
+        if (d.y <= 0.03) {
+          if (d.y > -1) { ON[sigOnda] = { e: 0, x: d.x, z: d.z }; sigOnda = (sigOnda + 1) % NO; d.y = -1; coloca(imDren, i, 0, -1, 0, 0, 0, 0); }
+          if (i < n && riegoActivo && Math.random() < dt * 6) { d.x = FILAS_X[d.f] + (Math.random() - 0.5) * 0.05; d.z = -4 + 0.32 * Math.floor(Math.random() * 25) + Math.random() * 0.04; d.y = ALTO_FILA[d.f] - 0.25; d.v = 0.1; } else return;
+        }
+        d.v += 9.8 * dt * 0.22; d.y -= d.v * dt; coloca(imDren, i, d.x, d.y, d.z, 0.012, 0.026 + 0.03 * Math.min(1.5, d.v), 0.012);
+      });
+      imDren.instanceMatrix.needsUpdate = true;
+      ON.forEach((o, i) => { o.e += dt * 1.6; const k = o.e < 1 ? 0.03 + 0.12 * o.e : 0; ondas.setMatrixAt(i, mT.compose(vP.set(o.x, 0.034, o.z), qT.identity(), vS.set(k, k, k))); });
+      ondas.instanceMatrix.needsUpdate = true;
     }
 
     // ---------- cámara y vistas
@@ -477,7 +632,7 @@ if (caja) {
         .sort((a, b) => a.z - b.z).forEach(e => {
           const bw = e.q.b.offsetWidth || 60, bh = e.q.b.offsetHeight || 20;
           const choca = puestas.some(p => Math.abs(p.x - e.x) < (bw + p.w) / 2 + 2 && Math.abs(p.y - e.y) < bh + 2);
-          const oculta = e.fuera || choca || (e.x < 170 && e.y < 75);      // tampoco debajo del reloj
+          const oculta = e.fuera || choca || demo === 'vent' || (demo && e.x < 360 && e.y > h - 150) || (e.x < 170 && e.y < 75);      // tampoco debajo del reloj
           e.q.b.style.visibility = oculta ? 'hidden' : '';
           if (!oculta) { puestas.push({ x: e.x, y: e.y, w: bw }); e.q.b.style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%)`; }
         });
@@ -546,21 +701,25 @@ if (caja) {
       modo = b.dataset.modo; panel.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x === b));
       const vivo = modo === 'vivo'; soloVivo.forEach(x => x.hidden = !vivo); barra.disabled = vivo; play.disabled = vivo; velSel.disabled = vivo; tiempo.classList.toggle('vivo', vivo);
       clearInterval(temporizador);
-      if (vivo) { pausa(); if (esc.vent >= 0) { selV.value = '-1'; esc.vent = -1; pintaKpi(); } sondea(); cargaHist(); temporizador = setInterval(() => { sondea(); if (Date.now() - histT > 120000) cargaHist(); }, 5000); } else actualiza(true);
+      if (vivo) { cierraDemo(); pausa(); if (esc.vent >= 0) { selV.value = '-1'; esc.vent = -1; pintaKpi(); } sondea(); cargaHist(); temporizador = setInterval(() => { sondea(); if (Date.now() - histT > 120000) cargaHist(); }, 5000); } else actualiza(true);
     }));
 
-    if (location.search.includes('depura')) window.__gemelo = { VEN, FRUTOS, ALERTAS, CHARCOS, fija };
+    if (location.search.includes('depura')) window.__gemelo = { GOTEROS, TUBOS, render, VEN, FRUTOS, ALERTAS, CHARCOS, fija };
     suelo(); madura(); pintaKpi(); actualiza(true);
     caja.classList.add('activo'); estado.textContent = '';
     let prev = performance.now();
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     render.setAnimationLoop((ahora) => {
-      const dt = Math.min(0.05, (ahora - prev) / 1000); prev = ahora;
-      if (corre && modo !== 'vivo') { T += dt * 8 * vel; if (T > 287) T = 0; barra.value = T; actualiza(false); }
+      const real = Math.min(0.3, (ahora - prev) / 1000), dt = Math.min(0.05, real); prev = ahora;      // el reloj no se frena en equipos lentos
+      if (corre && modo !== 'vivo') { T += Math.min(real * (riegoActivo ? 1.3 : 8) * vel, 2); if (!lejos && T > G.riego[esc.riego].pulsos[0] + 4) { lejos = true; if (demo === 'riego') vuela(VISTA_D.riego2); } if (finDemo > 0 && T >= finDemo) { T = finDemo; finDemo = -1; pausa(); } if (T > 287) T = 0; barra.value = T; actualiza(false); }   // durante el riego va más despacio
+      if (pasoSem > 0 && (pasoSem -= real) <= 0) { if (esc.sem < 4) { ponSem(esc.sem + 1); pasoSem = esc.sem < 4 ? 1.6 : 0; } }
       if (anim) anim(ahora);
       VEN.forEach(v => { v.vel += (v.obj - v.vel) * Math.min(1, dt * 0.8); v.ang += v.vel * dt; v.piv.quaternion.setFromAxisAngle(v.eje, v.ang); });
       if (capaAire.visible && !quieto) mueveAire(dt);
-      mueveGotas(dt);
+      const av = esc.vent >= 0 && modo !== 'vivo' ? G.campo.vent[esc.vent] : null;
+      if (!quieto) { viento.t.value += dt; const a = 0.0015 + (av ? Math.min(0.02, av.kpi.v_aire_ms * 0.09) : 0); viento.a.value += (a - viento.a.value) * Math.min(1, dt * 1.5); }
+      mueveEquipos(quieto ? 0 : dt, !!av && av.vent && capaAire.visible, !!av && av.ventana > 0 && capaAire.visible);
+      if (moscas.visible) mueveMoscas(quieto ? 0 : ahora / 1000);
+      mueveAgua(dt);
       if (capaT.visible) { const d = Math.abs(cam.position.y - C.y); capaT.material.opacity = 0.62 * THREE.MathUtils.smoothstep(d, 0.15, 1.4); }
       ctl.update(); render.render(escena, cam); etiquetas();
     });

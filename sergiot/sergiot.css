@@ -238,3 +238,4 @@
 .sg-g-reloj{left:.5rem;top:.5rem;padding:.25rem .5rem}.sg-g-reloj span{font-size:.7rem}
 .sg-g-tiempo{gap:.4rem}.sg-g-tiempo select{font-size:.78rem;padding:.25rem}
 }
+.sg-g-hist canvas{display:block;width:100%;height:130px}.sg-g-hist a{display:block;font-size:.8rem;color:#007336}

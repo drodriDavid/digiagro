@@ -230,7 +230,13 @@ if (caja) {
         <div class="sg-g-kpi" data-kpi="cosecha"></div>
       </details>
       <details><summary>Alertas del día <span class="sg-g-num"></span></summary><ol class="sg-g-alertas"></ol></details>
-      <details class="sg-g-solovivo" hidden open><summary>Alertas en directo</summary><ol class="sg-g-alertas" data-vivo><li>Sin alertas recibidas.</li></ol></details>`;
+      <details class="sg-g-solovivo" hidden open><summary>Alertas en directo</summary><ol class="sg-g-alertas" data-vivo><li>Sin alertas recibidas.</li></ol></details>
+      <details class="sg-g-solovivo sg-g-hist" hidden open><summary>Histórico guardado</summary>
+        <div class="sg-g-seg" role="group" aria-label="Periodo"><button type="button" data-dias="1" aria-pressed="true">24 h</button><button type="button" data-dias="7" aria-pressed="false">7 días</button><button type="button" data-dias="31" aria-pressed="false">31 días</button></div>
+        <select aria-label="Variable"><option value="T_C">Temperatura (°C)</option><option value="HR_pct">Humedad relativa (%)</option><option value="DPV_kPa">DPV (kPa)</option></select>
+        <canvas role="img" aria-label="Histórico de lecturas"></canvas><p aria-live="polite"></p>
+        <a href="directo/historico.csv?dias=31" download>Descargar los últimos 31 días (CSV)</a>
+      </details>`;
     caja.querySelector('.sg-3d-marco').appendChild(panel);
 
     const tiempo = el('div', 'sg-g-tiempo');
@@ -398,7 +404,7 @@ if (caja) {
       sol.intensity = elv > 0 ? 0.3 + 2.6 * g : 0; sol.color.setHSL(0.09, 0.8, 0.82 + 0.12 * g);
       cielo.intensity = 0.45 + 0.85 * Math.min(1, g * 1.6);
       escena.background.copy(FONDO_NOCHE).lerp(FONDO_DIA, Math.min(1, g * 2)); escena.fog.color.copy(escena.background);
-      subreloj.textContent = modo === 'vivo' ? (vivoOk ? 'En directo: nodo de borde simulado' : 'Sin conexión con el servidor del gemelo') : elv > 0 ? `Sol a ${fmt(elv, 0)}°, ${fmt(E.rad[n], 0)} W/m² fuera` : 'Noche';
+      subreloj.textContent = modo === 'vivo' ? (vivoOk ? (vivoSim ? 'En directo: nodo de borde simulado' : 'En directo: sensores del invernadero') : 'Sin conexión con el servidor del gemelo') : elv > 0 ? `Sol a ${fmt(elv, 0)}°, ${fmt(E.rad[n], 0)} W/m² fuera` : 'Noche';
       // campo
       const key = esc.vent >= 0 ? 'v' + esc.vent : Math.round(T * 4);
       if (forzar || key !== ultCampo) {
@@ -478,8 +484,8 @@ if (caja) {
     }
 
     // ---------- en directo: el servicio del gemelo recibe por MQTT lo que publica el nodo de borde
-    let modo = 'sim', VIVO = {}, HIST = {}, vivoOk = false, temporizador = null;
-    const listaVivo = panel.querySelector('[data-vivo]'), soloVivo = panel.querySelector('.sg-g-solovivo');
+    let modo = 'sim', VIVO = {}, HIST = {}, vivoOk = false, vivoSim = true, temporizador = null;
+    const listaVivo = panel.querySelector('[data-vivo]'), soloVivo = panel.querySelectorAll('.sg-g-solovivo');
     const horaMadrid = (s) => { const p = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(s * 1000)); const g = k => +p.find(x => x.type === k).value; return (g('hour') * 60 + g('minute') + g('second') / 60) / 5; };
     async function sondea() {
       try {
@@ -490,17 +496,57 @@ if (caja) {
           const h = (HIST[id] ||= []), tt = horaMadrid(x.ultima.ts); if (!h.length || h[h.length - 1][0] !== tt) h.push([tt, x.ultima.DPV_kPa]); if (h.length > 400) h.shift();
         }
         if (!Object.keys(VIVO).length) vivoOk = false;
+        vivoSim = Object.values(VIVO).some(v => v.simulado);
         listaVivo.innerHTML = d.alertas.length ? d.alertas.slice(0, 15).map(a => `<li><button type="button" data-s="${a.sensor}"><b>${hhmm(horaMadrid(a.ts))}</b> ${{ DPV_alto: 'DPV alto', DPV_bajo: 'DPV bajo', condensacion: 'Riesgo de condensación' }[a.tipo] || a.tipo} <small>(${a.sensor.replace('_', ' ')}, ${fmt(a.T_C)} °C, ${fmt(a.HR_pct, 0)} %)</small></button></li>`).join('') : '<li>Sin alertas recibidas.</li>';
         listaVivo.querySelectorAll('button').forEach(b => b.onclick = () => { const si = G.sensores.findIndex(S => S.id === b.dataset.s); if (si >= 0) abreFicha(si, true); });
         T = horaMadrid(d.ahora); barra.value = T;
       } catch (e) { vivoOk = false; VIVO = {}; }
       actualiza(true);
     }
+    // histórico: lo que el servicio ha ido guardando (media de los sensores y banda entre el mínimo y el máximo)
+    const cajaH = panel.querySelector('.sg-g-hist'), cvH = cajaH.querySelector('canvas'), varH = cajaH.querySelector('select'), pieH = cajaH.querySelector('p');
+    let histo = null, histT = 0, diasH = 1, pideH = 0;
+    async function cargaHist() {
+      const turno = ++pideH; histT = Date.now();
+      try {
+        const r = await fetch(`directo/historico?dias=${diasH}`); if (!r.ok) throw new Error(r.status);
+        const d = await r.json(); if (turno !== pideH) return; histo = d;
+        // la ficha de cada sensor arranca con lo ya guardado hoy, no solo con lo recibido desde que se abrió la página
+        if (d.dias === 1) { const t0 = d.ahora - horaMadrid(d.ahora) * 300; for (const [id, f] of Object.entries(d.sensores)) HIST[id] = f.filter(x => x[0] >= t0).map(x => [horaMadrid(x[0]), x[7]]); }
+      } catch (e) { if (turno !== pideH) return; histo = null; }
+      pintaHist();
+    }
+    function pintaHist() {
+      const W = cvH.width = Math.round(cvH.clientWidth * devicePixelRatio), H = cvH.height = Math.round(cvH.clientHeight * devicePixelRatio); if (!W) return;
+      const g = cvH.getContext('2d'), k = devicePixelRatio, tramos = new Map(), c = 1 + 3 * varH.selectedIndex, nd = varH.value === 'DPV_kPa' ? 2 : varH.value === 'T_C' ? 1 : 0, u = { T_C: '°C', HR_pct: '%', DPV_kPa: 'kPa' }[varH.value];
+      if (!histo) { pieH.textContent = 'No se puede leer el histórico ahora. Se volverá a intentar en 2 minutos.'; return; }
+      for (const f of Object.values(histo.sensores)) for (const x of f) { const t = tramos.get(x[0]) || { s: 0, n: 0, a: Infinity, b: -Infinity }; t.s += x[c]; t.n++; t.a = Math.min(t.a, x[c + 1]); t.b = Math.max(t.b, x[c + 2]); tramos.set(x[0], t); }
+      const P = [...tramos].sort((a, b) => a[0] - b[0]).map(([t, v]) => ({ t, m: v.s / v.n, a: v.a, b: v.b }));
+      if (!P.length) { pieH.textContent = 'Todavía no hay lecturas guardadas en este periodo.'; return; }
+      const lo = Math.min(...P.map(p => p.a)), hi = Math.max(...P.map(p => p.b)), m = (hi - lo) * 0.08 || 0.5, izq = 34 * k, ab = 16 * k;
+      const X = t => izq + (t - histo.desde) / (histo.ahora - histo.desde) * (W - izq - 4 * k), Y = v => 4 * k + (hi + m - v) / (hi - lo + 2 * m) * (H - ab - 4 * k);
+      g.font = `${11 * k}px Lato, sans-serif`; g.fillStyle = '#5f6b64'; g.strokeStyle = '#dbe6df'; g.lineWidth = k; g.textAlign = 'right'; g.textBaseline = 'middle';
+      [lo, (lo + hi) / 2, hi].forEach(v => { g.beginPath(); g.moveTo(izq, Y(v)); g.lineTo(W, Y(v)); g.stroke(); g.fillText(fmt(v, nd), izq - 4 * k, Y(v)); });
+      const eje = t => new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', ...(histo.dias === 1 ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short' }) }).format(new Date(t * 1000));
+      g.textBaseline = 'bottom'; [['left', histo.desde], ['center', (histo.desde + histo.ahora) / 2], ['right', histo.ahora]].forEach(([al, t]) => { g.textAlign = al; g.fillText(eje(t), X(t), H); });
+      const grupos = []; P.forEach((p, i) => { if (!i || p.t - P[i - 1].t > histo.paso_s * 2.5) grupos.push([]); grupos[grupos.length - 1].push(p); });     // un hueco sin datos corta la línea
+      for (const G1 of grupos) {
+        g.fillStyle = 'rgba(0,115,54,.16)'; g.beginPath(); G1.forEach(p => g.lineTo(X(p.t), Y(p.b))); [...G1].reverse().forEach(p => g.lineTo(X(p.t), Y(p.a))); g.fill();
+        g.strokeStyle = g.fillStyle = '#007336'; g.lineWidth = 2 * k; g.beginPath(); G1.forEach(p => g.lineTo(X(p.t), Y(p.m))); g.stroke();
+        if (G1.length === 1) { g.beginPath(); g.arc(X(G1[0].t), Y(G1[0].m), 2.5 * k, 0, 7); g.fill(); }
+      }
+      const origen = histo.simulado && histo.real ? 'Mezcla lecturas simuladas y reales; el CSV las distingue.' : histo.simulado ? 'Lecturas del nodo simulado.' : 'Lecturas de los sensores.';
+      pieH.textContent = `Media de los sensores; la banda va del mínimo (${fmt(lo, nd)} ${u}) al máximo (${fmt(hi, nd)} ${u}). ${origen} Se guarda desde el ${new Date(histo.primero * 1000).toLocaleDateString('es-ES', { timeZone: 'Europe/Madrid', day: 'numeric', month: 'long', year: 'numeric' })}.`;
+      cvH.setAttribute('aria-label', pieH.textContent);
+    }
+    cajaH.querySelectorAll('[data-dias]').forEach(b => b.addEventListener('click', () => { diasH = +b.dataset.dias; cajaH.querySelectorAll('[data-dias]').forEach(x => x.setAttribute('aria-pressed', x === b)); cargaHist(); }));
+    varH.addEventListener('change', pintaHist);
+    new ResizeObserver(() => { if (modo === 'vivo') pintaHist(); }).observe(cajaH);
     panel.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => {
       modo = b.dataset.modo; panel.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x === b));
-      const vivo = modo === 'vivo'; soloVivo.hidden = !vivo; barra.disabled = vivo; play.disabled = vivo; velSel.disabled = vivo; tiempo.classList.toggle('vivo', vivo);
+      const vivo = modo === 'vivo'; soloVivo.forEach(x => x.hidden = !vivo); barra.disabled = vivo; play.disabled = vivo; velSel.disabled = vivo; tiempo.classList.toggle('vivo', vivo);
       clearInterval(temporizador);
-      if (vivo) { pausa(); if (esc.vent >= 0) { selV.value = '-1'; esc.vent = -1; pintaKpi(); } sondea(); temporizador = setInterval(sondea, 5000); } else actualiza(true);
+      if (vivo) { pausa(); if (esc.vent >= 0) { selV.value = '-1'; esc.vent = -1; pintaKpi(); } sondea(); cargaHist(); temporizador = setInterval(() => { sondea(); if (Date.now() - histT > 120000) cargaHist(); }, 5000); } else actualiza(true);
     }));
 
     if (location.search.includes('depura')) window.__gemelo = { VEN, FRUTOS, ALERTAS, CHARCOS, fija };

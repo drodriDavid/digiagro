@@ -261,13 +261,64 @@ if (caja) {
     const matGoteo = GOT.length ? GOT[0].material.clone() : null, matTaco = TAC.length ? TAC[0].material.clone() : null, colTaco = matTaco && matTaco.color.clone();
     if (matGoteo) { matGoteo.emissive = new THREE.Color(0x1b78c8); matGoteo.emissiveIntensity = 0; GOT.forEach(m => m.material = matGoteo); } if (matTaco) TAC.forEach(m => m.material = matTaco);
 
-    // ---------- mosca blanca (tamaño exagerado): más o menos insectos según lo rápido que se desarrollan
-    const NM = 1400, moscas = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: 0xf8e27a, toneMapped: false }), NM);
-    moscas.frustumCulled = false; moscas.visible = false; escena.add(moscas);
-    const MO = Array.from({ length: NM }, (_, i) => ({ x: (i % 2 ? 2.02 : -0.53) + (Math.random() < 0.5 ? -1 : 1) * (0.55 + Math.random() * 0.45), y: 1.5 + Math.random() * 1.7, z: -4 + Math.random() * 8, f: Math.random() * 99, q: Math.random() < 0.45 }));
+    // ---------- plagas: mosca blanca y polilla del tomate (tamaño exagerado), repartidas delante de la cámara
+    function insecto(alas, cuerpo, largo, ancho, caida) {        // mira a +z, con el dorso hacia +y; longitud total 1
+      const P = [], K = [], tri = (c, ...v) => { v.forEach(p => { P.push(...p); K.push(c.r, c.g, c.b); }); };
+      const ca = new THREE.Color(alas), cs = ca.clone().multiplyScalar(0.8), cc = new THREE.Color(cuerpo);
+      for (const l of [-1, 1]) {                                   // ala en gota, con la mitad de fuera algo más oscura
+        const raiz = [l * 0.03, 0.12, 0.28], borde = [[0.16, 0.2], [0.26, -0.05], [0.3, -0.35], [0.22, -0.6], [0.06, -0.66], [0.02, -0.4]].map(([x, z]) => [l * x * ancho, 0.12 - x * caida, z * largo]);
+        for (let n = 0; n + 1 < borde.length; n++) tri(n < 2 ? cs : ca, raiz, borde[n], borde[n + 1]);
+      }
+      const g = new THREE.OctahedronGeometry(1, 1), a = g.attributes.position;
+      for (let n = 0; n < a.count; n += 3) tri(cc, ...[0, 1, 2].map(q => [a.getX(n + q) * 0.075, 0.04 + a.getY(n + q) * 0.07, a.getZ(n + q) * 0.36 + 0.08]));
+      for (let n = 0; n < a.count; n += 3) tri(cc, ...[0, 1, 2].map(q => [a.getX(n + q) * 0.085, 0.05 + a.getY(n + q) * 0.08, a.getZ(n + q) * 0.08 + 0.42]));
+      for (const l of [-1, 1]) tri(cc, [l * 0.03, 0.07, 0.46], [l * 0.05, 0.07, 0.46], [l * 0.17, 0.1, 0.78]);      // antenas
+      const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); o.setAttribute('color', new THREE.Float32BufferAttribute(K, 3)); return o;
+    }
+    const matIns = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, toneMapped: false });
+    const PLAGA = [{ n0: 80, k: 'gen_mosca_dias', t: 0.026, g: insecto(0xffffff, 0xe8c840, 1, 1.15, 0.5) }, { n0: 25, k: 'gen_tuta_dias', t: 0.046, g: insecto(0xa8987f, 0x5a4a3a, 1, 0.75, 0.7) }];
+    const moscas = new THREE.Group(); moscas.visible = false; escena.add(moscas);
+    PLAGA.forEach(p => { p.im = new THREE.InstancedMesh(p.g, matIns, 220); p.im.frustumCulled = false; p.im.count = 0; p.L = []; moscas.add(p.im); });
+    const cuantas = (p, e) => Math.min(220, Math.round(p.n0 * G.plagas[0][p.k] / G.plagas[e][p.k]));
+    // profundidad de las plantas vista desde la cámara de la demostración: así se posan en las hojas y no flotan ni quedan detrás
+    const matProf = new THREE.ShaderMaterial({ side: THREE.DoubleSide,
+      vertexShader: 'varying float vZ;\n#include <common>\nvoid main(){\n#include <begin_vertex>\n#include <project_vertex>\nvZ = -mvPosition.z; }',
+      fragmentShader: 'varying float vZ; void main(){ float d = clamp(vZ / 8.0, 0.0, 0.999) * 255.0; gl_FragColor = vec4(floor(d) / 255.0, fract(d), 1.0, 1.0); }' });
+    function reparte(v, aspecto, fov, libre) {
+      const c = new THREE.PerspectiveCamera(fov, aspecto, 0.05, 30), W = 320, H = Math.max(2, Math.round(W / aspecto)), rt = new THREE.WebGLRenderTarget(W, H), px8 = new Uint8Array(W * H * 4);
+      c.position.set(v[0], v[1], v[2]); c.lookAt(v[3], v[4], v[5]); c.updateMatrixWorld();
+      const antes = escena.children.map(o => o.visible), antesG = grupo.children.map(o => o.visible), fondo = escena.background, col = render.getClearColor(new THREE.Color()), alf = render.getClearAlpha();
+      escena.children.forEach(o => { o.visible = o === grupo; }); grupo.children.forEach(o => { o.visible = !!o.isInstancedMesh; });
+      escena.background = null; escena.overrideMaterial = matProf; render.setClearColor(0x000000, 1); render.shadowMap.enabled = false;
+      render.setRenderTarget(rt); render.clear(); render.render(escena, c); render.readRenderTargetPixels(rt, 0, 0, W, H, px8); render.setRenderTarget(null);
+      render.shadowMap.enabled = true; render.setClearColor(col, alf); escena.overrideMaterial = null; escena.background = fondo;
+      escena.children.forEach((o, n) => { o.visible = antes[n]; }); grupo.children.forEach((o, n) => { o.visible = antesG[n]; }); rt.dispose();
+      const dir = new THREE.Vector3(), fr = c.getWorldDirection(new THREE.Vector3());
+      PLAGA.forEach((p) => {
+        p.L = [];
+        for (let n = 0; n < 20000 && p.L.length < 220; n++) {
+          const ix = Math.floor(Math.random() * W), iy = Math.floor(Math.random() * H), o = (iy * W + ix) * 4, x = (ix + 0.5) / W, y = 1 - (iy + 0.5) / H;
+          if (!px8[o + 2] || !libre(x, y)) continue;
+          const z = (px8[o] + px8[o + 1] / 255) / 255 * 8; if (z < 0.3 || z > 1.5) continue;
+          const vuela = p.L.length % 4 === 3, zz = vuela ? Math.max(0.3, z * (0.6 + Math.random() * 0.3)) : z - 0.014;
+          dir.set(x * 2 - 1, 1 - 2 * y, 0.5).unproject(c).sub(c.position).normalize();
+          const pos = c.position.clone().addScaledVector(dir, zz / dir.dot(fr));
+          if (p.L.some(q => q.pos.distanceToSquared(pos) < 0.0012)) continue;
+          const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().negate().add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(0.8)).normalize());
+          q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * 6.283));
+          p.L.push({ pos, q, vuela, f: Math.random() * 99 });
+        }
+      });
+    }
     function mueveMoscas(t) {
-      MO.forEach((m, i) => { const a = m.q ? 0.01 : 0.16, k = t * (0.9 + (i % 7) * 0.12) + m.f, ala = m.q ? 1 : 0.6 + 0.5 * Math.abs(Math.sin(t * 22 + m.f)); coloca(moscas, i, m.x + a * Math.sin(k * 1.7), m.y + a * Math.sin(k * 2.3 + 1), m.z + a * Math.cos(k * 1.3), 0.024 * ala, 0.015, 0.02); });
-      moscas.instanceMatrix.needsUpdate = true;
+      PLAGA.forEach((p) => {
+        p.im.count = Math.min(p.L.length, cuantas(p, esc.plaga));
+        for (let i = 0; i < p.im.count; i++) {
+          const m = p.L[i], k = t * 1.3 + m.f, a = m.vuela ? 0.035 : 0, ala = m.vuela ? 0.45 + 0.75 * Math.abs(Math.sin(t * 24 + m.f)) : 1;
+          p.im.setMatrixAt(i, mT.compose(vP.set(m.pos.x + a * Math.sin(k * 1.7), m.pos.y + a * Math.sin(k * 2.3), m.pos.z + a * Math.cos(k * 1.1)), m.q, vS.set(p.t * ala, p.t, p.t)));
+        }
+        p.im.instanceMatrix.needsUpdate = true;
+      });
     }
 
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -438,7 +489,7 @@ if (caja) {
       cosecha: [[0, 'Clima actual'], [1, 'Con calefacción']],
       plagas: [[0, 'Clima actual'], [1, 'Ventilando'], [2, 'Con calefacción']],
     };
-    const VISTA_D = { riego: [-0.02, 1.6, 0.85, -0.5, 1.3, 0.2], riego2: [-1.4, 1.2, 1.9, -0.45, 0.45, 0.3], vent: [5.6, 3.4, 7.4, 0, 3.3, 0], cosecha: [0.55, 2.2, 1.0, -0.5, 2.0, -0.2], plagas: [1.1, 2.35, 1.9, -0.4, 2.0, -0.2] };
+    const VISTA_D = { riego: [-0.02, 1.6, 0.85, -0.5, 1.3, 0.2], riego2: [-1.4, 1.2, 1.9, -0.45, 0.45, 0.3], vent: [5.6, 3.4, 7.4, 0, 3.3, 0], cosecha: [0.55, 2.2, 1.0, -0.5, 2.0, -0.2], plagas: [0.5, 2.25, 0.3, -0.6, 1.95, -0.05] };
     function cierraDemo() { demo = ''; finDemo = -1; pasoSem = 0; cajaD.hidden = true; moscas.visible = false; demos.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
     function elige(d, v) {
       if (modo === 'vivo') panel.querySelector('[data-modo=sim]').click();
@@ -461,7 +512,13 @@ if (caja) {
       if (d === 'riego') { const p = G.riego[v].pulsos; fija(p[0]); finDemo = p[p.length - 1] + 6.5; play.click(); }        // todos los riegos del día seguidos
       if (d === 'vent') { const c = panel.querySelector('[data-capa=aire]'); if (!c.checked) c.click(); fija(150); }          // los escenarios son de mediodía
       if (d === 'cosecha') { fija(144); ponSem(0); pasoSem = 1.6; }
-      if (d === 'plagas') { fija(144); moscas.count = Math.min(NM, Math.round(1000 * G.plagas[0].gen_mosca_dias / G.plagas[v].gen_mosca_dias)); moscas.visible = true; }
+      if (d === 'plagas') {
+        fija(144); moscas.visible = true;
+        if (nueva) {                          // todas a la vista: ni bajo el reloj ni bajo la ficha de la demostración
+          const L = lienzo.getBoundingClientRect(), tapa = [hud.querySelector('.sg-g-reloj'), demos].map(e => e.getBoundingClientRect());
+          reparte(VISTA_D.plagas, cam.aspect, cam.fov, (x, y) => { const X = L.left + x * L.width, Y = L.top + y * L.height; return x > 0.02 && x < 0.98 && y > 0.03 && y < 0.97 && !tapa.some(q => X > q.left - 10 && X < q.right + 10 && Y > q.top - 10 && Y < q.bottom + 10); });
+        }
+      }
       pintaDemo();
     }
     demos.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => { const d = b.dataset.demo; if (demo === d) cierraDemo(); else elige(d, { riego: esc.riego, vent: esc.vent < 0 ? 1 : esc.vent, cosecha: esc.clima, plagas: esc.plaga }[d]); }));
@@ -475,7 +532,7 @@ if (caja) {
       }
       if (demo === 'vent') { const k = G.campo.vent[esc.vent].kpi, d = k.T_cultivo - G.campo.vent[0].kpi.T_cultivo; h = `<b>${fmt(k.T_cultivo)} °C en el cultivo</b> ${esc.vent ? `(${d < 0 ? '−' : '+'}${fmt(Math.abs(d))} °C), ` : ''}aire a ${fmt(k.v_aire_ms, 2)} m/s. ${['Casi no se mueve.', 'Azul: chorro de los ventiladores.', 'Naranja: aire caliente que sale por la ventana cenital.', 'Azul: ventiladores. Naranja: aire caliente que sale.'][esc.vent]}`; }
       if (demo === 'cosecha') h = `<b>${esc.sem ? `Dentro de ${esc.sem} semana${esc.sem > 1 ? 's' : ''}` : 'Hoy'}</b> ${rojos(G.maduracion.escenarios[esc.clima], esc.sem).toLocaleString('es-ES')} tomates rojos en las 6 filas de la nave.`;
-      if (demo === 'plagas') h = `<b>Mosca blanca: una generación cada ${fmt(G.plagas[esc.plaga].gen_mosca_dias, 0)} días</b> Se dibujan más insectos cuanto más rápido se desarrollan; no es un recuento real.`;
+      if (demo === 'plagas') { const P = G.plagas[esc.plaga]; h = `<b>${cuantas(PLAGA[0], esc.plaga)} moscas blancas y ${cuantas(PLAGA[1], esc.plaga)} polillas dibujadas</b> Una generación cada ${fmt(P.gen_mosca_dias, 0)} y ${fmt(P.gen_tuta_dias, 0)} días. Cuanto más rápido crían, más se dibujan; no es un recuento real.`; }
       if (txtD.innerHTML !== h) txtD.innerHTML = h;
     }
     panel.querySelectorAll('[data-capa]').forEach(c => c.addEventListener('change', () => {
@@ -632,7 +689,7 @@ if (caja) {
         .sort((a, b) => a.z - b.z).forEach(e => {
           const bw = e.q.b.offsetWidth || 60, bh = e.q.b.offsetHeight || 20;
           const choca = puestas.some(p => Math.abs(p.x - e.x) < (bw + p.w) / 2 + 2 && Math.abs(p.y - e.y) < bh + 2);
-          const oculta = e.fuera || choca || demo === 'vent' || (demo && e.x < 360 && e.y > h - 150) || (e.x < 170 && e.y < 75);      // tampoco debajo del reloj
+          const oculta = e.fuera || choca || demo === 'vent' || demo === 'plagas' || (demo && e.x < 360 && e.y > h - 150) || (e.x < 170 && e.y < 75);      // tampoco debajo del reloj
           e.q.b.style.visibility = oculta ? 'hidden' : '';
           if (!oculta) { puestas.push({ x: e.x, y: e.y, w: bw }); e.q.b.style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%)`; }
         });
@@ -704,7 +761,7 @@ if (caja) {
       if (vivo) { cierraDemo(); pausa(); if (esc.vent >= 0) { selV.value = '-1'; esc.vent = -1; pintaKpi(); } sondea(); cargaHist(); temporizador = setInterval(() => { sondea(); if (Date.now() - histT > 120000) cargaHist(); }, 5000); } else actualiza(true);
     }));
 
-    if (location.search.includes('depura')) window.__gemelo = { GOTEROS, TUBOS, render, VEN, FRUTOS, ALERTAS, CHARCOS, fija };
+    if (location.search.includes('depura')) window.__gemelo = { PLAGA, GOTEROS, TUBOS, render, VEN, FRUTOS, ALERTAS, CHARCOS, fija };
     suelo(); madura(); pintaKpi(); actualiza(true);
     caja.classList.add('activo'); estado.textContent = '';
     let prev = performance.now();

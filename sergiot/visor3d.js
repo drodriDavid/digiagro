@@ -769,18 +769,34 @@ if (caja) {
       omni.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">${enOmni ? '<path d="M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/>' : '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/>'}</svg><span data-corto="${enOmni ? '3D' : '360°'}">${enOmni ? 'Volver al 3D' : 'Vista Omniverse'}</span>`;
       omni.setAttribute('aria-pressed', enOmni);
     };
-    function cargaPunto(p) {
-      punto = PUNTOS.includes(p) ? p : 'pasillo';
-      const tex = cache[punto] ||= CARAS.map((_, i) => { const t = cargaTex.load(`img/360/${punto}-${i}-${resP}.webp`, () => { pie.dataset.listas = (+pie.dataset.listas || 0) + 1; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
-      cubo.children.forEach((m, i) => { m.material.map = tex[i]; m.material.needsUpdate = true; });
-      camP.position.copy(OJO[punto]); cubo.position.copy(OJO[punto]); camP.updateMatrixWorld();
-      const t = tapa(punto); ETQ.forEach((q, i) => q.b.classList.toggle('tapado', t[i]));
-      SALTO.forEach(x => { x.b.hidden = x.k === punto; });
-      yaw = { pasillo: 0, tomate: Math.PI / 2, pimiento: Math.PI / 2, lechuga: -Math.PI / 2, fresa: Math.PI / 2 }[punto]; pitch = punto === 'fresa' ? -0.35 : -0.1;
-      pie.textContent = `${NOMBRE[punto]}: imagen calculada con trazado de rayos en NVIDIA Omniverse. Arrastra para mirar alrededor; pulsa un sensor para ver su ficha o una flecha para cambiar de sitio.`;
+    // luz: mediodía o última hora de la tarde (otra pasada de Omniverse con el sol bajo); se carga entera antes de cambiar, con fundido
+    const HAY_TARDE = false;     // pasar a true al publicar img/360/tarde/
+    const HORAS = { dia: { r: '', t: 'Mediodía' }, tarde: { r: 'tarde/', t: 'Tarde' } };
+    let hora = 'dia', pide = 0;
+    const velo = el('div', 'sg-g-velo'); lienzo.appendChild(velo);
+    const horas = el('div', 'sg-g-horas'); horas.hidden = true; horas.setAttribute('role', 'group'); horas.setAttribute('aria-label', 'Luz de la imagen');
+    Object.entries(HORAS).forEach(([k, h]) => { const b = el('button'); b.type = 'button'; b.textContent = h.t; b.dataset.h = k; b.setAttribute('aria-pressed', k === hora); b.addEventListener('click', () => { hora = k; horas.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.h === hora)); cargaPunto(punto, true); }); horas.appendChild(b); });
+    lienzo.appendChild(horas); horas.querySelector('[data-h=tarde]').hidden = !HAY_TARDE;
+    const texturas = (p, h) => cache[h + p] ||= Promise.all(CARAS.map((_, i) => cargaTex.loadAsync(`img/360/${HORAS[h].r}${p}-${i}-${resP}.webp`).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; pie.dataset.listas = (+pie.dataset.listas || 0) + 1; return t; })));
+    function cargaPunto(p, mismaVista) {
+      const nuevo = PUNTOS.includes(p) ? p : 'pasillo', n = ++pide, h = hora;
+      if (cubo.children[0].material.map) velo.classList.add('activo');
+      texturas(nuevo, h).then(tex => {
+        if (n !== pide) return;                       // otro salto más reciente manda
+        punto = nuevo;
+        cubo.children.forEach((m, i) => { m.material.map = tex[i]; m.material.needsUpdate = true; });
+        camP.position.copy(OJO[punto]); cubo.position.copy(OJO[punto]); camP.updateMatrixWorld();
+        const t = tapa(punto); ETQ.forEach((q, i) => q.b.classList.toggle('tapado', t[i]));
+        SALTO.forEach(x => { x.b.hidden = x.k === punto; });
+        if (!mismaVista) { yaw = { pasillo: 0, tomate: Math.PI / 2, pimiento: Math.PI / 2, lechuga: -Math.PI / 2, fresa: Math.PI / 2 }[punto]; pitch = punto === 'fresa' ? -0.35 : -0.1; }
+        pie.textContent = `${NOMBRE[punto]}, ${HORAS[h].t.toLowerCase()}. Imagen de trazado de rayos en NVIDIA Omniverse: arrastra para mirar, pulsa un sensor para ver su ficha o una flecha para moverte.`;
+        requestAnimationFrame(() => velo.classList.remove('activo'));
+        const resto = PUNTOS.filter(k => k !== punto);    // precarga los demás puntos con calma para que el salto sea inmediato
+        (window.requestIdleCallback || setTimeout)(() => resto.reduce((pr, k) => pr.then(() => texturas(k, h)).catch(() => {}), Promise.resolve()));
+      }).catch(() => { velo.classList.remove('activo'); pie.textContent = 'No se pudo cargar la imagen de 360°. Prueba de nuevo más tarde.'; });
     }
     function ponOmni(si) {
-      enOmni = si; ctl.enabled = !si; pie.hidden = !si; saltos.hidden = !si; lienzo.classList.toggle('omni', si); rotulaO();
+      enOmni = si; ctl.enabled = !si; pie.hidden = !si; saltos.hidden = !si; horas.hidden = !si; lienzo.classList.toggle('omni', si); rotulaO();
       if (si) { if (demo) cierraDemo(); cargaPunto(punto); } else ETQ.forEach(q => q.b.classList.remove('tapado'));
     }
     rotulaO();
@@ -801,11 +817,16 @@ if (caja) {
       render.render(pano, camP);
       etiquetas(camP);
       const w = lienzo.clientWidth, h = lienzo.clientHeight;
-      SALTO.forEach(x => {
+      const bordes = { izq: 0, der: 0 };
+      SALTO.forEach(x => {          // en la vista: sobre el suelo del punto; fuera de ella: pegada al borde, señalando hacia dónde girar
         if (x.k === punto) return;
-        pv.copy(x.p).project(camP); const fuera = pv.z > 1 || Math.abs(pv.x) > 0.95 || Math.abs(pv.y) > 0.9;
-        x.b.style.visibility = fuera ? 'hidden' : '';
-        if (!fuera) x.b.style.transform = `translate(${(pv.x + 1) / 2 * w}px, ${(1 - pv.y) / 2 * h}px) translate(-50%, -50%)`;
+        pv.copy(x.p).project(camP); const fuera = pv.z > 1 || Math.abs(pv.x) > 0.92 || Math.abs(pv.y) > 0.85;
+        x.b.style.visibility = '';
+        x.b.classList.toggle('izq', false); x.b.classList.toggle('der', false);
+        if (!fuera) { x.b.style.transform = `translate(${(pv.x + 1) / 2 * w}px, ${(1 - pv.y) / 2 * h}px) translate(-50%, -50%)`; return; }
+        const c = x.p.clone().applyMatrix4(camP.matrixWorldInverse), lado = c.x < 0 ? 'izq' : 'der', y = h * 0.36 + bordes[lado]++ * 42;
+        x.b.classList.add(lado);
+        x.b.style.transform = lado === 'izq' ? `translate(8px, ${y}px)` : `translate(${w - 8}px, ${y}px) translate(-100%, 0)`;
       });
     }
     ventana.addEventListener('close', cierraGrande);

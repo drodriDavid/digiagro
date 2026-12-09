@@ -386,3 +386,10 @@ html.sg-sin-scroll{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.sg-func{transition:none}}
 .sg-socio{gap:10px;padding:16px 18px}.sg-socio-texto b{font-size:1rem}.sg-socio-texto span{font-size:.9rem;line-height:1.45}
 @media (min-width:1100px){.sg-socios{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sg-g-velo{position:absolute;inset:0;z-index:1;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s ease}.sg-g-velo.activo{opacity:.85;transition-duration:.15s}
+.sg-3d-lienzo.omni .sg-g-reloj{display:none}.sg-g-horas{position:absolute;left:.7rem;top:.7rem;z-index:2;display:flex;border-radius:999px;overflow:hidden;border:2px solid #007336;background:rgba(255,255,255,.94)}
+.sg-g-horas button{font:inherit;font-size:.8rem;font-weight:700;padding:.3rem .7rem;border:0;background:none;color:#007336;cursor:pointer;min-height:32px}
+.sg-g-horas button[aria-pressed=true]{background:#007336;color:#fff}.sg-g-horas button:focus-visible{outline:3px solid #8FD400;outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.sg-g-velo{transition:none}}
+.sg-g-salto svg{transition:transform .2s}.sg-g-salto.izq svg{transform:rotate(-90deg)}.sg-g-salto.der{flex-direction:row-reverse;padding:.2rem .45rem .2rem .65rem}.sg-g-salto.der svg{transform:rotate(90deg)}
+.sg-g-horas:not(:has(button[data-h=tarde]:not([hidden]))){display:none}.sg-g-horas button[hidden]{display:none}

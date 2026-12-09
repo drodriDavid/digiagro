@@ -350,6 +350,7 @@
 
 /* Visor 3D ampliado */
 .sg-g-amplia{position:absolute;right:.7rem;top:.7rem;z-index:2;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.3rem .75rem;border:0;border-radius:6px;background:#fff;color:#1d3a2b;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sg-g-botones{position:absolute;right:.7rem;top:.7rem;z-index:2;display:flex;gap:.45rem}.sg-g-botones .sg-g-amplia{position:static}.sg-g-omni{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.3rem .75rem;border:0;border-radius:6px;background:#fff;color:#1d3a2b;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}.sg-g-omni:hover{color:#007336}.sg-g-omni:focus-visible{outline:3px solid #8FD400;outline-offset:2px}.sg-g-omni[aria-pressed=true]{background:#007336;color:#fff}.sg-g-omnipie{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;z-index:2;margin:0;max-width:34rem;padding:.45rem .7rem;border-radius:6px;background:rgba(255,255,255,.92);color:#1d3a2b;font-size:.85rem;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.2)}.sg-3d-lienzo.omni canvas{cursor:grab}.sg-3d-lienzo.omni canvas:active{cursor:grabbing}.sg-3d-lienzo.omni .sg-g-demos,.sg-3d-lienzo.omni .sg-g-ficha,.sg-3d-lienzo.omni .sg-g-hud{display:none}
 .sg-g-amplia:hover{color:#007336}.sg-g-amplia:focus-visible{outline:3px solid #8FD400;outline-offset:2px}
 .sg-g-ficha{top:3.7rem}
 html.sg-sin-scroll{overflow:hidden}
@@ -365,5 +366,5 @@ html.sg-sin-scroll{overflow:hidden}
 .sg-g-ventana .sg-3d.activo .sg-g-panel{display:none}
 .sg-g-ventana .sg-3d-vistas{flex-wrap:nowrap;overflow-x:auto}.sg-g-ventana .sg-3d-vistas button{flex:none}
 }
-@media (max-width:600px){.sg-g-amplia{right:.5rem;top:.5rem}.sg-g-ficha{top:auto}}
+@media (max-width:600px){.sg-g-botones{right:.5rem;top:.5rem}.sg-g-omni span{font-size:0}.sg-g-omni span::after{content:attr(data-corto);font-size:.88rem}.sg-g-ficha{top:auto}}
 @media (max-height:480px){.sg-g-ventana .sg-3d-vistas{display:none}}

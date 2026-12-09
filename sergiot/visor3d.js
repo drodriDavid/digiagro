@@ -727,6 +727,56 @@ if (caja) {
     }
     rotula();
     amplia.addEventListener('click', () => grande ? cierraGrande() : abreGrande());
+
+    // ---------- vista Omniverse: panorámicas de 360° calculadas con trazado de rayos en Omniverse a partir de la misma escena
+    // (6 caras de 90° por punto de vista, renderizadas con estas direcciones y el eje Y hacia arriba)
+    const PUNTOS = ['pasillo', 'tomate', 'pimiento', 'lechuga', 'fresa'];
+    const CARAS = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, -0.0005], [0, -1, -0.0005]];
+    const botones = el('div', 'sg-g-botones'); lienzo.appendChild(botones);
+    const omni = el('button', 'sg-g-omni'); omni.type = 'button'; omni.setAttribute('aria-pressed', 'false');
+    omni.title = 'Ver la imagen de 360° calculada con trazado de rayos en NVIDIA Omniverse';
+    botones.append(omni, amplia);
+    const pie = el('p', 'sg-g-omnipie'); pie.hidden = true; lienzo.appendChild(pie);
+    const pano = new THREE.Scene(), camP = new THREE.PerspectiveCamera(75, 1, 0.1, 10), cubo = new THREE.Group(); pano.add(cubo);
+    const resP = Math.min(screen.width, screen.height) < 700 ? 1024 : 2048, cargaTex = new THREE.TextureLoader(), cache = {};
+    let enOmni = false, punto = 'pasillo', yaw = 0, pitch = 0;
+    CARAS.forEach(c => {
+      const d = new THREE.Vector3(...c).normalize(), r = new THREE.Vector3().crossVectors(d, new THREE.Vector3(0, 1, 0)).normalize(), u = new THREE.Vector3().crossVectors(r, d);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(2.002, 2.002), new THREE.MeshBasicMaterial({ toneMapped: false, depthWrite: false }));
+      m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(r, u, d.clone().negate())); m.position.copy(d); cubo.add(m);
+    });
+    const rotulaO = () => {
+      omni.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">${enOmni ? '<path d="M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/>' : '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/>'}</svg><span data-corto="${enOmni ? '3D' : '360°'}">${enOmni ? 'Volver al 3D' : 'Vista Omniverse'}</span>`;
+      omni.setAttribute('aria-pressed', enOmni);
+    };
+    function cargaPunto(p) {
+      punto = PUNTOS.includes(p) ? p : 'pasillo';
+      const tex = cache[punto] ||= CARAS.map((_, i) => { const t = cargaTex.load(`img/360/${punto}-${i}-${resP}.webp`, () => { pie.dataset.listas = (+pie.dataset.listas || 0) + 1; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
+      cubo.children.forEach((m, i) => { m.material.map = tex[i]; m.material.needsUpdate = true; });
+      yaw = { pasillo: 0, tomate: Math.PI / 2, pimiento: Math.PI / 2, lechuga: -Math.PI / 2, fresa: Math.PI / 2 }[punto]; pitch = punto === 'fresa' ? -0.35 : -0.1;
+      pie.textContent = `${{ pasillo: 'Pasillo', tomate: 'Tomate', pimiento: 'Pimiento', lechuga: 'Lechuga', fresa: 'Fresa' }[punto]}: imagen calculada con trazado de rayos en NVIDIA Omniverse. Arrastra para mirar alrededor.`;
+    }
+    function ponOmni(si) {
+      enOmni = si; ctl.enabled = !si; pie.hidden = !si; lienzo.classList.toggle('omni', si); rotulaO();
+      if (si) { if (demo) cierraDemo(); ETQ.forEach(q => { q.b.style.visibility = 'hidden'; }); cargaPunto(punto); }
+    }
+    rotulaO();
+    omni.addEventListener('click', () => ponOmni(!enOmni));
+    caja.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => { if (enOmni) cargaPunto(b.dataset.nombre); else punto = PUNTOS.includes(b.dataset.nombre) ? b.dataset.nombre : punto; }));
+    let arrastre = null;
+    render.domElement.addEventListener('pointerdown', e => { if (!enOmni) return; arrastre = { x: e.clientX, y: e.clientY, yaw, pitch }; render.domElement.setPointerCapture(e.pointerId); });
+    render.domElement.addEventListener('pointermove', e => {
+      if (!enOmni || !arrastre) return;
+      const k = THREE.MathUtils.degToRad(camP.fov) / lienzo.clientHeight;
+      yaw = arrastre.yaw + (e.clientX - arrastre.x) * k; pitch = THREE.MathUtils.clamp(arrastre.pitch + (e.clientY - arrastre.y) * k, -1.45, 1.45);
+    });
+    render.domElement.addEventListener('pointerup', () => { arrastre = null; });
+    render.domElement.addEventListener('wheel', e => { if (!enOmni) return; e.preventDefault(); camP.fov = THREE.MathUtils.clamp(camP.fov + e.deltaY * 0.03, 35, 95); camP.updateProjectionMatrix(); }, { passive: false });
+    function pintaOmni() {
+      camP.aspect = cam.aspect; camP.updateProjectionMatrix();
+      camP.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
+      render.render(pano, camP);
+    }
     ventana.addEventListener('close', cierraGrande);
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) cierraGrande(); });
 
@@ -738,7 +788,7 @@ if (caja) {
         .sort((a, b) => a.z - b.z).forEach(e => {
           const bw = e.q.b.offsetWidth || 60, bh = e.q.b.offsetHeight || 20;
           const choca = puestas.some(p => Math.abs(p.x - e.x) < (bw + p.w) / 2 + 2 && Math.abs(p.y - e.y) < bh + 2);
-          const oculta = e.fuera || choca || demo === 'vent' || demo === 'plagas' || (demo && e.x < 360 && e.y > h - 150) || (e.x < 170 && e.y < 75) || (e.x > w - 150 && e.y < 75);      // tampoco debajo del reloj ni del botón de ampliar
+          const oculta = e.fuera || choca || demo === 'vent' || demo === 'plagas' || (demo && e.x < 360 && e.y > h - 150) || (e.x < 170 && e.y < 75) || (e.x > w - 330 && e.y < 75);      // tampoco debajo del reloj ni del botón de ampliar
           e.q.b.style.visibility = oculta ? 'hidden' : '';
           if (!oculta) { puestas.push({ x: e.x, y: e.y, w: bw }); e.q.b.style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%)`; }
         });
@@ -827,6 +877,7 @@ if (caja) {
       if (moscas.visible) mueveMoscas(quieto ? 0 : ahora / 1000);
       mueveAgua(dt);
       if (capaT.visible) { const d = Math.abs(cam.position.y - C.y); capaT.material.opacity = 0.62 * THREE.MathUtils.smoothstep(d, 0.15, 1.4); }
+      if (enOmni) { pintaOmni(); return; }
       ctl.update(); render.render(escena, cam); etiquetas();
     });
   }

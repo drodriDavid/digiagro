@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../assets/fuentes/lato.css">
 <link rel="stylesheet" href="../styles.css?v=37">
 <link rel="stylesheet" href="../natureye/natureye.css?v=34">
-<link rel="stylesheet" href="sergiot.css?v=35">
+<link rel="stylesheet" href="sergiot.css?v=36">
 <link rel="preload" as="image" href="media/video/portada-1600.webp?v=4" imagesrcset="media/video/portada-1600.webp?v=4 1600w, media/video/portada.webp?v=4 3200w" imagesizes="100vw">
 </head>
 <body>
@@ -73,6 +73,12 @@
 <main>
   <section class="seccion" id="proyecto" aria-labelledby="t-proyecto">
     <h2 class="titular" id="t-proyecto">El proyecto</h2>
+    <div class="sg-funcs" id="funciones" aria-label="Qué permite hacer el gemelo">
+      <a class="sg-func" href="#gemelo"><img src="media/visor3d/portada.webp" alt="Vista del gemelo 3D interactivo del invernadero" loading="lazy" width="640" height="400"><span class="sg-func-t">Recorrer la nave en 3D</span><span class="sg-func-p">Planta a planta, desde el navegador y sin instalar nada.</span></a>
+      <a class="sg-func" href="#sensores"><img src="media/video/sensores-3-m.webp?v=4" alt="Etiquetas de sensores con temperatura y humedad sobre las filas del cultivo" loading="lazy" width="640" height="400"><span class="sg-func-t">Seguir sus datos</span><span class="sg-func-p">Temperatura y humedad por fila, histórico y avisos.</span></a>
+      <a class="sg-func" href="#vision"><img src="media/video/vision-racimo-1-m.webp?v=4" alt="Tomates detectados y clasificados por madurez en un racimo" loading="lazy" width="640" height="400"><span class="sg-func-t">Contar la cosecha</span><span class="sg-func-p">La visión artificial localiza cada tomate y su madurez.</span></a>
+      <a class="sg-func" href="#escenarios"><img src="media/escenarios/r-riego-demanda.webp?v=1" alt="Pasillo del invernadero con el suelo según el riego a demanda" loading="lazy" width="640" height="400"><span class="sg-func-t">Probar antes de decidir</span><span class="sg-func-p">Agua, clima, plagas y cosecha según cómo se maneje.</span></a>
+    </div>
     <div class="ne-dos sg-proy">
     <div class="ne-prosa">
       <p>SERGIoT busca que los invernaderos se gestionen con datos: <b>sensores</b> que miden el clima y el riego, <b>modelos de IA</b> que ayudan a decidir cuándo ventilar, regar o abonar, y un <b>gemelo digital</b> que reproduce el invernadero en 3D. El objetivo es gastar menos agua, nutrientes y energía con la misma cosecha.</p>
@@ -87,13 +93,6 @@
         <div><dt>Siguiente paso</dt><dd>Conectar los datos del invernadero y ajustar con ellos los modelos.</dd></div>
       </dl>
     </div>
-    </div>
-    <h3 class="sg-sub" id="funciones">Qué permite hacer el gemelo</h3>
-    <div class="sg-funciones">
-      <article><h4><a href="#gemelo">Ver el invernadero por dentro</a></h4><p>La nave en 3D, planta a planta, desde el navegador y sin instalar nada.</p></article>
-      <article><h4><a href="#sensores">Seguir sus datos</a></h4><p>Lecturas de temperatura y humedad por fila, histórico y avisos cuando un cultivo se sale de su rango.</p></article>
-      <article><h4><a href="#vision">Contar y clasificar la cosecha</a></h4><p>La visión artificial localiza los tomates y clasifica su madurez.</p></article>
-      <article><h4><a href="#escenarios">Probar antes de decidir</a></h4><p>Qué pasa con el agua, el clima, las plagas y la cosecha según cómo se maneje la nave.</p></article>
     </div>
   </section>
 
@@ -422,6 +421,6 @@
 <script src="../natureye/natureye.js?v=7"></script>
 <script src="sergiot.js?v=5"></script>
 <script src="graficas.js?v=1"></script>
-<script type="module" src="visor3d.js?v=14"></script>
+<script type="module" src="visor3d.js?v=15"></script>
 </body>
 </html>

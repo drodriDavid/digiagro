@@ -740,6 +740,26 @@ if (caja) {
     const pano = new THREE.Scene(), camP = new THREE.PerspectiveCamera(75, 1, 0.1, 10), cubo = new THREE.Group(); pano.add(cubo);
     const resP = Math.min(screen.width, screen.height) < 700 ? 1024 : 2048, cargaTex = new THREE.TextureLoader(), cache = {};
     let enOmni = false, punto = 'pasillo', yaw = 0, pitch = 0;
+    // posición de cada punto de vista en el visor: la escena web es la de Omniverse / 300, centrada en el tramo exportado
+    const OJO = Object.fromEntries(Object.entries({ pasillo: [3545, 480, -2300], tomate: [3740, 630, -2130], pimiento: [2840, 560, -2100], lechuga: [4110, 400, -1950], fresa: [2925, 190, -1900] })
+      .map(([k, p]) => [k, new THREE.Vector3((p[0] - 3325) / 300, p[1] / 300, (p[2] + 2115) / 300)]));
+    const NOMBRE = { pasillo: 'Pasillo', tomate: 'Tomate', pimiento: 'Pimiento', lechuga: 'Lechuga', fresa: 'Fresa' };
+    const saltos = el('div', 'sg-g-saltos'); saltos.hidden = true; lienzo.appendChild(saltos);
+    const SALTO = PUNTOS.map(k => {
+      const b = el('button', 'sg-g-salto'); b.type = 'button'; b.dataset.p = k;
+      b.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>${NOMBRE[k]}</span>`;
+      b.setAttribute('aria-label', `Ir al punto de vista ${NOMBRE[k]}`); b.addEventListener('click', () => cargaPunto(k)); saltos.appendChild(b);
+      return { k, b, p: OJO[k].clone().setY(Math.max(0.15, OJO[k].y - 0.9)) };
+    });
+    const tapados = {}, rayo = new THREE.Raycaster();
+    function tapa(p) {         // qué sensores quedan detrás de plantas o estructura vistos desde el punto (se calcula una vez)
+      if (tapados[p]) return tapados[p];
+      const o = OJO[p], vis = (x) => { for (; x; x = x.parent) if (!x.visible) return false; return true; };
+      return tapados[p] = ETQ.map(q => {
+        const d = q.p.clone().sub(o), L = d.length(); rayo.set(o, d.normalize()); rayo.far = L - 0.12;
+        return rayo.intersectObjects(escena.children, true).some(h => vis(h.object));
+      });
+    }
     CARAS.forEach(c => {
       const d = new THREE.Vector3(...c).normalize(), r = new THREE.Vector3().crossVectors(d, new THREE.Vector3(0, 1, 0)).normalize(), u = new THREE.Vector3().crossVectors(r, d);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(2.002, 2.002), new THREE.MeshBasicMaterial({ toneMapped: false, depthWrite: false }));
@@ -753,12 +773,15 @@ if (caja) {
       punto = PUNTOS.includes(p) ? p : 'pasillo';
       const tex = cache[punto] ||= CARAS.map((_, i) => { const t = cargaTex.load(`img/360/${punto}-${i}-${resP}.webp`, () => { pie.dataset.listas = (+pie.dataset.listas || 0) + 1; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
       cubo.children.forEach((m, i) => { m.material.map = tex[i]; m.material.needsUpdate = true; });
+      camP.position.copy(OJO[punto]); cubo.position.copy(OJO[punto]); camP.updateMatrixWorld();
+      const t = tapa(punto); ETQ.forEach((q, i) => q.b.classList.toggle('tapado', t[i]));
+      SALTO.forEach(x => { x.b.hidden = x.k === punto; });
       yaw = { pasillo: 0, tomate: Math.PI / 2, pimiento: Math.PI / 2, lechuga: -Math.PI / 2, fresa: Math.PI / 2 }[punto]; pitch = punto === 'fresa' ? -0.35 : -0.1;
-      pie.textContent = `${{ pasillo: 'Pasillo', tomate: 'Tomate', pimiento: 'Pimiento', lechuga: 'Lechuga', fresa: 'Fresa' }[punto]}: imagen calculada con trazado de rayos en NVIDIA Omniverse. Arrastra para mirar alrededor.`;
+      pie.textContent = `${NOMBRE[punto]}: imagen calculada con trazado de rayos en NVIDIA Omniverse. Arrastra para mirar alrededor; pulsa un sensor para ver su ficha o una flecha para cambiar de sitio.`;
     }
     function ponOmni(si) {
-      enOmni = si; ctl.enabled = !si; pie.hidden = !si; lienzo.classList.toggle('omni', si); rotulaO();
-      if (si) { if (demo) cierraDemo(); ETQ.forEach(q => { q.b.style.visibility = 'hidden'; }); cargaPunto(punto); }
+      enOmni = si; ctl.enabled = !si; pie.hidden = !si; saltos.hidden = !si; lienzo.classList.toggle('omni', si); rotulaO();
+      if (si) { if (demo) cierraDemo(); cargaPunto(punto); } else ETQ.forEach(q => q.b.classList.remove('tapado'));
     }
     rotulaO();
     omni.addEventListener('click', () => ponOmni(!enOmni));
@@ -776,15 +799,23 @@ if (caja) {
       camP.aspect = cam.aspect; camP.updateProjectionMatrix();
       camP.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
       render.render(pano, camP);
+      etiquetas(camP);
+      const w = lienzo.clientWidth, h = lienzo.clientHeight;
+      SALTO.forEach(x => {
+        if (x.k === punto) return;
+        pv.copy(x.p).project(camP); const fuera = pv.z > 1 || Math.abs(pv.x) > 0.95 || Math.abs(pv.y) > 0.9;
+        x.b.style.visibility = fuera ? 'hidden' : '';
+        if (!fuera) x.b.style.transform = `translate(${(pv.x + 1) / 2 * w}px, ${(1 - pv.y) / 2 * h}px) translate(-50%, -50%)`;
+      });
     }
     ventana.addEventListener('close', cierraGrande);
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) cierraGrande(); });
 
     const pv = new THREE.Vector3();
-    function etiquetas() {
+    function etiquetas(c = cam) {
       const w = lienzo.clientWidth, h = lienzo.clientHeight;
       const puestas = [];                     // las etiquetas que se pisan con otra más cercana se ocultan
-      ETQ.map(q => { pv.copy(q.p).project(cam); return { q, x: (pv.x + 1) / 2 * w, y: (1 - pv.y) / 2 * h, z: pv.z, fuera: pv.z > 1 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05 }; })
+      ETQ.map(q => { pv.copy(q.p).project(c); return { q, x: (pv.x + 1) / 2 * w, y: (1 - pv.y) / 2 * h, z: pv.z, fuera: pv.z > 1 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05 || (c !== cam && q.p.distanceTo(c.position) > 9) }; })
         .sort((a, b) => a.z - b.z).forEach(e => {
           const bw = e.q.b.offsetWidth || 60, bh = e.q.b.offsetHeight || 20;
           const choca = puestas.some(p => Math.abs(p.x - e.x) < (bw + p.w) / 2 + 2 && Math.abs(p.y - e.y) < bh + 2);

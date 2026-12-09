@@ -46,14 +46,22 @@ if (caja) {
     const escena = new THREE.Scene();
     const FONDO_DIA = new THREE.Color(0xeef2ef), FONDO_NOCHE = new THREE.Color(0xc3ccd3);
     escena.background = FONDO_DIA.clone();
-    escena.fog = new THREE.Fog(0xeef2ef, 18, 45);
+    escena.fog = new THREE.Fog(0xeef2ef, 15, 42);
     const cielo = new THREE.HemisphereLight(0xf4f8ff, 0x6b5a44, 1.25); escena.add(cielo);
     const sol = new THREE.DirectionalLight(0xfff3df, 2.4);
     sol.position.set(-6, 14, 5); sol.castShadow = true;
-    sol.shadow.mapSize.set(2048, 2048);
+    const movil = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    sol.shadow.mapSize.setScalar(movil ? 2048 : 4096); sol.shadow.radius = movil ? 2 : 3;
     const s = 7; Object.assign(sol.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 40 });
     sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.02;
     escena.add(sol); escena.add(sol.target);
+
+    // luz ambiente de invernadero: techo y paredes de vidrio difuso, suelo de tierra; da brillo a frutos y metales
+    const ambiente = new THREE.Scene(), luzA = (c, k, w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); ambiente.add(m); };
+    luzA(0xf3f7fb, 1.5, 20, 0.1, 20, 0, 6, 0); luzA(0xffefd2, 7, 5, 0.1, 7, -4, 5.7, 3);
+    for (const l of [-1, 1]) { luzA(0xe6eee8, 0.85, 0.1, 12, 20, l * 10, 0, 0); luzA(0xe6eee8, 0.85, 20, 12, 0.1, 0, 0, l * 10); for (let i = -3; i < 4; i++) luzA(0x55605a, 0.5, 0.2, 12, 0.35, l * 9.6, 0, i * 2.6); }
+    luzA(0x6a523c, 0.45, 20, 0.1, 20, 0, -3, 0);
+    const pmrem = new THREE.PMREMGenerator(render); escena.environment = pmrem.fromScene(ambiente, 0.03).texture; pmrem.dispose();
 
     // ---------- geometría de la nave
     const cargador = new THREE.TextureLoader();
@@ -97,7 +105,7 @@ if (caja) {
     const PIQ = [], GOT = [], TAC = [];      // piquetas, tuberías de goteo y tacos: de ahí sale el agua
     for (const k of meta.estaticas) {
       const d = meta.mallas[k]; const g = geometria(d); const m = new THREE.Mesh(g, mats[d.m]);
-      m.castShadow = false; m.receiveShadow = true;
+      m.castShadow = d.n !== 'Tierra' && !mats[d.m].transparent; m.receiveShadow = true;
       if (d.n === 'Tierra') tierra = m;
       if (d.n === 'Piquetas') PIQ.push(m); if (d.n === 'Goteo') GOT.push(m); if (d.n === 'Tacos') TAC.push(m);
       g.computeBoundingBox(); const bb = g.boundingBox, cen = bb.getCenter(new THREE.Vector3()), rad = bb.getSize(new THREE.Vector3()).length() / 2;
@@ -112,13 +120,22 @@ if (caja) {
     const meceYa = new Set();
     function mece(mat) {
       if (meceYa.has(mat)) return; meceYa.add(mat);
+      const hoja = !!mat.alphaMap; mat.customProgramCacheKey = () => hoja ? 'hoja' : 'planta';
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.uVt = viento.t; sh.uniforms.uVa = viento.a;
-        sh.vertexShader = 'uniform float uVt, uVa;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        sh.vertexShader = 'uniform float uVt, uVa; varying float vDentro;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+          vDentro = 1.0;
           #ifdef USE_INSTANCING
+          vDentro = smoothstep(0.02, 0.30, length(position.xz) * length(instanceMatrix[0].xyz));
           { float esc = length(instanceMatrix[0].xyz), h = clamp(position.y * esc, 0.0, 2.5), f = instanceMatrix[3].z * 2.3 + instanceMatrix[3].x;
             transformed.x += uVa * h * (sin(uVt * 2.6 + f) + 0.5 * sin(uVt * 5.3 + f * 2.0 + h * 2.0)) / esc; transformed.z += uVa * 0.5 * h * sin(uVt * 3.4 + f * 1.7) / esc; }
           #endif`);
+        // dentro de la mata llega menos luz; las hojas dejan pasar la del sol por detrás
+        sh.fragmentShader = 'varying float vDentro;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+          { float oc = mix(0.42, 1.0, vDentro); reflectedLight.indirectDiffuse *= oc; reflectedLight.indirectSpecular *= oc * oc * 0.45; reflectedLight.directDiffuse *= mix(0.75, 1.0, vDentro); }
+          ${hoja ? `#if NUM_DIR_LIGHTS > 0
+          { float tr = max(dot(-normal, directionalLights[0].direction), 0.0); reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.95, 1.15, 0.35) * directionalLights[0].color * tr * 0.13 * mix(0.4, 1.0, vDentro); }
+          #endif` : ''}`);
       };
     }
     const FRUTOS = [];                       // {im, v, k}
@@ -235,6 +252,11 @@ if (caja) {
     }
     const tierraBase = tierra ? { c: tierra.material.color.clone(), r: tierra.material.roughness } : null;
     if (tierra) tierra.material = tierra.material.clone();
+    if (tierra && tierra.geometry.attributes.uv) {      // el suelo sigue más allá del tramo y se pierde en la bruma
+      const b = tierra.geometry.boundingBox, w = tierra.geometry.attributes.uv, lim = (k) => { let a = 1e9, z = -1e9; for (let n = 0; n < w.count; n++) { const x = k ? w.getY(n) : w.getX(n); a = Math.min(a, x); z = Math.max(z, x); } return z - a; }, t = { x: lim(0), y: lim(1) }, q = b.getSize(new THREE.Vector3());
+      const g = new THREE.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), u = g.attributes.uv; for (let n = 0; n < 4; n++) u.setXY(n, u.getX(n) * 90 * t.x / q.x, u.getY(n) * 90 * t.y / q.z);
+      const m = new THREE.Mesh(g, tierra.material); m.position.y = b.min.y - 0.015; m.receiveShadow = true; escena.add(m);
+    }
     const ALTO_FILA = [1.25, 1.45, 1.25, 0.44, 0.65, 0.44];
     // un gotero por piqueta del modelo (los vértices de cada una van juntos en z)
     const GOTEROS = [];
@@ -596,7 +618,7 @@ if (caja) {
       const g = Math.max(0, E.rad[n]) / Math.max(...E.rad), e = THREE.MathUtils.degToRad(Math.max(elv, 3)), a = THREE.MathUtils.degToRad(az);
       sol.position.set(-Math.sin(a) * Math.cos(e) * 14, Math.sin(e) * 14, Math.cos(a) * Math.cos(e) * 14);
       sol.intensity = elv > 0 ? 0.3 + 2.6 * g : 0; sol.color.setHSL(0.09, 0.8, 0.82 + 0.12 * g);
-      cielo.intensity = Math.max(0.45 + 0.85 * Math.min(1, g * 1.6), demo === 'riego' ? 1.5 : 0);
+      const amb = Math.max(0.35 + 0.65 * Math.min(1, g * 1.6), demo === 'riego' ? 1.1 : 0); cielo.intensity = 0.45 * amb; mats.forEach(m => { m.envMapIntensity = 0.6 * amb; }); if (tierra) tierra.material.envMapIntensity = 0.4 * amb;
       escena.background.copy(FONDO_NOCHE).lerp(FONDO_DIA, Math.min(1, g * 2)); escena.fog.color.copy(escena.background);
       subreloj.textContent = modo === 'vivo' ? (vivoOk ? (vivoSim ? 'En directo: nodo de borde simulado' : 'En directo: sensores del invernadero') : 'Sin conexión con el servidor del gemelo') : elv > 0 ? `Sol a ${fmt(elv, 0)}°, ${fmt(E.rad[n], 0)} W/m² fuera` : 'Noche';
       // campo

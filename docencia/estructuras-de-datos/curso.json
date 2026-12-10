@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "curso": "2026-27",
+  "fechas": {
+    "A": "2026-09-08",
+    "B": "2026-10-05",
+    "C": "2026-10-15",
+    "D": "2026-11-03",
+    "E": "2026-11-11",
+    "F": "2026-11-19",
+    "G": "2026-11-27",
+    "H": "2026-12-01",
+    "final": "2026-12-10"
+  },
+  "huellas": {
+    "A": "b1dbbc130f5c8e47857a57a3740c03f617b81e02fe4596fa81583651bdea0342",
+    "B": "7d565c9ade1ab42a4cadd83d97cd4156eee531d370ce26356324d6d24288b519",
+    "C": "a261fae0c475981f0df4a33a7ddd1913eef35ff8b57527da704f089182fbbb5a",
+    "D": "94c5d070d995c205478c0cb10c379e4d7d010091b1608d3c11b0b901efdc6220",
+    "E": "0eab41d3145b304afa6ada0f5a96377ada17ec6a1ebab033363265ed6d1035bd",
+    "F": "b2562a950e5a5f43c1d303aef969cdea1376b218cd0a2dfea35d050fe302afcd",
+    "G": "748ea8b5c04f205d03e0a31563f299eb7050846bb49ecbf99839e93e273a858a",
+    "H": "9896e00b932adfa0713e092710566b7b47a843cbb8ccd027ebc580fd7d8dc010",
+    "final": "d3c6781d34f40134384088171e9136bfadaf27c4a0b9b34eef4a9c59b9c83e2f"
+  },
+  "maestro": "9e17c6fc45b7d921caf700377e6515c65dbefc77f527e2a899c0f004ccb85302"
+}

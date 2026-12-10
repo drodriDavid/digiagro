@@ -770,7 +770,7 @@ if (caja) {
       omni.setAttribute('aria-pressed', enOmni);
     };
     // luz: mediodía o última hora de la tarde (otra pasada de Omniverse con el sol bajo); se carga entera antes de cambiar, con fundido
-    const HAY_TARDE = false;     // pasar a true al publicar img/360/tarde/
+    const HAY_TARDE = true;      // pasar a true al publicar img/360/tarde/
     const HORAS = { dia: { r: '', t: 'Mediodía' }, tarde: { r: 'tarde/', t: 'Tarde' } };
     let hora = 'dia', pide = 0;
     const velo = el('div', 'sg-g-velo'); lienzo.appendChild(velo);

@@ -2,8 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Manual · La campaña de Torrealmen</title>
-<meta name="claude:search" content="Juego de gestión de la asignatura Estructuras de Datos (2.º del Grado en Ingeniería Informática, Universidad de Jaén, curso 2026/2027, prácticas en C++): La campaña de Torrealmen. Diriges la informática de una cooperativa olivarera ficticia al pie de Sierra Mágina durante la campaña de aceituna. Ocho fases encadenadas, de la recepción al mercado, y una campaña completa en el pico de diciembre: complejidad y ordenación, vector dinámico y lista enlazada, pilas y colas en la báscula y el patio, ABB, AVL y montículo en la almazara, dispersión cerrada para la trazabilidad, grafos con BFS y DFS en los depósitos, malla regular y quadtree en el campo y árbol B en el histórico. En cada fase se decide una estructura y sus parámetros, se simula el día con una semilla determinista y se lee un cuadro de mando (operaciones, espera, calidad del aceite y euros, con supuestos explícitos). Incluye código de campaña reproducible, exportación CSV de los lotes, configuración para cada práctica, compatibilidad SCORM y el calendario de 15 semanas.">
+<title>Manual · O(livo)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-2%200%2024%2024%22%20color%3D%22%235d7a1c%22%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20transform%3D%22rotate(14%2010%2011.5)%22%20d%3D%22M10%201.4c4.900%200%208%204.600%208%2010.300s-3.100%2010-8%2010-8-4.300-8-10%203.100-10.300%208-10.300zm.2%203.900c-1.900%200-3%202-3%204.800s1.100%204.700%203%204.700%203-1.900%203-4.700-1.100-4.800-3-4.800z%22%2F%3E%3C%2Fsvg%3E">
+<meta name="claude:search" content="Juego de gestión de la asignatura Estructuras de Datos (2.º del Grado en Ingeniería Informática, Universidad de Jaén, curso 2026/2027, prácticas en C++): O(livo). Diriges la informática de una cooperativa olivarera ficticia al pie de Sierra Mágina durante la campaña de aceituna. Ocho fases encadenadas, de la recepción al mercado, y una campaña completa en el pico de diciembre: complejidad y ordenación, vector dinámico y lista enlazada, pilas y colas en la báscula y el patio, ABB, AVL y montículo en la almazara, dispersión cerrada para la trazabilidad, grafos con BFS y DFS en los depósitos, malla regular y quadtree en el campo y árbol B en el histórico. En cada fase se decide una estructura y sus parámetros, se simula el día con una semilla determinista y se lee un cuadro de mando (operaciones, espera, calidad del aceite y euros, con supuestos explícitos). Incluye código de campaña reproducible, exportación CSV de los lotes, configuración para cada práctica, compatibilidad SCORM y el calendario de 15 semanas.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fuentes/SourceSerif4-11.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/SourceSans3-7.woff2" as="font" type="font/woff2" crossorigin>
@@ -201,7 +202,7 @@
 }
 
 /* ==========================================================================
-   Cuaderno de campaña de Olivarera Torrealmen, en claro institucional UJA.
+   Cuaderno de campaña de Olivarera El Orden, en claro institucional UJA.
    Fondo blanco con zonas en gris muy claro; verde UJA #006D38 en la cabecera,
    las bandas de apertura, los enlaces, el estado activo y la acción principal;
    verde #1A936F y gris #4C4345 de apoyo; del mundo del aceite queda un oro para
@@ -773,7 +774,7 @@ table.cal.pr th[scope=row]{font:600 15px var(--narrow);white-space:nowrap}
 .cr-que{font-weight:600;color:var(--tinta);margin-right:.3em}
 
 /* ==========================================================================
-   Juego: la campaña de Torrealmen. Informe de almazara: tablas, cifras en
+   Juego: O(livo). Informe de almazara: tablas, cifras en
    mono tabular y estado en texto. Sin sombras, sin tarjetas.
    ========================================================================== */
 /* la cadena del campo al mercado: esquema horizontal, los eslabones superados en verde UJA */
@@ -1036,7 +1037,7 @@ body.jg-activo>.cabecera,body.jg-activo>.hoja,body.jg-activo>.pie-pagina{visibil
 .jg-barra>*{pointer-events:auto}
 .jgc{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;margin:0;border-radius:24px;white-space:nowrap}
 .jg-marca{position:absolute;left:0;top:0;font-size:15px}.jg-marca b{color:var(--uja)}.jg-marca span{color:var(--gris)}
-.jg-centro{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:0 6px 0 18px;gap:12px}
+.jg-centro{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:0 16px 0 18px;gap:12px}
 .jg-fecha{font-size:14px;color:var(--gris)}
 .jg-hora{font:600 22px/1 var(--mono);font-variant-numeric:tabular-nums;min-width:5ch;color:var(--tinta)}
 .jg-hora:empty{display:none}
@@ -1215,7 +1216,7 @@ body.modo-manual [data-page]{display:block!important}
 @media print{.manual-barra{display:none}body.modo-manual [data-page]{break-before:page}body.modo-manual .figura,body.modo-manual details{break-inside:avoid}}
 /* proyector y pantallas bajas */
 @media (max-height:820px){.juego{--cw:156px;--ch:216px}.c-ej{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.jg-centrado h2{font-size:24px}.ini-foto{width:88px;height:88px}.jg-centrado{padding:18px 20px}}
-@media (max-width:1100px) and (min-width:701px){.jg-mando{width:240px}.jg-obj{width:270px}.jg-marca span{display:none}}
+@media (max-width:1100px) and (min-width:701px){.jg-mando{width:240px}.jg-obj{width:270px}.jg-marca>span{display:none}}
 /* móvil: el HUD se reduce a cápsulas y la mano es un carrusel */
 @media (max-width:700px){
   .juego{--m:8px;--cw:150px;--ch:200px}
@@ -1344,7 +1345,7 @@ body.modo-manual [data-page]{display:block!important}
 .tour-pasos{display:flex;gap:6px;margin:12px 0 0!important}.tour-pasos span{width:22px;height:4px;border-radius:2px;background:rgba(31,35,32,.15)}.tour-pasos .on{background:var(--uja)}
 .tour-acc{display:flex;gap:8px;margin-top:12px!important;justify-content:flex-end;flex-wrap:wrap}
 .tour-acc button{border:1px solid var(--uja);background:#fff;color:var(--uja);border-radius:20px;padding:8px 16px;font-weight:600}
-.tour-acc [data-acc="tour-saltar"]{border-color:transparent;color:var(--gris);margin-right:auto;padding-left:0}
+.tour-acc [data-acc="tour-saltar"]{border-color:transparent;color:var(--gris);margin-right:auto}
 .tour-acc .pri{background:var(--uja);color:#fff}
 .con-tour .jg-inicio,.con-tour .jg-aviso{display:none}
 /* móvil: mano compacta y ajustes en hoja inferior */
@@ -1464,7 +1465,7 @@ body.modo-manual [data-page]{display:block!important}
 .cmp-tabla{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 0}
 .cmp-tabla th,.cmp-tabla td{padding:5px 6px;border-bottom:1px solid var(--filete);text-align:right}
 .cmp-tabla th[scope=row]{text-align:left;font-weight:600;color:var(--gris)}
-.cmp-tabla thead th{font-size:12.5px;color:var(--gris);font-weight:700}
+.cmp-tabla thead th{font-size:13px;color:var(--gris);font-weight:700}
 .cmp-tabla td{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .cmp-tabla td svg{width:14px;height:14px;vertical-align:-2px}
 .cmp-donde{margin:10px 0 0;font-size:14px;line-height:1.45}
@@ -1533,6 +1534,43 @@ body.modo-manual [data-page]{display:block!important}
 @media (prefers-reduced-motion:reduce){.carta.asienta{animation:none}}
 .ini-juego ul li:nth-child(n+3){display:flex!important}
 .cmp-tabla td{white-space:nowrap}
+
+/* configuración del curso: la carta y los ajustes que fija el profesorado */
+.c-prof{display:inline-flex;align-items:center;gap:4px;top:auto;bottom:-28px;left:0;transform:none;width:max-content;max-width:100%;line-height:1.15;white-space:normal;text-align:left}
+.c-prof .candado,.p-fijo-n .candado{width:13px;height:13px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+.mano-fija .carta.elegida .c-fam{margin-top:12px}
+.carta.consulta{background:#f2f3ee;border-style:dashed;cursor:help;box-shadow:0 4px 12px rgba(31,35,32,.12)}
+.carta.consulta .c-fig,.carta.consulta .c-fam{filter:saturate(.35)}
+.cfg-marca{display:inline-flex;align-items:center;gap:4px;font:600 13px/1.3 var(--display);color:var(--uja-osc);white-space:nowrap}
+.cfg-marca .cfg-ico,.cfg-marca .candado{width:13px;height:13px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+.p-fijo-n{grid-column:1/-1;display:flex;gap:6px;align-items:center;margin:0;font-size:14px;color:var(--uja-osc);font-weight:600}
+.p-fijo input:disabled,.p-fijo select:disabled,.dfld-fija input:disabled,.dfld-fija select:disabled{opacity:.75;cursor:not-allowed}
+.gota-jugada .g1{fill:#fff;stroke:#8a918b;stroke-width:1.4;stroke-dasharray:3 2}.gota-jugada .g2{fill:none}
+/* con el día en marcha la mano se recoge: asoma el borde y sube con el ratón o el foco */
+.jg-mano .mano{transition:transform .22s ease-out}
+.dia-en-marcha .jg-mano .mano:not(:hover):not(:focus-within){transform:translateY(calc(var(--ch) - 26px))}
+.dia-en-marcha .jg-ajustes{bottom:calc(var(--m) + 62px)}
+.dia-en-marcha:has(.jg-mano .mano:hover) .jg-ajustes,.dia-en-marcha:has(.jg-mano .mano:focus-within) .jg-ajustes{bottom:calc(var(--ch) + var(--m) + 28px)}
+/* leyenda de la vista de datos: sobre la mano, para no pisar los árboles ni las etiquetas de la escena */
+@media (min-width:701px){.jg-rx{top:auto;bottom:calc(var(--ch) + var(--m) + 90px)}.dia-en-marcha .jg-rx{bottom:calc(var(--m) + 114px)}}
+@media (max-width:700px){.dia-en-marcha .jg-ajustes{bottom:64px}.dia-en-marcha .jg-rx,.dia-en-marcha.en-fase .jg-acc{bottom:74px}}
+@media (prefers-reduced-motion:reduce){.jg-mano .mano{transition:none}}
+
+/* la comparación en vivo, abajo a la derecha: deja libre el centro, donde la escena pinta la estructura */
+@media (min-width:1101px){.jg-cmp{left:auto;right:76px;top:auto;bottom:var(--m);transform:none;width:272px;min-width:0;padding:12px 12px 10px}.jg-cmp .cmp-t{font-size:13px}.jg-cmp .cmp-t span{padding:1px 6px}.jg-cmp .cmp-f{grid-template-columns:74px 1fr auto;gap:8px}.jg-cmp .cmp-f b{font-size:16px;min-width:7ch}}
+
+/* marca O(livo): la O es una aceituna */
+.olivo{display:inline-flex;align-items:baseline;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.olivo-o{height:.98em;width:auto;margin-right:-.06em;color:#5d7a1c;transform:translateY(.1em);flex:none}
+.cab-tit .olivo-o,.port-titulo .olivo-o{color:#c6d58a}
+.port-titulo h1 .olivo,.port-titulo h1 .olivo span{display:inline-flex;margin:0;font:inherit;color:inherit}.port-titulo h1 .olivo{font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:-.04em}.port-titulo h1 .olivo span{letter-spacing:inherit}
+.cab-tit .olivo span{font-weight:inherit;opacity:1}.jg-marca .olivo span{color:inherit}.jg-marca .olivo{font-size:17px;color:var(--uja)}
+.plat-acceso h1 .olivo{font-size:1.15em}.plat-lema{margin:-.2rem 0 .7rem;font-weight:600;color:#4c4345}
+
+.cmp-tabla th small{display:block;font:400 13px/1.25 var(--display);color:var(--gris)}
+.cmp-tabla .cmp-clave th,.cmp-tabla .cmp-clave td{background:#e9f3ec;color:var(--tinta)}.cmp-tabla .cmp-clave th{border-left:4px solid var(--uja)}.cmp-tabla .cmp-clave td b{color:var(--uja-osc)}
+@media (max-width:480px){.cmp-tabla th,.cmp-tabla td{padding:5px 3px}.cmp-tabla,.cmp-tabla thead th{font-size:13px}.cmp-tabla td{letter-spacing:-.03em}.cmp-tabla .cmp-aceite td{white-space:normal;font-family:var(--display);letter-spacing:0}.inf-cmp{padding:12px 8px}}
+.cmp-s{margin:0 0 4px;font-size:13px;color:var(--gris)}
 
 /* ---------- láminas: colores del olivar, por escena ---------- */
 .simbolos{position:absolute;width:0;height:0;overflow:hidden}
@@ -1686,14 +1724,16 @@ body.plat-con-capa{overflow:hidden}
 body.plat-con-banda .jg-barra{top:calc(var(--m) + 42px)}
 body.plat-con-banda .jg-obj,body.plat-con-banda .jg-mando{top:calc(var(--m) + 102px)}
 body.plat-con-banda:not(.jg-activo){padding-top:44px}
+@media (max-width:700px){.plat-banda{width:100%;justify-content:space-between;border-radius:0;font-size:14px;line-height:1.25;padding:6px 10px}}
+@media (max-width:700px){body.plat-con-banda .jg-barra{top:76px}body.plat-con-banda .jg-obj,body.plat-con-banda .jg-mando{top:176px}body.plat-con-banda:not(.mando-plegado) .jg-mando{top:228px}body.plat-con-banda .mando-plegado .jg-mando{top:176px}body.plat-con-banda:not(.jg-activo){padding-top:72px}}
 </style>
-<script>window.CURSO_EMBEBIDO = {"version":1,"curso":"2026-27","fechas":{"A":"2026-09-08","B":"2026-10-05","C":"2026-10-15","D":"2026-11-03","E":"2026-11-11","F":"2026-11-19","G":"2026-11-27","H":"2026-12-01","final":"2026-12-10"},"huellas":{"A":"b1dbbc130f5c8e47857a57a3740c03f617b81e02fe4596fa81583651bdea0342","B":"7d565c9ade1ab42a4cadd83d97cd4156eee531d370ce26356324d6d24288b519","C":"a261fae0c475981f0df4a33a7ddd1913eef35ff8b57527da704f089182fbbb5a","D":"94c5d070d995c205478c0cb10c379e4d7d010091b1608d3c11b0b901efdc6220","E":"0eab41d3145b304afa6ada0f5a96377ada17ec6a1ebab033363265ed6d1035bd","F":"b2562a950e5a5f43c1d303aef969cdea1376b218cd0a2dfea35d050fe302afcd","G":"748ea8b5c04f205d03e0a31563f299eb7050846bb49ecbf99839e93e273a858a","H":"9896e00b932adfa0713e092710566b7b47a843cbb8ccd027ebc580fd7d8dc010","final":"d3c6781d34f40134384088171e9136bfadaf27c4a0b9b34eef4a9c59b9c83e2f"},"maestro":"9e17c6fc45b7d921caf700377e6515c65dbefc77f527e2a899c0f004ccb85302"};</script>
-<script>window.CLAUSULA_HTML = "<h2>Información sobre protección de datos</h2><p>Antes de entrar, te contamos qué datos tuyos usa esta plataforma y para qué, según el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018.</p><p><b>Responsable.</b> La Universidad de Jaén.</p><p><b>Finalidad.</b> La docencia de la asignatura Estructuras de Datos: que juegues «La campaña de Torrealmen», que subas tus prácticas y que el profesorado siga tu progreso y revise tu código. No se usan para ningún otro fin ni para tomar decisiones automatizadas sobre ti. La nota del juego es solo orientativa: no forma parte de la calificación oficial.</p><p><b>Base jurídica.</b> El cumplimiento de una misión realizada en interés público, la docencia universitaria (artículo 6.1.e del RGPD).</p><p><b>Qué datos se tratan.</b></p><ul><li>Tu nombre y apellidos, tu usuario de la UJA y tu grupo, tal como figuran en Platea.</li><li>Tu partida guardada en el juego.</li><li>El código de tus prácticas que subas, junto con el resultado de sus pruebas.</li><li>Por seguridad, un registro técnico de accesos: usuario, fecha y dirección IP.</li></ul><p>No se guarda tu correo electrónico ni ningún otro dato personal.</p><p><b>Quién accede.</b> Solo el profesorado de la asignatura, que puede ver tu partida en modo de solo lectura. Cada una de esas consultas queda registrada. Los datos se guardan en servidores de la Universidad de Jaén y no se ceden a terceros, salvo obligación legal.</p><p><b>Cuánto tiempo.</b> Hasta el cierre de las actas del curso. Después se borran.</p><p><b>Tus derechos.</b> Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento y oposición ante la Universidad de Jaén, por los cauces que indica en su sede electrónica. Puedes consultar también a la Delegación de Protección de Datos de la Universidad de Jaén. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es\">www.aepd.es</a>).</p>";</script>
+<script>window.CURSO_EMBEBIDO = {"version":1,"curso":"2026-27","fechas":{"A":"2026-09-08","B":"2026-10-05","C":"2026-10-15","D":"2026-11-03","E":"2026-11-11","F":"2026-11-19","G":"2026-11-27","H":"2026-12-01","final":"2026-12-10"},"huellas":{"A":"339ba708eb10480c1b43f4865ec5078da05187bd2c95fa09d2de7ea1151efa35","B":"dd7cd7f956ff3ea7ed5aaa8c78b7c5eefafcee651026c7f55fabf09ec1f45076","C":"8fce49de9d66f845b873856d5f7c859e8942e8378550655dc26193ebd8716811","D":"9326100e094e275f805ab77c39763819a3e2a4c266a074bdf463c279f923d6db","E":"b1e6a2809db62d85a666c3cd36e626c7d93730bbc59131ae45227f79b6f050b2","F":"247e8899f6bb60efab4279d501d2635e16104f326ae5e5c3c0493bc27b91f8d8","G":"e862045a9b9c4fb51a83f17549498a438cfd857cecb15d0bb5fdc4c322c74e8c","H":"bfe7f33462e58e1e4e7c74b4fd0c6a8dd0a1ea0f3358f1520c5149b0d21c3017","final":"17fc93ae2a2d5adcb88d7200cfc8744abe48887458310ca24aa024be2c8cfe32"},"maestro":"fb61bf79fcd90e07edfb977b3ab8507e9ca2a72c6e4fe26d612f7e3c3127374e","configuracion":{"version":1,"semilla":2627,"decisiones":{"A":{"metodo":"mezcla","volumen":"nov"},"B":{"estructura":"lista","capacidad":2000,"k":64,"inicial":64},"C":{"organizacion":"separada","basculas":3,"patio":"cola"},"D":{"orden":"vuelo","wEdad":1,"wTipo":0,"indice":"avl"},"E":{"alfa":0.75,"tamano":"primo","sondeo":"doble"},"F":{"recorrido":"bfs","valvulas":"fecha"},"G":{"metodo":"malla","celda":250,"capacidad":64},"H":{"org":"arbolb","m":128}},"libres":[],"objetivo":{"virgen":1.5,"extra":1.15},"cadena":"2:1~3:2000:64:64~1:3:1~1:1:0:2~0.75:1:2~1:2~1:250:64~2:128"}};</script>
+<script>window.CLAUSULA_HTML = "<h2>Información sobre protección de datos</h2><p>Antes de entrar, te contamos qué datos tuyos usa esta plataforma y para qué, según el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018.</p><p><b>Responsable.</b> La Universidad de Jaén.</p><p><b>Finalidad.</b> La docencia de la asignatura Estructuras de Datos: que juegues «O(livo)», que subas tus prácticas y que el profesorado siga tu progreso y revise tu código. No se usan para ningún otro fin ni para tomar decisiones automatizadas sobre ti. La nota del juego es solo orientativa: no forma parte de la calificación oficial.</p><p><b>Base jurídica.</b> El cumplimiento de una misión realizada en interés público, la docencia universitaria (artículo 6.1.e del RGPD).</p><p><b>Qué datos se tratan.</b></p><ul><li>Tu nombre y apellidos, tu usuario de la UJA y tu grupo, tal como figuran en Platea.</li><li>Tu partida guardada en el juego.</li><li>El código de tus prácticas que subas, junto con el resultado de sus pruebas.</li><li>Por seguridad, un registro técnico de accesos: usuario, fecha y dirección IP.</li></ul><p>No se guarda tu correo electrónico ni ningún otro dato personal.</p><p><b>Quién accede.</b> Solo el profesorado de la asignatura, que puede ver tu partida en modo de solo lectura. Cada una de esas consultas queda registrada. Los datos se guardan en servidores de la Universidad de Jaén y no se ceden a terceros, salvo obligación legal.</p><p><b>Cuánto tiempo.</b> Hasta el cierre de las actas del curso. Después se borran.</p><p><b>Tus derechos.</b> Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento y oposición ante la Universidad de Jaén, por los cauces que indica en su sede electrónica. Puedes consultar también a la Delegación de Protección de Datos de la Universidad de Jaén. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es\">www.aepd.es</a>).</p>";</script>
 </head>
 <body class="modo-manual">
 <a class="skip" href="#lectura">Saltar al contenido</a>
 <header class="cabecera">
-  <a class="cab-tit" href="#portada"><b>Estructuras de Datos</b> <span>La campaña de Torrealmen 2026/27</span></a>
+  <a class="cab-tit" href="#portada"><b><span class="olivo" role="img" aria-label="Olivo, el juego de Estructuras de Datos"><svg class="olivo-o" viewBox="1 0 18 23" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" transform="rotate(14 10 11.5)" d="M10 1.4c4.900 0 8 4.600 8 10.300s-3.100 10-8 10-8-4.300-8-10 3.100-10.300 8-10.300zm.2 3.900c-1.900 0-3 2-3 4.800s1.100 4.700 3 4.700 3-1.900 3-4.700-1.100-4.800-3-4.800z"/></svg><span aria-hidden="true">(livo)</span></span></b> <span>El juego de Estructuras de Datos · 2026/27</span></a>
   <p class="cab-dcha"><span class="cab-jugador" id="cab-jugador" hidden></span>2.º del Grado en Ingeniería Informática · <span class="nw">Universidad de Jaén</span></p>
 </header>
 
@@ -1738,13 +1778,13 @@ body.plat-con-banda:not(.jg-activo){padding-top:44px}
   </div>
   <div class="port-cuerpo">
     <div class="port-titulo">
-      <h1 id="port-tit" tabindex="-1">Estructuras de Datos <span>La campaña de Torrealmen 2026/27</span></h1>
-      <p class="port-sub">Un juego de gestión en ocho fases y una campaña completa, al ritmo del primer cuatrimestre</p>
+      <h1 id="port-tit" tabindex="-1"><span class="olivo" role="img" aria-label="Olivo, el juego de Estructuras de Datos"><svg class="olivo-o" viewBox="1 0 18 23" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" transform="rotate(14 10 11.5)" d="M10 1.4c4.900 0 8 4.600 8 10.300s-3.100 10-8 10-8-4.300-8-10 3.100-10.300 8-10.300zm.2 3.900c-1.900 0-3 2-3 4.800s1.100 4.700 3 4.700 3-1.900 3-4.700-1.100-4.800-3-4.800z"/></svg><span aria-hidden="true">(livo)</span></span> <span>El juego de Estructuras de Datos · 2026/27</span></h1>
+      <p class="port-sub">Se llama así por el olivo y por O(n), la notación que mide cuánto cuesta un algoritmo: aquí tu código decide cómo va la campaña de aceituna.</p>
       <p class="credito">Foto: Veinticuatro de Jahén, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Paisaje_de_olivar_24J_01.jpg">vía Wikimedia Commons</a>.</p>
     </div>
     <div class="prologo">
       <h2 class="prologo-tit">El juego</h2>
-      <p>Diriges la informática de Olivarera Torrealmen, una cooperativa ficticia al pie de Sierra Mágina, durante su campaña de aceituna: cada fase es un tema de la asignatura y un eslabón de la cadena que va del campo al mercado.</p>
+      <p>Diriges la informática de Olivarera El Orden, una cooperativa ficticia al pie de Sierra Mágina, durante su campaña de aceituna: cada fase es un tema de la asignatura y un eslabón de la cadena que va del campo al mercado.</p>
       <p>En cada fase eliges una estructura de datos y sus parámetros, simulas el día con los datos de la cooperativa y lees el cuadro de mando: operaciones, espera, calidad del aceite y euros.</p>
       <p>Cada fase usa lo que entregó la anterior, así que una buena decisión en septiembre se nota en el pico de diciembre, y lo que pruebas aquí lo implementas después en las prácticas de C++.</p>
       <p class="port-seguir" id="port-seguir"></p>
@@ -1796,7 +1836,7 @@ body.plat-con-banda:not(.jg-activo){padding-top:44px}
         <li class="sum-campana"><a href="#campana" data-rel="campana"><time datetime="2026-12-10">10 dic.</time><span class="sum-mini sum-pico" aria-hidden="true"><span>4.000 lotes al día</span></span><span class="l"></span><span class="t">Campaña completa<span class="tt">El pico de diciembre con toda la cadena</span></span><span class="est"><span class="mk"></span><span class="ct"></span></span></a></li>
         <li class="sum-epi"><a href="#epilogo" data-rel="epilogo"><time datetime="2027-02-19">19 feb.</time><span class="sum-mini"><img class="mini-epilogo" src="fotos/mini/epilogo.webp" srcset="fotos/mini/epilogo.webp 300w, fotos/epilogo.webp 1200w, fotos/epilogo-1920.webp 1920w" sizes="(max-width: 700px) 84px, (min-width: 1440px) 280px, 256px" width="300" height="176" alt=""></span><span class="l"></span><span class="t">Epílogo. La asamblea<span class="tt">El cuadro final y tu código de campaña</span></span><span class="est"></span></a></li>
       </ol>
-      <p class="sum-nota">En el curso, el profesorado abre cada fase en su fecha o con el código de la práctica; en la web pública todas están abiertas. El objetivo no bloquea: la categoría de cada fase (lampante, virgen o virgen extra) es tu nota, y la fase siguiente hereda tu resultado. Siempre puedes volver atrás y mejorar una fase: el cambio se propaga a las siguientes. Tu campaña se guarda solo en este navegador (o en Moodle, si la abres desde allí). Consulta también el <a href="#temario">calendario</a> y <a href="#como-usar">cómo se juega</a>.</p>
+      <p class="sum-nota">En el curso, el profesorado abre cada fase en su fecha o con el código de la práctica; en la web pública todas están abiertas. El objetivo no bloquea: la categoría de cada fase (lampante, virgen o virgen extra) es tu nota, y la fase siguiente hereda tu resultado. Cuando el profesorado fija la configuración de una fase con práctica, esa categoría sale de las operaciones de tu estructura, las que anotas con <code>Contador</code>, divididas entre las de la referencia; las operaciones del día suman además el resto del sistema y sirven de contexto. Siempre puedes volver atrás y mejorar una fase: el cambio se propaga a las siguientes. Tu campaña se guarda solo en este navegador (o en Moodle, si la abres desde allí). Consulta también el <a href="#temario">calendario</a> y <a href="#como-usar">cómo se juega</a>.</p>
     </section>
 
   </div>
@@ -2652,7 +2692,7 @@ body.plat-con-banda:not(.jg-activo){padding-top:44px}
   <p class="nota">Festivos: lunes 12 de octubre y lunes 7 y martes 8 de diciembre. Convocatoria Ordinaria I: del 11 al 29 de enero de 2027. Fuente: Universidad de Jaén, <i>Calendario Académico Universitario 2026/2027</i> (Consejo de Gobierno de 29/04/2026).</p>
 
   <section class="apartado" aria-labelledby="pr-tit">
-    <h2 id="pr-tit">Las prácticas: el programa <code>torrealmen</code></h2>
+    <h2 id="pr-tit">Las prácticas: el programa <code>olivo</code></h2>
     <p>Todas las prácticas trabajan sobre los mismos datos que el juego: el CSV de lotes que exporta la web con la semilla de la campaña. En cada una compruebas que tu implementación reproduce el cuadro de mando que obtuviste en el juego con las mismas decisiones.</p>
     <div class="scroll"><table class="cal pr" id="ptable"><thead><tr><th scope="col">Práctica</th><th scope="col">Semanas</th><th scope="col">Qué añade al sistema</th><th scope="col">Capítulo</th></tr></thead><tbody></tbody></table></div>
   </section>
@@ -2667,7 +2707,7 @@ body.plat-con-banda:not(.jg-activo){padding-top:44px}
       <li>Figuras de calidad: DOP Sierra de Cazorla, Sierra Mágina y Sierra de Segura, e IGP Aceite de Jaén (Reglamento de Ejecución (UE) 2020/665).</li>
       <li>Separar la aceituna de vuelo y de suelo mejora el aceite (estudios del CSIC y del IFAPA recogidos por Interempresas y Ecoticias).</li>
     </ul>
-    <p class="nota">Las cifras internas de Olivarera Torrealmen (socios, entregas, envases, sensores, histórico) son estimaciones verosímiles de la historia y se marcan como tales.</p>
+    <p class="nota">Las cifras internas de Olivarera El Orden (socios, entregas, envases, sensores, histórico) son estimaciones verosímiles de la historia y se marcan como tales.</p>
   </section>
 
   <section class="apartado" aria-labelledby="td-tit">
@@ -2701,7 +2741,7 @@ body.plat-con-banda:not(.jg-activo){padding-top:44px}
       <li><b>Accesible</b>: manejo completo con teclado, narración textual de cada paso, estados que no dependen solo del color y animaciones que se desactivan si el sistema pide reducir el movimiento.</li>
       <li><b>Sin datos personales</b>: un único archivo que funciona en el navegador, sin registro ni seguimiento; tu campaña solo se guarda en tu dispositivo o en Moodle.</li>
       <li><b>Código abierto</b> con licencia libre para que otro profesorado lo reutilice y mejore.</li>
-      <li><b>Ficción con fuentes</b>: la cooperativa, el municipio de Torrealmen y sus personas son ficticios; las cifras del sector son reales y están citadas en el <a href="#temario">calendario</a>.</li>
+      <li><b>Ficción con fuentes</b>: la cooperativa, su pueblo de Sierra Mágina y sus personas son ficticios; las cifras del sector son reales y están citadas en el <a href="#temario">calendario</a>.</li>
       <li><b>IA con criterio</b>: úsala para generar, explicar o depurar, pero verifica siempre lo que afirma con pruebas, con el depurador y con estas figuras. No introduzcas datos personales en herramientas externas; prioriza las herramientas corporativas de la Universidad de Jaén cuando estén disponibles. La IA no se emplea para evaluar al estudiantado.</li>
     </ul>
   </section>
@@ -2752,8 +2792,8 @@ body.plat-con-banda:not(.jg-activo){padding-top:44px}
 </div>
 
 <footer class="pie-pagina">
-  <p>Estructuras de Datos · La campaña de Torrealmen · Curso 2026/2027 · <a href="#supuestos">Supuestos del juego</a> · <a href="#creditos">Créditos de las fotografías</a></p>
-  <p>Material docente de apoyo e innovación docente, publicado por la unidad <a href="https://digiagro.ujaen.es/">DigiAgro (INUO, Universidad de Jaén)</a>. Elaborado con asistencia de IA generativa y revisado por el profesorado. Olivarera Torrealmen y sus personajes son ficticios. Los supuestos económicos del juego no son datos reales.</p>
+  <p>O(livo), el juego de Estructuras de Datos · Curso 2026/2027 · <a href="#supuestos">Supuestos del juego</a> · <a href="#creditos">Créditos de las fotografías</a> · <a href="docente.html?demo=1">Clase de ejemplo para el profesorado</a></p>
+  <p>Material docente de apoyo e innovación docente, publicado por la unidad <a href="https://digiagro.ujaen.es/">DigiAgro (INUO, Universidad de Jaén)</a>. Elaborado con asistencia de IA generativa y revisado por el profesorado. Olivarera El Orden y sus personajes son ficticios. Los supuestos económicos del juego no son datos reales.</p>
 </footer>
 
 <script>
@@ -3251,7 +3291,7 @@ var Logic = (function () {
 /* LOGICA-FIN */
 
 /* JUEGO-INICIO */
-/* Motor del juego «La campaña de Torrealmen». Funciones puras y deterministas: la misma semilla y las
+/* Motor del juego «O(livo)». Funciones puras y deterministas: la misma semilla y las
    mismas decisiones dan siempre el mismo cuadro de mando. Cada estructura está implementada de verdad
    y cuenta sus operaciones; no hay fórmulas de coste inventadas. No toca el DOM ni el almacenamiento. */
 var Juego = (function () {
@@ -3858,7 +3898,7 @@ var Juego = (function () {
   function base32(bytes) { var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', out = '', bits = 0, v = 0; bytes.forEach(function (b) { v = (v << 8) | b; bits += 8; while (bits >= 5) { out += A[(v >>> (bits - 5)) & 31]; bits -= 5; } v &= 255; }); if (bits) out += A[(v << (5 - bits)) & 31]; return out; }
   var PARTES = FASES.concat(['final']);
   var APERTURA = { A: '2026-09-08', B: '2026-10-05', C: '2026-10-15', D: '2026-11-03', E: '2026-11-11', F: '2026-11-19', G: '2026-11-27', H: '2026-12-01', final: '2026-12-10' };
-  var PREFIJO = { A: 'CUADERNO', B: 'REGISTRO', C: 'BASCULA', D: 'ALMAZARA', E: 'BOTELLA', F: 'BODEGA', G: 'CAMPO', H: 'ARCHIVO', final: 'CAMPANA', maestro: 'TORREALMEN' };
+  var PREFIJO = { A: 'CUADERNO', B: 'REGISTRO', C: 'BASCULA', D: 'ALMAZARA', E: 'BOTELLA', F: 'BODEGA', G: 'CAMPO', H: 'ARCHIVO', final: 'CAMPANA', maestro: 'OLIVO' };
   /* código = prefijo legible + los 8 primeros caracteres de base32(SHA-256(frase|curso|parte)) */
   function codigoParte(frase, curso, parte) { return PREFIJO[parte] + '-' + base32(sha256(frase + '|' + curso + '|' + parte)).slice(0, 8); }
   function normCodigo(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
@@ -3953,16 +3993,16 @@ var Juego = (function () {
       if (d.D.orden !== 'heredado') {
         var key = claveD(d.D), H = new Monticulo(key);
         R.D.items.filter(function (it) { return it.tPatio <= t && it.tInicio > t; }).sort(function (p1, p2) { return p1.tPatio - p2.tPatio; }).forEach(function (it) { H.push(it); });
-        var hn = H.a.slice(0, 31), ha = [];
+        var hn = H.a.slice(0, 7), ha = [];
         hn.forEach(function (it, k) { if (k) ha.push({ de: (k - 1) >> 1, a: k }); });
-        E.push({ tipo: 'monticulo', titulo: 'Montículo de molienda (' + d.D.orden + ')', nodos: hn.map(function (it, k) { return { id: k, etiqueta: String(it.id), estado: k === 0 ? 'cima' : it.tipo, nivel: Math.floor(Math.log2(k + 1)), clave: Math.round(key(it) * 10) / 10 }; }), aristas: ha, punteros: { tamano: H.a.length }, nota: H.a.length + ' lotes; arriba, el que se muele ahora' });
+        E.push({ tipo: 'monticulo', titulo: 'Montículo de molienda', nodos: hn.map(function (it, k) { return { id: k, etiqueta: String(it.id), estado: k === 0 ? 'cima' : it.tipo, nivel: Math.floor(Math.log2(k + 1)), clave: Math.round(key(it) * 10) / 10 }; }), aristas: ha, punteros: { tamano: H.a.length }, nota: H.a.length + ' lotes' });
       }
       var idx = R.D.indice;
       if (idx.tipo === 'vector') vectorDe(idx.a.slice(0, 16), {}, 'Índice de socios: vector ' + (idx.ord ? 'ordenado' : 'sin ordenar'), idx.a.length + ' socios', { tamano: idx.a.length });
       else {
         var nd = [], ad = [], cola2 = [[idx.root, 0, null]], cnt = 0;
-        while (cola2.length && cnt < 31) { var e2 = cola2.shift(), nn = e2[0]; if (!nn || e2[1] > 4) continue; var id2 = cnt++; nd.push({ id: id2, etiqueta: String(nn.k), estado: 'normal', nivel: e2[1] }); if (e2[2] != null) ad.push({ de: e2[2], a: id2 }); cola2.push([nn.l, e2[1] + 1, id2], [nn.r, e2[1] + 1, id2]); }
-        E.push({ tipo: 'arbol', titulo: 'Índice de socios: ' + (idx.tipo === 'avl' ? 'AVL' : 'ABB'), nodos: nd, aristas: ad, punteros: { altura: idx.altura() }, nota: 'Altura ' + idx.altura() + ' (se muestran los cinco primeros niveles)' });
+        while (cola2.length && cnt < 7) { var e2 = cola2.shift(), nn = e2[0]; if (!nn || e2[1] > 2) continue; var id2 = cnt++; nd.push({ id: id2, etiqueta: String(nn.k), estado: 'normal', nivel: e2[1] }); if (e2[2] != null) ad.push({ de: e2[2], a: id2 }); cola2.push([nn.l, e2[1] + 1, id2], [nn.r, e2[1] + 1, id2]); }
+        E.push({ tipo: 'arbol', titulo: (idx.tipo === 'avl' ? 'AVL' : 'ABB') + ' de socios', nodos: nd, aristas: ad, punteros: { altura: idx.altura() }, nota: 'altura ' + idx.altura() });
       }
     } else if (fase === 'E') {
       var TB = R.E._tabla, Q = SUPUESTOS.consultasAlerta, qi = Math.max(0, Math.min(Q - 1, Math.floor(t * Q))), ev0 = null;
@@ -4177,7 +4217,7 @@ var Juego = (function () {
   function cabeceraPr(seed, decs, p, extra) {
     var o = { version: VERSION, practica: p, fase: PRACTICAS[p], semilla: seed, volumen: VOL_PR, decisiones: decsAStr(decs) };
     for (var k in extra) o[k] = extra[k];
-    return '# torrealmen;' + Object.keys(o).map(function (k) { return k + '=' + o[k]; }).join(';');
+    return '# olivo;' + Object.keys(o).map(function (k) { return k + '=' + o[k]; }).join(';');
   }
   /* devuelve { lineas (fichero de entrada), respuestas, ops (referencia), medida, datos } */
   function practica(seed, decs, p) {
@@ -4417,17 +4457,20 @@ var Juego = (function () {
   }
   function comparativa(r, ref) {
     var p = r.practica, k = r.k, t = r.ms ? ' en ' + nf(r.ms, 1) + ' ms' : '';
-    var sv = p === 'P0' ? '' : ' Tiempo de servidor de la cooperativa: ' + nf(r.opsAlumno * SUPUESTOS.msPorOperacion / 1000, 1) + ' s frente a ' + nf(r.opsRef * SUPUESTOS.msPorOperacion / 1000, 1) + ' s.';
+    var sv = p === 'P0' ? '' : ' Tiempo de servidor de tu estructura: ' + nf(r.opsAlumno * SUPUESTOS.msPorOperacion / 1000, 1) + ' s frente a ' + nf(r.opsRef * SUPUESTOS.msPorOperacion / 1000, 1) + ' s.';
     if (p === 'P0') return 'Tu lector valida las ' + nf(ref.ops) + ' líneas' + t + ' y detecta las ' + ref.respuestas.lineas_erroneas.length + ' erróneas.';
     if (p === 'P5') return 'Tu tabla: ' + nf(ref.medida * k, 2) + ' sondeos de media frente a ' + nf(ref.medida, 2) + ' de la referencia' + (r.sinSitio ? '; ' + nf(r.sinSitio) + ' códigos sin sitio' : '') + t + '.' + sv;
     if (p === 'P6') return 'Tu malla: ' + nf(ref.medida * k, 1) + ' operaciones por foco frente a ' + nf(ref.medida, 1) + ' de la referencia' + t + '.' + sv;
     var nom = { P1: 'Tu VDinamico', P2: 'Tu lista', P3: 'Tu AVL', P4: 'Tu patio' }[p];
     return nom + ': ' + nf(r.opsAlumno) + ' operaciones frente a ' + nf(r.opsRef) + ' de la referencia (×' + nf(k, 2) + ')' + t + '.' + sv;
   }
-  /* estado compacto de las prácticas cargadas: P5*k*decisiones de la fase*códigos sin sitio*ms, separadas por «!» */
-  function prDeValidacion(r) { return { k: r.k, d: decFase(r.decisiones, r.fase), x: r.sinSitio || 0, ms: Math.round(r.ms * 10) / 10 }; }
-  function prAStr(pr) { return Object.keys(pr || {}).filter(function (p) { return PRACTICAS[p]; }).sort().map(function (p) { var o = pr[p]; return [p, o.k, o.d, o.x || 0, o.ms || 0].join('*'); }).join('!'); }
-  function strAPr(s) { var o = {}; String(s || '').split('!').forEach(function (e) { var c = e.split('*'); if (c.length === 5 && PRACTICAS[c[0]] && isFinite(+c[1])) o[c[0]] = { k: +c[1], d: c[2], x: +c[3] || 0, ms: +c[4] || 0 }; }); return o; }
+  /* operaciones de la estructura que programa el estudiante (las de Contador) y las de la de referencia: su cociente es k, y k decide
+     la categoría cuando el profesorado fija la fase. Las operaciones del día (cuadro.ops) suman además el resto del sistema. */
+  function opsEstructura(seed, decs, p, o) { var rf = practica(seed, decs, p).ops; return { mine: o.n > 0 ? o.n : Math.round(rf * o.k), ref: rf, k: o.k }; }
+  /* estado compacto de las prácticas cargadas: P5*k*decisiones de la fase*códigos sin sitio*ms*operaciones de tu estructura (opcional), separadas por «!» */
+  function prDeValidacion(r) { return { k: r.k, d: decFase(r.decisiones, r.fase), x: r.sinSitio || 0, ms: Math.round(r.ms * 10) / 10, n: r.opsAlumno }; }
+  function prAStr(pr) { return Object.keys(pr || {}).filter(function (p) { return PRACTICAS[p]; }).sort().map(function (p) { var o = pr[p]; return [p, o.k, o.d, o.x || 0, o.ms || 0].concat(o.n > 0 ? [o.n] : []).join('*'); }).join('!'); }
+  function strAPr(s) { var o = {}; String(s || '').split('!').forEach(function (e) { var c = e.split('*'); if ((c.length === 5 || c.length === 6) && PRACTICAS[c[0]] && isFinite(+c[1])) { o[c[0]] = { k: +c[1], d: c[2], x: +c[3] || 0, ms: +c[4] || 0 }; if (+c[5] > 0) o[c[0]].n = +c[5]; } }); return o; }
   /* aplica al resultado de la fase f las prácticas cargadas que corresponden a sus decisiones */
   function aplicarPracticas(f, R, pr, seed, decs) {
     if (!pr) return;
@@ -4490,10 +4533,80 @@ var Juego = (function () {
     cadena: cadena, campana: campana, campanaBase: campanaBase, estadoNuevo: estadoNuevo, serializarEstado: serializarEstado, deserializarEstado: deserializarEstado, normaliza: normaliza, copia: copia, codificar: codificar, decodificar: decodificar, decsAStr: decsAStr, strADecs: strADecs, csv: csv,
     PARTES: PARTES, APERTURA: APERTURA, PREFIJO: PREFIJO, sha256: sha256, hex: hex, base32: base32, codigoParte: codigoParte, normCodigo: normCodigo, huella: huella, generarCurso: generarCurso, partesDeHuella: partesDeHuella, apertura: apertura,
     CALIFICACION: CALIFICACION, CATEGORIAS: CATEGORIAS, categoria: categoria, denominacion: denominacion, instantanea: instantanea,
-    PRACTICAS: PRACTICAS, PRACTICA_NOM: PRACTICA_NOM, opsAlumno: opsAlumno, practica: practica, entradaPractica: entradaPractica, validarPractica: validarPractica, prDeValidacion: prDeValidacion, prAStr: prAStr, strAPr: strAPr
+    PRACTICAS: PRACTICAS, PRACTICA_NOM: PRACTICA_NOM, opsAlumno: opsAlumno, opsEstructura: opsEstructura, practica: practica, entradaPractica: entradaPractica, validarPractica: validarPractica, prDeValidacion: prDeValidacion, prAStr: prAStr, strAPr: strAPr
   };
 })();
 /* JUEGO-FIN */
+
+/* CONFIG-INICIO */
+/* Configuración del curso: la fija el profesorado y es la misma para todo el estudiantado. Lleva la semilla, las decisiones de
+   cada fase (fijadas o libres) y el objetivo del código en las fases con práctica. Con ella, todos trabajan sobre los mismos datos y
+   las diferencias entre estudiantes vienen solo de su implementación.
+   { version, semilla, decisiones: {A: {…}, …}, libres: ['A.volumen', …], objetivo: {virgen: 1.5, extra: 1.15} }
+   El objetivo es el máximo de operaciones de la estructura del estudiante (las que anota con Contador) frente a la de referencia,
+   sin contar el resto de la jornada. Motor puro (sin DOM), ES5. */
+function crearConfigCurso(Juego) {
+  'use strict';
+  var FASES = Juego.FASES, PRINC = { A: 'P1', B: 'P2', C: 'P4', D: 'P3', E: 'P5', G: 'P6' };
+  /* lo que tiene que elegirse en la fase para que el juego pueda ejecutar esa práctica */
+  var PIDE = { B: ['estructura', 'lista'], D: ['indice', 'avl'], G: ['metodo', 'malla'] };
+  var DEFECTO = {
+    A: { metodo: 'mezcla', volumen: 'nov' }, B: { estructura: 'lista', capacidad: 2000, k: 64, inicial: 64 }, C: { organizacion: 'separada', basculas: 3, patio: 'cola' },
+    D: { orden: 'vuelo', wEdad: 1, wTipo: 0, indice: 'avl' }, E: { alfa: 0.75, tamano: 'primo', sondeo: 'doble' }, F: { recorrido: 'bfs', valvulas: 'fecha' },
+    G: { metodo: 'malla', celda: 250, capacidad: 64 }, H: { org: 'arbolb', m: 128 }
+  };
+  function num(x, a, b, def) { x = Number(x); return isFinite(x) && x >= a && x <= b ? Math.round(x * 100) / 100 : def; }
+  function claves() { var l = []; FASES.forEach(function (f) { Juego.DECISIONES[f].forEach(function (c) { l.push(f + '.' + c.id); }); }); return l; }
+  function porDefecto() { return normaliza({ version: 0, semilla: Juego.SEMILLA, decisiones: DEFECTO, libres: [] }); }
+  function normaliza(c) {
+    c = c || {};
+    var todas = claves(), vistos = {}, lib = (c.libres || []).filter(function (k) { if (todas.indexOf(k) < 0 || vistos[k]) return false; vistos[k] = 1; return true; });
+    var ob = c.objetivo || {}, vi = num(ob.virgen, 1, 20, 1.5), ex = num(ob.extra, 1, 20, 1.15);
+    return { version: Math.max(0, Math.floor(+c.version || 0)), semilla: Math.max(1, Math.min(999999, Math.floor(+c.semilla || Juego.SEMILLA))), decisiones: Juego.normaliza(c.decisiones || DEFECTO), libres: lib, objetivo: { virgen: vi, extra: Math.min(ex, vi) } };
+  }
+  function libre(c, f, id) { return !c || c.libres.indexOf(f + '.' + id) >= 0; }
+  function fijada(c, f, id) { return !!c && !libre(c, f, id); }
+  function faseFijada(c, f) { return !!c && Juego.DECISIONES[f].every(function (d) { return fijada(c, f, d.id); }); }
+  /* las decisiones del estudiante con las fijadas del curso por encima */
+  function aplica(c, decs) {
+    var out = Juego.normaliza(decs); if (!c) return out;
+    FASES.forEach(function (f) { Juego.DECISIONES[f].forEach(function (d) { if (fijada(c, f, d.id)) out[f][d.id] = c.decisiones[f][d.id]; }); });
+    return out;
+  }
+  /* ¿usa el juego la práctica de esta fase con la configuración? */
+  function practicaUtil(c, f) { var p = PRINC[f]; if (!p) return null; var q = PIDE[f]; return q && c.decisiones[f][q[0]] !== q[1] ? null : p; }
+  /* en estas fases el objetivo se mide sobre el código del estudiante, no sobre la decisión */
+  function porCodigo(c, f) { return !!c && faseFijada(c, f) && !!practicaUtil(c, f); }
+  function x(n) { return '×' + Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function objetivoTxt(c) { return 'las operaciones de tu estructura, como mucho ' + x(c.objetivo.virgen) + ' las de la referencia.'; }
+  function extraTxt(c) { return 'las operaciones de tu estructura, como mucho ' + x(c.objetivo.extra) + ' las de la referencia.'; }
+  function catDeK(c, k) { return k <= c.objetivo.extra + 1e-9 ? 'virgen_extra' : k <= c.objetivo.virgen + 1e-9 ? 'virgen' : 'lampante'; }
+  /* pone en la cadena R el objetivo y la categoría por código de cada fase fijada con práctica. ref: es la cadena de la referencia */
+  function evaluar(c, R, ref) {
+    if (!c) return R;
+    FASES.forEach(function (f) {
+      if (!R[f] || !porCodigo(c, f)) return;
+      var p = PRINC[f], u = R[f].practicas && R[f].practicas[p], on = u && u.usada && u.vigente;
+      var cat = ref ? 'virgen_extra' : on ? catDeK(c, u.k) : 'jugada', ok = cat === 'virgen' || cat === 'virgen_extra';
+      R[f].catCurso = cat;
+      R[f].objetivo = { ok: ok, texto: ref ? 'La referencia.' : on ? (ok ? 'Objetivo cumplido: ' : 'Objetivo no cumplido: ') + 'las operaciones de tu estructura son ' + x(u.k) + ' las de la referencia' + (ok ? '.' : ' y el objetivo es ' + x(c.objetivo.virgen) + '.') : 'Has visto el día con la implementación de referencia. El objetivo se cumple con tu código: ' + objetivoTxt(c) };
+    });
+    return R;
+  }
+  function categoria(f, R) { return (R[f] && R[f].catCurso) || Juego.categoria(f, R); }
+  /* nombres de las decisiones en las que dos configuraciones no coinciden */
+  function diferencias(a, b) {
+    var l = []; if (a.semilla !== b.semilla) l.push('semilla');
+    FASES.forEach(function (f) { Juego.DECISIONES[f].forEach(function (d) { var k = f + '.' + d.id; if (a.decisiones[f][d.id] !== b.decisiones[f][d.id] || libre(a, f, d.id) !== libre(b, f, d.id)) l.push(k); }); });
+    if (a.objetivo.virgen !== b.objetivo.virgen || a.objetivo.extra !== b.objetivo.extra) l.push('objetivo');
+    return l;
+  }
+  /* la forma que se guarda y se publica: con la cadena de decisiones que escriben las prácticas en su resultado */
+  function paraPublicar(c) { c = normaliza(c); c.cadena = Juego.decsAStr(c.decisiones); return c; }
+  return { PRINC: PRINC, DEFECTO: DEFECTO, porDefecto: porDefecto, normaliza: normaliza, libre: libre, fijada: fijada, faseFijada: faseFijada, aplica: aplica, practicaUtil: practicaUtil, porCodigo: porCodigo, objetivoTxt: objetivoTxt, extraTxt: extraTxt, catDeK: catDeK, evaluar: evaluar, categoria: categoria, diferencias: diferencias, paraPublicar: paraPublicar, claves: claves };
+}
+var ConfigCurso = crearConfigCurso(Juego);
+/* CONFIG-FIN */
 
 /* ALMACEN-INICIO */
 /* Única capa de almacenamiento del juego: cargar(), guardar(texto), nombre(), terminar() y progreso().
@@ -4582,7 +4695,7 @@ var LIMITES_PLATAFORMA = { zip: 10 * 1024 * 1024, resultado: 1024 * 1024 };
 function crearPlataforma(win, opciones) {
   'use strict';
   opciones = opciones || {};
-  var BASE = opciones.base || 'api/', csrf = null, usuario = null;
+  var BASE = opciones.base || 'api/', csrf = null, usuario = null, verConf = null;
   var fetcher = opciones.fetch || (win && win.fetch ? function (u, o) { return win.fetch(u, o); } : null);
   function esFormData(b) { return !!(b && win && win.FormData && b instanceof win.FormData); }
   function cabecera(r, n) { try { return r.headers && r.headers.get ? r.headers.get(n) : null; } catch (e) { return null; } }
@@ -4625,6 +4738,7 @@ function crearPlataforma(win, opciones) {
     fd.append('proyecto', zip, zip.name || 'proyecto.zip');
     fd.append('resultado', resultado, resultado.name || 'resultado_' + practica + '.json');
     fd.append('veredicto', JSON.stringify(veredicto));
+    if (verConf) fd.append('configuracion', String(verConf));
     if (!win.XMLHttpRequest || opciones.sinXHR) return peticion('POST', 'entregas', fd);
     /* XMLHttpRequest, porque fetch no informa del progreso de la subida */
     function intento(reintento) {
@@ -4651,6 +4765,8 @@ function crearPlataforma(win, opciones) {
     estado: function () { return peticion('GET', 'estado'); },
     guardarEstado: function (datos, version, resumen, keepalive) { var b = { datos: datos, version: version }; if (resumen) b.resumen = resumen; return peticion('PUT', 'estado', b, { keepalive: !!keepalive }); },
     fasesAbiertas: function () { return peticion('GET', 'fases-abiertas'); },
+    /* configuración del curso que ha publicado el profesorado: { version, publicada, configuracion }. La versión acompaña a cada entrega */
+    configuracion: function () { return peticion('GET', 'configuracion').then(function (r) { if (r.ok && r.json && r.datos) verConf = +r.datos.version || null; return r; }); },
     entregas: function (p) { return peticion('GET', 'entregas' + q({ practica: p })); },
     entrega: function (id) { return peticion('GET', 'entregas/' + (+id)); },
     archivos: function (id) { return peticion('GET', 'entregas/' + (+id) + '/archivos'); },
@@ -4665,6 +4781,8 @@ function crearPlataforma(win, opciones) {
       restablecer: function (id) { return peticion('POST', 'admin/reset/' + (+id)); },
       fases: function () { return peticion('GET', 'admin/fases'); },
       guardarFases: function (reglas) { return peticion('PUT', 'admin/fases', { reglas: reglas }); },
+      configuracion: function () { return peticion('GET', 'admin/configuracion'); },
+      publicarConfiguracion: function (c, versionBase, confirmar) { return peticion('PUT', 'admin/configuracion', { configuracion: c, version_base: versionBase, confirmar: !!confirmar }); },
       urlExport: function () { return BASE + 'admin/export.csv'; },
       borrarCurso: function (confirmacion) { return peticion('DELETE', 'admin/curso', { confirmacion: confirmacion }); },
       auditoria: function (limite, antes) { return peticion('GET', 'admin/auditoria' + q({ limite: limite, antes_de: antes })); }
@@ -4780,14 +4898,14 @@ function crearPlataformaUI(win) {
     if (antes && antes.focus && doc.contains(antes)) antes.focus();
   }
   var MARCA = '<p class="plat-marca"><span class="plat-uja">Universidad de Jaén</span><span> · Estructuras de Datos · curso 2026/27</span></p>';
-  var PIE = '<p class="plat-pie">Material docente de la unidad <a href="https://digiagro.ujaen.es/">DigiAgro (INUO, Universidad de Jaén)</a>. La cooperativa Olivarera Torrealmen y sus personajes son ficticios.</p>';
+  var PIE = '<p class="plat-pie">Material docente de la unidad <a href="https://digiagro.ujaen.es/">DigiAgro (INUO, Universidad de Jaén)</a>. La cooperativa Olivarera El Orden y sus personajes son ficticios.</p>';
   function clausula() { return win.CLAUSULA_HTML ? '<section class="plat-clausula" aria-label="Información sobre protección de datos" tabindex="0">' + win.CLAUSULA_HTML + '</section>' : ''; }
   function mensaje(c, t, tipo) { var m = c.querySelector('.plat-msg'); if (m) { m.textContent = t || ''; m.className = 'plat-msg' + (tipo ? ' ' + tipo : ''); } }
   /* acceso: usuario y contraseña; con 429 se respeta Retry-After */
   function acceso(plat, listo, op) {
     op = op || {};
     var c = abrirCapa('<div class="plat-tarjeta plat-acceso"><div class="plat-izq">' + MARCA +
-      '<h1 id="plat-acc-t">La campaña de Torrealmen</h1>' +
+      '<h1 id="plat-acc-t"><span class="olivo" role="img" aria-label="Olivo, el juego de Estructuras de Datos"><svg class="olivo-o" viewBox="1 0 18 23" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" transform="rotate(14 10 11.5)" d="M10 1.4c4.900 0 8 4.600 8 10.300s-3.100 10-8 10-8-4.300-8-10 3.100-10.300 8-10.300zm.2 3.900c-1.900 0-3 2-3 4.800s1.100 4.700 3 4.700 3-1.900 3-4.700-1.100-4.800-3-4.800z"/></svg><span aria-hidden="true">(livo)</span></span></h1><p class="plat-lema">El juego de Estructuras de Datos</p>' +
       '<p class="plat-sub">' + esc(op.texto || 'Entra con tu usuario de la UJA y la contraseña que te ha dado el profesorado. Tu partida y tus prácticas se guardan en el servidor de la universidad.') + '</p>' +
       '<form class="plat-form" novalidate>' +
         '<label for="plat-u">Usuario de la UJA</label><input id="plat-u" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>' +
@@ -4849,8 +4967,8 @@ function crearPlataformaUI(win) {
     c.querySelector('button').addEventListener('click', function () { cerrarCapa(); reintentar(); });
   }
   /* banda fija de «Ver como» */
-  function banda(nombre, salir) {
-    var b = nodo('<div class="plat-banda" role="status"><span>Viendo la partida de <b>' + esc(nombre) + '</b> · solo lectura</span><a href="' + esc(salir) + '">Salir</a></div>');
+  function banda(nombre, salir, demo) {
+    var b = nodo('<div class="plat-banda" role="status"><span>' + (demo ? '<b>Clase de ejemplo</b>, estudiante ficticio · ' : '') + 'Viendo la partida de <b>' + esc(nombre) + '</b> · solo lectura</span><a href="' + esc(salir) + '">Salir</a></div>');
     doc.body.appendChild(b); doc.body.classList.add('plat-con-banda');
     return b;
   }
@@ -4873,10 +4991,11 @@ function crearPlataformaUI(win) {
   }
   function historialHTML(entregas) {
     if (!entregas || !entregas.length) return '<p class="plat-vacio">Aún no has subido esta práctica.</p>';
-    return sparkline(entregas) + '<div class="plat-tabla-c"><table class="plat-tabla"><thead><tr><th scope="col">Fecha</th><th scope="col" class="num">Operaciones</th><th scope="col" class="num">Tiempo</th><th scope="col">Válida</th></tr></thead><tbody>' +
+    var viejas = entregas.filter(function (e) { return e.anterior; }).length;
+    return sparkline(entregas.filter(function (e) { return !e.anterior; })) + (viejas ? '<p class="plat-vacio">La gráfica no incluye ' + (viejas === 1 ? 'una entrega hecha' : viejas + ' entregas hechas') + ' con una configuración anterior del curso.</p>' : '') + '<div class="plat-tabla-c"><table class="plat-tabla"><thead><tr><th scope="col">Fecha</th><th scope="col" class="num">Operaciones</th><th scope="col" class="num">Tiempo</th><th scope="col">Válida</th></tr></thead><tbody>' +
       entregas.map(function (e) {
         var v = e.veredicto || {};
-        return '<tr><td>' + fecha(e.fecha) + '</td><td class="num">' + nf(opsDe(e), opsDe(e) % 1 ? 2 : 0) + '</td><td class="num">' + (typeof v.tiempo_ms === 'number' ? nf(v.tiempo_ms, 1) + ' ms' : '—') + '</td><td>' + (v.valido === true ? '<span class="plat-si">Sí</span>' : v.valido === false ? '<span class="plat-no">No</span>' : '—') + '</td></tr>';
+        return '<tr><td>' + fecha(e.fecha) + (e.anterior ? '<br><small>configuración anterior</small>' : '') + '</td><td class="num">' + nf(opsDe(e), opsDe(e) % 1 ? 2 : 0) + '</td><td class="num">' + (typeof v.tiempo_ms === 'number' ? nf(v.tiempo_ms, 1) + ' ms' : '—') + '</td><td>' + (v.valido === true ? '<span class="plat-si">Sí</span>' : v.valido === false ? '<span class="plat-no">No</span>' : '—') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
   }
   /* ---------- subir una práctica: zip del proyecto + resultado_Px.json + veredicto calculado aquí ---------- */
@@ -4923,6 +5042,8 @@ function crearPlataformaUI(win) {
         if (!obj) { bt.disabled = false; msg('El resultado no es JSON: elige el resultado_' + p + '.json que escribe tu práctica.', 'error'); return; }
         if (obj.practica && obj.practica !== p) { bt.disabled = false; msg('Ese resultado es de la ' + esc(obj.practica) + ', no de la ' + p + '.', 'error'); return; }
         var v = op.validar(texto), ver = { valido: !!v.ok, operaciones: v.ok ? v.opsAlumno : (typeof v.opsReportadas === 'number' && isFinite(v.opsReportadas) ? v.opsReportadas : null), tiempo_ms: v.ok ? v.ms : (+obj.tiempo_ms || null), mensaje: v.ok ? v.comparativa : v.error };
+        if (v.ok && typeof v.k === 'number') { ver.k = v.k; ver.referencia = v.opsRef; }
+        if (v.otraConfig) { bt.disabled = false; msg(esc(v.error), 'error'); return; }
         var blob = res || new win.Blob([texto], { type: 'application/json' }); if (!res) blob.name = previo.nombre;
         prog.hidden = false; barra.value = 0; pt.textContent = '0 %';
         msg(v.ok ? 'Resultado válido. Subiendo…' : 'El resultado no cuadra con el juego (' + esc(v.error) + '). Se sube igualmente, marcado como no válido.', v.ok ? '' : 'aviso');
@@ -4947,10 +5068,29 @@ function crearPlataformaUI(win) {
 /* Arranque: decide si hay plataforma y, si la hay, deja la partida lista antes de llamar a listo(ctx).
    ctx = null sin servidor; si no, { plat, ui, usuario, inicial (GET api/estado), fases, soloLectura, estudiante }.
    op.omitir: no buscar servidor (por ejemplo, dentro de un paquete SCORM). op.alSinSesion: la sesión caducó a mitad de partida. */
+/* clase de ejemplo (?demo): datos ficticios en clase-demo.js, sin servidor y sin guardar nada. Vale también al abrir el archivo suelto */
+function cargarClaseDemo(win, listo) {
+  if (win.crearPlataformaDemo) { listo(win.crearPlataformaDemo(win)); return; }
+  var s = win.document.createElement('script'); s.src = 'clase-demo.js';
+  s.onload = function () { listo(win.crearPlataformaDemo ? win.crearPlataformaDemo(win) : null); }; s.onerror = function () { listo(null); };
+  win.document.head.appendChild(s);
+}
 function arrancarPlataforma(win, op, listo) {
   'use strict';
   op = op || {};
-  var loc = win.location || {};
+  var loc = win.location || {}, dm = /[?&]demo=(\d+)(&|$)/.exec(loc.search || '');
+  function confDe(r) { return (r && r.ok && r.json && r.datos && r.datos.configuracion) || null; }
+  if (dm && !op.omitir) {
+    win.CLASE_EJEMPLO = true;
+    cargarClaseDemo(win, function (pd) {
+      if (!pd) { listo(null); return; }
+      Promise.all([pd.admin.verComo(+dm[1]), pd.configuracion()]).then(function (dos) {
+        var r = dos[0]; if (!r.ok) { listo(null); return; }
+        listo({ plat: pd, ui: crearPlataformaUI(win), usuario: pd.usuario(), soloLectura: true, demo: true, estudiante: r.datos.estudiante, inicial: { datos: r.datos.datos, version: r.datos.version, resumen: r.datos.resumen }, fases: r.datos.fases_abiertas, configuracion: confDe(dos[1]) });
+      });
+    });
+    return null;
+  }
   if (op.omitir || !win.fetch || !/^https?:$/.test(loc.protocol || '')) { listo(null); return null; }
   var ui = null, plat = crearPlataforma(win, { alSinSesion: function () { if (ui && op.alSinSesion) op.alSinSesion(plat, ui); } });
   var ver = /[?&]ver=(\d+)(&|$)/.exec(loc.search || '');
@@ -4961,16 +5101,17 @@ function arrancarPlataforma(win, op, listo) {
       var u = plat.usuario();
       if (u.debe_cambiar) { ui.cambio(plat, seguir); return; }
       if (ver && u.rol === 'docente') {
-        plat.admin.verComo(+ver[1]).then(function (r) {
+        Promise.all([plat.admin.verComo(+ver[1]), plat.configuracion()]).then(function (dos) {
+          var r = dos[0];
           if (!r.ok) { ui.fallo((r.datos && r.datos.mensaje) || 'No se pudo abrir esa partida.', seguir); return; }
           var e = r.datos.estudiante || {};
-          listo({ plat: plat, ui: ui, usuario: u, soloLectura: true, estudiante: e, inicial: { datos: r.datos.datos, version: r.datos.version, resumen: r.datos.resumen }, fases: r.datos.fases_abiertas || null });
+          listo({ plat: plat, ui: ui, usuario: u, soloLectura: true, estudiante: e, inicial: { datos: r.datos.datos, version: r.datos.version, resumen: r.datos.resumen }, fases: r.datos.fases_abiertas || null, configuracion: confDe(dos[1]) });
         }, function () { ui.fallo('No se pudo conectar con el servidor.', seguir); });
         return;
       }
-      Promise.all([plat.estado(), plat.fasesAbiertas()]).then(function (rs) {
+      Promise.all([plat.estado(), plat.fasesAbiertas(), plat.configuracion()]).then(function (rs) {
         if (!rs[0].ok) { ui.fallo((rs[0].datos && rs[0].datos.mensaje) || 'No se pudo cargar tu partida.', seguir); return; }
-        listo({ plat: plat, ui: ui, usuario: u, soloLectura: false, inicial: rs[0].datos, fases: rs[1].ok && rs[1].datos ? rs[1].datos.fases : null });
+        listo({ plat: plat, ui: ui, usuario: u, soloLectura: false, inicial: rs[0].datos, fases: rs[1].ok && rs[1].datos ? rs[1].datos.fases : null, configuracion: confDe(rs[2]) });
       }, function () { ui.fallo('No se pudo conectar con el servidor para cargar tu partida.', seguir); });
     }
     if (d.sesion) seguir(); else ui.acceso(plat, seguir);
@@ -6300,6 +6441,29 @@ var JuegoUI = (function () {
   /* ---------- apertura de fases: modo libre (web pública) o modo curso (SCORM o ?modo=curso), con curso.json ---------- */
   var MODO = /[?&]modo=curso(&|$)/.test(location.search) || /^scorm/.test(Almacen.tipo) ? 'curso' : /[?&]modo=libre(&|$)/.test(location.search) ? 'libre' : 'libre';
   var CURSO = window.CURSO_EMBEBIDO || null;
+  /* configuración del curso: con la plataforma llega del servidor; en modo curso sin servidor, de curso.json. En modo libre no hay */
+  var CONF = MODO === 'curso' && CURSO && CURSO.configuracion ? ConfigCurso.normaliza(CURSO.configuracion) : null;
+  /* la partida se ajusta a la configuración: semilla y decisiones fijadas. Lo jugado se recalcula; el historial de ejecuciones y las
+     prácticas cargadas se conservan (las hechas con otras decisiones dejan de estar vigentes). Las decisiones de antes quedan en JE.decAnt */
+  function ajustarPartida() {
+    if (!CONF) return false;
+    var nuevas = ConfigCurso.aplica(CONF, JE.dec), otraSem = JE.semilla !== CONF.semilla, otras = Juego.decsAStr(nuevas) !== Juego.decsAStr(JE.dec);
+    JE.cfg = CONF.version;
+    if (!otraSem && !otras) return false;
+    var jugada = FASES.some(function (f) { return JE.ult[f]; });
+    if (jugada) JE.decAnt = { semilla: JE.semilla, dec: Juego.decsAStr(JE.dec) };
+    JE.dec = nuevas; JE.semilla = CONF.semilla; if (otraSem) JE.pr = {};
+    CACHE = {}; campanaPrev = null; campanaRes = null;
+    var R = cadenaDe(JE.dec);
+    FASES.forEach(function (f) { delete JE.prev[f]; if (!JE.ult[f]) return; JE.ult[f] = R[f].cuadro; JE.sup[f] = R[f].objetivo.ok; });
+    if (JE.campana) JE.campana = Juego.campana(JE.semilla, JE.dec, JE.pr).cuadro;
+    return jugada;
+  }
+  function fijar(c) { CONF = c ? ConfigCurso.normaliza(c) : null; CACHE = {}; CACHE_REF = {}; var m = ajustarPartida(); if (m && !(PLAT && PLAT.soloLectura)) guardar(); return m; }
+  function fijada(f, id) { return ConfigCurso.fijada(CONF, f, id); }
+  /* lo que pide la fase cuando la estructura la fija el profesorado */
+  function objetivoCurso(f) { return CONF && ConfigCurso.porCodigo(CONF, f) ? { virgen: ConfigCurso.objetivoTxt(CONF), extra: ConfigCurso.extraTxt(CONF) } : null; }
+  var CANDADO_UI = '<svg class="cfg-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="7" width="10" height="7.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
   function ctxApertura() { return { modo: MODO, curso: CURSO, desbloqueos: JE.des, ahora: Date.now() }; }
   /* con la plataforma, las fases las abre el profesorado por grupo (GET api/fases-abiertas) y sustituyen a curso.json */
   var PLAT = null;
@@ -6330,7 +6494,7 @@ var JuegoUI = (function () {
   }
   function cargarCurso(cb) {
     if (MODO !== 'curso' || !window.fetch || location.protocol === 'file:') return;
-    try { fetch('curso.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (o) { if (o && o.huellas) { CURSO = o; if (cb) cb(); } }, function () {}); } catch (e) { /* sin red: vale el curso embebido */ }
+    try { fetch('curso.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (o) { if (o && o.huellas) { CURSO = o; if (o.configuracion) { fijar(o.configuracion); FASES.forEach(function (f) { if ($('dec-' + f)) montarForm(f); }); refreshIndex(); } if (cb) cb(); } }, function () {}); } catch (e) { /* sin red: vale el curso embebido */ }
   }
   /* SCORM: «completed» solo al jugar la campaña de diciembre; la nota es formativa (0 lampante, 1 virgen, 2 virgen extra
      en cada fase, más 0, 1 o 2 en la campaña: virgen si mejora a la pasada, virgen extra con denominación de origen) */
@@ -6376,7 +6540,7 @@ var JuegoUI = (function () {
   var CACHE = {};
   function cadenaDe(decs) {
     var k = Juego.decsAStr(decs) + '|' + Juego.prAStr(JE.pr);
-    if (!CACHE[k]) { var t0 = performance.now(); var R = Juego.cadena(JE.semilla, decs, 'H', 'nov', JE.pr); R.ms = Math.round(performance.now() - t0); if (Object.keys(CACHE).length > 12) CACHE = {}; CACHE[k] = R; }
+    if (!CACHE[k]) { var t0 = performance.now(); var R = ConfigCurso.evaluar(CONF, Juego.cadena(JE.semilla, decs, 'H', 'nov', JE.pr)); R.ms = Math.round(performance.now() - t0); if (Object.keys(CACHE).length > 12) CACHE = {}; CACHE[k] = R; }
     return CACHE[k];
   }
   function base() { return cadenaDe(Juego.normaliza(Juego.BASE)); }
@@ -6384,7 +6548,7 @@ var JuegoUI = (function () {
   var CACHE_REF = {};
   function cadenaRef(decs) {
     var k = JE.semilla + '|' + Juego.decsAStr(decs);
-    if (!CACHE_REF[k]) { if (Object.keys(CACHE_REF).length > 6) CACHE_REF = {}; CACHE_REF[k] = Juego.cadena(JE.semilla, decs, 'H', 'nov', {}); }
+    if (!CACHE_REF[k]) { if (Object.keys(CACHE_REF).length > 6) CACHE_REF = {}; CACHE_REF[k] = ConfigCurso.evaluar(CONF, Juego.cadena(JE.semilla, decs, 'H', 'nov', {}), true); }
     return CACHE_REF[k];
   }
   /* historial de ejecuciones con tu código: en la plataforma va en la partida; sin ella, en este navegador */
@@ -6393,16 +6557,19 @@ var JuegoUI = (function () {
     if (!JE.ej) { JE.ej = []; if (!PLAT) { try { JE.ej = JSON.parse(localStorage.getItem(CLAVE_EJ) || '[]') || []; } catch (e) { JE.ej = []; } } }
     return JE.ej;
   }
-  function ejecuciones(p) { return listaEj().filter(function (x) { return !p || x.p === p; }); }
+  function ejecuciones(p) { return listaEj().filter(function (x) { return (!p || x.p === p) && (x.c || 0) === (CONF ? CONF.version : 0); }); }
+  /* las hechas con una configuración anterior se conservan, pero no se mezclan en la gráfica */
+  function ejAnteriores(p) { return CONF ? listaEj().filter(function (x) { return x.p === p && (x.c || 0) !== CONF.version; }).length : 0; }
   function registrarEjecucion(o) {
+    if (CONF) o.c = CONF.version;
     var l = listaEj(), u = l[l.length - 1];
     /* repetir la misma ejecución no añade un punto nuevo a la evolución */
-    if (u && u.p === o.p && u.k === o.k && u.ops === o.ops && u.cat === o.cat) { u.fecha = o.fecha; return; }
+    if (u && u.p === o.p && u.k === o.k && u.ops === o.ops && u.cat === o.cat && (u.c || 0) === (o.c || 0)) { u.fecha = o.fecha; return; }
     l.push(o);
     var por = {}; JE.ej = l.filter(function (x, i) { por[x.p] = (por[x.p] || 0) + 1; return true; });
     /* como mucho 12 por práctica (la partida del servidor no pasa de 64 KB): se quitan las más antiguas */
     Object.keys(por).forEach(function (p) { var sobra = por[p] - 12; if (sobra > 0) JE.ej = JE.ej.filter(function (x) { if (x.p === p && sobra > 0) { sobra--; return false; } return true; }); });
-    if (!PLAT) { try { localStorage.setItem(CLAVE_EJ, JSON.stringify(JE.ej)); } catch (e) { /* sin almacenamiento */ } }
+    if (!PLAT && !window.CLASE_EJEMPLO) { try { localStorage.setItem(CLAVE_EJ, JSON.stringify(JE.ej)); } catch (e) { /* sin almacenamiento */ } }
     guardar();
   }
 
@@ -6644,7 +6811,7 @@ var JuegoUI = (function () {
   /* ---------- mi configuración para la práctica ---------- */
   function configTexto(f) {
     var R = cadenaDe(JE.dec), c = JE.ult[f] ? R[f].cuadro : null, L = [];
-    L.push('Estructuras de Datos · La campaña de Torrealmen 2026/27');
+    L.push('O(livo), el juego de Estructuras de Datos 2026/27');
     if (Almacen.nombre()) L.push('Estudiante: ' + Almacen.nombre());
     L.push('Fase ' + f + ' · ' + REL_T[f]);
     PRACTICA[f].forEach(function (p) { L.push(PR[p[0]] + ': ' + p[1]); });
@@ -6684,18 +6851,42 @@ var JuegoUI = (function () {
     if (!fs || fs.disabled === disponible(f)) montarForm(f);
     $('est-' + f).innerHTML = cadenaHTML(f) + '<p class="estado-obj est-' + st.cls + '"><b>Fase ' + f + '.</b> ' + st.t + '</p>';
     $('her-' + f).innerHTML = heredaHTML(f);
-    $('mando-' + f).innerHTML = mandoHTML(f);
+    $('mando-' + f).innerHTML = mandoHTML(f); objetivoPagina(f);
     animarCifras($('mando-' + f), f);
     $('ent-' + f).innerHTML = entregaHTML(f);
     escenario(f);
     $('pra-' + f).innerHTML = practicaHTML(f);
   }
-  function montarForm(f) { $('dec-' + f).innerHTML = formHTML(f); }
+  /* en la página de la fase, el objetivo y el encargo dicen lo que pide el curso cuando la estructura está fijada */
+  function objetivoPagina(f) {
+    var pg = $(sec(f)), o = pg && pg.querySelector('.objetivo'), oc = objetivoCurso(f), en = pg && pg.querySelector('.encargo .escena p:last-child'); if (!o) return;
+    if (en) { if (en._libre == null) en._libre = en.innerHTML; en.innerHTML = encargoCurso(f) ? esc(encargoCurso(f)) : en._libre; }
+    if (o._libre == null) o._libre = o.innerHTML;
+    o.innerHTML = oc ? '<b>Objetivo:</b> ' + oc.virgen + ' <span class="cfg-marca">' + CANDADO_UI + 'Configuración del profesorado</span>' : o._libre;
+  }
+  /* el encargo cuando el profesorado ha fijado toda la fase: implementar esa estructura, no elegirla */
+  function encargoCurso(f) {
+    if (!CONF || !ConfigCurso.faseFijada(CONF, f)) return null;
+    var p = ConfigCurso.practicaUtil(CONF, f), d = decTxt(f, CONF.decisiones[f]);
+    return 'El profesorado ha fijado la configuración de esta fase para todo el curso: ' + d.charAt(0).toLowerCase() + d.slice(1) + '. ' + (p ? 'Tu encargo es implementarla bien en la Práctica ' + p.slice(1) + ' y ejecutar el día con tu código: cuentan las operaciones de tu estructura, las que anotas con Contador.' : 'Tu encargo es seguir el día y entender cómo trabaja esa estructura.');
+  }
+  function montarForm(f) {
+    var fm = $('dec-' + f); fm.innerHTML = formHTML(f);
+    if (!CONF) return;
+    var n = 0;
+    Juego.DECISIONES[f].forEach(function (c) {
+      if (!fijada(f, c.id)) return; n++;
+      var dv = fm.querySelector('[data-ctl="' + c.id + '"]'); if (!dv) return;
+      dv.classList.add('dfld-fija'); dv.querySelectorAll('input, select').forEach(function (x) { x.disabled = true; });
+      dv.querySelector('label, legend').insertAdjacentHTML('beforeend', ' <span class="cfg-marca">' + CANDADO_UI + 'Configuración del profesorado</span>');
+    });
+    if (n === Juego.DECISIONES[f].length) { var nt = fm.querySelector('.accion .nota'); if (nt && disponible(f)) nt.textContent = 'La configuración de esta fase la fija el profesorado: es la misma para todo el curso.'; }
+  }
 
   /* ---------- simular una fase: propaga hacia delante ---------- */
   /* aplica unas decisiones a la fase f y propaga a las siguientes ya jugadas (lo usan la página y la capa de juego) */
   function aplicar(f, d) {
-    var antes = cadenaDe(JE.dec), all = Juego.copia(JE.dec); all[f] = d; JE.dec[f] = Juego.normaliza(all)[f];
+    var antes = cadenaDe(JE.dec), all = Juego.copia(JE.dec); all[f] = d; JE.dec[f] = ConfigCurso.aplica(CONF, all)[f];
     var R = cadenaDe(JE.dec), cambios = [];
     JE.prev[f] = JE.ult[f] || null; JE.ult[f] = R[f].cuadro; JE.sup[f] = R[f].objetivo.ok;
     FASES.slice(FASES.indexOf(f) + 1).forEach(function (g) {
@@ -6715,7 +6906,7 @@ var JuegoUI = (function () {
   function simular(f) {
     if (!disponible(f)) return;
     var antes = cadenaDe(JE.dec), yaSup = !!JE.sup[f];
-    JE.dec[f] = leerForm(f);
+    var dl = Juego.copia(JE.dec); dl[f] = leerForm(f); JE.dec[f] = ConfigCurso.aplica(CONF, dl)[f];
     var R = cadenaDe(JE.dec), cambios = [];
     JE.prev[f] = JE.ult[f] || null; JE.ult[f] = R[f].cuadro; JE.sup[f] = R[f].objetivo.ok;
     FASES.slice(FASES.indexOf(f) + 1).forEach(function (g) {
@@ -6805,7 +6996,7 @@ var JuegoUI = (function () {
   }
   function descargarCSV() {
     var blob = new Blob(['﻿' + Juego.csv(JE.semilla, 'dic')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'torrealmen-semilla-' + JE.semilla + '-lotes-diciembre.csv'; document.body.appendChild(a); a.click();
+    a.href = URL.createObjectURL(blob); a.download = 'olivo-semilla-' + JE.semilla + '-lotes-diciembre.csv'; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   var AJENO = null;
@@ -6820,7 +7011,7 @@ var JuegoUI = (function () {
   }
   function cargarAjeno() {
     if (!AJENO) return;
-    JE.dec = Juego.normaliza(AJENO.decisiones); JE.semilla = AJENO.semilla; JE.pr = AJENO.practicas || {};
+    JE.dec = Juego.normaliza(AJENO.decisiones); JE.semilla = AJENO.semilla; JE.pr = AJENO.practicas || {}; ajustarPartida();
     var R = cadenaDe(JE.dec); FASES.forEach(function (f) { JE.prev[f] = JE.ult[f] || null; JE.ult[f] = R[f].cuadro; JE.sup[f] = R[f].objetivo.ok; });
     JE.campana = null; campanaRes = null; guardar(); FASES.forEach(montarForm); refreshIndex(); pintarEpilogo();
     $('ajeno-res').insertAdjacentHTML('beforeend', '<p class="estado-obj est-ok">Decisiones cargadas. Simula la <a href="#campana">campaña completa</a> para ver su cuadro final como tuyo.</p>');
@@ -6852,7 +7043,7 @@ var JuegoUI = (function () {
     })();
   }
   function reiniciar() {
-    var des = JE.des; Almacen.borrar(); JE = Juego.estadoNuevo(); JE.des = des || {}; campanaPrev = null; campanaRes = null; CACHE = {}; guardar();
+    var des = JE.des; Almacen.borrar(); JE = Juego.estadoNuevo(); JE.des = des || {}; ajustarPartida(); campanaPrev = null; campanaRes = null; CACHE = {}; guardar();
     FASES.forEach(montarForm); refreshIndex(); pintarEpilogo();
     $('reiniciar-confirma').hidden = true;
     try { history.pushState(null, '', '#modulo-a'); } catch (e) { /* visor sin historial */ }
@@ -6877,6 +7068,7 @@ var JuegoUI = (function () {
     });
   }
   function init() {
+    if (ajustarPartida()) guardar();
     var nom = Almacen.nombre(); if (nom) { var cj = $('cab-jugador'); cj.textContent = 'Campaña de ' + nom + ' · '; cj.hidden = false; }
     FASES.forEach(function (f) { montarForm(f); $('ia-' + f).innerHTML = iaHTML(f); });
     pasar(); pintarSupuestos(); refreshIndex();
@@ -6925,7 +7117,7 @@ var JuegoUI = (function () {
   function descargarEntrada(p) { descargar('entrada_' + p + '.txt', Juego.entradaPractica(JE.semilla, JE.dec, p), 'text/plain;charset=utf-8'); }
   function cargarPractica(texto) {
     var r = Juego.validarPractica(texto, { semilla: JE.semilla, dec: JE.dec });
-    if (!r.ok) return r;
+    if (!r.ok) { if (CONF && /otras decisiones de la fase|otra semilla|semilla/.test(r.error || '')) { r.error = 'Este resultado no se hizo con la configuración actual del curso, la que ha fijado el profesorado. Descarga otra vez los datos de entrada, ejecuta tu práctica con ellos y carga el resultado nuevo.'; r.otraConfig = true; } return r; }
     /* la traza solo vive en esta sesión (no cabe en suspend_data): la escena la pide con trazaPractica(p) */
     if (r.traza) TRAZAS[r.practica] = r.traza; else delete TRAZAS[r.practica];
     JE.pr[r.practica] = Juego.prDeValidacion(r); aplicar(r.fase, JE.dec[r.fase]);
@@ -6934,11 +7126,11 @@ var JuegoUI = (function () {
   var TRAZAS = {};
   function trazaPractica(p) { return JE.pr[p] && TRAZAS[p] ? TRAZAS[p] : null; }
   function quitarPractica(p) { delete TRAZAS[p]; if (!JE.pr[p]) return; var f = Juego.PRACTICAS[p]; delete JE.pr[p]; aplicar(f, JE.dec[f]); }
-  function categoria(f) { return JE.ult[f] ? Juego.categoria(f, cadenaDe(JE.dec)) : null; }
+  function categoria(f) { return JE.ult[f] ? ConfigCurso.categoria(f, cadenaDe(JE.dec)) : null; }
   function enMin(f, t) { return enMinutos(f, [{ t: t }])[0].t; }
   /* ---------- plataforma web con cuentas: la partida pasa al servidor (o, en «Ver como», a un almacén de solo lectura) ---------- */
-  function aDatos(E) { return JSON.parse(JSON.stringify({ semilla: E.semilla, dec: E.dec, sup: E.sup, fase: E.fase, prev: E.prev, ult: E.ult, campana: E.campana, des: E.des, pr: E.pr, ej: E.ej || [] })); }
-  function deDatos(o) { if (!o) return null; var E = Juego.deserializarEstado(typeof o === 'string' ? o : JSON.stringify(o)); if (E && o && o.ej && o.ej.slice) E.ej = o.ej.slice(-84); return E; }
+  function aDatos(E) { return JSON.parse(JSON.stringify({ semilla: E.semilla, dec: E.dec, sup: E.sup, fase: E.fase, prev: E.prev, ult: E.ult, campana: E.campana, des: E.des, pr: E.pr, ej: E.ej || [], cfg: E.cfg || 0, decAnt: E.decAnt || null })); }
+  function deDatos(o) { if (!o) return null; var E = Juego.deserializarEstado(typeof o === 'string' ? o : JSON.stringify(o)); if (E && o && o.ej && o.ej.slice) E.ej = o.ej.slice(-84); if (E && o) { E.cfg = o.cfg || 0; if (o.decAnt) E.decAnt = o.decAnt; } return E; }
   /* lo que ve el profesorado en su matriz: categoría de cada fase jugada y de la campaña */
   function resumenPlat() {
     var fases = {}, cats = {};
@@ -6960,14 +7152,16 @@ var JuegoUI = (function () {
     Almacen = ctx.soloLectura ? crearAlmacenLectura(ctx.inicial && ctx.inicial.datos, deDatos, nombre) : crearAlmacenServidor(ctx.plat, ctx.inicial, {
       win: window, serializar: aDatos, deserializar: deDatos, resumen: resumenPlat, nombre: nombre,
       alConflicto: function (E) {
-        JE = E || Juego.estadoNuevo(); JE.des = JE.des || {}; JE.pr = JE.pr || {}; CACHE = {}; campanaPrev = null; campanaRes = null;
+        JE = E || Juego.estadoNuevo(); JE.des = JE.des || {}; JE.pr = JE.pr || {}; CACHE = {}; campanaPrev = null; campanaRes = null; ajustarPartida();
         repintarTodo(); if (window.JuegoHUD && JuegoHUD.aviso) JuegoHUD.aviso('Tu partida se actualizó desde otro dispositivo');
       },
       alError: function (r) { if (window.JuegoHUD && JuegoHUD.aviso) JuegoHUD.aviso((r.datos && r.datos.mensaje) || 'No se pudo guardar la partida'); }
     });
     window.Almacen = Almacen; RET.api.Almacen = Almacen;
     JE = Almacen.cargar() || Juego.estadoNuevo(); JE.des = JE.des || {}; JE.pr = JE.pr || {}; CACHE = {}; campanaPrev = null; campanaRes = null;
+    var migrada = fijar(ctx.configuracion || null);
     repintarTodo();
+    if (migrada && !ctx.soloLectura && window.JuegoHUD && JuegoHUD.aviso) JuegoHUD.aviso('El profesorado ha fijado la configuración del curso: tu partida se ha recalculado y conservas tu historial');
   }
   /* la sesión caducó a mitad de partida: acceso de nuevo sin perder el estado; si entra otra cuenta, se recarga */
   function sinSesion(plat, ui) {
@@ -6985,6 +7179,7 @@ var JuegoUI = (function () {
       JE: function () { return JE; }, cadenaDe: cadenaDe, base: base, aplicar: aplicar, campana: campanaJuego, campanaRes: function () { return campanaRes; }, campanaOk: campanaOk,
       disponible: disponible, todas: todas, cerradaTxt: cerradaTxt, desbloquear: desbloquear, modo: function () { return MODO; }, cargarCurso: cargarCurso, categoria: categoria,
       cifraClave: cifraClave, heredaHTML: heredaHTML, decTxt: decTxt, fmtVal: fmtVal, nf: nf, signo: signo, enMinutos: enMinutos, enMin: enMin, IND: IND, celda: celda, BASE_TXT: BASE_TXT, practicaDe: practicaDe, fechaCorta: fechaCorta, Almacen: Almacen, descargarEntrada: descargarEntrada, cargarPractica: cargarPractica, quitarPractica: quitarPractica, trazaPractica: trazaPractica,
+      conf: function () { return CONF; }, fijada: fijada, objetivoCurso: objetivoCurso, encargoCurso: encargoCurso, cat: ConfigCurso.categoria, ejAnteriores: ejAnteriores,
       cadenaRef: cadenaRef, ejecuciones: ejecuciones, registrarEjecucion: registrarEjecucion,
       plataforma: function () { return PLAT; }, soloLectura: function () { return !!(PLAT && PLAT.soloLectura); }, cerrarSesion: cerrarSesion
     }
@@ -6999,8 +7194,8 @@ var JuegoHUD = (function () {
   var LUGAR = { A: 'bascula', B: 'bascula', C: 'patio', D: 'almazara', E: 'bodega', F: 'depositos', G: 'campo', H: 'mercado', final: 'cooperativa' };
   var NOM = { A: 'Recepción', B: 'Registro de lotes', C: 'Báscula y patio', D: 'Almazara', E: 'Envasadora', F: 'Depósitos', G: 'Campo', H: 'Archivo', final: 'Campaña de diciembre' };
   var POS = { G: [11, 30], A: [25, 64], B: [35, 40], C: [47, 66], D: [58, 38], E: [70, 66], F: [80, 36], H: [90, 66], final: [52, 13] };
-  var CAT = { lampante: 'Lampante', virgen: 'Virgen', virgen_extra: 'Virgen extra' };
-  var CAT_TXT = { lampante: 'No cumple el objetivo de la fase. Puedes seguir: la cadena hereda este resultado.', virgen: 'Cumple el objetivo de la fase.', virgen_extra: 'Cumple el objetivo con holgura.' };
+  var CAT = { lampante: 'Lampante', virgen: 'Virgen', virgen_extra: 'Virgen extra', jugada: 'Con la referencia' };
+  var CAT_TXT = { lampante: 'No cumple el objetivo de la fase. Puedes seguir: la cadena hereda este resultado.', virgen: 'Cumple el objetivo de la fase.', virgen_extra: 'Cumple el objetivo con holgura.', jugada: 'Has visto el día con la implementación de referencia. Carga tu práctica y ejecútalo con tu código.' };
   /* cartas: la decisión principal de cada fase, con su coste y un ejemplo; el resto de controles va en la ficha de ajustes */
   var CARTAS = {
     A: { ctl: 'metodo', c: { lineal: ['Búsqueda lineal', 'O(n)', 'Recorre el padrón: hasta 2.000 comparaciones por lote.'], insercion: ['Inserción + binaria', 'O(n²)+O(log n)', 'Ordena una vez despacio; después, unas 11 comparaciones.'], mezcla: ['Mezcla + binaria', 'O(n log n)', 'Ordena en unos 22.000 pasos; después, unas 11 comparaciones.'] } },
@@ -7013,8 +7208,8 @@ var JuegoHUD = (function () {
     H: { ctl: 'org', c: { secuencial: ['Fichero secuencial', 'O(n/B)', 'Lee el histórico desde el principio.'], denso: ['Índice denso', 'O(log₂ n/B)', 'Búsqueda binaria en los bloques del índice.'], arbolb: ['Árbol B', 'O(log_m n)', 'Un nodo por bloque: tres o cuatro lecturas.'] } }
   };
   var CLAVE_CARTAS = 'ed-juego-2627-cartas';
-  var probadas = {}; try { probadas = JSON.parse(localStorage.getItem(CLAVE_CARTAS) || '{}') || {}; } catch (e) { probadas = {}; }
-  function guardarProbadas() { try { localStorage.setItem(CLAVE_CARTAS, JSON.stringify(probadas)); } catch (e) { /* sin almacenamiento */ } }
+  var probadas = {}; try { if (window.CLASE_EJEMPLO) throw 0; probadas = JSON.parse(localStorage.getItem(CLAVE_CARTAS) || '{}') || {}; } catch (e) { probadas = {}; }
+  function guardarProbadas() { if (window.CLASE_EJEMPLO) return; try { localStorage.setItem(CLAVE_CARTAS, JSON.stringify(probadas)); } catch (e) { /* sin almacenamiento */ } }
   var RED = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var MOVIL = window.matchMedia ? window.matchMedia('(max-width: 700px)') : { matches: false };
   function E3() { return window.Escena3D || null; }
@@ -7089,10 +7284,10 @@ var JuegoHUD = (function () {
   /* ---------- montaje: la capa va la primera del documento, así su escenario es el que encuentra la escena 3D ---------- */
   function boton(acc, etq, tecla) { return '<button type="button" data-acc="' + acc + '" aria-label="' + etq + '" data-tip="' + etq + (tecla ? ' (' + tecla + ')' : '') + '"' + (acc === 'mapa' || acc === 'salir' || acc === 'ayuda' ? '' : ' aria-pressed="false"') + '>' + ico(ICO[acc]) + '</button>'; }
   function montar() {
-    J = el('<div class="juego" id="juego" hidden aria-label="La campaña de Torrealmen, modo juego" role="region">' +
+    J = el('<div class="juego" id="juego" hidden aria-label="Olivo, el juego de Estructuras de Datos" role="region">' +
       '<div class="jg-escenario"><div class="escena3d jg-escena" id="jg-escena" data-fase=""></div><div class="jg-mapa2d" id="jg-mapa2d" hidden></div></div>' +
       '<header class="jg-barra">' +
-        '<p class="jgc jg-marca"><b>Torrealmen</b><span> · campaña 2026/27</span></p>' +
+        '<p class="jgc jg-marca"><b><span class="olivo" role="img" aria-label="Olivo, el juego de Estructuras de Datos"><svg class="olivo-o" viewBox="1 0 18 23" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" transform="rotate(14 10 11.5)" d="M10 1.4c4.900 0 8 4.600 8 10.300s-3.100 10-8 10-8-4.300-8-10 3.100-10.300 8-10.300zm.2 3.900c-1.900 0-3 2-3 4.800s1.100 4.700 3 4.700 3-1.900 3-4.700-1.100-4.800-3-4.800z"/></svg><span aria-hidden="true">(livo)</span></span></b><span> · campaña 2026/27</span></p>' +
         '<div class="jgc jg-centro"><span class="jg-fecha" id="jg-fecha"></span><span class="jg-hora" id="jg-hora"></span>' +
           '<span class="jg-vel" role="group" aria-label="Velocidad del día"><button type="button" data-acc="pausa" aria-label="Reproducir el día" data-tip="Reproducir (espacio)" class="parado"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pausa" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-seguir" d="M5 3l8 5-8 5z"/></svg></button>' +
           [1, 4, 16].map(function (v, i) { return '<button type="button" data-vel="' + v + '" aria-pressed="' + (v === 1) + '" data-tip="Velocidad ×' + v + ' (' + (i + 1) + ')">×' + v + '</button>'; }).join('') + '</span></div>' +
@@ -7134,7 +7329,7 @@ var JuegoHUD = (function () {
     abrirJuego();
     var p = m[1] ? (m[1] === 'final' ? 'final' : m[1].toUpperCase()) : null;
     if (p && A.disponible(p)) fase(p); else mapa();
-    if (S.recien) { S.recien = false; if (!tourVisto() && !A.soloLectura()) setTimeout(function () { if (!J.hidden && !S.tour && !document.body.classList.contains('plat-con-capa')) tourAbrir(); }, 350); }
+    if (S.recien) { S.recien = false; if (!tourVisto() && !A.soloLectura()) setTimeout(function () { if (!J.hidden && !S.tour && !window.CLASE_EJEMPLO && !A.soloLectura() && !document.body.classList.contains('plat-con-capa')) tourAbrir(); }, 350); }
   }
   function ir(p) { var h = '#jugar' + (p ? '-' + p.toLowerCase() : ''); if (location.hash !== h) { try { history.pushState(null, '', h); } catch (e) { /* visor sin historial */ } } ruta(); }
   function abrirJuego() { if (!J.hidden) return; J.hidden = false; S.recien = true; document.body.classList.add('jg-activo'); escenaListaSilenciosa(); }
@@ -7190,7 +7385,7 @@ var JuegoHUD = (function () {
     q('#jg-hora').textContent = '';
     q('#jg-eur').innerHTML = JE.campana ? (denominacion() ? gota('virgen_extra') + ' ' : '') + '<span class="eur-k">Campaña</span> ' + A.signo(JE.campana.euros) + ' € <span class="eur-k">· espera ' + nf(JE.campana.espera, 1) + ' min · ' + (A.campanaOk() ? 'mejor' : 'no mejora') + ' que la pasada</span>' : '<span class="eur-k">Campaña de diciembre sin jugar</span>';
     q('#jg-obj-t').textContent = 'Fases'; q('#jg-pill').textContent = jug + ' de 8';
-    q('#jg-obj').innerHTML = retrato('Elige un lugar de la cooperativa. Cada uno es una fase: decide la estructura, juega el día y mira qué entrega a la siguiente.') +
+    q('#jg-obj').innerHTML = retrato(A.conf() ? 'Elige un lugar de la cooperativa. Cada uno es una fase: programa su estructura, juega el día con tu código y mira qué entrega a la siguiente.' : 'Elige un lugar de la cooperativa. Cada uno es una fase: decide la estructura, juega el día y mira qué entrega a la siguiente.') +
       '<div class="jg-prog"><p><b>' + jug + ' de 8</b> fases jugadas · ' + ve + ' en virgen extra</p><span class="barra"><span style="width:' + (100 * jug / 8) + '%"></span></span></div>' +
       '<ol class="jg-lista">' + PARTES.map(function (p) { var e = est[p]; return '<li class="li-' + e.estado + '"><button type="button" data-ir="' + p + '"' + (e.estado === 'bloqueado' ? ' aria-disabled="true"' : '') + '><span class="li-m">' + (e.estado === 'bloqueado' ? CANDADO : e.categoria ? gota(e.categoria) : '<span class="lugar-l">' + (p === 'final' ? '★' : p) + '</span>') + '</span><span><b>' + (p === 'final' ? '' : p + '. ') + esc(p === 'final' ? NOM.final : REL_T[p]) + '</b><small>' + esc(e.texto) + '</small></span></button></li>'; }).join('') + '</ol>' +
       (A.modo() === 'plataforma' ? sesionHTML() : A.modo() === 'curso' ? '<form class="jg-codigo" id="jg-codigo-f"><label for="jg-codigo">Desbloquear con código</label><span class="fila"><input id="jg-codigo" autocomplete="off" spellcheck="false" placeholder="ALMAZARA-…"><button type="submit">Abrir</button></span><span class="nota" id="jg-codigo-msg" aria-live="polite"></span></form>' : '<p class="nota jg-libre">Modo libre: todas las fases abiertas. En el curso, el profesorado las abre por fecha o con el código de cada práctica.</p>');
@@ -7237,17 +7432,19 @@ var JuegoHUD = (function () {
   }
   function pagina(p) { return document.getElementById(p === 'final' ? 'campana' : 'modulo-' + p.toLowerCase()); }
   function encargo(p) {
+    var ec = p !== 'final' && A.encargoCurso(p); if (ec) return ec;
     if (p === 'final') return 'Juega el pico de diciembre con las decisiones de las ocho fases y mejora a la campaña pasada en los cuatro indicadores.';
     var e = pagina(p).querySelector('.encargo .escena p:last-child'); return e ? e.textContent : '';
   }
   function historia(p) { var e = pagina(p) && pagina(p).querySelector('.encargo .escena p'); return e ? e.textContent : encargo(p); }
-  function objetivoTxt(p) { if (p === 'final') return 'Mejorar a la campaña pasada en operaciones, espera, virgen extra y euros.'; var o = pagina(p).querySelector('.objetivo'); return o ? o.textContent.replace(/^Objetivo:\s*/, '') : ''; }
+  function objetivoTxt(p) { var oc = p !== 'final' && A.objetivoCurso(p); if (oc) return oc.virgen; if (p === 'final') return 'Mejorar a la campaña pasada en operaciones, espera, virgen extra y euros.'; var o = pagina(p).querySelector('.objetivo'); return o ? o.textContent.replace(/^Objetivo:\s*/, '') : ''; }
+  function extraTxt(p) { var oc = A.objetivoCurso(p); return oc ? oc.extra : Juego.CALIFICACION[p].texto; }
   function pintarObjetivos() {
     var p = S.f;
     q('#jg-obj').innerHTML = '<p class="jg-fase">' + (p === 'final' ? 'Campaña completa' : 'Fase ' + p + ' · ' + esc(MOD_SHORT[p])) + '</p><h2 class="jg-tit">' + esc(p === 'final' ? 'El pico de diciembre' : REL_T[p]) + '</h2>' +
       retrato(encargo(p)) +
       '<div class="jg-prog"><p><span id="jg-prog-t">Antes de empezar</span><b id="jg-prog-n">0 %</b></p><span class="barra"><span id="jg-prog-b"></span></span></div>' +
-      '<ul class="jg-umbral">' + (p !== 'final' ? '<li>' + gota('virgen') + '<span><b>Virgen</b>: ' + esc(objetivoTxt(p)) + '</span></li><li>' + gota('virgen_extra') + '<span><b>Virgen extra</b>: ' + esc(Juego.CALIFICACION[p].texto) + '</span></li>' : '<li>' + gota('virgen') + '<span><b>Virgen</b>: ' + esc(objetivoTxt(p)) + '</span></li><li>' + gota('virgen_extra') + '<span><b>Denominación de origen</b>: además, las ocho fases en virgen extra</span></li>') + '</ul>' +
+      '<ul class="jg-umbral">' + (p !== 'final' ? '<li>' + gota('virgen') + '<span><b>Virgen</b>: ' + esc(objetivoTxt(p)) + '</span></li><li>' + gota('virgen_extra') + '<span><b>Virgen extra</b>: ' + esc(extraTxt(p)) + '</span></li>' : '<li>' + gota('virgen') + '<span><b>Virgen</b>: ' + esc(objetivoTxt(p)) + '</span></li><li>' + gota('virgen_extra') + '<span><b>Denominación de origen</b>: además, las ocho fases en virgen extra</span></li>') + '</ul>' +
       '<p class="jg-est" id="jg-est"></p>';
   }
   /* tarjeta de encargo: la historia, la foto, lo que hereda y «Empezar el día» */
@@ -7258,9 +7455,18 @@ var JuegoHUD = (function () {
     box.innerHTML = '<div class="ini-cab">' + (img ? '<img src="' + img.getAttribute('src') + '" alt="" class="ini-foto">' : '') + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre · ' : 'Fase ' + p + ' · ') + esc(A.fechaCorta(Juego.APERTURA[p])) + '</p><h2 id="jg-ini-tit">' + esc(p === 'final' ? 'El pico de diciembre' : REL_T[p]) + '</h2><p class="ini-h">' + esc(historia(p)) + '</p>' + (sectorDe(p) ? '<p class="ini-sec"><b>En el sector:</b> ' + esc(sectorDe(p).ancla) + '</p>' : '') + '</div></div>' +
       (her.length ? '<div class="ini-her"><p class="ini-k">Lo que heredas</p><ul>' + her.slice(0, 3).map(function (r) { return '<li><span>' + esc(r[1]) + ' <small>' + esc(r[0]) + '</small></span><b>' + esc(r[2]) + '</b></li>'; }).join('') + '</ul></div>' : '') +
       (p === 'final' ? iniCampana() : iniPractica(p)) +
-      '<p class="ini-acc">' + (prLista(p) ? '<button type="button" class="pri ini-ejecutar" data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button><button type="button" data-acc="empezar">Empezar sin comparar</button>' : '<button type="button" class="pri" data-acc="empezar">Empezar el día</button>') + '<span>Elige antes tu carta de estructura en la mano. Si la cambias durante el día, el día vuelve a empezar.</span></p>';
+      '<p class="ini-acc">' + accInicio(p) + '</p>';
     box.hidden = false; J.classList.add('con-inicio');
     var b = box.querySelector('.ini-acc .pri'); if (b) b.focus({ preventScroll: true });
+  }
+  /* qué se puede hacer al empezar: si la estructura la fija el profesorado, lo principal es el código propio */
+  function accInicio(p) {
+    var cod = '<button type="button" class="pri ini-ejecutar" data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>', a = prActiva(p), fj = p !== 'final' && A.fijada(p, CARTAS[p].ctl);
+    if (!fj) return (prLista(p) ? cod + '<button type="button" data-acc="empezar">Empezar sin comparar</button>' : '<button type="button" class="pri" data-acc="empezar">Empezar el día</button>') + '<span>Elige antes tu carta de estructura en la mano. Si la cambias durante el día, el día vuelve a empezar.</span>';
+    var ayuda = '<span>La estructura de esta fase la fija el profesorado: es la misma para todo el curso.</span>';
+    if (prLista(p)) return cod + '<button type="button" data-acc="empezar">Empezar sin comparar</button>' + ayuda;
+    if (a && a.estado !== 'otra' && !A.soloLectura()) return '<button type="button" class="pri" data-acc="pr-cargar" data-pr="' + a.p + '">Cargar mi código (' + a.p + ')</button><button type="button" data-acc="pr-datos" data-pr="' + a.p + '">Datos de entrada</button><button type="button" data-acc="empezar">Ver el día con la referencia</button>' + ayuda;
+    return '<button type="button" class="pri" data-acc="empezar">Empezar el día</button>' + ayuda;
   }
   function iniCampana() {
     var b = Juego.campanaBase(A.JE().semilla), n = { virgen_extra: 0, virgen: 0, lampante: 0, nada: 0 };
@@ -7283,14 +7489,14 @@ var JuegoHUD = (function () {
     return { ancla: m ? m[1] : t, resto: m ? m[2] : '', sin: sin ? sin.innerHTML : '' };
   }
   /* pulsación larga en una carta (móvil): su ejemplo, en el aviso */
-  function pulsacionLarga(e) { var c = e.target.closest && e.target.closest('.carta[data-carta]'); if (!c || !S.f || S.f === 'final') return; e.preventDefault(); var k = CARTAS[S.f].c[c.getAttribute('data-carta')]; if (k) aviso(k[0] + ' · ' + k[1] + ': ' + k[2]); }
+  function pulsacionLarga(e) { var c = e.target.closest && e.target.closest('.carta[data-carta], .carta[data-consulta]'); if (!c || !S.f || S.f === 'final') return; e.preventDefault(); var k = CARTAS[S.f].c[c.getAttribute('data-carta') || c.getAttribute('data-consulta')]; if (k) aviso(k[0] + ' · ' + k[1] + ': ' + k[2]); }
   function fueraAjustes(e) { if (!J || J.hidden || !MOVIL.matches || J.classList.contains('aj-plegado')) return; if (e.target.closest && e.target.closest('#jg-ajustes')) return; J.classList.add('aj-plegado'); var b = q('.aj-t'); if (b) b.setAttribute('aria-expanded', 'false'); }
 
   /* ---------- primera vez: recorrido guiado en cuatro pasos, sobre la propia interfaz ---------- */
   var CLAVE_TOUR = 'ed-juego-2627-recorrido';
   var TOUR = [
     { vista: 'mapa', sel: '.jg-obj', t: 'Cada lugar es una fase', x: 'La cooperativa es el mapa de la campaña. Cada lugar es una fase: pulsa uno en la escena o en esta lista para jugar su día.' },
-    { vista: 'fase', sel: '.jg-mano .mano', t: 'Elige la estructura', x: 'Tus cartas son las estructuras de datos posibles. La elegida queda alzada con «En uso»; las de dorso verde se abren al probar la anterior. Los parámetros van en «Ajustes».' },
+    { vista: 'fase', sel: '.jg-mano .mano', t: 'Elige la estructura', tc: 'La estructura de la fase', xc: 'Las cartas son las estructuras de datos posibles. La alzada es la que ha fijado el profesorado para todo el curso: tu trabajo es implementarla bien. Las demás se pueden consultar.', x: 'Tus cartas son las estructuras de datos posibles. La elegida queda alzada con «En uso»; las de dorso verde se abren al probar la anterior. Los parámetros van en «Ajustes».' },
     { vista: 'fase', sel: '.jg-acc [data-acc="rx"]', t: 'Mira la estructura por dentro', x: 'Los rayos X dibujan la estructura dentro de la escena: frente, final, tamaño y la operación en curso. También con la tecla D.' },
     { vista: 'fase', sel: '.jg-mando', t: 'Cuadro de mando y categoría', x: 'Cuatro cifras frente a la campaña pasada. Al acabar el día, la fase sale lampante, virgen o virgen extra según los umbrales del panel de objetivos.' }
   ];
@@ -7306,14 +7512,14 @@ var JuegoHUD = (function () {
     setTimeout(function () { requestAnimationFrame(pintarTour); }, 60);
   }
   function pintarTour() {
-    if (!S.tour) return; var st = TOUR[S.tour.i], cap = q('#jg-tour'), tg = q(st.sel);
+    if (!S.tour) return; var st = TOUR[S.tour.i], cg = A.conf() && st.tc, tt = cg ? st.tc : st.t, tx = cg ? st.xc : st.x, cap = q('#jg-tour'), tg = q(st.sel);
     var W = innerWidth, H = innerHeight, r = tg ? tg.getBoundingClientRect() : { left: W / 2 - 100, top: H / 2 - 40, width: 200, height: 80, right: W / 2 + 100, bottom: H / 2 + 40 }, pad = 6;
     var ultimo = S.tour.i === TOUR.length - 1;
     cap.hidden = false;
     var L = Math.max(0, r.left - pad), T = Math.max(0, r.top - pad), Rr = Math.min(W, r.right + pad), B = Math.min(H, r.bottom + pad), velo = function (x, y, w, h) { return '<div class="jg-tour-velo" style="left:' + x + 'px;top:' + y + 'px;width:' + Math.max(0, w) + 'px;height:' + Math.max(0, h) + 'px"></div>'; };
     cap.innerHTML = velo(0, 0, W, T) + velo(0, B, W, H - B) + velo(0, T, L, B - T) + velo(Rr, T, W - Rr, B - T) +
       '<div class="jg-tour-marco" style="left:' + L + 'px;top:' + T + 'px;width:' + (Rr - L) + 'px;height:' + (B - T) + 'px"></div>' +
-      '<div class="panel jg-tour" role="dialog" aria-modal="true" aria-labelledby="jg-tour-t" aria-describedby="jg-tour-x"><p class="ini-k">Paso ' + (S.tour.i + 1) + ' de ' + TOUR.length + '</p><h2 id="jg-tour-t">' + esc(st.t) + '</h2><p id="jg-tour-x">' + esc(st.x) + '</p>' +
+      '<div class="panel jg-tour" role="dialog" aria-modal="true" aria-labelledby="jg-tour-t" aria-describedby="jg-tour-x"><p class="ini-k">Paso ' + (S.tour.i + 1) + ' de ' + TOUR.length + '</p><h2 id="jg-tour-t">' + esc(tt) + '</h2><p id="jg-tour-x">' + esc(tx) + '</p>' +
       '<p class="tour-pasos" aria-hidden="true">' + TOUR.map(function (x, i) { return '<span' + (i === S.tour.i ? ' class="on"' : '') + '></span>'; }).join('') + '</p>' +
       '<p class="tour-acc"><button type="button" data-acc="tour-saltar">Saltar</button>' + (S.tour.i ? '<button type="button" data-acc="tour-atras">Anterior</button>' : '') + '<button type="button" class="pri" data-acc="tour-sig">' + (ultimo ? 'Empezar a jugar' : 'Siguiente') + '</button></p></div>';
     requestAnimationFrame(function () { cap.querySelectorAll('.jg-tour-velo').forEach(function (v) { v.style.backgroundColor = 'rgba(20, 24, 21, 0.6)'; }); });
@@ -7328,7 +7534,7 @@ var JuegoHUD = (function () {
     q('#jg-vivo').textContent = 'Paso ' + (S.tour.i + 1) + ' de ' + TOUR.length + ': ' + st.t + '.';
   }
   function cerrarTour() {
-    if (!S.tour) return; S.tour = null; try { localStorage.setItem(CLAVE_TOUR, '1'); } catch (e) { /* */ }
+    if (!S.tour) return; S.tour = null; try { if (window.CLASE_EJEMPLO) throw 0; localStorage.setItem(CLAVE_TOUR, '1'); } catch (e) { /* */ }
     var cap = q('#jg-tour'); cap.hidden = true; cap.innerHTML = ''; J.classList.remove('con-tour');
     var b = q('#jg-inicio:not([hidden]) [data-acc="empezar"]') || q('.jg-acc [data-acc="ayuda"]'); if (b) b.focus({ preventScroll: true });
   }
@@ -7336,7 +7542,7 @@ var JuegoHUD = (function () {
   /* ---------- la mano de cartas ---------- */
   function abierta(p, v, i) {
     var lst = Object.keys(CARTAS[p].c), d = A.JE().dec[p];
-    return p === 'A' || i < 2 || d[CARTAS[p].ctl] === v || (probadas[p] && probadas[p][lst[i - 1]]) || A.JE().sup[p];
+    return p === 'A' || A.fijada(p, CARTAS[p].ctl) || i < 2 || d[CARTAS[p].ctl] === v || (probadas[p] && probadas[p][lst[i - 1]]) || A.JE().sup[p];
   }
   function probar(p) { probadas[p] = probadas[p] || {}; probadas[p][A.JE().dec[p][CARTAS[p].ctl]] = 1; guardarProbadas(); }
   function pintarBandeja() {
@@ -7345,11 +7551,12 @@ var JuegoHUD = (function () {
       b.innerHTML = '<div class="mano mano-final" role="list" aria-label="Tus cartas en las ocho fases">' + FASES.map(function (f, i) { var c = CARTAS[f], v = A.JE().dec[f][c.ctl], cat = A.categoria(f); return '<button type="button" role="listitem" class="carta carta-mini" data-ir="' + f + '" style="' + abanico(i, 8) + '">' + cabecera(f, v) + '<span class="c-letra">' + f + '</span>' + figura(f, v) + '<span class="c-tit">' + esc(c.c[v][0]) + '</span><span class="c-cat">' + gota(cat) + (cat ? CAT[cat] : 'Sin jugar') + '</span></button>'; }).join('') + '</div>';
       aj.hidden = true; return;
     }
-    var C = CARTAS[p], d = A.JE().dec[p], ctl = Juego.DECISIONES[p].filter(function (c) { return c.id === C.ctl; })[0], opt = ctl.op.map(function (o) { return o[0]; });
-    b.innerHTML = '<div class="mano" role="radiogroup" aria-label="' + esc(ctl.etq) + '">' + opt.map(function (v, i) {
+    var C = CARTAS[p], d = A.JE().dec[p], ctl = Juego.DECISIONES[p].filter(function (c) { return c.id === C.ctl; })[0], opt = ctl.op.map(function (o) { return o[0]; }), fj = A.fijada(p, C.ctl);
+    b.innerHTML = '<div class="mano' + (fj ? ' mano-fija' : '') + '" role="radiogroup" aria-label="' + esc(ctl.etq) + '">' + opt.map(function (v, i) {
       var k = C.c[v], ab = abierta(p, v, i), sel = d[C.ctl] === v;
       if (!ab) return '<button type="button" class="carta cerrada" role="radio" aria-checked="false" aria-disabled="true" data-carta="' + v + '" style="' + abanico(i, opt.length) + '"><span class="c-dorso">' + CANDADO + '<span>Se abre al probar «' + esc(C.c[opt[i - 1]][0]) + '»</span></span><span class="sr">' + esc(k[0]) + ', bloqueada</span></button>';
-      return '<button type="button" class="carta' + (sel ? ' elegida' : '') + '" role="radio" aria-checked="' + sel + '" data-carta="' + v + '" title="' + esc(k[2]) + '" aria-description="' + esc(k[1] + '. ' + k[2]) + '" style="' + abanico(i, opt.length) + '">' + (sel ? '<span class="c-uso">En uso</span>' : '') +
+      if (fj && !sel) return '<button type="button" class="carta consulta" role="radio" aria-checked="false" aria-disabled="true" data-consulta="' + v + '" title="' + esc(k[2]) + '" aria-description="Solo para consultar: la estructura la fija el profesorado. ' + esc(k[1] + '. ' + k[2]) + '" style="' + abanico(i, opt.length) + '">' + cabecera(p, v) + figura(p, v) + '<span class="c-tit">' + esc(k[0]) + '</span><span class="c-coste">' + esc(k[1]) + '</span><span class="c-ej">' + esc(k[2]) + '</span></button>';
+      return '<button type="button" class="carta' + (sel ? ' elegida' : '') + '" role="radio" aria-checked="' + sel + '" data-carta="' + v + '" title="' + esc(k[2]) + '" aria-description="' + esc(k[1] + '. ' + k[2]) + '" style="' + abanico(i, opt.length) + '">' + (sel ? fj ? '<span class="c-uso c-prof">' + CANDADO + 'Configuración del profesorado</span>' : '<span class="c-uso">En uso</span>' : '') +
         cabecera(p, v) + figura(p, v) + '<span class="c-tit">' + esc(k[0]) + '</span><span class="c-coste">' + esc(k[1]) + '</span><span class="c-ej">' + esc(k[2]) + '</span></button>';
     }).join('') + '</div>';
     margenes();
@@ -7399,8 +7606,8 @@ var JuegoHUD = (function () {
   function nomCorto(p) { return String(Juego.PRACTICA_NOM[p]).split(' · ')[0]; }
   function iniPractica(f) {
     var a = prActiva(f); if (!a) return '';
-    if (a.estado === 'lista') return '<div class="ini-pr"><p class="ini-k">Tu código en C++ · ' + esc(nomCorto(a.p)) + '</p><p>' + esc((S.prTxt && S.prTxt[a.p]) || 'Cargada: operaciones ×' + nf(a.k, 2) + ' frente a la referencia.') + '</p></div>';
-    var t = a.estado === 'antigua' ? 'Tu ' + nomCorto(a.p) + ' se ejecutó con otras decisiones: descarga de nuevo los datos de entrada y vuelve a ejecutarla.' : a.estado === 'otra' ? 'Tu ' + nomCorto(a.p) + ' está cargada, pero la carta en uso no la emplea: elige la estructura de tu práctica para ejecutar el día con tu código.' : '¿Tienes tu ' + nomCorto(a.p) + ' en C++? Cárgala y ejecuta el día con tu código.';
+    if (a.estado === 'lista') return '<div class="ini-pr"><p class="ini-k">Tu código en C++ · ' + esc(nomCorto(a.p)) + '</p><p>' + esc((S.prTxt && S.prTxt[a.p]) || 'Cargada: operaciones de tu estructura ×' + nf(a.k, 2) + ' frente a la referencia.') + '</p></div>';
+    var t = a.estado === 'antigua' ? 'Tu ' + nomCorto(a.p) + (A.conf() ? ' se hizo con una configuración anterior del curso' : ' se ejecutó con otras decisiones') + ': descarga de nuevo los datos de entrada y vuelve a ejecutarla.' : a.estado === 'otra' && A.fijada(f, CARTAS[f].ctl) ? 'La configuración del curso no usa la ' + nomCorto(a.p) + ' en esta fase.' : a.estado === 'otra' ? 'Tu ' + nomCorto(a.p) + ' está cargada, pero la carta en uso no la emplea: elige la estructura de tu práctica para ejecutar el día con tu código.' : '¿Tienes tu ' + nomCorto(a.p) + ' en C++? Cárgala y ejecuta el día con tu código.';
     return '<div class="ini-pr ini-pr-no"><p>' + esc(t) + '</p>' + (a.estado === 'falta' ? '<button type="button" data-acc="pr-cargar" data-pr="' + a.p + '">Cargar mi práctica</button>' : '') + '</div>';
   }
   function ejecutar() {
@@ -7414,40 +7621,45 @@ var JuegoHUD = (function () {
     else {
       var a = prActiva(p);
       if (!a || a.estado !== 'lista') S.cmp = null;
-      else { var Rr = A.cadenaRef(A.JE().dec); S.cmp.p = a.p; S.cmp.k = a.k; S.cmp.ms = a.ms; S.cmp.mine = S.R[p].cuadro; S.cmp.ref = Rr[p].cuadro; S.cmp.catRef = Juego.categoria(p, Rr); }
+      else { var Rr = A.cadenaRef(A.JE().dec); S.cmp.p = a.p; S.cmp.k = a.k; S.cmp.ms = a.ms; S.cmp.est = Juego.opsEstructura(A.JE().semilla, A.JE().dec, a.p, A.JE().pr[a.p]); S.cmp.mine = S.R[p].cuadro; S.cmp.ref = Rr[p].cuadro; S.cmp.catRef = A.cat(p, Rr); }
     }
     var b = q('#jg-cmp'); J.classList.toggle('con-cmp', !!S.cmp);
     if (S.cmp && !J.classList.contains('aj-plegado')) { J.classList.add('aj-plegado'); var bt0 = q('.aj-t'); if (bt0) bt0.setAttribute('aria-expanded', 'false'); margenes(); }
     if (!S.cmp) { b.hidden = true; b.innerHTML = ''; return; }
-    var c = S.cmp, dif = c.ref.ops ? c.mine.ops / c.ref.ops - 1 : 0;
+    var c = S.cmp, dif = c.k - 1;
     b.innerHTML = '<p class="cmp-t"><b>Tu código</b> frente a la referencia <span>' + esc(nomCorto(c.p)) + '</span></p>' +
+      '<p class="cmp-s">Operaciones de tu estructura</p>' +
       '<div class="cmp-f cmp-yo"><span class="cmp-n">Tu código</span><span class="cmp-b"><span id="cmp-b-yo"></span></span><b id="cmp-yo">0</b></div>' +
       '<div class="cmp-f cmp-ref"><span class="cmp-n">Referencia</span><span class="cmp-b"><span id="cmp-b-ref"></span></span><b id="cmp-ref">0</b></div>' +
-      '<p class="cmp-d ' + (dif > 0.005 ? 'peor' : dif < -0.005 ? 'mejor' : '') + '" id="cmp-d">operaciones del día</p>';
+      '<p class="cmp-d ' + (dif > 0.005 ? 'peor' : dif < -0.005 ? 'mejor' : '') + '" id="cmp-d"></p>';
     b.hidden = false;
   }
   function vivoCmp(p) {
     var c = S.cmp; if (!c) return;
-    var mx = Math.max(c.mine.ops, c.ref.ops) || 1, y = c.mine.ops * p, r = c.ref.ops * p, dif = c.ref.ops ? c.mine.ops / c.ref.ops - 1 : 0;
+    var mx = Math.max(c.est.mine, c.est.ref) || 1, y = c.est.mine * p, r = c.est.ref * p, dif = c.k - 1;
     var e1 = q('#cmp-yo'); if (!e1) return;
     e1.textContent = nf(Math.round(y)); q('#cmp-ref').textContent = nf(Math.round(r));
     q('#cmp-b-yo').style.width = (100 * y / mx).toFixed(1) + '%'; q('#cmp-b-ref').style.width = (100 * r / mx).toFixed(1) + '%';
-    q('#cmp-d').textContent = p < 0.04 ? 'operaciones del día' : Math.abs(dif) < 0.005 ? 'Igual que la referencia' : dif >= 1 ? '×' + nf(dif + 1, 0) + ' las operaciones de la referencia' : (dif > 0 ? '+' : '−') + nf(Math.abs(dif) * 100, 0) + ' % de operaciones ' + (dif > 0 ? 'que la referencia' : 'frente a la referencia');
+    q('#cmp-d').textContent = Math.abs(dif) < 0.005 ? 'Las mismas operaciones que la referencia (×1)' : dif >= 1 ? veces(c.k) + ' las operaciones de la referencia' : nf(Math.abs(dif) * 100, 0) + ' % ' + (dif > 0 ? 'más' : 'menos') + ' de operaciones que la referencia (' + veces(c.k) + ')';
   }
+  var ESTRUC = { P1: 'tu vector: ordenar y buscar', P2: 'tu lista enlazada', P3: 'tu AVL', P4: 'tu pila o tu cola', P5: 'sondeos de tu tabla', P6: 'tu malla' };
+  function veces(k) { return '×' + nf(k, k >= 10 ? 0 : 2); }
   function fichaCmp(p, cat) {
-    var c = S.cmp, ms = Juego.SUPUESTOS.msPorOperacion, dif = c.ref.ops ? c.mine.ops / c.ref.ops - 1 : 0, pct = nf(Math.abs(dif) * 100, 0);
+    var c = S.cmp, ms = Juego.SUPUESTOS.msPorOperacion, dif = c.k - 1, pct = nf(Math.abs(dif) * 100, 0);
     var carta = CARTAS[p].c[A.JE().dec[p][CARTAS[p].ctl]][0], dn = ORDEN_N[cat] - ORDEN_N[c.catRef], donde;
-    if (dn < 0) donde = '<b>Se pierde en la implementación, no en la decisión.</b> Con «' + esc(carta) + '», la referencia llega a ' + esc(CAT[c.catRef].toLowerCase()) + ' y tu código se queda en ' + esc(CAT[cat].toLowerCase()) + ': ' + (cat === 'lampante' ? esc(S.R[p].objetivo.texto.replace(/\.$/, '')) : 'falla el umbral de virgen extra: ' + esc(String(Juego.CALIFICACION[p].texto).replace(/\.$/, ''))) + '. Mejora tu ' + esc(nomCorto(c.p)) + ' y vuelve a ejecutar.';
+    if (A.objetivoCurso(p)) { var oc = A.objetivoCurso(p); donde = cat === 'lampante' ? '<b>Tu código no llega todavía al objetivo:</b> ' + esc(oc.virgen) + ' Las tuyas son ×' + nf(c.k, c.k >= 10 ? 0 : 2) + '. Mejora tu ' + esc(nomCorto(c.p)) + ' y vuelve a ejecutar.' : cat === 'virgen' ? '<b>Tu código cumple el objetivo:</b> las operaciones de tu estructura son ×' + nf(c.k, 2) + ' las de la referencia. El virgen extra pide como mucho ×' + nf(A.conf().objetivo.extra, 2) + '.' : '<b>Tu código está a la altura de la referencia</b>' + (dif > 0.005 ? ': gasta un ' + pct + ' % más de operaciones.' : '.'); }
+    else if (dn < 0) donde = '<b>Se pierde en la implementación, no en la decisión.</b> Con «' + esc(carta) + '», la referencia llega a ' + esc(CAT[c.catRef].toLowerCase()) + ' y tu código se queda en ' + esc(CAT[cat].toLowerCase()) + ': ' + (cat === 'lampante' ? esc(S.R[p].objetivo.texto.replace(/\.$/, '')) : 'falla el umbral de virgen extra: ' + esc(String(Juego.CALIFICACION[p].texto).replace(/\.$/, ''))) + '. Mejora tu ' + esc(nomCorto(c.p)) + ' y vuelve a ejecutar.';
     else if (dn > 0) donde = '<b>Tu código mejora a la referencia:</b> sube la fase a ' + esc(CAT[cat].toLowerCase()) + '.';
-    else if (cat !== 'virgen_extra') donde = '<b>Tu código no cambia la categoría:</b> la referencia también se queda en ' + esc(CAT[cat].toLowerCase()) + '. Lo que falta está en la decisión «' + esc(carta) + '» o en sus ajustes.';
+    else if (cat !== 'virgen_extra') donde = '<b>Tu código no cambia la categoría:</b> la referencia también se queda en ' + esc(CAT[cat].toLowerCase()) + '.' + (A.fijada(p, CARTAS[p].ctl) ? ' La configuración de esta fase la fija el profesorado.' : ' Lo que falta está en la decisión «' + esc(carta) + '» o en sus ajustes.');
     else donde = '<b>Tu código mantiene el virgen extra</b>' + (dif > 0.005 ? ', aunque gasta un ' + pct + ' % más de operaciones que la referencia.' : dif < -0.005 ? ' y ahorra un ' + pct + ' % de operaciones.' : '.');
     return '<section class="inf-cmp" aria-label="Ejecución con tu código"><p class="ini-k">Ejecución con tu código · ' + esc(nomCorto(c.p)) + '</p>' +
-      '<table class="cmp-tabla"><thead><tr><th scope="col"><span class="sr">Indicador</span></th><th scope="col">Tu código</th><th scope="col">Referencia</th></tr></thead><tbody>' +
-      '<tr><th scope="row">Operaciones del día</th><td>' + nf(Math.round(c.mine.ops)) + '</td><td>' + nf(Math.round(c.ref.ops)) + '</td></tr>' +
-      '<tr><th scope="row">Tiempo de servidor</th><td>' + nf(c.mine.ops * ms / 1000, 1) + ' s</td><td>' + nf(c.ref.ops * ms / 1000, 1) + ' s</td></tr>' +
-      (c.ms ? '<tr><th scope="row">Tu programa en C++</th><td>' + nf(c.ms, 1) + ' ms</td><td>—</td></tr>' : '') +
-      '<tr><th scope="row">Aceite</th><td>' + gota(cat) + ' ' + esc(CAT[cat]) + '</td><td>' + gota(c.catRef) + ' ' + esc(CAT[c.catRef]) + '</td></tr></tbody></table>' +
-      '<p class="cmp-donde' + (dn < 0 ? ' peor' : '') + '">' + donde + '</p>' + momentoTraza(c.p) + leccionD(c) + antes(c.p, cat) + evolucion(c.p, false) + '</section>';
+      '<table class="cmp-tabla"><thead><tr><th scope="col"><span class="sr">Indicador</span></th><th scope="col">Tu código</th><th scope="col">Referencia</th><th scope="col">Cociente</th></tr></thead><tbody>' +
+      '<tr class="cmp-clave"><th scope="row">Operaciones de tu estructura<small>' + ESTRUC[c.p] + (A.objetivoCurso(p) ? ' · deciden la categoría' : '') + '</small></th><td>' + nf(c.est.mine) + '</td><td>' + nf(c.est.ref) + '</td><td><b>' + veces(c.k) + '</b></td></tr>' +
+      '<tr><th scope="row">Operaciones del día<small>todo el sistema</small></th><td>' + nf(Math.round(c.mine.ops)) + '</td><td>' + nf(Math.round(c.ref.ops)) + '</td><td>' + veces(c.ref.ops ? c.mine.ops / c.ref.ops : 1) + '</td></tr>' +
+      '<tr><th scope="row">Tiempo de servidor<small>todo el sistema</small></th><td>' + nf(c.mine.ops * ms / 1000, 1) + ' s</td><td>' + nf(c.ref.ops * ms / 1000, 1) + ' s</td><td></td></tr>' +
+      (c.ms ? '<tr><th scope="row">Tu programa en C++</th><td>' + nf(c.ms, 1) + ' ms</td><td>—</td><td></td></tr>' : '') +
+      '<tr class="cmp-aceite"><th scope="row">Aceite</th><td>' + gota(cat) + ' ' + esc(CAT[cat]) + '</td><td>' + gota(c.catRef) + ' ' + esc(CAT[c.catRef]) + '</td><td></td></tr></tbody></table>' +
+      '<p class="cmp-donde' + (dn < 0 && !(A.objetivoCurso(p) && cat !== 'lampante') ? ' peor' : '') + '">' + donde + '</p>' + momentoTraza(c.p) + leccionD(c) + antes(c.p, cat) + evolucion(c.p, false) + '</section>';
   }
   /* momento destacado: lo que dice la traza de tu estructura (el banco la escribe con tus llamadas a Contador) */
   function momentoTraza(pr) {
@@ -7476,8 +7688,8 @@ var JuegoHUD = (function () {
   /* frente a tu ejecución anterior de la misma práctica */
   function antes(pr, cat) {
     var l = A.ejecuciones(pr); if (l.length < 2) return '';
-    var a = l[l.length - 2], b = l[l.length - 1], d = a.ops ? b.ops / a.ops - 1 : 0, sube = ORDEN_N[cat] - ORDEN_N[a.cat];
-    var t = Math.abs(d) < 0.005 ? 'Mismas operaciones que en tu ejecución anterior' : (d < 0 ? 'Un ' + nf(-d * 100, 0) + ' % menos de operaciones' : 'Un ' + nf(d * 100, 0) + ' % más de operaciones') + ' que en tu ejecución anterior';
+    var a = l[l.length - 2], b = l[l.length - 1], d = a.k ? b.k / a.k - 1 : 0, sube = ORDEN_N[cat] - ORDEN_N[a.cat];
+    var t = Math.abs(d) < 0.005 ? 'Mismas operaciones que en tu ejecución anterior' : (d < 0 ? 'Un ' + nf(-d * 100, 0) + ' % menos de operaciones de tu estructura' : 'Un ' + nf(d * 100, 0) + ' % más de operaciones de tu estructura') + ' que en tu ejecución anterior';
     if (sube) t += sube > 0 ? ', y la fase sube de ' + CAT[a.cat].toLowerCase() + ' a ' + CAT[cat].toLowerCase() : ', y la fase baja de ' + CAT[a.cat].toLowerCase() + ' a ' + CAT[cat].toLowerCase();
     return '<p class="cmp-antes' + (sube > 0 || (!sube && d < -0.005) ? ' mejor' : sube < 0 || d > 0.005 ? ' peor' : '') + '">' + esc(t) + '.</p>';
   }
@@ -7487,11 +7699,11 @@ var JuegoHUD = (function () {
     if (l.length < 2) return '<p class="cmp-ev-n">Primera ejecución registrada. Mejora tu código y vuelve a ejecutar para ver tu evolución.</p>';
     var W = mini ? 200 : 280, H = mini ? 44 : 64, pd = 8, ks = l.map(function (x) { return x.k; }), mx = Math.max.apply(null, ks.concat([1])), mn = Math.min.apply(null, ks.concat([1])); if (mx - mn < 0.1) { mx += 0.05; mn -= 0.05; }
     var X = function (i) { return pd + i * (W - 2 * pd) / (l.length - 1); }, Y = function (k) { return pd + (H - 2 * pd) * (mx - k) / (mx - mn); };
-    var txt = 'Operaciones frente a la referencia en tus últimas ' + l.length + ' ejecuciones: ' + l.map(function (x) { return '×' + nf(x.k, 2) + ' (' + CAT[x.cat].toLowerCase() + ')'; }).join(', ') + '.';
+    var txt = 'Operaciones de tu estructura frente a la referencia en tus últimas ' + l.length + ' ejecuciones: ' + l.map(function (x) { return '×' + nf(x.k, 2) + ' (' + CAT[x.cat].toLowerCase() + ')'; }).join(', ') + '.';
     return '<figure class="cmp-ev"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(txt) + '"><path class="cmp-ev-ref" d="M' + pd + ' ' + Y(1).toFixed(1) + 'H' + (W - pd) + '"/>' +
       '<polyline points="' + l.map(function (x, i) { return X(i).toFixed(1) + ',' + Y(x.k).toFixed(1); }).join(' ') + '"/>' +
       l.map(function (x, i) { return '<circle class="cat-' + x.cat + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(x.k).toFixed(1) + '" r="' + (i === l.length - 1 ? 4.5 : 3) + '"/>'; }).join('') + '</svg>' +
-      '<figcaption><b>Tu evolución</b> · ×' + nf(l[0].k, 2) + ' → ×' + nf(l[l.length - 1].k, 2) + ' de operaciones frente a la referencia (línea discontinua, ×1).</figcaption></figure>';
+      '<figcaption><b>Tu evolución</b> · ×' + nf(l[0].k, 2) + ' → ×' + nf(l[l.length - 1].k, 2) + ' de operaciones de tu estructura frente a la referencia (línea discontinua, ×1).' + (A.ejAnteriores(p) ? ' No cuenta ' + (A.ejAnteriores(p) === 1 ? 'una ejecución hecha' : A.ejAnteriores(p) + ' ejecuciones hechas') + ' con una configuración anterior.' : '') + '</figcaption></figure>';
   }
   function practicasDe(f) { return Object.keys(Juego.PRACTICAS).filter(function (p) { return Juego.PRACTICAS[p] === f; }); }
   function practicaHTML(f) {
@@ -7499,7 +7711,7 @@ var JuegoHUD = (function () {
     var R = A.cadenaDe(A.JE().dec)[f], usos = (R && R.practicas) || {}, pr = A.JE().pr || {};
     return '<div class="aj-pr" id="jg-pr"><p class="aj-pr-t">Tu práctica en C++</p>' + ps.map(function (p) {
       var o = pr[p], u = usos[p], est = '';
-      if (o) est = u && !u.vigente ? 'Cargada con otras decisiones de la fase: vuelve a descargar los datos y a ejecutarla.' : u && !u.usada && p !== 'P0' ? 'Cargada; el juego la usa cuando eliges esa estructura en la fase.' : (S.prTxt && S.prTxt[p]) || 'Cargada: la fase se simula con tus operaciones (×' + A.nf(o.k, 2) + ' frente a la referencia).';
+      if (o) est = u && !u.vigente ? (A.conf() ? 'Hecha con una configuración anterior del curso: vuelve' : 'Cargada con otras decisiones de la fase: vuelve') + ' a descargar los datos y a ejecutarla.' : u && !u.usada && p !== 'P0' ? 'Cargada; el juego la usa cuando eliges esa estructura en la fase.' : (S.prTxt && S.prTxt[p]) || 'Cargada: la fase se simula con tus operaciones (×' + A.nf(o.k, 2) + ' frente a la referencia).';
       return '<div class="aj-pr-f"><p class="aj-pr-n"><b>' + esc(Juego.PRACTICA_NOM[p]) + '</b>' + (est ? '<span class="aj-pr-e' + (u && !u.vigente ? ' aviso' : '') + '">' + esc(est) + '</span>' : '') + '</p>' +
         (o ? evolucion(p, true) : '') + '<p class="aj-pr-b">' + (o && u && u.usada && u.vigente ? '<button type="button" class="pri" data-acc="ejecutar">Ejecutar con mi código</button>' : '') + '<button type="button" data-acc="pr-datos" data-pr="' + p + '">Datos de entrada</button><button type="button"' + (o ? '' : ' class="pri"') + ' data-acc="pr-cargar" data-pr="' + p + '">' + (o ? 'Cargar otra versión' : 'Cargar mi práctica') + '</button>' + (o ? '<button type="button" data-acc="pr-quitar" data-pr="' + p + '">Quitar</button>' : '') + (A.plataforma() && !A.soloLectura() ? '<button type="button" data-acc="pr-subir" data-pr="' + p + '">Subir mi proyecto</button>' : '') + '</p></div>';
     }).join('') + '<p class="aj-pr-d">También puedes arrastrar tu <code>resultado_' + ps[ps.length - 1] + '.json</code> sobre el juego. Se lee en tu navegador: no se sube a ningún sitio.</p>' + (A.plataforma() && !A.soloLectura() ? '<p class="aj-pr-d">Con «Subir mi proyecto» envías el zip y el resultado al profesorado y ves tu historial de entregas.</p>' : '') + '<p class="aj-pr-m" id="jg-pr-msg" role="alert"></p><input type="file" id="jg-pr-file" accept=".json,application/json" hidden></div>';
@@ -7536,10 +7748,10 @@ var JuegoHUD = (function () {
   function parametros(p, d) {
     var otros = Juego.DECISIONES[p].filter(function (c) { return c.id !== CARTAS[p].ctl && (!c.si || d[c.si[0]] === c.si[1]); });
     if (!otros.length) return '';
-    return '<div class="c-param">' + otros.map(function (c) {
-      var id = 'jg-' + p + '-' + c.id;
-      if (c.tipo === 'range') return '<div><label for="' + id + '">' + esc(c.etq) + ' <output id="' + id + '-v">' + A.fmtVal(c, d[c.id]) + (c.ud ? ' ' + c.ud : '') + '</output></label><input type="range" id="' + id + '" data-param="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.paso + '" value="' + d[c.id] + '"></div>';
-      return '<div><label for="' + id + '">' + esc(c.etq) + '</label><select id="' + id + '" data-param="' + c.id + '">' + c.op.map(function (o) { return '<option value="' + o[0] + '"' + (d[c.id] === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
+    return '<div class="c-param">' + (otros.every(function (c) { return A.fijada(p, c.id); }) ? '<p class="p-fijo-n">' + CANDADO + 'Configuración del profesorado: estos valores son los mismos para todo el curso.</p>' : '') + otros.map(function (c) {
+      var id = 'jg-' + p + '-' + c.id, fj = A.fijada(p, c.id), dsb = fj ? ' disabled' : '', cl = fj ? ' class="p-fijo"' : '', cm = fj ? ' <span class="cfg-marca">' + CANDADO + 'Fijado</span>' : '';
+      if (c.tipo === 'range') return '<div' + cl + '><label for="' + id + '">' + esc(c.etq) + cm + ' <output id="' + id + '-v">' + A.fmtVal(c, d[c.id]) + (c.ud ? ' ' + c.ud : '') + '</output></label><input type="range" id="' + id + '"' + dsb + ' data-param="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.paso + '" value="' + d[c.id] + '"></div>';
+      return '<div' + cl + '><label for="' + id + '">' + esc(c.etq) + cm + '</label><select id="' + id + '"' + dsb + ' data-param="' + c.id + '">' + c.op.map(function (o) { return '<option value="' + o[0] + '"' + (d[c.id] === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
     }).join('') + '</div>';
   }
   var espera = 0;
@@ -7554,7 +7766,7 @@ var JuegoHUD = (function () {
     var p = S.f, antes0 = S.R && S.R[p] ? S.R[p].cuadro.ops : null, catA = A.categoria(p);
     var R2 = A.aplicar(p, d).R; probar(p);
     if (motivo) {
-      var nuevo = R2[p].cuadro.ops, dif = antes0 ? nuevo / antes0 - 1 : 0, nom = motivo === 'carta' ? '«' + CARTAS[p].c[d[CARTAS[p].ctl]][0] + '»' : 'Nuevos ajustes', catN = Juego.categoria(p, R2);
+      var nuevo = R2[p].cuadro.ops, dif = antes0 ? nuevo / antes0 - 1 : 0, nom = motivo === 'carta' ? '«' + CARTAS[p].c[d[CARTAS[p].ctl]][0] + '»' : 'Nuevos ajustes', catN = A.cat(p, R2);
       aviso(nom + ': ' + nf(Math.round(nuevo)) + ' operaciones previstas' + (antes0 && Math.abs(dif) >= 0.005 ? ' (' + (dif < 0 ? '−' : '+') + nf(Math.abs(dif) * 100, 0) + ' %)' : '') + (catA && catN !== catA ? ' · pasa a ' + CAT[catN].toLowerCase() : '') + (S.esperando ? '.' : '. El día vuelve a empezar.'));
     }
     if (repintar) { var foco = document.activeElement && document.activeElement.id; pintarBandeja(); if (foco && document.getElementById(foco)) document.getElementById(foco).focus(); var ce = q('.mano .carta.elegida'); if (ce && motivo === 'carta') { ce.classList.add('asienta'); setTimeout(function () { ce.classList.remove('asienta'); }, 500); } }
@@ -7691,7 +7903,7 @@ var JuegoHUD = (function () {
   function infPractica(p) {
     var u = p !== 'final' && S.R && S.R[p] && S.R[p].practicas; if (!u) return '';
     var ps = Object.keys(u).filter(function (k) { return u[k].usada; }); if (!ps.length) return '';
-    return '<p class="inf-pr"><b>Con tu práctica en C++.</b> ' + esc(ps.map(function (k) { return (S.prTxt && S.prTxt[k]) || Juego.PRACTICA_NOM[k] + ': operaciones ×' + A.nf(u[k].k, 2) + ' frente a la referencia.'; }).join(' ')) + '</p>';
+    return '<p class="inf-pr"><b>Con tu práctica en C++.</b> ' + esc(ps.map(function (k) { return (S.prTxt && S.prTxt[k]) || Juego.PRACTICA_NOM[k] + ': operaciones de tu estructura ×' + A.nf(u[k].k, 2) + ' frente a la referencia.'; }).join(' ')) + '</p>';
   }
   function informe(p, cat, nombre, txt) {
     var box = q('#jg-informe'), i = PARTES.indexOf(p), sig = PARTES[i + 1], sigAb = sig && A.disponible(sig), cif = p === 'final' ? null : A.cifraClave(p, S.R), c = cuadroFinal();
@@ -7705,11 +7917,11 @@ var JuegoHUD = (function () {
       (p !== 'final' ? '<p class="inf-ent"><b>Entrega a la ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) + ':</b> ' + esc(cif[0] + ' ' + cif[1]) + '.' + (cat === 'lampante' ? ' La cadena hereda este resultado.' : '') + '</p>' : '') +
       (sec ? '<section class="inf-sector" aria-label="En el sector"><p class="ini-k">En el sector</p>' + sec + '</section>' : '') +
       '<p class="inf-acc">' + (sig ? '<button type="button" class="pri" data-ir="' + sig + '"' + (sigAb ? '' : ' aria-disabled="true"') + '>' + (sigAb ? 'Siguiente: ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) : 'La ' + (sig === 'final' ? 'campaña' : 'fase ' + sig) + ' está cerrada') + '</button>' : '<a class="boton pri" href="#epilogo" data-salir>Ir al epílogo</a>') +
-      (p !== 'final' && prLista(p) && !S.cmp ? '<button type="button" data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>' : '') + '<button type="button" data-acc="repetir">' + (S.cmp ? 'Ejecutar otra vez' : 'Repetir el día') + '</button><button type="button" data-acc="mapa">Volver al mapa</button></p>' +
+      (p !== 'final' && prLista(p) && !S.cmp ? '<button type="button"' + (A.fijada(p, CARTAS[p].ctl) ? ' class="pri"' : '') + ' data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>' : '') + '<button type="button" data-acc="repetir">' + (S.cmp ? 'Ejecutar otra vez' : 'Repetir el día') + '</button><button type="button" data-acc="mapa">Volver al mapa</button></p>' +
       (sig && !sigAb ? '<p class="nota">' + esc(A.cerradaTxt(sig)) + '</p>' : '');
     box.hidden = false; S.informe = true; J.classList.add('con-informe');
     rodar(box);
-    var b = box.querySelector('.inf-acc .pri, .inf-acc button'); if (b) b.focus({ preventScroll: true });
+    var b = box.querySelector('.inf-acc [data-acc="ejecutar"].pri, .inf-acc .pri, .inf-acc button'); if (b) b.focus({ preventScroll: true });
   }
   function cerrarInforme() { var b = q('#jg-informe'); if (b) { b.hidden = true; b.innerHTML = ''; } S.informe = false; if (J) J.classList.remove('con-informe'); }
 
@@ -7717,7 +7929,10 @@ var JuegoHUD = (function () {
   var OPS = { llegada: 'llega el lote', pesada: 'se pesa el lote', descarga: 'se descarga en el patio el lote', molienda: 'se muele el lote', llenado: 'se llena el depósito', consulta: 'consulta', registro: 'se registra el lote', cierre: 'se cierra', salida: 'sale a la venta' };
   function pintarRx() {
     var box = q('#jg-rx'), con3D = !!(E3() && q('#jg-escena canvas'));
-    if (!S.rx || S.vista !== 'fase') { box.hidden = true; llama('rayosX', false); return; }
+    if (!S.rx || S.vista !== 'fase') { box.hidden = true; S.rxPl = null; llama('rayosX', false); return; }
+    /* los dos árboles de la fase D ocupan todo el ancho: en ventanas estrechas los paneles se pliegan una vez (se pueden volver a abrir) */
+    if (S.f === 'D' && S.rxPl !== S.f && window.innerWidth > 700 && window.innerWidth <= 1100) ['obj', 'mando'].forEach(function (n) { J.classList.add(n + '-plegado'); var bp = q('[data-plegar="' + n + '"]'); if (bp) bp.setAttribute('aria-expanded', 'false'); });
+    S.rxPl = S.f;
     var p = S.f === 'final' ? 'D' : S.f, ins;
     try { ins = Juego.instantanea(p, A.JE().dec, S.t, { semilla: A.JE().semilla }); } catch (e) { box.hidden = false; box.innerHTML = '<p class="nota">Vista de datos no disponible en este minuto.</p>'; return; }
     S.rxT = S.t;
@@ -7762,6 +7977,8 @@ var JuegoHUD = (function () {
   function marcarBotones() {
     J.querySelectorAll('[data-vel]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-vel') === S.vel)); });
     var corre = S.vista === 'fase' && !S.esperando && !S.pausa && !S.fin, bp = q('[data-acc="pausa"]');
+    /* con el día en marcha, la mano se recoge para no tapar la escena; vuelve al pasar el ratón o el foco y al parar */
+    if (J.classList.contains('dia-en-marcha') !== corre) { J.classList.toggle('dia-en-marcha', corre); if (corre && !J.classList.contains('aj-plegado')) { J.classList.add('aj-plegado'); var ba = q('.aj-t'); if (ba) ba.setAttribute('aria-expanded', 'false'); } margenes(); }
     bp.classList.toggle('parado', !corre); bp.setAttribute('aria-label', corre ? 'Pausar el día' : S.fin ? 'Repetir el día' : 'Reproducir el día'); bp.setAttribute('data-tip', (corre ? 'Pausa' : S.fin ? 'Repetir' : 'Reproducir') + ' (espacio)');
     q('.jg-acc [data-acc="sonido"]').setAttribute('aria-pressed', String(S.sonido));
     q('.jg-acc [data-acc="rx"]').setAttribute('aria-pressed', String(S.rx));
@@ -7771,6 +7988,7 @@ var JuegoHUD = (function () {
   function pausa(b) { if (S.esperando) { empezar(); return; } if (S.fin) { arrancarDia(true); return; } S.pausa = b == null ? !S.pausa : b; llama('pausa', S.pausa); marcarBotones(); q('#jg-vivo').textContent = S.pausa ? 'Día en pausa.' : 'Día en marcha.'; }
   function clic(e) {
     var b = e.target.closest('button,a'); if (!b || !J.contains(b)) return;
+    var cs = b.getAttribute('data-consulta'); if (cs) { var kc = CARTAS[S.f].c[cs], ku = CARTAS[S.f].c[A.JE().dec[S.f][CARTAS[S.f].ctl]]; aviso(kc[0] + ' · ' + kc[1] + '. Para consultar: en el curso se trabaja con «' + ku[0] + '»'); q('#jg-vivo').textContent = kc[0] + ': ' + kc[2] + ' No se puede activar: la configuración la fija el profesorado.'; return; }
     if (b.getAttribute('aria-disabled') === 'true') { e.preventDefault(); var ir2 = b.getAttribute('data-ir'); if (ir2) q('#jg-vivo').textContent = A.cerradaTxt(ir2); return; }
     if (b.hasAttribute('data-salir')) { cerrarJuego(); return; }
     if (b.hasAttribute('data-manual-ir')) { e.preventDefault(); abrirManual(b.getAttribute('data-manual-ir')); return; }
@@ -7838,7 +8056,7 @@ var JuegoHUD = (function () {
   /* ---------- manual imprimible: la misma página con <body class="modo-manual"> ---------- */
   function modoManual() {
     document.querySelectorAll('[data-page]').forEach(function (pg) { pg.hidden = false; });
-    document.body.insertBefore(el('<p class="manual-barra"><b>Manual de la campaña de Torrealmen</b> <button type="button" onclick="window.print()">Imprimir</button> <a href="index.html">Volver al juego</a></p>'), document.body.firstChild);
+    document.body.insertBefore(el('<p class="manual-barra"><b>Manual de O(livo)</b> <button type="button" onclick="window.print()">Imprimir</button> <a href="index.html">Volver al juego</a></p>'), document.body.firstChild);
   }
   function lugarCb(lugar) { var f = faseDeLugar(lugar); if (f && A.disponible(f)) irA(f); else if (f) q('#jg-vivo').textContent = A.cerradaTxt(f); }
   function escenaListaSilenciosa() { montada(); if (tiene('onLugar') && !S.lugarOk) { S.lugarOk = true; llama('onLugar', lugarCb); } }
@@ -8117,9 +8335,12 @@ function retoNew() { /* el modo Reto lo sustituye el juego */ }
 })();
 JuegoHUD.init();
 /* plataforma web con cuentas: si responde api/yo, la partida pasa al servidor (sin servidor, todo sigue igual) */
+/* el panel no viaja en el paquete SCORM */
+if (JuegoUI.api.Almacen.tipo !== 'local') [].forEach.call(document.querySelectorAll('a[href="docente.html?demo=1"]'), function (a) { if (a.previousSibling) a.previousSibling.textContent = ''; a.remove(); });
+if (/[?&]demo=\d+(&|$)/.test(location.search) && JuegoUI.api.Almacen.tipo === 'local') window.CLASE_EJEMPLO = true;
 arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || document.body.classList.contains('modo-manual'), alSinSesion: function (plat, ui) { JuegoUI.sinSesion(plat, ui); } }, function (ctx) {
   if (!ctx) return;
-  if (ctx.soloLectura) ctx.ui.banda(((ctx.estudiante.nombre || '') + ' ' + (ctx.estudiante.apellidos || '')).trim() || ctx.estudiante.usuario, 'docente.html');
+  if (ctx.soloLectura) ctx.ui.banda(((ctx.estudiante.nombre || '') + ' ' + (ctx.estudiante.apellidos || '')).trim() || ctx.estudiante.usuario, ctx.demo ? 'docente.html?demo=1#clase' : 'docente.html', ctx.demo);
   JuegoUI.usarPlataforma(ctx);
 });
 /* ================= tema de color ================= */
@@ -8129,6 +8350,6 @@ arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || doc
 }
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="escena3d.js?v=519ea85975" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
+<script type="module" src="escena3d.js?v=b0915e0046" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /*
- * escena3d.js · Mundo 3D de «La campaña de Torrealmen» (contrato 3D v2)
+ * escena3d.js · Mundo 3D de «O(livo)» (contrato 3D v2)
  * Estructuras de Datos · Universidad de Jaén · curso 2026/27
  *
  * Maqueta low-poly en estilo Kenney de la cooperativa (campo → báscula → patio → almazara →
@@ -27,7 +27,7 @@ const P = {
   tierraA: '#b98b5e', tierraB: '#9c6b43', grava: '#cbc7bf', solera: '#cfcac2', hormigon: '#bfbab0',
   hojaA: '#56693a', hojaB: '#6d7e43', tronco: '#6a5643', nave: '#ece6da', chapa: '#43574a', teja: '#a65b3c',
   puerta: '#4b4842', acero: '#d3d8da', tractor: '#3d6a48', remolque: '#8b8f88', rueda: '#262422', cristal: '#a9c7d1',
-  vuelo: '#2f2838', suelo: '#57463a', degradado: '#9a6a35', botella: '#2f4a2a', aceite: '#b5a51a',
+  vuelo: '#2f2838', suelo: '#57463a', degradado: '#9a6a35', botella: '#4f8a3a', aceite: '#b5a51a',
   palet: '#c7a978', cajon: '#d7d2c6', orujo: '#4a3526', hueso: '#cfb28c', polvo: '#d6bf9b', humo: '#efece7',
   parcela: '#a77a4c', parcelaEx: '#efe6d4'
 };
@@ -135,9 +135,9 @@ const ARISTAS_DEP = (() => {
 /* Encuadres: objetivo, distancia, acimut y ángulo polar (desde la vertical) */
 const VISTAS = {
   AB: { t: [-31, 2, 5], d: 30, az: -0.55, po: 1.06 },
-  C: { t: [-15, 2, 0], d: 52, az: 0.12, po: 0.98 },   // ronda 1: la cola de tractores entra en cuadro (es la estructura)
-  D: { t: [29, 9, 6], d: 50, az: -0.62, po: 1.08 },
-  E: { t: [31.4, 1.8, 20.8], d: 21, az: 0.04, po: 1.02 },   // ronda 4: casilleros y botellero enteros
+  C: { t: [-8, 2, 0], d: 52, az: 0.12, po: 0.98 },   // ronda 1: la cola de tractores entra en cuadro (es la estructura)
+  D: { t: [29, 14.8, 6], d: 60, az: -0.62, po: 1.08 },   // ronda 5: franja libre arriba para el montículo y el AVL
+  E: { t: [31.4, 0.2, 24.8], d: 27, az: 0.04, po: 0.98 },   // ronda 4: casilleros y botellero enteros
   F: { t: [64, 6, -2], d: 58, az: 0.14, po: 0.78 },
   G: { t: [-71, 0, -50], d: 42, az: 0.12, po: 0.9 },
   H: { t: [95, 2, -2], d: 32, az: -0.4, po: 1.02 },
@@ -411,7 +411,7 @@ function construirMundo() {
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(colv, 4));
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, vertexColors: true, fog: false, side: THREE.DoubleSide, transparent: mapa, depthWrite: !mapa }));
-    m.userData.base = c; m.userData.mapa = mapa; m.renderOrder = -9; m.visible = !mapa; E.add(m); M.sierras.push(m);
+    if (mapa) { m.scale.y = 0.8; m.position.y = z < -200 ? -80 : z < -170 ? -44 : -27; }   /* ronda 5: sierra baja, asoma tras la peana */ m.userData.base = c; m.userData.mapa = mapa; m.renderOrder = -9; m.visible = !mapa; E.add(m); M.sierras.push(m);
   });
 
   // Peana del diorama, suelo con marco real y caminos, soleras con oficio
@@ -498,7 +498,7 @@ function construirMundo() {
   for (let i = 0; i < 4; i++) cajaB(6, 0.36, 0.8, '#7f8583', 22.5, 2.2, L.tolvas[i][1], 0.08);
 
   // Almazara (nave principal con rótulo) y naves auxiliares con chimenea
-  nave(L.nave.x, L.nave.z, L.nave.w, L.nave.d, L.nave.h, P.chapa, 'Olivarera Torrealmen');
+  nave(L.nave.x, L.nave.z, L.nave.w, L.nave.d, L.nave.h, P.chapa, 'Olivarera El Orden');
   M.navesAux = [nave(34, -17, 12, 8, 6, P.teja, null), nave(66, -20, 16, 8, 5.5, P.teja, null)];
   M.chimeneasProc = [];
   M.chimeneas = [[39.5, -19.5, 14], [72, -22.5, 11]].map(([x, z, h]) => {
@@ -1031,7 +1031,7 @@ function construirEntorno7(E) {
   }
   // Cartel de acceso al pie del camino, en el borde de la peana
   { const c = lienzo(512, 160), g = c.getContext('2d'); g.fillStyle = '#f7f3ea'; g.fillRect(0, 0, 512, 160); g.fillStyle = P.uja; g.fillRect(0, 0, 512, 26); g.fillRect(0, 134, 512, 26);
-    g.fillStyle = P.tinta; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 50px "Source Sans 3","Segoe UI",Arial,sans-serif'; g.fillText('Olivarera Torrealmen', 256, 66);
+    g.fillStyle = P.tinta; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 50px "Source Sans 3","Segoe UI",Arial,sans-serif'; g.fillText('Olivarera El Orden', 256, 66);
     g.font = '600 30px "Source Sans 3","Segoe UI",Arial,sans-serif'; g.fillStyle = '#4c4345'; g.fillText('S. Coop. And.', 256, 108);
     const x = -110, z = 13.2, y = altura(x, z);
     meter(unir([caja3(0.18, 3.4, 0.18, x - 2.4, y + 1.7, z), caja3(0.18, 3.4, 0.18, x + 2.4, y + 1.7, z), bisel3(5.6, 1.9, 0.14, 0.04, x, y + 3.0, z - 0.1)], ['#6b4a33', '#6b4a33', '#3c3d45']));
@@ -1114,7 +1114,7 @@ function normPractica(p) {
   if (!T) T = trazaDeLaCapa(p);
   const eventos = T ? {} : null;
   if (T) for (const e of T.eventos) if (Array.isArray(e) && typeof e[0] === 'string') (eventos[e[0]] = eventos[e[0]] || []).push(e);
-  return { k: isFinite(k) && k > 0 ? clamp(k, 0.1, 50) : 1, valida: p.valida !== false, etiqueta: String(p.etiqueta || 'Tu implementación').slice(0, 48), traza: traza && traza.length ? traza : null, eventos, sumas: T && T.sumas || null };
+  return { k: isFinite(k) && k > 0 ? clamp(k, 0.1, 50) : 1, valida: p.valida !== false, etiqueta: String(p.etiqueta || 'Tu implementación').slice(0, 48), traza: traza && traza.length ? traza : null, eventos, lista: T ? T.eventos : null, sumas: T && T.sumas || null };
 }
 /* Traza real del banco de pruebas (JUEGO.md, «La traza»): la capa la guarda en la sesión; null si no hay */
 const PRACTICA_FASE = { A: 'P1', B: 'P2', C: 'P4', D: 'P3', E: 'P5', G: 'P6' };
@@ -1127,6 +1127,26 @@ function trazaDeLaCapa(p) {
   } catch (e) { return null; }
 }
 /* Siguiente evento de la traza del estudiante de un tipo (cíclico: la traza está muestreada); solo en la fase de su práctica */
+/* P4 en C: avanza la traza, en su orden, hasta el siguiente evento del tipo pedido (M entra, S sale).
+   La traza viene muestreada: el tamaño que anota cada evento manda sobre los lotes que se conocen. */
+function trazaPatio(tipo, t) {
+  const P_ = S.practica, D = S.D;
+  if (!P_ || !P_.valida || S.fase !== 'C' || !P_.eventos || !P_.eventos.M || !P_.eventos.S) return null;
+  const Le = P_.lista; S.trIdx = S.trIdx || {};
+  let sale = null;
+  for (let v = 0; v < Le.length; v++) {
+    const i = S.trIdx.patio || 0; S.trIdx.patio = (i + 1) % Le.length;
+    const e = Le[i]; if (e[0] !== 'M' && e[0] !== 'S') continue;
+    if (!D.deTraza) { D.deTraza = true; D.montones.length = 0; }
+    if (e[0] === 'M') D.montones.push({ id: String(e[2]), t, tipo: 'vuelo', slot: D.colaSlot++, ap: 1 });
+    else { const k = D.montones.findIndex((m) => m.id === String(e[4])); if (k >= 0) sale = { m: D.montones.splice(k, 1)[0], i: k }; }
+    const tam = Math.max(0, +e[5] || 0); D.tamTraza = tam;
+    while (D.montones.length > tam || D.montones.length > 64) D.montones.shift();
+    while (D.montones.length < Math.min(tam, 64)) D.montones.unshift({ id: 'sin-' + (D.colaSlot), t, tipo: 'vuelo', slot: D.colaSlot++, ap: 1, oculto: true });
+    if (e[0] === tipo) return { e, sale };
+  }
+  return null;
+}
 function trazaSig(tipo, fase) {
   const P_ = S.practica; if (!P_ || !P_.valida || !P_.eventos || S.fase !== fase) return null;
   const L_ = P_.eventos[tipo]; if (!L_ || !L_.length) return null;
@@ -1352,7 +1372,7 @@ function volcarCasilleros() {
   const hecho = Math.floor(prog);
   for (let i = 0; i < C.n; i++) {
     const lleno = hash01(i * 13.7 + 3) < alfa, k = camino.indexOf(i), ultimo = u && i === camino[camino.length - 1];
-    let col = lleno ? '#2f6b4f' : '#e8e2d4';
+    let col = lleno ? '#35a06a' : '#e8e2d4';
     if (k >= 0 && k < hecho) col = '#d98a00';                                    // sondeada
     if (ultimo && hecho >= camino.length) col = u.ok ? '#00a35c' : '#c0553f';     // encontrada o no existe
     const sube = ultimo && hecho >= camino.length ? 0.12 : 0;
@@ -1602,9 +1622,10 @@ function animarVida(dt) {
   const t = performance.now() / 1000;
   // Nubes
   let n = 0;
+  const fN = S.modo === 'mapa' ? 0.45 : 1;   // en el mapa, nubes pequeñas: la protagonista es la peana
   for (const b of M.nubes.bolas) {
     const x = ((b.cx + t * 1.6 + 420) % 840 + 840) % 840 - 420;
-    _m.compose(_v.set(x + b.dx, b.cy + b.dy, b.cz + b.dz), _q.identity(), _s.set(b.s, b.s * 0.62, b.s * 0.85)); M.nubes.im.setMatrixAt(n++, _m);
+    _m.compose(_v.set(x + b.dx * fN, b.cy + b.dy * fN, b.cz + b.dz * fN), _q.identity(), _s.set(b.s * fN, b.s * 0.62 * fN, b.s * 0.85 * fN)); M.nubes.im.setMatrixAt(n++, _m);
   }
   M.nubes.im.instanceMatrix.needsUpdate = true;
   // Estorninos
@@ -2259,6 +2280,7 @@ function aplicar(e, inst) {
     }
     case 'descarga': {
       const tp = D.tipoLote.get(e.id) || tipoDeTexto(e.a) || (d.origen === 'suelo' ? 'suelo' : 'vuelo');
+      if (trazaPatio('M', e.t)) break;
       if (D.montones.length >= 64) D.montones.shift();
       D.montones.push({ id: e.id, t: e.t, tipo: tp, cal: d.calidad, slot: D.colaSlot++, ap: inst ? 1 : 0 });
       break;
@@ -2267,7 +2289,7 @@ function aplicar(e, inst) {
       const im = D.montones.findIndex((x) => x.id === e.id);
       const iSale = im >= 0 ? im : (D.patio === 'pila' ? D.montones.length - 1 : 0);
       const pSale = D.montones.length ? posMonton(D.montones[iSale], iSale) : null;
-      const sal = sacarMonton(e.id);
+      const tp4 = trazaPatio('S', e.t), sal = tp4 ? tp4.sale : sacarMonton(e.id);
       D.molidos++; D.lotesMolidos += d.lotes || 1;
       const origen = d.origen || tipoDeTexto(e.de) || (sal && sal.m.tipo) || D.tipoLote.get(e.id) || 'vuelo';
       const tol = typeof d.tolva === 'number' ? clamp(d.tolva, 0, 3) : (D.molidos - 1) % 4;
@@ -2282,10 +2304,10 @@ function aplicar(e, inst) {
         const ta = trazaSig('A', 'D');
         if (ta) {
           rot.equilibrar = (+ta[3] || 0) > 0;   // un «AVL» que no rota crece en cadena, y se ve
-          if (!inst) etiqueta('alturaTu', `${S.practica.etiqueta}: altura ${ta[4]} · ${ta[3]} ${+ta[3] === 1 ? 'rotación' : 'rotaciones'}`, enPlano(new THREE.Vector3(22.5, 17.5, 1.0), 'D', 21, 3), { clase: +ta[3] > 0 ? 'e3d-etq--uja' : 'e3d-etq--error', prio: 5, seg: 1.6, soloRayos: true });
+          if (!inst) etiqueta('alturaTu', `${S.practica.etiqueta}: altura ${ta[4]} · ${ta[3]} ${+ta[3] === 1 ? 'rotación' : 'rotaciones'}`, enD(1, 0, -2 * ARBOL_D.alto - 3.4), { clase: +ta[3] > 0 ? 'e3d-etq--uja' : 'e3d-etq--error', prio: 5, seg: 1.6, soloRayos: true });
         }
         D.avl = avlInsertar(D.avl, clave, rot); D.avlN++;
-        if (rot.length) { D.rotaciones.push(rot[0]); if (!inst) etiqueta('rot', `Rotación ${rot[0]}`, enPlano(new THREE.Vector3(22.5, 17.5, 1.0), 'D', 21, 2), { clase: 'e3d-etq--uja', prio: 4, seg: 1.6, soloRayos: true }); }
+        if (rot.length) { D.rotaciones.push(rot[0]); if (!inst) etiqueta('rot', `Rotación ${rot[0]}`, enD(1, 0, -2 * ARBOL_D.alto - 3.4), { clase: 'e3d-etq--uja', prio: 4, seg: 1.6, soloRayos: true }); }
       }
       if (!inst) {
         const desde = pSale ? new THREE.Vector3(pSale.x, pSale.y + 1.2, pSale.z) : new THREE.Vector3(L.patio.x + 6, 1.2, 7);
@@ -2432,7 +2454,7 @@ function texturaTexto(txt, estilo, ord) {
   if (t) return t;
   if (TEX.size > 420) { for (const x of TEX.values()) x.dispose(); TEX.clear(); }
   const ex = ord ? 22 + String(ord).length * 15 : 0;
-  const fs = 30, c = lienzo(Math.min(560, Math.max(64, Math.ceil((txt.length + 2) * fs * 0.62) + 30) + ex), 52), g = c.getContext('2d');
+  const fs = 30, c = lienzo(Math.min(1000, Math.max(64, Math.ceil((txt.length + 2) * fs * 0.62) + 30) + ex), 52), g = c.getContext('2d');
   const fondo = { holo: 'rgba(12,30,22,.72)', act: 'rgba(0,109,56,.92)', err: 'rgba(155,58,38,.92)', dim: 'rgba(40,46,43,.55)', ptr: 'rgba(0,0,0,0)', num: P.uja, numErr: P.error }[estilo] || 'rgba(12,30,22,.72)';
   g.fillStyle = fondo;
   if (estilo.startsWith('num')) { g.beginPath(); g.arc(c.width / 2, 26, 24, 0, Math.PI * 2); g.fill(); }
@@ -2512,15 +2534,21 @@ function estadoHolo(s, n) {
   if (/^(libre|descartad[oa]|sin-cerrar|vac[ií]a|suelo)$/.test(e)) return 'dim';
   return 'normal';
 }
+/* Fase D: el montículo (lado -1) y el AVL (lado 1) van en la franja libre, por encima de las naves.
+   v = 0 es la raíz; las distancias en el plano son fijas, así que placas y aristas no se separan. */
+const ARBOL_D = { alto: 2.4, ancho: 13.4 };
+function enD(lado, u, v) { if (!fijoD()) { u *= 1.7; v *= 1.7; return enPlano(_vd.set(29, 33, 6), 'D', u + (lado < 0 ? 0 : 1), v); } /* estrecho: un solo árbol, centrado y más abierto */ return enPlano(_vd.set(29, 29.3, 6), 'D', (lado < 0 ? -10.6 : 6.2) + u, v); }
+function fijoD() { return S.fase === 'D' && (S.anchoEsc || 0) >= 1100; }
+const _vd = new THREE.Vector3();
 function anclaEstructura(e, fase) {
   const t = e.tipo, ti = String(e.titulo || '');
   if (t === 'grafo') return { c: new THREE.Vector3(63, 9.2, 4), v: 'F', modo: 'deposito' };
   if (t === 'tabla') return { c: new THREE.Vector3(L.botellas.x0 + 6, 5.6, L.botellas.z + 0.6), v: 'E', modo: 'estanteria', paso: 2.7, w: 2.4 };
   if (t === 'malla' || t === 'quadtree') return { c: null, v: 'G', modo: 'campo' };
-  if (t === 'monticulo') return { c: enPlano(new THREE.Vector3(22.5, 15.5, 1.0), 'D', -6, 0), v: 'D', modo: 'arbol', ancho: 23, alto: 2.3, w: 2.6 };
+  if (t === 'monticulo') return { c: enD(-1, 0, -6), v: 'D', modo: 'arbol', ancho: 11.6, alto: ARBOL_D.alto, w: 2.6, lim: 7 };
   if (fase === 'H' || t === 'arbolB') return t === 'vector' ? { c: new THREE.Vector3(L.archivo.x, 10, L.archivo.z + 1.5), v: 'H', modo: 'fila', paso: 1.5, w: 1.3 } : { c: new THREE.Vector3(L.archivo.x, 13, L.archivo.z + 1.5), v: 'H', modo: 'arbol', ancho: 18, alto: 2.3, w: 3.4 };
-  if (fase === 'D' && (t === 'arbol' || t === 'vector')) return { c: enPlano(new THREE.Vector3(22.5, 17.5, 1.0), 'D', 22, 0), v: 'D', modo: t === 'arbol' ? 'arbol' : 'fila', ancho: 19, alto: 2.3, paso: 3, w: 2.6 };
-  if (/^patio/i.test(ti) && fase === 'D') return { c: new THREE.Vector3(17, 7.5, 5.8), v: 'D', modo: 'fila', paso: 3.4, w: 3.0, lim: 6 };
+  if (fase === 'D' && (t === 'arbol' || t === 'vector')) return { c: enD(1, 0, t === 'arbol' ? -6 : -ARBOL_D.alto), v: 'D', modo: t === 'arbol' ? 'arbol' : 'fila', ancho: 11.6, alto: ARBOL_D.alto, paso: 3.6, w: 2.6, lim: t === 'arbol' ? 7 : 4 };
+  if (/^patio/i.test(ti) && fase === 'D') return { c: enD(-1, 0, -ARBOL_D.alto), v: 'D', modo: 'fila', paso: 4.2, w: 3.0, lim: 4 };
   if (/^patio/i.test(ti)) return { c: new THREE.Vector3(L.patio.x + 5, 5, L.patio.z + 7), v: 'C', modo: t === 'pila' ? 'columna' : 'fila', paso: t === 'pila' ? 1.8 : 2.9, w: 3.0 };
   if (t === 'cola' || t === 'pila') return { c: null, v: 'C', modo: 'tractores', w: 3.6 };
   return { c: new THREE.Vector3(L.recepX + 1, 13, -4), v: 'AB', modo: t === 'lista' ? 'fila' : 'fila', paso: t === 'lista' ? 2.4 : 1.4, w: t === 'lista' ? 1.8 : 1.25 };
@@ -2530,6 +2558,7 @@ function holoInstantanea(X, nodo, ptr, flecha, linea) {
   HOLO.rects = []; HOLO.focoX = null;
   let colaN = 0;
   (X.estructuras || []).forEach((e, si) => {
+    if (fase === 'D' && /^patio/i.test(String(e.titulo || '')) && X.estructuras.some((o) => o.tipo === 'monticulo')) return;   // el montículo ya ordena el patio
     const an = anclaEstructura(e, fase), ns = e.nodos || [], clave = (n) => 'x' + si + ':' + (n.etiqueta ? n.etiqueta + '#' + (n.id) : n.id);
     const porId = new Map(ns.map((n) => [n.id, n]));
     const titulo = String(e.titulo || '') + (e.nota ? ' · ' + e.nota : '');
@@ -2559,7 +2588,7 @@ function holoInstantanea(X, nodo, ptr, flecha, linea) {
       vis.forEach((n, k) => {
         const p = an.modo === 'columna' ? enPlano(an.c, an.v, 0, (m - 1 - k) * an.paso) : enPlano(an.c, an.v, (k - (m - 1) / 2) * an.paso, 0);
         nodo(clave(n), p, e.tipo === 'tabla' ? (n.etiqueta ? corto(n.etiqueta) : '·') : (n.etiqueta === '' ? '·' : String(n.etiqueta).length > 7 ? corto(n.etiqueta) : n.etiqueta), estadoHolo(n.estado, n), an.w, 1.0);
-        if (implicitas && k) flecha(clave(vis[k - 1]), clave(n));
+        if (implicitas && k && an.modo !== 'columna') flecha(clave(vis[k - 1]), clave(n));   // la pila se lee por el apilado
       });
       (e.aristas || []).forEach((a) => { const x = porId.get(a.de), y = porId.get(a.a); if (x && y) flecha(clave(x), clave(y), estadoHolo(a.estado) === 'act' ? 'act' : 'normal'); });
       if (m && e.tipo === 'cola') { ptr('fr' + si, enPlano(an.c, an.v, -(m - 1) / 2 * an.paso, 1.3), 'frente'); ptr('fi' + si, enPlano(an.c, an.v, (m - 1) / 2 * an.paso, 1.3), 'final'); }
@@ -2571,9 +2600,9 @@ function holoInstantanea(X, nodo, ptr, flecha, linea) {
       const hijos = new Map(), tienePadre = new Set();
       (e.aristas || []).forEach((a) => { if (!hijos.has(a.de)) hijos.set(a.de, []); hijos.get(a.de).push(a.a); tienePadre.add(a.a); });
       if (e.tipo === 'monticulo' && !(e.aristas && e.aristas.length)) ns.forEach((n, k) => { if (k) { const p = ns[(k - 1) >> 1].id; if (!hijos.has(p)) hijos.set(p, []); hijos.get(p).push(n.id); tienePadre.add(n.id); } });
-      const nsT = ns.slice(0, 12), dentroT = new Set(nsT.map((n) => n.id));
+      const nsT = ns.slice(0, an.lim || 12), dentroT = new Set(nsT.map((n) => n.id));
       for (const [k2, hs] of hijos) hijos.set(k2, hs.filter((h) => dentroT.has(h)));
-      if (ns.length > 12) ptr('mas' + si, enPlano(an.c, an.v, an.ancho / 2 + 2, 6 - 3 * an.alto), `… +${ns.length - 12}`);
+      if (ns.length > nsT.length && fase !== 'D') ptr('mas' + si, enPlano(an.c, an.v, an.lim ? 0 : an.ancho / 2 + 2, 6 - (an.lim ? 2.75 : 3) * an.alto), `… +${ns.length - nsT.length}`);
       const raices = nsT.filter((n) => !tienePadre.has(n.id)), xs = new Map(), nivel = new Map();
       let hoja = 0, prof = 0;
       const rec = (id, lv) => {
@@ -2588,11 +2617,11 @@ function holoInstantanea(X, nodo, ptr, flecha, linea) {
       for (const n of ns) {
         if (!xs.has(n.id)) continue;
         const p = enPlano(an.c, an.v, (xs.get(n.id) - (hoja - 1) / 2) * escX, 6 - nivel.get(n.id) * an.alto);
-        const txt = e.tipo === 'monticulo' ? corto(n.etiqueta) + (n.estado === 'suelo' ? ' s' : n.estado === 'vuelo' ? ' v' : '') : String(n.etiqueta).length > 9 ? String(n.etiqueta).slice(0, 9) : n.etiqueta;
-        nodo(clave(n), p, txt, nivel.get(n.id) === 0 ? 'act' : estadoHolo(n.estado, n), Math.min(an.w, Math.max(1.4, escX * 0.92)), 0.95);
+        const txt = e.tipo === 'monticulo' ? corto(n.etiqueta) : String(n.etiqueta).length > 9 ? String(n.etiqueta).slice(0, 9) : n.etiqueta;
+        nodo(clave(n), p, txt, nivel.get(n.id) === 0 ? 'act' : estadoHolo(n.estado, n), Math.min(an.w, Math.max(1.4, escX * 0.92)), 0.95, fijoD() ? { fijo: true } : undefined);
       }
       for (const [de, hs] of hijos) for (const h of hs) { const x = porId.get(de), y = porId.get(h); if (x && y && xs.has(de) && xs.has(h)) linea(clave(x), clave(y), estadoHolo(y.estado, y) === 'act' ? 'act' : 'normal'); }
-      ptr('t' + si, enPlano(an.c, an.v, 0, 7.6), tit);
+      ptr('t' + si, enPlano(an.c, an.v, 0, fase === 'D' ? 6 - 2.75 * an.alto : 7.6), fase === 'D' && ns.length > nsT.length ? tit + ' · +' + (ns.length - nsT.length) : tit);
       return;
     }
     if (an.modo === 'deposito') {
@@ -2729,47 +2758,48 @@ function holoFase(f) {
     });
     const items = X && X.patio ? X.patio.items : D.montones;
     const tipoP = (X && X.patio && X.patio.tipo) || D.patio;
-    const vis = items.slice(tipoP === 'pila' ? -5 : -10);
-    const base = new THREE.Vector3(L.patio.x + 3, 3.4, L.patio.z + 6);
+    const vis = tipoP === 'pila' ? items.slice(-5) : items.slice(0, 5);
+    const base = new THREE.Vector3(L.patio.x + (tipoP === 'pila' ? 3 : -1), 3.4, L.patio.z + 6), xCola = (i) => (i - (vis.length - 1) / 2) * 92 * (S.altoEsc || 720) / 720 * mpp;
     // Pila: separación fija en pantalla (alto de placa + 10 px), apilado vertical estricto que no recoloca la relajación
     const Hh = S.altoEsc || 720, dist = S.camara.position.distanceTo(base), mpp = 2 * dist * Math.tan(THREE.MathUtils.degToRad(S.camara.fov / 2)) / Hh;
     const sepP = (clamp(Hh / 27, 14, 40) + 10) * mpp;
     vis.forEach((m, i) => {
-      const deg = m.edad_h != null ? m.edad_h > 48 : degradacion(m) >= 1;
-      const p = tipoP === 'pila' ? enPlano(base, 'C', 0, i * sepP) : enPlano(base, 'C', (i - (vis.length - 1) / 2) * 2.5, 0);
-      const est = (tipoP === 'pila' ? i === vis.length - 1 : i === 0) ? 'act' : deg ? 'err' : 'normal';
-      nodo('p' + m.id, p, corto(m.id) + (deg ? ' !' : ''), est, 3.0, 1.1, tipoP === 'pila' ? { fijo: true } : undefined);
+      const deg = !m.oculto && (m.edad_h != null ? m.edad_h > 48 : degradacion(m) >= 1);
+      const p = tipoP === 'pila' ? enPlano(base, 'C', 0, i * sepP) : enPlano(base, 'C', xCola(i), 0);
+      const est = (tipoP === 'pila' ? i === vis.length - 1 : i === 0) ? 'act' : m.oculto ? 'dim' : deg ? 'err' : 'normal';
+      nodo('p' + m.id, p, (m.oculto ? 'lote' : corto(m.id)) + (deg ? ' !' : ''), est, 3.0, 1.1, { fijo: true });
       if (i > 0 && tipoP !== 'pila') flecha('p' + vis[i - 1].id, 'p' + m.id);   // la pila se lee por el apilado estricto
     });
     if (vis.length) {
-      if (tipoP === 'pila') ptr('cima', enPlano(base, 'C', 0, vis.length * sepP + 0.3), items.length > 5 ? `cima (${items.length} en la pila)` : 'cima');
-      else { ptr('pfr', enPlano(base, 'C', -(vis.length - 1) / 2 * 2.5, 1.3), 'frente'); ptr('pfi', enPlano(base, 'C', (vis.length - 1) / 2 * 2.5, 1.3), 'final'); }
+      if (tipoP === 'pila') ptr('cima', enPlano(base, 'C', 0, vis.length * sepP + 0.3), D.deTraza ? `cima · ${S.practica ? S.practica.etiqueta : 'tu P4'}: ${D.tamTraza} en la pila` : items.length > 5 ? `cima (${items.length} en la pila)` : 'cima');
+      else { ptr('pfr', enPlano(base, 'C', xCola(0), 1.9), 'frente'); ptr('pfi', enPlano(base, 'C', xCola(vis.length - 1), 1.9), (items.length > vis.length ? `final (+${items.length - vis.length})` : 'final')); if (D.deTraza && S.practica) ptr('ptz', enPlano(base, 'C', 0, 3.6), `${S.practica.etiqueta}: ${D.tamTraza} en el patio`); }
     }
   }
   if (f === 'D' || f === 'final') {
-    const H = X && X.heap ? X.heap : D.heap, c = new THREE.Vector3(22.5, 15.5, 1.0);
-    // Tres niveles (7 placas): con cuatro, las hojas se pisaban en perspectiva; el resto se resume
-    if (H.length > 7) ptr('hmas', enPlano(c, 'D', 0, 6 - 2 * 2.1 - 1.6), `… +${H.length - 7} lotes más abajo`);
+    const H = X && X.heap ? X.heap : D.heap, enT = f === 'D', c = new THREE.Vector3(22.5, 15.5, 1.0);
+    const T = ARBOL_D, opD = enT ? { fijo: true } : undefined;
+    // Tres niveles (7 placas) a separación fija: cada placa queda en el extremo de su arista y fuera de los edificios
+    const sitio = (lado, i) => { const lv = Math.floor(Math.log2(i + 1)), j = i - (2 ** lv - 1), ancho = T.ancho / 2 ** lv, u = -T.ancho / 2 + ancho * (j + 0.5); return enT ? enD(lado, u, -lv * T.alto) : enPlano(c, 'D', u, 6 - lv * 2.1); };
+    const pie = (lado, v) => (enT ? enD(lado, 0, v) : enPlano(c, 'D', 0, 6 + v));
+    if (H.length > 7) ptr('hmas', pie(-1, -2 * T.alto - 1.5), `montículo · +${H.length - 7} más abajo`);
     H.slice(0, 7).forEach((x, i) => {
-      const lv = Math.floor(Math.log2(i + 1)), j = i - (2 ** lv - 1), ancho = 21 / 2 ** lv;
-      nodo('h' + x.id, enPlano(c, 'D', -10.5 + ancho * (j + 0.5), 6 - lv * 2.1), corto(x.id) + ' ' + (x.tipo === 'suelo' ? 's' : 'v'), i === 0 ? 'act' : x.tipo === 'suelo' ? 'dim' : 'normal', 2.1, 0.95);
+      nodo('h' + x.id, sitio(-1, i), corto(x.id), i === 0 ? 'act' : x.tipo === 'suelo' ? 'dim' : 'normal', 2.1, 0.95, opD);
       if (i > 0) linea('h' + H[(i - 1) >> 1].id, 'h' + x.id);
     });
-    if (H.length) ptr('hr', enPlano(c, 'D', 0, 7.4), 'montículo · la raíz se muele primero');
+    if (H.length && H.length <= 7) ptr('hr', pie(-1, -2 * T.alto - 1.5), 'montículo');
     if (f === 'D') {
-      const raiz = X && X.avl !== undefined ? X.avl : D.avl, ca = enPlano(new THREE.Vector3(22.5, 17.5, 1.0), 'D', 21, 0);
-      if (raiz) {
-        const orden = [];
-        (function rec(n, dep) { if (!n) return; rec(n.l || n.izq, dep + 1); orden.push([n, dep]); rec(n.r || n.der, dep + 1); })(raiz, 0);
-        const pos = new Map();
-        orden.forEach(([n, dep], i) => pos.set(n, enPlano(ca, 'D', (i - (orden.length - 1) / 2) * 1.55, 4 - dep * 1.8)));
-        orden.forEach(([n]) => {
+      const raiz = X && X.avl !== undefined ? X.avl : D.avl;
+      if (raiz && fijoD()) {
+        let resto = 0;
+        (function rec(n, i, padre) {
+          if (!n) return;
           const k = n.k != null ? n.k : n.clave;
-          nodo('v' + k, pos.get(n), String(k).slice(-4), n === raiz ? 'act' : 'normal', 1.5, 0.85);
-          for (const h of [n.l || n.izq, n.r || n.der]) if (h) linea('v' + k, 'v' + (h.k != null ? h.k : h.clave));
-        });
+          if (i > 6) resto++;
+          else { nodo('v' + k, sitio(1, i), String(k).slice(-4), i === 0 ? 'act' : 'normal', 1.5, 0.85, opD); if (padre != null) linea('v' + padre, 'v' + k); }
+          rec(n.l || n.izq, i > 6 ? 99 : 2 * i + 1, k); rec(n.r || n.der, i > 6 ? 99 : 2 * i + 2, k);
+        })(raiz, 0, null);
         const ix = (X && X.indice) || decFase('D').indice || 'avl';
-        ptr('vr', enPlano(ca, 'D', 0, 5.6), ix === 'abb' ? 'ABB de socios (sin equilibrar)' : ix === 'vector' ? 'índice de socios' : 'AVL de socios' + (D.rotaciones.length ? ' · ' + D.rotaciones.length + ' rotaciones' : ''));
+        ptr('vr', pie(1, -2 * T.alto - 1.5), (ix === 'abb' ? 'ABB de socios' : ix === 'vector' ? 'índice de socios' : 'AVL de socios' + (D.rotaciones.length ? ' · ' + D.rotaciones.length + ' rotaciones' : '')) + (resto ? ` · +${resto} más abajo` : ''));
       }
     }
   }
@@ -2839,17 +2869,17 @@ function holoFase(f) {
         if (FT && FT.celdas.length) {
           // Celdas de la malla del estudiante, en su orden de visita: aparecen una a una y la última va resaltada
           const vis = S.reducido || !D.focoT ? FT.celdas.length : Math.min(FT.celdas.length, Math.floor((performance.now() - D.focoT) / 1000 * 14 * Math.sqrt(S.vel)) + 1);
-          for (let q = 0; q < vis; q++) { const [ci, cj] = FT.celdas[q]; N.push({ k: 'gt' + ci + ':' + cj, p: new THREE.Vector3(x0 + (ci + 0.5) * cel, 5.6, z0 + (cj + 0.5) * cel), txt: '', est: q === vis - 1 ? 'act' : 'normal', w: cel * 0.96, h: 0.08, d: cel * 0.96, plano: true }); }
+          for (let q = 0; q < vis; q++) { const [ci, cj] = FT.celdas[q]; N.push({ k: 'gt' + ci + ':' + cj, p: new THREE.Vector3(x0 + (ci + 0.5) * cel, 1.45, z0 + (cj + 0.5) * cel), txt: '', est: q === vis - 1 ? 'act' : 'normal', w: cel * 0.96, h: 0.08, d: cel * 0.96, plano: true }); }
           ptr('gt', fo.clone().setY(9), `${S.practica.etiqueta} · ${FT.n || FT.celdas.length} celdas en su orden de visita`);
           n = -1;
         }
-        if (n >= 0) for (let i = i0; i <= i1 && n < 60; i++) for (let j = j0; j <= j1 && n < 60; j++, n++) { const cx = x0 + (i + 0.5) * cel, cz = z0 + (j + 0.5) * cel; if (Math.hypot(cx - fo.x, cz - fo.z) > onda) continue; N.push({ k: 'gc' + i + ':' + j, p: new THREE.Vector3(cx, 5.6, cz), txt: '', est: 'act', w: cel * 0.96, h: 0.08, d: cel * 0.96, plano: true }); }
+        if (n >= 0) for (let i = i0; i <= i1 && n < 60; i++) for (let j = j0; j <= j1 && n < 60; j++, n++) { const cx = x0 + (i + 0.5) * cel, cz = z0 + (j + 0.5) * cel; if (Math.hypot(cx - fo.x, cz - fo.z) > onda) continue; N.push({ k: 'gc' + i + ':' + j, p: new THREE.Vector3(cx, 1.45, cz), txt: '', est: 'act', w: cel * 0.96, h: 0.08, d: cel * 0.96, plano: true }); }
         if (n >= 0) ptr('gt', fo.clone().setY(9), `malla · ${n} celdas revisadas`);
       } else {
         // Quadtree y búsqueda exhaustiva: cada parcela examinada se enciende cuando le llega el frente de la búsqueda
         const cw = L.campo.w / L.campo.cols * 0.9, cd = L.campo.d / L.campo.filas * 0.9;
         let n = 0;
-        for (let k = 0; k < NPAR && n < 110; k++) { const q = D.par[k]; if (!q.ex && met !== 'exhaustiva') continue; /* la exhaustiva examina las 104: se ve lo que cuesta */ const pp = posParcela(k), dd = Math.hypot(pp.x - fo.x, pp.z - fo.z); if (dd > onda) continue; n++; N.push({ k: 'gp' + k, p: new THREE.Vector3(pp.x, 5.6, pp.z), txt: '', est: q.dentro ? 'act' : 'normal', w: cw, h: 0.08, d: cd, plano: true }); }
+        for (let k = 0; k < NPAR && n < 110; k++) { const q = D.par[k]; if (!q.ex && met !== 'exhaustiva') continue; /* la exhaustiva examina las 104: se ve lo que cuesta */ const pp = posParcela(k), dd = Math.hypot(pp.x - fo.x, pp.z - fo.z); if (dd > onda) continue; n++; N.push({ k: 'gp' + k, p: new THREE.Vector3(pp.x, 1.45, pp.z), txt: '', est: q.dentro ? 'act' : 'normal', w: cw, h: 0.08, d: cd, plano: true }); }
         ptr('gt', fo.clone().setY(9), met === 'quadtree' ? `quadtree · ${D.parEx} parcelas tocadas` : `búsqueda exhaustiva · ${NPAR} parcelas`);
       }
     }
@@ -2935,7 +2965,7 @@ function actualizarHolo(dt) {
     if (_hv.z > 1 || _hv.x < -1.2 || _hv.x > 1.2 || _hv.y < -1.2 || _hv.y > 1.2) continue;
     const est = o.est === 'act' ? 'act' : o.est === 'err' ? 'err' : o.est === 'dim' ? 'dim' : o.est === 'ptr' ? 'ptr' : 'holo';
     const t = texturaTexto(o.txt, est, o.ord);
-    let px = clamp(H / 27, 14, 40) * (o.est === 'ptr' ? 0.82 : 1) * e;
+    let px = clamp(H / 27, 14, 40) * (o.est === 'ptr' ? 0.82 : S.fase === 'D' ? 0.88 : 1) * e;
     if (o.pulso) { const k2 = (ahora - o.pulso) / 200; if (k2 < 1 && anim) { px *= 1 + 0.08 * Math.sin(Math.PI * k2); pulsos = true; } else o.pulso = 0; }
     items.push({ o, t, px, w: px * t.userData.aspecto, h: px, sx: (_hv.x * 0.5 + 0.5) * W, sy: (-_hv.y * 0.5 + 0.5) * H,
       rango: o.fijo ? -1 : o.est === 'act' || o.est === 'err' ? 0 : o.est === 'normal' ? 1 : o.est === 'ptr' ? (o.txt.length > 14 ? 4 : 2) : 3 });
@@ -2951,7 +2981,7 @@ function actualizarHolo(dt) {
     let r = null;
     const pasoX = it.w + g, cand = it.o.fijo ? [[0, 0]] : [[0, it.o.dy || 0], [0, 0], [0, -paso], [0, paso], [-pasoX, 0], [pasoX, 0], [0, -2 * paso], [0, 2 * paso], [-pasoX, -paso], [pasoX, -paso], [0, -3 * paso], [0, 3 * paso]];
     for (const [dx, dy] of cand) {
-      const q = { x: clamp(x + dx, Z.x0, Math.max(Z.x0, Z.x1 - it.w)), y: yA(dy), w: it.w, h: it.h };
+      const q = { x: it.o.fijo ? it.sx - it.w / 2 : clamp(x + dx, Z.x0, Math.max(Z.x0, Z.x1 - it.w)), y: it.o.fijo ? it.sy - it.h / 2 : yA(dy), w: it.w, h: it.h };
       if (!puestos.some((p2) => solapa(q, p2, g))) { r = q; it.o.dy = dy; break; }
     }
     if (!r) { if (it.rango >= 3) continue; r = { x, y: yA(0), w: it.w, h: it.h }; it.o.dy = 0; }
@@ -3159,7 +3189,7 @@ function dibujarPantalla() {
   c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
   c.fillStyle = P.uja; c.fillRect(0, 0, W, 46);
   c.fillStyle = '#ffffff'; c.font = '600 24px "Source Sans 3", "Segoe UI", Arial, sans-serif';
-  c.fillText(S.fase === 'A' ? 'Cuadre de socios · Torrealmen' : S.fase === 'B' ? 'Registro de lotes · Torrealmen' : 'Báscula · Torrealmen', 18, 31);
+  c.fillText(S.fase === 'A' ? 'Cuadre de socios · El Orden' : S.fase === 'B' ? 'Registro de lotes · El Orden' : 'Báscula · El Orden', 18, 31);
   c.textAlign = 'right'; c.fillText(hhmm(S.simT), W - 18, 31); c.textAlign = 'left';
   c.font = '18px "JetBrains Mono", Consolas, monospace';
   let y = 74;
@@ -3738,8 +3768,8 @@ function colocarCamara(dt) {
   const fov = mapa ? 32 : 38;
   if (S.camara.fov !== fov) { S.camara.fov = fov; S.camara.updateProjectionMatrix(); }
   const tanH = Math.tan(THREE.MathUtils.degToRad(fov / 2));
-  const dMapa = (DIO.x1 - DIO.x0) / (0.88 * 2 * tanH * (W / Hh)) + 60;
-  const d = (mapa ? dMapa : V.d * ajuste) * U.zoom, az = V.az + U.az, po = mapa ? clamp((W / Hh > 1.2 ? 0.91 : 0.7) + U.po, 0.55, 1.2) : clamp(V.po + U.po, 0.25, 1.32);
+  const dMapa = (DIO.x1 - DIO.x0) / (0.97 * 2 * tanH * (W / Hh)) + 48;
+  const d = (mapa ? dMapa : V.d * ajuste) * U.zoom, az = V.az + U.az, po = mapa ? clamp((W / Hh > 1.2 ? 0.76 : 0.66) + U.po, 0.45, 1.2) : clamp(V.po + U.po, 0.25, 1.32);
   S.camara.position.set(V.t.x + d * Math.sin(po) * Math.sin(az), V.t.y + d * Math.cos(po), V.t.z + d * Math.sin(po) * Math.cos(az));
   S.camara.lookAt(V.t);
   if (mapa) {
@@ -3817,8 +3847,9 @@ void main(){
   }
   float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
   float rx = uRayos * clamp(c.a, 0.0, 1.0);
-  c.rgb = mix(c.rgb, vec3(l) * vec3(0.86, 0.93, 0.9), rx * 0.6) * (1.0 - 0.28 * rx);
-  vec2 q = vUv - 0.5; c.rgb *= 1.0 - dot(q, q) * 0.32;
+  c.rgb = mix(c.rgb, vec3(l), rx * 0.08) * (1.0 - 0.04 * rx);   // ronda 5: la vista de datos casi no apaga el mundo
+  c.rgb = max(vec3(0.0), mix(vec3(l), c.rgb, 1.14)) * vec3(1.05, 1.015, 0.95) * 1.05;   // saturación y luz cálida en todas las fases
+  vec2 q = vUv - 0.5; c.rgb *= 1.0 - dot(q, q) * 0.2;
   gl_FragColor = vec4(c.rgb, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -3862,7 +3893,7 @@ function renderizar() {
     Pp.u.uRayos.value = HOLO.mezcla;
     r.render(Pp.esc, Pp.cam);
   } else {
-    r.toneMappingExposure = 1 - 0.28 * HOLO.mezcla;
+    r.toneMappingExposure = 1.06 - 0.04 * HOLO.mezcla;
     r.render(S.escena, S.camara);
     r.toneMappingExposure = 1;
   }

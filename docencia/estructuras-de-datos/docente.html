@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Panel del profesorado · La campaña de Torrealmen</title>
+<title>Panel del profesorado · O(livo)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-2%200%2024%2024%22%20color%3D%22%235d7a1c%22%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20transform%3D%22rotate(14%2010%2011.5)%22%20d%3D%22M10%201.4c4.900%200%208%204.600%208%2010.300s-3.100%2010-8%2010-8-4.300-8-10%203.100-10.300%208-10.300zm.2%203.900c-1.900%200-3%202-3%204.800s1.100%204.700%203%204.700%203-1.900%203-4.700-1.100-4.800-3-4.800z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 @font-face {
   font-family: 'Ibarra Real Nova';
@@ -294,6 +295,37 @@ body.plat-con-capa{overflow:hidden}
 body.plat-con-banda .jg-barra{top:calc(var(--m) + 42px)}
 body.plat-con-banda .jg-obj,body.plat-con-banda .jg-mando{top:calc(var(--m) + 102px)}
 body.plat-con-banda:not(.jg-activo){padding-top:44px}
+@media (max-width:700px){.plat-banda{width:100%;justify-content:space-between;border-radius:0;font-size:14px;line-height:1.25;padding:6px 10px}}
+@media (max-width:700px){body.plat-con-banda .jg-barra{top:76px}body.plat-con-banda .jg-obj,body.plat-con-banda .jg-mando{top:176px}body.plat-con-banda:not(.mando-plegado) .jg-mando{top:228px}body.plat-con-banda .mando-plegado .jg-mando{top:176px}body.plat-con-banda:not(.jg-activo){padding-top:72px}}
+
+/* editor de la configuración del curso */
+.ec{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;display:grid;gap:10px}
+.ec-gen{display:flex;flex-wrap:wrap;gap:14px 28px;padding:14px 18px;background:#fff;border-radius:14px;border-bottom:3px solid #c9cec6}
+.ec-gen p{margin:3px 0 0;font-size:14px;color:#4c4345;max-width:26ch}
+.ec label{display:block;margin:0 0 3px;font-weight:700;font-size:14px}
+.ec output{font-weight:400;font-family:'JetBrains Mono',monospace;font-size:13px;margin-left:4px}
+.ec input[type=number]{width:7.5rem;font:15px 'JetBrains Mono',monospace;padding:6px 9px;border:1.5px solid #c9cec6;border-radius:10px}
+.ec select{width:100%;font:15px 'Source Sans 3','Segoe UI',Arial,sans-serif;padding:7px 9px;border:1.5px solid #c9cec6;border-radius:10px;background:#fff;color:#1f2320}
+.ec input[type=range]{width:100%;accent-color:#006d38;margin:7px 0}
+.ec-fase{display:grid;grid-template-columns:11.5rem minmax(0,1fr) 18rem;gap:8px 22px;padding:14px 18px;background:#fff;border-radius:14px;border-bottom:3px solid #c9cec6}
+.ec-fase h3{margin:0;font:700 16px/1.3 'Source Sans 3','Segoe UI',Arial,sans-serif}
+.ec-fase h3 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#006d38;color:#fff;margin-right:4px}
+.ec-fase h3 span{display:block;font-weight:400;font-size:14px;color:#4c4345;margin-top:3px}
+.ec-ctls{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:12px 20px;align-content:start}
+.ec-ctl[hidden]{display:none}
+.ec .ec-lib{display:flex;gap:6px;align-items:center;font-weight:400;font-size:13.5px;color:#4c4345;margin:5px 0 0;cursor:pointer}
+.ec-lib input{accent-color:#006d38;width:16px;height:16px;margin:0}
+.ec-lib:has(input:not(:checked)) span{font-weight:700;color:#6b4b06}
+.ec-prev{font-size:14px;border-left:1px solid #dfe2dc;padding-left:16px}
+.ec-prev p{margin:0 0 4px;color:#4c4345}.ec-prev .ec-ref{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;color:#1f2320}.ec-ref span{width:100%;color:#4c4345}
+.ec-cat{font-style:normal;font-weight:700;font-size:13px;padding:1px 8px;border-radius:9px;background:#f3e0bf;color:#6b4b06}.ec-virgen{background:#cfe8d8;color:#00552b}.ec-virgen_extra{background:#006d38;color:#fff}
+.ec-prev .ec-av{color:#6e2819;background:#f7ece8;padding:5px 9px;border-radius:8px}
+@media (max-width:900px){.ec-fase{grid-template-columns:1fr}.ec-prev{border-left:0;padding:8px 0 0;border-top:1px solid #dfe2dc}}
+
+/* marca O(livo): la O es una aceituna */
+.olivo{display:inline-flex;align-items:baseline;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.olivo-o{height:.98em;width:auto;margin-right:-.06em;color:#5d7a1c;transform:translateY(.1em);flex:none}
+.plat-lema{margin:-.2rem 0 .7rem;font-weight:600;color:#4c4345}.dc-marca .olivo,.dc-marca .olivo span{color:inherit;display:inline-flex!important}
 
 :root { --uja: #006d38; --uja-osc: #00552b; --uja2: #1a936f; --tinta: #1f2320; --gris: #4c4345; --papel: #ffffff; --papel2: #f4f5f2; --filete: #dfe2dc; --marco: #c9cec6; --aviso: #9b3a26; --oro: #b08a14;
   --sans: 'Source Sans 3', 'Segoe UI', Arial, sans-serif; --serif: 'Source Serif 4', Georgia, serif; --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
@@ -348,6 +380,7 @@ select, input[type=search], input[type=date], input:not([type]), input[type=file
 .dc-vacio h1 { font: 700 28px var(--serif); margin: 0 0 8px; }
 .dc-vacio-t { color: var(--gris); padding: 18px; }
 /* matriz de progreso */
+.dc-matriz-c, .dc-tabla-c { position: relative; }
 .dc-matriz-c { overflow: auto; background: #fff; border-radius: 14px; border-bottom: 3px solid var(--marco); max-height: calc(100vh - 230px); }
 .dc-matriz { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
 .dc-matriz th, .dc-matriz td { padding: 7px 6px; border-bottom: 1px solid var(--filete); text-align: center; vertical-align: middle; }
@@ -433,18 +466,57 @@ select, input[type=search], input[type=date], input:not([type]), input[type=file
 .hl-n { color: #0b5d8c; }
 .hl-k { color: #00552b; font-weight: 700; }
 .hl-t { color: #3c5a9a; }
+@media (max-width: 1420px) { .dc-quien > span, .dc-marca span { display: none; } .dc-nav a { padding: 7px 11px; } .dc-top { gap: 8px; } }
+@media (min-width: 861px) and (max-width: 1100px) { .dc-nav a { padding: 7px 7px; } .dc-top { gap: 6px; } .dc-quien { padding: 6px 8px; gap: 6px; } .dc-quien .dc-b { padding-left: 10px; padding-right: 10px; } }
+/* clase de ejemplo */
+.dc-demo { position: sticky; top: 0; z-index: 21; margin: 0; padding: 8px 16px; text-align: center; background: #fbf5df; border-bottom: 2px solid var(--oro); font-weight: 700; color: #5a4206; }
+.dc-demo span { font-weight: 400; } .dc-demo[hidden] { display: none; } .dc-demo:not([hidden]) ~ .dc-top { top: 42px; }
+/* clase */
+.cl-s { margin: 0 0 30px; } .cl-s h2 { font: 700 21px/1.25 var(--sans); margin: 0 0 8px; }
+.at-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 12px; align-items: start; }
+@media (min-width: 701px) and (max-width: 1240px) { .at-g { grid-template-columns: 1fr 1fr; align-items: stretch; } .dc-matriz.cl-t th.est span { display: inline; margin-left: 6px; } }
+.at-c { background: #fff; border-radius: 14px; border-bottom: 3px solid var(--marco); padding: 14px 16px; }
+.at-c h3 { margin: 0; font: 700 17px/1.3 var(--sans); display: flex; justify-content: space-between; } .at-c h3 span { font: 700 17px var(--mono); color: var(--uja); }
+.at-c > p { margin: 0 0 6px; } .at-c ul { list-style: none; margin: 0; padding: 0; } .at-c li { border-top: 1px solid var(--filete); padding: 8px 0; } .at-c li p { margin: 1px 0 0; font-size: 14.5px; line-height: 1.4; }
+.at-n { font: 700 15px var(--sans); color: var(--uja); background: none; border: 0; padding: 2px 0; cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--marco); } .at-n:hover { text-decoration-color: currentColor; }
+.at-u { font-size: 13px; color: var(--gris); margin-left: 8px; }
+.cl-ley { display: flex; flex-wrap: wrap; gap: 6px 18px; } .cl-ley > span { display: inline-flex; gap: 6px; align-items: center; }
+.cl-mapa { max-height: none; } .cl-t { width: 100%; } .dc-matriz.cl-t th, .dc-matriz.cl-t td { padding: 3px; } .dc-matriz.cl-t th.est { min-width: 13rem; padding: 5px 14px; } .dc-matriz.cl-t thead th:not(.est) { padding: 8px 3px; font-size: 15px; color: var(--tinta); text-align: center; } .cl-t thead small { display: block; font: 400 13px var(--sans); color: var(--gris); }
+.dc-matriz.cl-t td.k { min-width: 76px; font: 600 13.5px var(--mono); height: 38px; text-align: center; border: 2px solid #fff; border-radius: 8px; padding: 0; }
+.cl-t td.k button { width: 100%; height: 34px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 7px; display: inline-flex; gap: 5px; align-items: center; justify-content: center; }
+.k-g, .k-l i { font: 13px/1 'Segoe UI Symbol', 'Segoe UI', Arial, sans-serif; }
+.cl-t td.k-a, .dc-matriz.cl-t tbody tr:hover td.k-a, .k-l.k-a { background: #00703c; color: #fff; } .cl-t td.k-b, .dc-matriz.cl-t tbody tr:hover td.k-b, .k-l.k-b { background: #c4e3d0; color: #003f20; } .cl-t td.k-c, .dc-matriz.cl-t tbody tr:hover td.k-c, .k-l.k-c { background: #f1d9ab; color: #573c04; } .cl-t td.k-d, .dc-matriz.cl-t tbody tr:hover td.k-d, .k-l.k-d { background: #f3cfc4; color: #6e2819; } .cl-t td.k-x, .k-l.k-x { background: #fff; color: #6a716a; }
+.k-l { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border-radius: 7px; font: 600 13px var(--mono); min-height: 24px; } .k-l.k-x { border: 1px solid var(--marco); }
+.di { background: #fff; border-radius: 14px; border-bottom: 3px solid var(--marco); padding: 12px 18px 8px; max-width: 70rem; }
+.di-f { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 15rem; gap: 16px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--filete); } .di-f:last-child { border: 0; }
+.di-f > b { font: 700 16px var(--mono); } .di-f small { display: block; font: 400 13px var(--sans); color: var(--gris); } .di-f svg { width: 100%; height: auto; display: block; overflow: visible; } .di-v { margin: 0; font-size: 14.5px; }
+.di .z1, .ev-f .z1 { fill: #e4f1e9; } .di .ref, .ev-f .ref { stroke: #00552b; stroke-width: 2; } .di .ej { stroke: var(--marco); } .di circle { stroke: #fff; stroke-width: 1; } .di circle.a { fill: #00703c; } .di circle.b { fill: #58a77c; } .di circle.c { fill: #b5791a; } .di .md { fill: var(--tinta); }
+.di-x { position: relative; height: 22px; font: 13px var(--mono); color: var(--gris); } .di-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .di-x span:first-child { transform: none; margin-left: -8px; } .di-x span:last-child { transform: translateX(-60%); }
+.ev { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 12px; } .ev-f { margin: 0; background: #fff; border-radius: 14px; border-bottom: 3px solid var(--marco); padding: 12px 14px; } .ev-f figcaption { font-size: 14px; color: var(--gris); } .ev-f figcaption b { font: 700 15px var(--mono); color: var(--tinta); margin-right: 4px; } .ev-f svg { width: 100%; height: auto; display: block; } .ev-f p { margin: 0; font-size: 14.5px; }
+.ev-f polyline { fill: none; stroke: var(--uja2); stroke-width: 2.5; } .ev-f circle { fill: var(--uja); } .ev-f .no { stroke: var(--aviso); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+.dc-dialogo:has(.fi) { width: min(100%, 60rem); } .fi h3 { font: 700 17px var(--sans); margin: 20px 0 6px; } .fi-p { margin: 2px 0 0; } .fi-acc { margin: 0 0 8px; } .fi .ev-f { background: var(--papel2); border-bottom: 0; } .fi .ev { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.fi-f { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .fi-f li { display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 62px; } .fi-v { border: 1.5px dashed var(--marco); color: var(--gris); } .fi-f small { font-size: 13px; color: var(--gris); max-width: 74px; text-align: center; line-height: 1.2; }
+.fi-t td { vertical-align: top; }
+.cf-estado { margin: 0 0 12px; } .cf-estado p { margin: 0 0 8px; } .cf-dif { font-weight: 700; color: #6b4b06; background: #f3e0bf; border-radius: 9px; padding: 1px 8px; }
+@media (max-width: 700px) {
+  .dc-nav { width: 100%; overflow-x: auto; } .dc-nav a { white-space: nowrap; } .dc-top { position: static; } .dc-demo { font-size: 14px; }
+  .di-f { grid-template-columns: 1fr; gap: 2px; padding: 8px 0; } .di-f.di-e > b { display: none; } .di-f > b small { display: inline; margin-left: 6px; }
+  .dc-matriz.cl-t th.est { min-width: 8.5rem; max-width: 8.5rem; padding: 5px 8px; } .dc-matriz.cl-t td.k { min-width: 66px; }
+  .ev { grid-template-columns: 1fr 1fr; } #dc-capa { padding: 6px; } .dc-dialogo { padding: 14px; }
+}
 @media (max-width: 860px) {
   .dc-vis { grid-template-columns: 1fr; } .dc-vis-izq { border-right: 0; padding-right: 0; max-height: 14rem; }
   .dc-quien { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .dc-b { transition: none; } .dc-b:active { transform: none; } }
 </style>
-<script>window.CLAUSULA_HTML = "<h2>Información sobre protección de datos</h2><p>Antes de entrar, te contamos qué datos tuyos usa esta plataforma y para qué, según el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018.</p><p><b>Responsable.</b> La Universidad de Jaén.</p><p><b>Finalidad.</b> La docencia de la asignatura Estructuras de Datos: que juegues «La campaña de Torrealmen», que subas tus prácticas y que el profesorado siga tu progreso y revise tu código. No se usan para ningún otro fin ni para tomar decisiones automatizadas sobre ti. La nota del juego es solo orientativa: no forma parte de la calificación oficial.</p><p><b>Base jurídica.</b> El cumplimiento de una misión realizada en interés público, la docencia universitaria (artículo 6.1.e del RGPD).</p><p><b>Qué datos se tratan.</b></p><ul><li>Tu nombre y apellidos, tu usuario de la UJA y tu grupo, tal como figuran en Platea.</li><li>Tu partida guardada en el juego.</li><li>El código de tus prácticas que subas, junto con el resultado de sus pruebas.</li><li>Por seguridad, un registro técnico de accesos: usuario, fecha y dirección IP.</li></ul><p>No se guarda tu correo electrónico ni ningún otro dato personal.</p><p><b>Quién accede.</b> Solo el profesorado de la asignatura, que puede ver tu partida en modo de solo lectura. Cada una de esas consultas queda registrada. Los datos se guardan en servidores de la Universidad de Jaén y no se ceden a terceros, salvo obligación legal.</p><p><b>Cuánto tiempo.</b> Hasta el cierre de las actas del curso. Después se borran.</p><p><b>Tus derechos.</b> Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento y oposición ante la Universidad de Jaén, por los cauces que indica en su sede electrónica. Puedes consultar también a la Delegación de Protección de Datos de la Universidad de Jaén. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es\">www.aepd.es</a>).</p>";</script>
+<script>window.CLAUSULA_HTML = "<h2>Información sobre protección de datos</h2><p>Antes de entrar, te contamos qué datos tuyos usa esta plataforma y para qué, según el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018.</p><p><b>Responsable.</b> La Universidad de Jaén.</p><p><b>Finalidad.</b> La docencia de la asignatura Estructuras de Datos: que juegues «O(livo)», que subas tus prácticas y que el profesorado siga tu progreso y revise tu código. No se usan para ningún otro fin ni para tomar decisiones automatizadas sobre ti. La nota del juego es solo orientativa: no forma parte de la calificación oficial.</p><p><b>Base jurídica.</b> El cumplimiento de una misión realizada en interés público, la docencia universitaria (artículo 6.1.e del RGPD).</p><p><b>Qué datos se tratan.</b></p><ul><li>Tu nombre y apellidos, tu usuario de la UJA y tu grupo, tal como figuran en Platea.</li><li>Tu partida guardada en el juego.</li><li>El código de tus prácticas que subas, junto con el resultado de sus pruebas.</li><li>Por seguridad, un registro técnico de accesos: usuario, fecha y dirección IP.</li></ul><p>No se guarda tu correo electrónico ni ningún otro dato personal.</p><p><b>Quién accede.</b> Solo el profesorado de la asignatura, que puede ver tu partida en modo de solo lectura. Cada una de esas consultas queda registrada. Los datos se guardan en servidores de la Universidad de Jaén y no se ceden a terceros, salvo obligación legal.</p><p><b>Cuánto tiempo.</b> Hasta el cierre de las actas del curso. Después se borran.</p><p><b>Tus derechos.</b> Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento y oposición ante la Universidad de Jaén, por los cauces que indica en su sede electrónica. Puedes consultar también a la Delegación de Protección de Datos de la Universidad de Jaén. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es\">www.aepd.es</a>).</p>";</script>
 </head>
 <body>
 <div id="dc-raiz">
+<p class="dc-demo" id="dc-demo" hidden>Clase de ejemplo: estudiantes y resultados ficticios. <span>Nada de lo que cambies se guarda.</span></p>
 <header class="dc-top">
-  <p class="jgc dc-marca"><b>Torrealmen</b><span> · Panel del profesorado</span></p>
+  <p class="jgc dc-marca"><b><span class="olivo" role="img" aria-label="Olivo, el juego de Estructuras de Datos"><svg class="olivo-o" viewBox="1 0 18 23" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" transform="rotate(14 10 11.5)" d="M10 1.4c4.900 0 8 4.600 8 10.300s-3.100 10-8 10-8-4.300-8-10 3.100-10.300 8-10.300zm.2 3.900c-1.900 0-3 2-3 4.800s1.100 4.700 3 4.700 3-1.900 3-4.700-1.100-4.800-3-4.800z"/></svg><span aria-hidden="true">(livo)</span></span></b><span> · Panel del profesorado</span></p>
   <nav class="jgc dc-nav" id="dc-nav" aria-label="Secciones del panel"></nav>
   <div class="jgc dc-quien" id="dc-quien"></div>
 </header>
@@ -454,7 +526,7 @@ select, input[type=search], input[type=date], input:not([type]), input[type=file
 <div id="dc-capa" hidden></div>
 <script>
 /* JUEGO-INICIO */
-/* Motor del juego «La campaña de Torrealmen». Funciones puras y deterministas: la misma semilla y las
+/* Motor del juego «O(livo)». Funciones puras y deterministas: la misma semilla y las
    mismas decisiones dan siempre el mismo cuadro de mando. Cada estructura está implementada de verdad
    y cuenta sus operaciones; no hay fórmulas de coste inventadas. No toca el DOM ni el almacenamiento. */
 var Juego = (function () {
@@ -1061,7 +1133,7 @@ var Juego = (function () {
   function base32(bytes) { var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', out = '', bits = 0, v = 0; bytes.forEach(function (b) { v = (v << 8) | b; bits += 8; while (bits >= 5) { out += A[(v >>> (bits - 5)) & 31]; bits -= 5; } v &= 255; }); if (bits) out += A[(v << (5 - bits)) & 31]; return out; }
   var PARTES = FASES.concat(['final']);
   var APERTURA = { A: '2026-09-08', B: '2026-10-05', C: '2026-10-15', D: '2026-11-03', E: '2026-11-11', F: '2026-11-19', G: '2026-11-27', H: '2026-12-01', final: '2026-12-10' };
-  var PREFIJO = { A: 'CUADERNO', B: 'REGISTRO', C: 'BASCULA', D: 'ALMAZARA', E: 'BOTELLA', F: 'BODEGA', G: 'CAMPO', H: 'ARCHIVO', final: 'CAMPANA', maestro: 'TORREALMEN' };
+  var PREFIJO = { A: 'CUADERNO', B: 'REGISTRO', C: 'BASCULA', D: 'ALMAZARA', E: 'BOTELLA', F: 'BODEGA', G: 'CAMPO', H: 'ARCHIVO', final: 'CAMPANA', maestro: 'OLIVO' };
   /* código = prefijo legible + los 8 primeros caracteres de base32(SHA-256(frase|curso|parte)) */
   function codigoParte(frase, curso, parte) { return PREFIJO[parte] + '-' + base32(sha256(frase + '|' + curso + '|' + parte)).slice(0, 8); }
   function normCodigo(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
@@ -1156,16 +1228,16 @@ var Juego = (function () {
       if (d.D.orden !== 'heredado') {
         var key = claveD(d.D), H = new Monticulo(key);
         R.D.items.filter(function (it) { return it.tPatio <= t && it.tInicio > t; }).sort(function (p1, p2) { return p1.tPatio - p2.tPatio; }).forEach(function (it) { H.push(it); });
-        var hn = H.a.slice(0, 31), ha = [];
+        var hn = H.a.slice(0, 7), ha = [];
         hn.forEach(function (it, k) { if (k) ha.push({ de: (k - 1) >> 1, a: k }); });
-        E.push({ tipo: 'monticulo', titulo: 'Montículo de molienda (' + d.D.orden + ')', nodos: hn.map(function (it, k) { return { id: k, etiqueta: String(it.id), estado: k === 0 ? 'cima' : it.tipo, nivel: Math.floor(Math.log2(k + 1)), clave: Math.round(key(it) * 10) / 10 }; }), aristas: ha, punteros: { tamano: H.a.length }, nota: H.a.length + ' lotes; arriba, el que se muele ahora' });
+        E.push({ tipo: 'monticulo', titulo: 'Montículo de molienda', nodos: hn.map(function (it, k) { return { id: k, etiqueta: String(it.id), estado: k === 0 ? 'cima' : it.tipo, nivel: Math.floor(Math.log2(k + 1)), clave: Math.round(key(it) * 10) / 10 }; }), aristas: ha, punteros: { tamano: H.a.length }, nota: H.a.length + ' lotes' });
       }
       var idx = R.D.indice;
       if (idx.tipo === 'vector') vectorDe(idx.a.slice(0, 16), {}, 'Índice de socios: vector ' + (idx.ord ? 'ordenado' : 'sin ordenar'), idx.a.length + ' socios', { tamano: idx.a.length });
       else {
         var nd = [], ad = [], cola2 = [[idx.root, 0, null]], cnt = 0;
-        while (cola2.length && cnt < 31) { var e2 = cola2.shift(), nn = e2[0]; if (!nn || e2[1] > 4) continue; var id2 = cnt++; nd.push({ id: id2, etiqueta: String(nn.k), estado: 'normal', nivel: e2[1] }); if (e2[2] != null) ad.push({ de: e2[2], a: id2 }); cola2.push([nn.l, e2[1] + 1, id2], [nn.r, e2[1] + 1, id2]); }
-        E.push({ tipo: 'arbol', titulo: 'Índice de socios: ' + (idx.tipo === 'avl' ? 'AVL' : 'ABB'), nodos: nd, aristas: ad, punteros: { altura: idx.altura() }, nota: 'Altura ' + idx.altura() + ' (se muestran los cinco primeros niveles)' });
+        while (cola2.length && cnt < 7) { var e2 = cola2.shift(), nn = e2[0]; if (!nn || e2[1] > 2) continue; var id2 = cnt++; nd.push({ id: id2, etiqueta: String(nn.k), estado: 'normal', nivel: e2[1] }); if (e2[2] != null) ad.push({ de: e2[2], a: id2 }); cola2.push([nn.l, e2[1] + 1, id2], [nn.r, e2[1] + 1, id2]); }
+        E.push({ tipo: 'arbol', titulo: (idx.tipo === 'avl' ? 'AVL' : 'ABB') + ' de socios', nodos: nd, aristas: ad, punteros: { altura: idx.altura() }, nota: 'altura ' + idx.altura() });
       }
     } else if (fase === 'E') {
       var TB = R.E._tabla, Q = SUPUESTOS.consultasAlerta, qi = Math.max(0, Math.min(Q - 1, Math.floor(t * Q))), ev0 = null;
@@ -1380,7 +1452,7 @@ var Juego = (function () {
   function cabeceraPr(seed, decs, p, extra) {
     var o = { version: VERSION, practica: p, fase: PRACTICAS[p], semilla: seed, volumen: VOL_PR, decisiones: decsAStr(decs) };
     for (var k in extra) o[k] = extra[k];
-    return '# torrealmen;' + Object.keys(o).map(function (k) { return k + '=' + o[k]; }).join(';');
+    return '# olivo;' + Object.keys(o).map(function (k) { return k + '=' + o[k]; }).join(';');
   }
   /* devuelve { lineas (fichero de entrada), respuestas, ops (referencia), medida, datos } */
   function practica(seed, decs, p) {
@@ -1620,17 +1692,20 @@ var Juego = (function () {
   }
   function comparativa(r, ref) {
     var p = r.practica, k = r.k, t = r.ms ? ' en ' + nf(r.ms, 1) + ' ms' : '';
-    var sv = p === 'P0' ? '' : ' Tiempo de servidor de la cooperativa: ' + nf(r.opsAlumno * SUPUESTOS.msPorOperacion / 1000, 1) + ' s frente a ' + nf(r.opsRef * SUPUESTOS.msPorOperacion / 1000, 1) + ' s.';
+    var sv = p === 'P0' ? '' : ' Tiempo de servidor de tu estructura: ' + nf(r.opsAlumno * SUPUESTOS.msPorOperacion / 1000, 1) + ' s frente a ' + nf(r.opsRef * SUPUESTOS.msPorOperacion / 1000, 1) + ' s.';
     if (p === 'P0') return 'Tu lector valida las ' + nf(ref.ops) + ' líneas' + t + ' y detecta las ' + ref.respuestas.lineas_erroneas.length + ' erróneas.';
     if (p === 'P5') return 'Tu tabla: ' + nf(ref.medida * k, 2) + ' sondeos de media frente a ' + nf(ref.medida, 2) + ' de la referencia' + (r.sinSitio ? '; ' + nf(r.sinSitio) + ' códigos sin sitio' : '') + t + '.' + sv;
     if (p === 'P6') return 'Tu malla: ' + nf(ref.medida * k, 1) + ' operaciones por foco frente a ' + nf(ref.medida, 1) + ' de la referencia' + t + '.' + sv;
     var nom = { P1: 'Tu VDinamico', P2: 'Tu lista', P3: 'Tu AVL', P4: 'Tu patio' }[p];
     return nom + ': ' + nf(r.opsAlumno) + ' operaciones frente a ' + nf(r.opsRef) + ' de la referencia (×' + nf(k, 2) + ')' + t + '.' + sv;
   }
-  /* estado compacto de las prácticas cargadas: P5*k*decisiones de la fase*códigos sin sitio*ms, separadas por «!» */
-  function prDeValidacion(r) { return { k: r.k, d: decFase(r.decisiones, r.fase), x: r.sinSitio || 0, ms: Math.round(r.ms * 10) / 10 }; }
-  function prAStr(pr) { return Object.keys(pr || {}).filter(function (p) { return PRACTICAS[p]; }).sort().map(function (p) { var o = pr[p]; return [p, o.k, o.d, o.x || 0, o.ms || 0].join('*'); }).join('!'); }
-  function strAPr(s) { var o = {}; String(s || '').split('!').forEach(function (e) { var c = e.split('*'); if (c.length === 5 && PRACTICAS[c[0]] && isFinite(+c[1])) o[c[0]] = { k: +c[1], d: c[2], x: +c[3] || 0, ms: +c[4] || 0 }; }); return o; }
+  /* operaciones de la estructura que programa el estudiante (las de Contador) y las de la de referencia: su cociente es k, y k decide
+     la categoría cuando el profesorado fija la fase. Las operaciones del día (cuadro.ops) suman además el resto del sistema. */
+  function opsEstructura(seed, decs, p, o) { var rf = practica(seed, decs, p).ops; return { mine: o.n > 0 ? o.n : Math.round(rf * o.k), ref: rf, k: o.k }; }
+  /* estado compacto de las prácticas cargadas: P5*k*decisiones de la fase*códigos sin sitio*ms*operaciones de tu estructura (opcional), separadas por «!» */
+  function prDeValidacion(r) { return { k: r.k, d: decFase(r.decisiones, r.fase), x: r.sinSitio || 0, ms: Math.round(r.ms * 10) / 10, n: r.opsAlumno }; }
+  function prAStr(pr) { return Object.keys(pr || {}).filter(function (p) { return PRACTICAS[p]; }).sort().map(function (p) { var o = pr[p]; return [p, o.k, o.d, o.x || 0, o.ms || 0].concat(o.n > 0 ? [o.n] : []).join('*'); }).join('!'); }
+  function strAPr(s) { var o = {}; String(s || '').split('!').forEach(function (e) { var c = e.split('*'); if ((c.length === 5 || c.length === 6) && PRACTICAS[c[0]] && isFinite(+c[1])) { o[c[0]] = { k: +c[1], d: c[2], x: +c[3] || 0, ms: +c[4] || 0 }; if (+c[5] > 0) o[c[0]].n = +c[5]; } }); return o; }
   /* aplica al resultado de la fase f las prácticas cargadas que corresponden a sus decisiones */
   function aplicarPracticas(f, R, pr, seed, decs) {
     if (!pr) return;
@@ -1693,10 +1768,135 @@ var Juego = (function () {
     cadena: cadena, campana: campana, campanaBase: campanaBase, estadoNuevo: estadoNuevo, serializarEstado: serializarEstado, deserializarEstado: deserializarEstado, normaliza: normaliza, copia: copia, codificar: codificar, decodificar: decodificar, decsAStr: decsAStr, strADecs: strADecs, csv: csv,
     PARTES: PARTES, APERTURA: APERTURA, PREFIJO: PREFIJO, sha256: sha256, hex: hex, base32: base32, codigoParte: codigoParte, normCodigo: normCodigo, huella: huella, generarCurso: generarCurso, partesDeHuella: partesDeHuella, apertura: apertura,
     CALIFICACION: CALIFICACION, CATEGORIAS: CATEGORIAS, categoria: categoria, denominacion: denominacion, instantanea: instantanea,
-    PRACTICAS: PRACTICAS, PRACTICA_NOM: PRACTICA_NOM, opsAlumno: opsAlumno, practica: practica, entradaPractica: entradaPractica, validarPractica: validarPractica, prDeValidacion: prDeValidacion, prAStr: prAStr, strAPr: strAPr
+    PRACTICAS: PRACTICAS, PRACTICA_NOM: PRACTICA_NOM, opsAlumno: opsAlumno, opsEstructura: opsEstructura, practica: practica, entradaPractica: entradaPractica, validarPractica: validarPractica, prDeValidacion: prDeValidacion, prAStr: prAStr, strAPr: strAPr
   };
 })();
 /* JUEGO-FIN */
+/* CONFIG-INICIO */
+/* Configuración del curso: la fija el profesorado y es la misma para todo el estudiantado. Lleva la semilla, las decisiones de
+   cada fase (fijadas o libres) y el objetivo del código en las fases con práctica. Con ella, todos trabajan sobre los mismos datos y
+   las diferencias entre estudiantes vienen solo de su implementación.
+   { version, semilla, decisiones: {A: {…}, …}, libres: ['A.volumen', …], objetivo: {virgen: 1.5, extra: 1.15} }
+   El objetivo es el máximo de operaciones de la estructura del estudiante (las que anota con Contador) frente a la de referencia,
+   sin contar el resto de la jornada. Motor puro (sin DOM), ES5. */
+function crearConfigCurso(Juego) {
+  'use strict';
+  var FASES = Juego.FASES, PRINC = { A: 'P1', B: 'P2', C: 'P4', D: 'P3', E: 'P5', G: 'P6' };
+  /* lo que tiene que elegirse en la fase para que el juego pueda ejecutar esa práctica */
+  var PIDE = { B: ['estructura', 'lista'], D: ['indice', 'avl'], G: ['metodo', 'malla'] };
+  var DEFECTO = {
+    A: { metodo: 'mezcla', volumen: 'nov' }, B: { estructura: 'lista', capacidad: 2000, k: 64, inicial: 64 }, C: { organizacion: 'separada', basculas: 3, patio: 'cola' },
+    D: { orden: 'vuelo', wEdad: 1, wTipo: 0, indice: 'avl' }, E: { alfa: 0.75, tamano: 'primo', sondeo: 'doble' }, F: { recorrido: 'bfs', valvulas: 'fecha' },
+    G: { metodo: 'malla', celda: 250, capacidad: 64 }, H: { org: 'arbolb', m: 128 }
+  };
+  function num(x, a, b, def) { x = Number(x); return isFinite(x) && x >= a && x <= b ? Math.round(x * 100) / 100 : def; }
+  function claves() { var l = []; FASES.forEach(function (f) { Juego.DECISIONES[f].forEach(function (c) { l.push(f + '.' + c.id); }); }); return l; }
+  function porDefecto() { return normaliza({ version: 0, semilla: Juego.SEMILLA, decisiones: DEFECTO, libres: [] }); }
+  function normaliza(c) {
+    c = c || {};
+    var todas = claves(), vistos = {}, lib = (c.libres || []).filter(function (k) { if (todas.indexOf(k) < 0 || vistos[k]) return false; vistos[k] = 1; return true; });
+    var ob = c.objetivo || {}, vi = num(ob.virgen, 1, 20, 1.5), ex = num(ob.extra, 1, 20, 1.15);
+    return { version: Math.max(0, Math.floor(+c.version || 0)), semilla: Math.max(1, Math.min(999999, Math.floor(+c.semilla || Juego.SEMILLA))), decisiones: Juego.normaliza(c.decisiones || DEFECTO), libres: lib, objetivo: { virgen: vi, extra: Math.min(ex, vi) } };
+  }
+  function libre(c, f, id) { return !c || c.libres.indexOf(f + '.' + id) >= 0; }
+  function fijada(c, f, id) { return !!c && !libre(c, f, id); }
+  function faseFijada(c, f) { return !!c && Juego.DECISIONES[f].every(function (d) { return fijada(c, f, d.id); }); }
+  /* las decisiones del estudiante con las fijadas del curso por encima */
+  function aplica(c, decs) {
+    var out = Juego.normaliza(decs); if (!c) return out;
+    FASES.forEach(function (f) { Juego.DECISIONES[f].forEach(function (d) { if (fijada(c, f, d.id)) out[f][d.id] = c.decisiones[f][d.id]; }); });
+    return out;
+  }
+  /* ¿usa el juego la práctica de esta fase con la configuración? */
+  function practicaUtil(c, f) { var p = PRINC[f]; if (!p) return null; var q = PIDE[f]; return q && c.decisiones[f][q[0]] !== q[1] ? null : p; }
+  /* en estas fases el objetivo se mide sobre el código del estudiante, no sobre la decisión */
+  function porCodigo(c, f) { return !!c && faseFijada(c, f) && !!practicaUtil(c, f); }
+  function x(n) { return '×' + Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function objetivoTxt(c) { return 'las operaciones de tu estructura, como mucho ' + x(c.objetivo.virgen) + ' las de la referencia.'; }
+  function extraTxt(c) { return 'las operaciones de tu estructura, como mucho ' + x(c.objetivo.extra) + ' las de la referencia.'; }
+  function catDeK(c, k) { return k <= c.objetivo.extra + 1e-9 ? 'virgen_extra' : k <= c.objetivo.virgen + 1e-9 ? 'virgen' : 'lampante'; }
+  /* pone en la cadena R el objetivo y la categoría por código de cada fase fijada con práctica. ref: es la cadena de la referencia */
+  function evaluar(c, R, ref) {
+    if (!c) return R;
+    FASES.forEach(function (f) {
+      if (!R[f] || !porCodigo(c, f)) return;
+      var p = PRINC[f], u = R[f].practicas && R[f].practicas[p], on = u && u.usada && u.vigente;
+      var cat = ref ? 'virgen_extra' : on ? catDeK(c, u.k) : 'jugada', ok = cat === 'virgen' || cat === 'virgen_extra';
+      R[f].catCurso = cat;
+      R[f].objetivo = { ok: ok, texto: ref ? 'La referencia.' : on ? (ok ? 'Objetivo cumplido: ' : 'Objetivo no cumplido: ') + 'las operaciones de tu estructura son ' + x(u.k) + ' las de la referencia' + (ok ? '.' : ' y el objetivo es ' + x(c.objetivo.virgen) + '.') : 'Has visto el día con la implementación de referencia. El objetivo se cumple con tu código: ' + objetivoTxt(c) };
+    });
+    return R;
+  }
+  function categoria(f, R) { return (R[f] && R[f].catCurso) || Juego.categoria(f, R); }
+  /* nombres de las decisiones en las que dos configuraciones no coinciden */
+  function diferencias(a, b) {
+    var l = []; if (a.semilla !== b.semilla) l.push('semilla');
+    FASES.forEach(function (f) { Juego.DECISIONES[f].forEach(function (d) { var k = f + '.' + d.id; if (a.decisiones[f][d.id] !== b.decisiones[f][d.id] || libre(a, f, d.id) !== libre(b, f, d.id)) l.push(k); }); });
+    if (a.objetivo.virgen !== b.objetivo.virgen || a.objetivo.extra !== b.objetivo.extra) l.push('objetivo');
+    return l;
+  }
+  /* la forma que se guarda y se publica: con la cadena de decisiones que escriben las prácticas en su resultado */
+  function paraPublicar(c) { c = normaliza(c); c.cadena = Juego.decsAStr(c.decisiones); return c; }
+  return { PRINC: PRINC, DEFECTO: DEFECTO, porDefecto: porDefecto, normaliza: normaliza, libre: libre, fijada: fijada, faseFijada: faseFijada, aplica: aplica, practicaUtil: practicaUtil, porCodigo: porCodigo, objetivoTxt: objetivoTxt, extraTxt: extraTxt, catDeK: catDeK, evaluar: evaluar, categoria: categoria, diferencias: diferencias, paraPublicar: paraPublicar, claves: claves };
+}
+var ConfigCurso = crearConfigCurso(Juego);
+/* CONFIG-FIN */
+/* Editor de la configuración del curso, común a docente.html y profesor.html: los controles del juego, fijado o libre, y vista previa */
+function crearEditorConfig(caja, inicial, op) {
+  'use strict';
+  op = op || {};
+  var FASES = Juego.FASES, conf = ConfigCurso.normaliza(inicial), reloj = null, doc = caja.ownerDocument;
+  var NOM = { A: 'El cuaderno de costes', B: 'El registro de lotes', C: 'La báscula y el patio', D: 'La almazara', E: 'El código de la botella', F: 'Lo que toca un depósito', G: 'Quinientos metros', H: 'Veinte campañas' };
+  var CATN = { virgen_extra: 'virgen extra', virgen: 'virgen', lampante: 'lampante' };
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function val(c, v) { return c.paso < 1 ? nf(v, c.paso < 0.1 ? 2 : 1) : nf(v); }
+  function id(f, k) { return 'ec-' + f + '-' + k; }
+  function control(f, c) {
+    var v = conf.decisiones[f][c.id], i = id(f, c.id), lib = ConfigCurso.libre(conf, f, c.id), h = '<div class="ec-ctl" data-ec="' + f + '.' + c.id + '">';
+    if (c.tipo === 'range') h += '<label for="' + i + '">' + esc(c.etq) + ' <output id="' + i + '-v">' + val(c, v) + (c.ud ? ' ' + c.ud : '') + '</output></label><input type="range" id="' + i + '" data-ec-val="' + f + '.' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.paso + '" value="' + v + '">';
+    else h += '<label for="' + i + '">' + esc(c.etq) + '</label><select id="' + i + '" data-ec-val="' + f + '.' + c.id + '">' + c.op.map(function (o) { return '<option value="' + o[0] + '"' + (v === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+    return h + '<label class="ec-lib"><input type="checkbox" data-ec-libre="' + f + '.' + c.id + '"' + (lib ? '' : ' checked') + '> <span>' + (lib ? 'Libre: lo elige cada estudiante' : 'Fijado para todos') + '</span></label></div>';
+  }
+  function pintar() {
+    caja.innerHTML = '<div class="ec"><div class="ec-gen"><div><label for="ec-sem">Semilla del curso</label><input type="number" id="ec-sem" min="1" max="999999" step="1" value="' + conf.semilla + '"><p>La misma para todos: mismos lotes, mismas consultas.</p></div>' +
+      '<div><label for="ec-vi">Objetivo del código (virgen)</label><span class="ec-x">× <input type="number" id="ec-vi" min="1" max="20" step="0.05" value="' + conf.objetivo.virgen + '"></span><p>Operaciones de la estructura del estudiante frente a la de referencia, como mucho.</p></div>' +
+      '<div><label for="ec-ex">Con holgura (virgen extra)</label><span class="ec-x">× <input type="number" id="ec-ex" min="1" max="20" step="0.05" value="' + conf.objetivo.extra + '"></span><p>Se aplica en las fases fijadas con práctica.</p></div></div>' +
+      FASES.map(function (f) { return '<section class="ec-fase" aria-labelledby="ec-t-' + f + '"><h3 id="ec-t-' + f + '"><b>' + f + '</b> ' + NOM[f] + (ConfigCurso.PRINC[f] ? ' <span>Práctica ' + ConfigCurso.PRINC[f].slice(1) + '</span>' : ' <span>sin práctica</span>') + '</h3><div class="ec-ctls">' + Juego.DECISIONES[f].map(function (c) { return control(f, c); }).join('') + '</div><div class="ec-prev" id="ec-p-' + f + '" aria-live="polite"></div></section>'; }).join('') + '</div>';
+    condicionales(); previa();
+  }
+  /* los ajustes que dependen de otra decisión solo se ven cuando valen */
+  function condicionales() { FASES.forEach(function (f) { Juego.DECISIONES[f].forEach(function (c) { if (c.si) caja.querySelector('[data-ec="' + f + '.' + c.id + '"]').hidden = conf.decisiones[f][c.si[0]] !== c.si[1]; }); }); }
+  function previa() {
+    var R = Juego.cadena(conf.semilla, conf.decisiones, 'H', 'nov', {});
+    FASES.forEach(function (f) {
+      var cat = Juego.categoria(f, R), p = ConfigCurso.PRINC[f], util = ConfigCurso.practicaUtil(conf, f), cod = ConfigCurso.porCodigo(conf, f), t;
+      t = '<p class="ec-ref"><span>Con la referencia</span><b>' + nf(R[f].cuadro.ops) + ' operaciones</b><i class="ec-cat ec-' + cat + '">' + CATN[cat] + '</i></p>';
+      if (cod) t += '<p>Objetivo de la fase: las operaciones de la estructura, hasta ×' + nf(conf.objetivo.virgen, 2) + ' las de la referencia.' + (cat === 'lampante' ? ' El día de la referencia sale lampante, pero aquí se valora el código.' : '') + '</p>';
+      else if (p && !util) t += '<p class="ec-av"><b>Aviso:</b> con esta estructura el juego no puede ejecutar la Práctica ' + p.slice(1) + '.</p>';
+      else if (cat === 'lampante') t += '<p class="ec-av"><b>Aviso:</b> con estos valores nadie puede cumplir el objetivo de la fase.</p>';
+      else if (p) t += '<p>Hay decisiones libres: se usa el objetivo normal de la fase.</p>';
+      caja.querySelector('#ec-p-' + f).innerHTML = t;
+    });
+  }
+  function leer() { return ConfigCurso.normaliza(conf); }
+  function cambio(e) {
+    var t = e.target, k = t.getAttribute('data-ec-val'), l = t.getAttribute('data-ec-libre'), q, c;
+    if (k) {
+      q = k.split('.'); c = Juego.DECISIONES[q[0]].filter(function (x) { return x.id === q[1]; })[0];
+      conf.decisiones[q[0]][q[1]] = c.tipo === 'range' ? +t.value : t.value;
+      if (c.tipo === 'range') caja.querySelector('#' + id(q[0], q[1]) + '-v').textContent = val(c, +t.value) + (c.ud ? ' ' + c.ud : '');
+      condicionales();
+    } else if (l) { conf.libres = conf.libres.filter(function (x) { return x !== l; }); if (!t.checked) conf.libres.push(l); t.nextElementSibling.textContent = t.checked ? 'Fijado para todos' : 'Libre: lo elige cada estudiante'; }
+    else if (t.id === 'ec-sem') conf.semilla = +t.value; else if (t.id === 'ec-vi') conf.objetivo.virgen = +t.value; else if (t.id === 'ec-ex') conf.objetivo.extra = +t.value;
+    else return;
+    clearTimeout(reloj); reloj = setTimeout(function () { var v = conf.version; conf = ConfigCurso.normaliza(conf); conf.version = v; previa(); if (op.alCambiar) op.alCambiar(leer()); }, 200);
+  }
+  if (caja._ec) { caja.removeEventListener('input', caja._ec); }
+  caja._ec = cambio; caja.addEventListener('input', cambio);
+  pintar();
+  return { leer: leer, poner: function (c) { conf = ConfigCurso.normaliza(c); pintar(); if (op.alCambiar) op.alCambiar(leer()); } };
+}
 /* PLATAFORMA-INICIO */
 /* Plataforma web con cuentas (servidor/API.md). Al cargar, GET api/yo: 200 o 401 con forma de la API dicen que hay
    servidor; un 404 o un fallo de red, que no lo hay, y el juego sigue con localStorage o SCORM (modo libre o curso).
@@ -1707,7 +1907,7 @@ var LIMITES_PLATAFORMA = { zip: 10 * 1024 * 1024, resultado: 1024 * 1024 };
 function crearPlataforma(win, opciones) {
   'use strict';
   opciones = opciones || {};
-  var BASE = opciones.base || 'api/', csrf = null, usuario = null;
+  var BASE = opciones.base || 'api/', csrf = null, usuario = null, verConf = null;
   var fetcher = opciones.fetch || (win && win.fetch ? function (u, o) { return win.fetch(u, o); } : null);
   function esFormData(b) { return !!(b && win && win.FormData && b instanceof win.FormData); }
   function cabecera(r, n) { try { return r.headers && r.headers.get ? r.headers.get(n) : null; } catch (e) { return null; } }
@@ -1750,6 +1950,7 @@ function crearPlataforma(win, opciones) {
     fd.append('proyecto', zip, zip.name || 'proyecto.zip');
     fd.append('resultado', resultado, resultado.name || 'resultado_' + practica + '.json');
     fd.append('veredicto', JSON.stringify(veredicto));
+    if (verConf) fd.append('configuracion', String(verConf));
     if (!win.XMLHttpRequest || opciones.sinXHR) return peticion('POST', 'entregas', fd);
     /* XMLHttpRequest, porque fetch no informa del progreso de la subida */
     function intento(reintento) {
@@ -1776,6 +1977,8 @@ function crearPlataforma(win, opciones) {
     estado: function () { return peticion('GET', 'estado'); },
     guardarEstado: function (datos, version, resumen, keepalive) { var b = { datos: datos, version: version }; if (resumen) b.resumen = resumen; return peticion('PUT', 'estado', b, { keepalive: !!keepalive }); },
     fasesAbiertas: function () { return peticion('GET', 'fases-abiertas'); },
+    /* configuración del curso que ha publicado el profesorado: { version, publicada, configuracion }. La versión acompaña a cada entrega */
+    configuracion: function () { return peticion('GET', 'configuracion').then(function (r) { if (r.ok && r.json && r.datos) verConf = +r.datos.version || null; return r; }); },
     entregas: function (p) { return peticion('GET', 'entregas' + q({ practica: p })); },
     entrega: function (id) { return peticion('GET', 'entregas/' + (+id)); },
     archivos: function (id) { return peticion('GET', 'entregas/' + (+id) + '/archivos'); },
@@ -1790,6 +1993,8 @@ function crearPlataforma(win, opciones) {
       restablecer: function (id) { return peticion('POST', 'admin/reset/' + (+id)); },
       fases: function () { return peticion('GET', 'admin/fases'); },
       guardarFases: function (reglas) { return peticion('PUT', 'admin/fases', { reglas: reglas }); },
+      configuracion: function () { return peticion('GET', 'admin/configuracion'); },
+      publicarConfiguracion: function (c, versionBase, confirmar) { return peticion('PUT', 'admin/configuracion', { configuracion: c, version_base: versionBase, confirmar: !!confirmar }); },
       urlExport: function () { return BASE + 'admin/export.csv'; },
       borrarCurso: function (confirmacion) { return peticion('DELETE', 'admin/curso', { confirmacion: confirmacion }); },
       auditoria: function (limite, antes) { return peticion('GET', 'admin/auditoria' + q({ limite: limite, antes_de: antes })); }
@@ -1905,14 +2110,14 @@ function crearPlataformaUI(win) {
     if (antes && antes.focus && doc.contains(antes)) antes.focus();
   }
   var MARCA = '<p class="plat-marca"><span class="plat-uja">Universidad de Jaén</span><span> · Estructuras de Datos · curso 2026/27</span></p>';
-  var PIE = '<p class="plat-pie">Material docente de la unidad <a href="https://digiagro.ujaen.es/">DigiAgro (INUO, Universidad de Jaén)</a>. La cooperativa Olivarera Torrealmen y sus personajes son ficticios.</p>';
+  var PIE = '<p class="plat-pie">Material docente de la unidad <a href="https://digiagro.ujaen.es/">DigiAgro (INUO, Universidad de Jaén)</a>. La cooperativa Olivarera El Orden y sus personajes son ficticios.</p>';
   function clausula() { return win.CLAUSULA_HTML ? '<section class="plat-clausula" aria-label="Información sobre protección de datos" tabindex="0">' + win.CLAUSULA_HTML + '</section>' : ''; }
   function mensaje(c, t, tipo) { var m = c.querySelector('.plat-msg'); if (m) { m.textContent = t || ''; m.className = 'plat-msg' + (tipo ? ' ' + tipo : ''); } }
   /* acceso: usuario y contraseña; con 429 se respeta Retry-After */
   function acceso(plat, listo, op) {
     op = op || {};
     var c = abrirCapa('<div class="plat-tarjeta plat-acceso"><div class="plat-izq">' + MARCA +
-      '<h1 id="plat-acc-t">La campaña de Torrealmen</h1>' +
+      '<h1 id="plat-acc-t"><span class="olivo" role="img" aria-label="Olivo, el juego de Estructuras de Datos"><svg class="olivo-o" viewBox="1 0 18 23" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" transform="rotate(14 10 11.5)" d="M10 1.4c4.900 0 8 4.600 8 10.300s-3.100 10-8 10-8-4.300-8-10 3.100-10.300 8-10.300zm.2 3.900c-1.900 0-3 2-3 4.800s1.100 4.700 3 4.700 3-1.900 3-4.700-1.100-4.800-3-4.800z"/></svg><span aria-hidden="true">(livo)</span></span></h1><p class="plat-lema">El juego de Estructuras de Datos</p>' +
       '<p class="plat-sub">' + esc(op.texto || 'Entra con tu usuario de la UJA y la contraseña que te ha dado el profesorado. Tu partida y tus prácticas se guardan en el servidor de la universidad.') + '</p>' +
       '<form class="plat-form" novalidate>' +
         '<label for="plat-u">Usuario de la UJA</label><input id="plat-u" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>' +
@@ -1974,8 +2179,8 @@ function crearPlataformaUI(win) {
     c.querySelector('button').addEventListener('click', function () { cerrarCapa(); reintentar(); });
   }
   /* banda fija de «Ver como» */
-  function banda(nombre, salir) {
-    var b = nodo('<div class="plat-banda" role="status"><span>Viendo la partida de <b>' + esc(nombre) + '</b> · solo lectura</span><a href="' + esc(salir) + '">Salir</a></div>');
+  function banda(nombre, salir, demo) {
+    var b = nodo('<div class="plat-banda" role="status"><span>' + (demo ? '<b>Clase de ejemplo</b>, estudiante ficticio · ' : '') + 'Viendo la partida de <b>' + esc(nombre) + '</b> · solo lectura</span><a href="' + esc(salir) + '">Salir</a></div>');
     doc.body.appendChild(b); doc.body.classList.add('plat-con-banda');
     return b;
   }
@@ -1998,10 +2203,11 @@ function crearPlataformaUI(win) {
   }
   function historialHTML(entregas) {
     if (!entregas || !entregas.length) return '<p class="plat-vacio">Aún no has subido esta práctica.</p>';
-    return sparkline(entregas) + '<div class="plat-tabla-c"><table class="plat-tabla"><thead><tr><th scope="col">Fecha</th><th scope="col" class="num">Operaciones</th><th scope="col" class="num">Tiempo</th><th scope="col">Válida</th></tr></thead><tbody>' +
+    var viejas = entregas.filter(function (e) { return e.anterior; }).length;
+    return sparkline(entregas.filter(function (e) { return !e.anterior; })) + (viejas ? '<p class="plat-vacio">La gráfica no incluye ' + (viejas === 1 ? 'una entrega hecha' : viejas + ' entregas hechas') + ' con una configuración anterior del curso.</p>' : '') + '<div class="plat-tabla-c"><table class="plat-tabla"><thead><tr><th scope="col">Fecha</th><th scope="col" class="num">Operaciones</th><th scope="col" class="num">Tiempo</th><th scope="col">Válida</th></tr></thead><tbody>' +
       entregas.map(function (e) {
         var v = e.veredicto || {};
-        return '<tr><td>' + fecha(e.fecha) + '</td><td class="num">' + nf(opsDe(e), opsDe(e) % 1 ? 2 : 0) + '</td><td class="num">' + (typeof v.tiempo_ms === 'number' ? nf(v.tiempo_ms, 1) + ' ms' : '—') + '</td><td>' + (v.valido === true ? '<span class="plat-si">Sí</span>' : v.valido === false ? '<span class="plat-no">No</span>' : '—') + '</td></tr>';
+        return '<tr><td>' + fecha(e.fecha) + (e.anterior ? '<br><small>configuración anterior</small>' : '') + '</td><td class="num">' + nf(opsDe(e), opsDe(e) % 1 ? 2 : 0) + '</td><td class="num">' + (typeof v.tiempo_ms === 'number' ? nf(v.tiempo_ms, 1) + ' ms' : '—') + '</td><td>' + (v.valido === true ? '<span class="plat-si">Sí</span>' : v.valido === false ? '<span class="plat-no">No</span>' : '—') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
   }
   /* ---------- subir una práctica: zip del proyecto + resultado_Px.json + veredicto calculado aquí ---------- */
@@ -2048,6 +2254,8 @@ function crearPlataformaUI(win) {
         if (!obj) { bt.disabled = false; msg('El resultado no es JSON: elige el resultado_' + p + '.json que escribe tu práctica.', 'error'); return; }
         if (obj.practica && obj.practica !== p) { bt.disabled = false; msg('Ese resultado es de la ' + esc(obj.practica) + ', no de la ' + p + '.', 'error'); return; }
         var v = op.validar(texto), ver = { valido: !!v.ok, operaciones: v.ok ? v.opsAlumno : (typeof v.opsReportadas === 'number' && isFinite(v.opsReportadas) ? v.opsReportadas : null), tiempo_ms: v.ok ? v.ms : (+obj.tiempo_ms || null), mensaje: v.ok ? v.comparativa : v.error };
+        if (v.ok && typeof v.k === 'number') { ver.k = v.k; ver.referencia = v.opsRef; }
+        if (v.otraConfig) { bt.disabled = false; msg(esc(v.error), 'error'); return; }
         var blob = res || new win.Blob([texto], { type: 'application/json' }); if (!res) blob.name = previo.nombre;
         prog.hidden = false; barra.value = 0; pt.textContent = '0 %';
         msg(v.ok ? 'Resultado válido. Subiendo…' : 'El resultado no cuadra con el juego (' + esc(v.error) + '). Se sube igualmente, marcado como no válido.', v.ok ? '' : 'aviso');
@@ -2072,10 +2280,29 @@ function crearPlataformaUI(win) {
 /* Arranque: decide si hay plataforma y, si la hay, deja la partida lista antes de llamar a listo(ctx).
    ctx = null sin servidor; si no, { plat, ui, usuario, inicial (GET api/estado), fases, soloLectura, estudiante }.
    op.omitir: no buscar servidor (por ejemplo, dentro de un paquete SCORM). op.alSinSesion: la sesión caducó a mitad de partida. */
+/* clase de ejemplo (?demo): datos ficticios en clase-demo.js, sin servidor y sin guardar nada. Vale también al abrir el archivo suelto */
+function cargarClaseDemo(win, listo) {
+  if (win.crearPlataformaDemo) { listo(win.crearPlataformaDemo(win)); return; }
+  var s = win.document.createElement('script'); s.src = 'clase-demo.js';
+  s.onload = function () { listo(win.crearPlataformaDemo ? win.crearPlataformaDemo(win) : null); }; s.onerror = function () { listo(null); };
+  win.document.head.appendChild(s);
+}
 function arrancarPlataforma(win, op, listo) {
   'use strict';
   op = op || {};
-  var loc = win.location || {};
+  var loc = win.location || {}, dm = /[?&]demo=(\d+)(&|$)/.exec(loc.search || '');
+  function confDe(r) { return (r && r.ok && r.json && r.datos && r.datos.configuracion) || null; }
+  if (dm && !op.omitir) {
+    win.CLASE_EJEMPLO = true;
+    cargarClaseDemo(win, function (pd) {
+      if (!pd) { listo(null); return; }
+      Promise.all([pd.admin.verComo(+dm[1]), pd.configuracion()]).then(function (dos) {
+        var r = dos[0]; if (!r.ok) { listo(null); return; }
+        listo({ plat: pd, ui: crearPlataformaUI(win), usuario: pd.usuario(), soloLectura: true, demo: true, estudiante: r.datos.estudiante, inicial: { datos: r.datos.datos, version: r.datos.version, resumen: r.datos.resumen }, fases: r.datos.fases_abiertas, configuracion: confDe(dos[1]) });
+      });
+    });
+    return null;
+  }
   if (op.omitir || !win.fetch || !/^https?:$/.test(loc.protocol || '')) { listo(null); return null; }
   var ui = null, plat = crearPlataforma(win, { alSinSesion: function () { if (ui && op.alSinSesion) op.alSinSesion(plat, ui); } });
   var ver = /[?&]ver=(\d+)(&|$)/.exec(loc.search || '');
@@ -2086,16 +2313,17 @@ function arrancarPlataforma(win, op, listo) {
       var u = plat.usuario();
       if (u.debe_cambiar) { ui.cambio(plat, seguir); return; }
       if (ver && u.rol === 'docente') {
-        plat.admin.verComo(+ver[1]).then(function (r) {
+        Promise.all([plat.admin.verComo(+ver[1]), plat.configuracion()]).then(function (dos) {
+          var r = dos[0];
           if (!r.ok) { ui.fallo((r.datos && r.datos.mensaje) || 'No se pudo abrir esa partida.', seguir); return; }
           var e = r.datos.estudiante || {};
-          listo({ plat: plat, ui: ui, usuario: u, soloLectura: true, estudiante: e, inicial: { datos: r.datos.datos, version: r.datos.version, resumen: r.datos.resumen }, fases: r.datos.fases_abiertas || null });
+          listo({ plat: plat, ui: ui, usuario: u, soloLectura: true, estudiante: e, inicial: { datos: r.datos.datos, version: r.datos.version, resumen: r.datos.resumen }, fases: r.datos.fases_abiertas || null, configuracion: confDe(dos[1]) });
         }, function () { ui.fallo('No se pudo conectar con el servidor.', seguir); });
         return;
       }
-      Promise.all([plat.estado(), plat.fasesAbiertas()]).then(function (rs) {
+      Promise.all([plat.estado(), plat.fasesAbiertas(), plat.configuracion()]).then(function (rs) {
         if (!rs[0].ok) { ui.fallo((rs[0].datos && rs[0].datos.mensaje) || 'No se pudo cargar tu partida.', seguir); return; }
-        listo({ plat: plat, ui: ui, usuario: u, soloLectura: false, inicial: rs[0].datos, fases: rs[1].ok && rs[1].datos ? rs[1].datos.fases : null });
+        listo({ plat: plat, ui: ui, usuario: u, soloLectura: false, inicial: rs[0].datos, fases: rs[1].ok && rs[1].datos ? rs[1].datos.fases : null, configuracion: confDe(rs[2]) });
       }, function () { ui.fallo('No se pudo conectar con el servidor para cargar tu partida.', seguir); });
     }
     if (d.sesion) seguir(); else ui.acceso(plat, seguir);
@@ -2123,6 +2351,14 @@ function arrancarPlataforma(win, op, listo) {
 
   /* ---------- arranque: acceso, cambio de contraseña y rol ---------- */
   function arrancar() {
+    if (/[?&]demo=1(&|$)/.test(location.search)) {
+      W.CLASE_EJEMPLO = true; $('dc-demo').hidden = false;
+      cargarClaseDemo(W, function (p) {
+        if (!p) { fueraDeServicio('No se pudo cargar la clase de ejemplo (<code>clase-demo.js</code>).'); return; }
+        plat = p; ui = crearPlataformaUI(W); yo = plat.usuario(); montar();
+      });
+      return;
+    }
     if (!W.fetch || !/^https?:$/.test(location.protocol)) { fueraDeServicio('Abre esta página desde el servidor de la asignatura: necesita la plataforma con cuentas.'); return; }
     plat = crearPlataforma(W, { alSinSesion: function () { if (!D.querySelector('.plat-capa')) ui.acceso(plat, function () { location.reload(); }, { texto: 'Tu sesión ha caducado. Vuelve a entrar.' }); } });
     plat.detectar().then(function (d) {
@@ -2137,13 +2373,13 @@ function arrancarPlataforma(win, op, listo) {
       if (d.sesion) seguir(); else ui.acceso(plat, seguir, { texto: 'Panel del profesorado. Entra con tu cuenta docente.' });
     });
   }
-  function fueraDeServicio(html) { $('dc-app').innerHTML = '<div class="dc-vacio"><h1>Panel del profesorado</h1><p>' + html + '</p></div>'; }
+  function fueraDeServicio(html) { $('dc-app').innerHTML = '<div class="dc-vacio"><h1>Panel del profesorado</h1><p>' + html + '</p>' + (W.CLASE_EJEMPLO ? '' : '<p><a class="dc-b dc-pri" href="docente.html?demo=1#clase">Ver una clase de ejemplo</a></p>') + '</div>'; }
 
   /* ---------- montaje y pestañas ---------- */
-  var VISTAS = [['estudiantes', 'Estudiantes'], ['fases', 'Fases'], ['cuentas', 'Cuentas'], ['auditoria', 'Auditoría'], ['curso', 'Curso']];
+  var VISTAS = [['clase', 'Clase'], ['estudiantes', 'Estudiantes'], ['configuracion', 'Configuración'], ['fases', 'Fases'], ['cuentas', 'Cuentas'], ['auditoria', 'Auditoría'], ['curso', 'Curso']];
   function montar() {
-    $('dc-quien').innerHTML = '<span>' + esc(nombre(yo)) + '</span><a class="dc-b" href="index.html#jugar">Ir al juego</a><button type="button" class="dc-b" id="dc-salir">Cerrar sesión</button>';
-    $('dc-salir').addEventListener('click', function () { plat.salir().then(function () { location.reload(); }, function () { location.reload(); }); });
+    $('dc-quien').innerHTML = '<span>' + esc(nombre(yo)) + '</span><a class="dc-b" href="index.html#jugar">Ir al juego</a>' + (plat.demo ? '<a class="dc-b" href="docente.html">Salir del ejemplo</a>' : '<button type="button" class="dc-b" id="dc-salir">Cerrar sesión</button>');
+    if ($('dc-salir')) $('dc-salir').addEventListener('click', function () { plat.salir().then(function () { location.reload(); }, function () { location.reload(); }); });
     $('dc-nav').innerHTML = VISTAS.map(function (v) { return '<a href="#' + v[0] + '" data-vista="' + v[0] + '">' + v[1] + '</a>'; }).join('');
     $('dc-app').innerHTML = VISTAS.map(function (v) { return '<section class="dc-vista" id="v-' + v[0] + '" aria-labelledby="t-' + v[0] + '" hidden></section>'; }).join('');
     W.addEventListener('hashchange', vista);
@@ -2155,10 +2391,10 @@ function arrancarPlataforma(win, op, listo) {
     });
   }
   function vista() {
-    var v = (location.hash || '#estudiantes').slice(1); if (!VISTAS.some(function (x) { return x[0] === v; })) v = 'estudiantes';
+    var v = (location.hash || '').slice(1); if (!VISTAS.some(function (x) { return x[0] === v; })) v = plat.demo ? 'clase' : 'estudiantes';
     VISTAS.forEach(function (x) { $('v-' + x[0]).hidden = x[0] !== v; });
     [].forEach.call($('dc-nav').querySelectorAll('a'), function (a) { if (a.getAttribute('data-vista') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    ({ estudiantes: pintarEstudiantes, fases: pintarFases, cuentas: pintarCuentas, auditoria: pintarAuditoria, curso: pintarCurso })[v]();
+    ({ clase: pintarClase, configuracion: pintarConfiguracion, estudiantes: pintarEstudiantes, fases: pintarFases, cuentas: pintarCuentas, auditoria: pintarAuditoria, curso: pintarCurso })[v]();
   }
 
   /* ---------- estudiantes: matriz de fases × categoría y prácticas × última entrega ---------- */
@@ -2167,15 +2403,15 @@ function arrancarPlataforma(win, op, listo) {
       if (!r.ok) { msg('dc-est-msg', errorDe(r), 'error'); return; }
       ST.est = r.datos.estudiantes || [];
       ST.est.forEach(function (e) { (e.grupo || '').split(',').forEach(function (g) { g = g.trim(); if (g && ST.grupos.indexOf(g) < 0) ST.grupos.push(g); }); });
-      if (!$('v-estudiantes').hidden) pintarEstudiantes();
+      if (!$('v-estudiantes').hidden) pintarEstudiantes(); if (!$('v-clase').hidden) pintarClase();
     });
   }
-  var CAT = { virgen_extra: ['VE', 'virgen extra'], virgen: ['V', 'virgen'], lampante: ['L', 'lampante'], jugada: ['J', 'jugada, sin resumen'] };
+  var CAT = { virgen_extra: ['VE', 'virgen extra'], virgen: ['V', 'virgen'], lampante: ['L', 'lampante'], jugada: ['J', 'jugada con la referencia, sin código propio'] };
   function celdaFase(v) { if (!v) return '<td class="f vacia"><span class="sr">sin jugar</span><span aria-hidden="true">·</span></td>'; var c = CAT[v] || [v, v]; return '<td class="f"><span class="cat cat-' + v + '" title="' + c[1] + '">' + c[0] + '<span class="sr"> (' + c[1] + ')</span></span></td>'; }
   function celdaPr(p, o, e) {
     if (!o || !o.entregas) return '<td class="p vacia"><span class="sr">sin entregas</span><span aria-hidden="true">·</span></td>';
     var v = o.valida === true ? 'si' : o.valida === false ? 'no' : 'nd';
-    return '<td class="p"><button type="button" class="pr pr-' + v + '" data-entrega="' + o.ultima_id + '" data-est="' + e.id + '" data-pr="' + p + '" title="Ver el código de la última entrega">' +
+    return '<td class="p"><button type="button" class="pr pr-' + v + '" data-entrega="' + o.ultima_id + '" data-est="' + e.id + '" data-pr="' + p + '" title="Ver el código de la última entrega' + (o.anterior ? ' (de una configuración anterior)' : '') + '">' +
       '<span class="pr-m" aria-hidden="true">' + (v === 'si' ? '✓' : v === 'no' ? '×' : '?') + '</span>' + fechaCorta(o.ultima) + (o.entregas > 1 ? '<span class="pr-n"> · ' + o.entregas + '</span>' : '') +
       '<span class="sr">: ' + (v === 'si' ? 'válida' : v === 'no' ? 'no válida' : 'sin veredicto') + ', ' + o.entregas + ' entregas</span></button></td>';
   }
@@ -2184,10 +2420,10 @@ function arrancarPlataforma(win, op, listo) {
     if (!v.firstChild) {
       v.innerHTML = '<header class="dc-cab"><h1 id="t-estudiantes">Estudiantes</h1><p class="dc-sub">Progreso de cada estudiante en las fases del juego y última entrega de cada práctica. Pulsa una entrega para ver su código.</p></header>' +
         '<div class="dc-barra"><label>Grupo <select id="f-grupo"></select></label><label class="dc-buscar">Buscar <input type="search" id="f-buscar" placeholder="Nombre o usuario" autocomplete="off"></label><span class="dc-cuenta" id="f-cuenta" aria-live="polite"></span><a class="dc-b" href="' + plat.admin.urlExport() + '" download>Exportar CSV</a></div>' +
-        '<p class="dc-leyenda"><span class="cat cat-virgen_extra">VE</span> virgen extra <span class="cat cat-virgen">V</span> virgen <span class="cat cat-lampante">L</span> lampante <span class="cat cat-jugada">J</span> jugada sin resumen · <span class="pr pr-si ley"><span class="pr-m">✓</span></span> entrega válida <span class="pr pr-no ley"><span class="pr-m">×</span></span> no válida</p>' +
+        '<p class="dc-leyenda"><span class="cat cat-virgen_extra">VE</span> virgen extra <span class="cat cat-virgen">V</span> virgen <span class="cat cat-lampante">L</span> lampante <span class="cat cat-jugada">J</span> jugada sin código propio · <span class="pr pr-si ley"><span class="pr-m">✓</span></span> entrega válida <span class="pr pr-no ley"><span class="pr-m">×</span></span> no válida</p>' +
         '<div class="dc-msg" id="dc-est-msg" role="alert"></div><div class="dc-matriz-c" id="dc-matriz" tabindex="0" role="region" aria-label="Matriz de progreso"></div>';
     }
-    $('f-grupo').innerHTML = '<option value="">Todos los grupos</option>' + ST.grupos.map(function (g) { return '<option' + (g === ST.grupo ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('');
+    $('f-grupo').innerHTML = opcionesGrupo();
     var f = ST.filtro.toLowerCase(), lista = ST.est.filter(function (e) { return !f || (nombre(e) + ' ' + e.usuario).toLowerCase().indexOf(f) >= 0; });
     $('f-cuenta').textContent = lista.length + ' de ' + ST.est.length + ' estudiantes';
     if (!ST.est.length) { $('dc-matriz').innerHTML = '<p class="dc-vacio-t">Aún no hay estudiantes' + (ST.grupo ? ' en este grupo' : '') + '. Importa el CSV de participantes de Platea en <a href="#cuentas">Cuentas</a>.</p>'; return; }
@@ -2196,7 +2432,7 @@ function arrancarPlataforma(win, op, listo) {
       lista.map(function (e) {
         return '<tr><th scope="row" class="est"><b>' + esc(nombre(e)) + '</b><span>' + esc(e.usuario) + ' · ' + esc(e.grupo || 'sin grupo') + (e.debe_cambiar ? ' · <i>sin primer acceso</i>' : '') + '</span><span>Último acceso: ' + (e.ultimo_acceso ? fechaHora(e.ultimo_acceso) : 'nunca') + '</span></th>' +
           FASES.map(function (x) { return celdaFase(e.fases && e.fases[x]); }).join('') + PRACTICAS.map(function (p) { return celdaPr(p, e.practicas && e.practicas[p], e); }).join('') +
-          '<td class="acc"><a class="dc-b" href="index.html?ver=' + e.id + '#jugar">Ver como</a><button type="button" class="dc-b" data-codigo="' + e.id + '">Entregas</button><button type="button" class="dc-b dc-b-sec" data-reset="' + e.id + '">Restablecer contraseña</button></td></tr>';
+          '<td class="acc"><button type="button" class="dc-b" data-ficha="' + e.id + '">Ficha</button><a class="dc-b" href="' + enlaceVer(e.id) + '">Ver como</a><button type="button" class="dc-b" data-codigo="' + e.id + '">Entregas</button><button type="button" class="dc-b dc-b-sec" data-reset="' + e.id + '">Restablecer contraseña</button></td></tr>';
       }).join('') + '</tbody>' + resumenGrupo(lista) + '</table>';
   }
   /* fila de resumen: cuántos estudiantes de la lista hay en cada categoría por fase y cuántos tienen la práctica válida */
@@ -2216,7 +2452,7 @@ function arrancarPlataforma(win, op, listo) {
 
   /* ---------- capa común (código, confirmaciones) ---------- */
   var antes = null;
-  function abrirCapa(html, etq) { antes = D.activeElement; var c = $('dc-capa'); c.innerHTML = '<div class="dc-dialogo" role="dialog" aria-modal="true" aria-labelledby="' + etq + '">' + html + '</div>'; c.hidden = false; $('dc-raiz').setAttribute('inert', ''); var f = c.querySelector('[autofocus], button, input'); if (f) f.focus(); }
+  function abrirCapa(html, etq) { if ($('dc-capa').hidden) antes = D.activeElement; var c = $('dc-capa'); c.innerHTML = '<div class="dc-dialogo" role="dialog" aria-modal="true" aria-labelledby="' + etq + '">' + html + '</div>'; c.hidden = false; $('dc-raiz').setAttribute('inert', ''); var f = c.querySelector('[autofocus], button, input'); if (f) f.focus(); }
   function cerrarCapa() { var c = $('dc-capa'); c.hidden = true; c.innerHTML = ''; $('dc-raiz').removeAttribute('inert'); if (antes && antes.focus) antes.focus(); }
 
   /* ---------- visor de código: árbol de archivos, texto con resaltado propio de C++, zip y revalidación ---------- */
@@ -2258,7 +2494,7 @@ function arrancarPlataforma(win, op, listo) {
     plat.admin.entregas(VIS.est.id, VIS.practica).then(function (r) {
       if (!r.ok) { $('vis-ents').innerHTML = '<li>' + errorDe(r) + '</li>'; return; }
       VIS.entregas = r.datos.entregas || [];
-      $('vis-ents').innerHTML = VIS.entregas.length ? VIS.entregas.map(function (x) { var v = x.veredicto || {}; return '<li><button type="button" class="dc-ent" data-ent="' + x.id + '"><b>' + esc(x.practica) + '</b> ' + fechaHora(x.fecha) + '<span class="' + (v.valido === true ? 'plat-si' : v.valido === false ? 'plat-no' : '') + '">' + (v.valido === true ? 'válida' : v.valido === false ? 'no válida' : 'sin veredicto') + '</span></button></li>'; }).join('') : '<li>Sin entregas' + (VIS.practica ? ' de la ' + VIS.practica : '') + '.</li>';
+      $('vis-ents').innerHTML = VIS.entregas.length ? VIS.entregas.map(function (x) { var v = x.veredicto || {}; return '<li><button type="button" class="dc-ent" data-ent="' + x.id + '"><b>' + esc(x.practica) + '</b> ' + fechaHora(x.fecha) + '<span class="' + (v.valido === true ? 'plat-si' : v.valido === false ? 'plat-no' : '') + '">' + (v.valido === true ? 'válida' : v.valido === false ? 'no válida' : 'sin veredicto') + (x.anterior ? ' · config. anterior' : '') + '</span></button></li>'; }).join('') : '<li>Sin entregas' + (VIS.practica ? ' de la ' + VIS.practica : '') + '.</li>';
       var id = entregaId || (VIS.entregas[0] && VIS.entregas[0].id); if (id) abrirEntrega(id);
     });
   }
@@ -2270,7 +2506,7 @@ function arrancarPlataforma(win, op, listo) {
       '<p>Veredicto del navegador del estudiante: <b class="' + (v.valido ? 'plat-si' : 'plat-no') + '">' + (v.valido ? 'válida' : 'no válida') + '</b>' + (typeof v.operaciones === 'number' ? ' · ' + v.operaciones.toLocaleString('es-ES') + ' operaciones' : '') + (typeof v.tiempo_ms === 'number' ? ' · ' + v.tiempo_ms.toLocaleString('es-ES') + ' ms' : '') + '</p>' +
       (v.mensaje ? '<p class="dc-cita">' + esc(v.mensaje) + '</p>' : '') +
       ((x.descartados || []).length ? '<p class="dc-nota">' + x.descartados.length + ' archivos descartados al subir (binarios o extensiones no permitidas).</p>' : '') +
-      '<p class="dc-fila"><button type="button" class="dc-b dc-pri" data-revalidar="' + x.id + '">Revalidar en el navegador</button><a class="dc-b" href="' + plat.urlZip(x.id) + '" download>Descargar zip</a></p>';
+      '<p class="dc-fila"><button type="button" class="dc-b dc-pri" data-revalidar="' + x.id + '">Revalidar en el navegador</button>' + (plat.urlZip(x.id) ? '<a class="dc-b" href="' + plat.urlZip(x.id) + '" download>Descargar zip</a>' : '') + '</p>';
     msg('vis-msg', '');
     $('vis-arbol').innerHTML = '<p class="dc-nota">Cargando archivos…</p>';
     plat.archivos(id).then(function (r) {
@@ -2296,6 +2532,7 @@ function arrancarPlataforma(win, op, listo) {
     msg('vis-msg', 'Revalidando…');
     plat.entrega(id).then(function (r) {
       if (!r.ok) { msg('vis-msg', errorDe(r), 'error'); return; }
+      if (!r.datos.resultado || r.datos.resultado.demo) { msg('vis-msg', 'Es una entrega de ejemplo: no guarda el resultado, así que no hay nada que revalidar.', 'aviso'); return; }
       var v = Juego.validarPractica(r.datos.resultado), prev = (r.datos.veredicto || {}).valido;
       var coincide = !!v.ok === !!prev;
       msg('vis-msg', (v.ok ? '<b>Válida al revalidar.</b> ' + esc(v.comparativa) : '<b>No válida al revalidar.</b> ' + esc(v.error)) + ' ' + (coincide ? 'Coincide con el veredicto del estudiante.' : '<b>No coincide con el veredicto que envió su navegador.</b>'), v.ok && coincide ? 'ok' : coincide ? 'aviso' : 'error');
@@ -2324,13 +2561,13 @@ function arrancarPlataforma(win, op, listo) {
   function reglaDe(grupo, f) { return (ST.fases.reglas || []).filter(function (x) { return (x.grupo || null) === (grupo || null) && x.fase === f; })[0] || null; }
   function abiertaAhora(r) {
     if (!r || !r.abierta) return false;
-    var now = Date.now(), d = r.desde ? new Date(r.desde.length === 10 ? r.desde + 'T00:00' : r.desde).getTime() : -Infinity, h = r.hasta ? new Date(r.hasta.length === 10 ? r.hasta + 'T23:59:59' : r.hasta).getTime() : Infinity;
+    var now = hoy(), d = r.desde ? new Date(r.desde.length === 10 ? r.desde + 'T00:00' : r.desde).getTime() : -Infinity, h = r.hasta ? new Date(r.hasta.length === 10 ? r.hasta + 'T23:59:59' : r.hasta).getTime() : Infinity;
     return now >= d && now <= h;
   }
   function estadoTxt(r) {
     if (!r) return '<span class="est-no">Cerrada</span> · sin regla';
     if (!r.abierta) return '<span class="est-no">Cerrada</span>';
-    var ab = abiertaAhora(r), fu = r.desde && !ab && new Date(r.desde.length === 10 ? r.desde + 'T00:00' : r.desde).getTime() > Date.now();
+    var ab = abiertaAhora(r), fu = r.desde && !ab && new Date(r.desde.length === 10 ? r.desde + 'T00:00' : r.desde).getTime() > hoy();
     return ab ? '<span class="est-si">Abierta</span>' + (r.desde ? ' desde el ' + fechaCorta(r.desde) : '') + (r.hasta ? ' hasta el ' + fechaCorta(r.hasta) : '') : fu ? '<span class="est-prog">Programada</span> para el ' + fechaCorta(r.desde) : '<span class="est-no">Cerrada</span> · terminó el ' + fechaCorta(r.hasta);
   }
   function pintarFases() {
@@ -2399,7 +2636,7 @@ function arrancarPlataforma(win, op, listo) {
   }
 
   /* ---------- auditoría ---------- */
-  var ACC = { ver_como: 'Ver como', importar_csv: 'Importar CSV', restablecer_contrasena: 'Restablecer contraseña', cambiar_fases: 'Cambiar fases', exportar_csv: 'Exportar CSV', borrar_curso: 'Borrar curso', crear_docente: 'Crear docente', restablecer_docente: 'Restablecer docente' };
+  var ACC = { ver_como: 'Ver como', importar_csv: 'Importar CSV', restablecer_contrasena: 'Restablecer contraseña', cambiar_fases: 'Cambiar fases', exportar_csv: 'Exportar CSV', borrar_curso: 'Borrar curso', publicar_configuracion: 'Publicar configuración', crear_docente: 'Crear docente', restablecer_docente: 'Restablecer docente' };
   function pintarAuditoria() {
     var v = $('v-auditoria');
     v.innerHTML = '<header class="dc-cab"><h1 id="t-auditoria">Auditoría</h1><p class="dc-sub">Registro de las acciones del profesorado: cada «Ver como», importación, cambio de fases, restablecimiento, exportación y borrado. Lo más reciente, primero.</p></header><div class="dc-tabla-c"><table class="dc-tabla"><thead><tr><th scope="col">Fecha</th><th scope="col">Quién</th><th scope="col">Acción</th><th scope="col">Sobre</th><th scope="col">Detalle</th><th scope="col">IP</th></tr></thead><tbody id="au-filas"></tbody></table></div><div class="dc-msg" id="au-msg" role="status"></div><p class="dc-fila"><button type="button" class="dc-b" id="au-mas" hidden>Cargar más</button></p>';
@@ -2441,9 +2678,184 @@ function arrancarPlataforma(win, op, listo) {
     });
   }
 
+  /* ---------- clase: quién necesita atención, implementaciones sobre los mismos datos y evolución ---------- */
+  var COLS = [['A', 'P0'], ['A', 'P1'], ['B', 'P2'], ['C', 'P4'], ['D', 'P3'], ['E', 'P5'], ['F', null], ['G', 'P6'], ['H', null]];
+  var CONPR = ['P1', 'P2', 'P4', 'P3', 'P5', 'P6'], FDE = { P0: 'A', P1: 'A', P2: 'B', P3: 'D', P4: 'C', P5: 'E', P6: 'G' };
+  var DIA = 86400000, KMAX = 4, CORTE = 7; /* CORTE: días de margen antes de avisar de una entrega que falta */
+  function hoy() { return plat && plat.hoy ? Date.parse(plat.hoy) : Date.now(); }
+  function nfe(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function equis(k) { return '×' + (k >= 10 ? nfe(k, 0) : nfe(k, 2)); }
+  function objetivo() { return (ST.conf && ST.conf.configuracion && ST.conf.configuracion.objetivo) || { virgen: 1.5, extra: 1.15 }; }
+  function kDe(e) { var v = e.veredicto || {}; if (v.valido !== true) return null; if (typeof v.k === 'number') return v.k; return v.operaciones > 0 && v.referencia > 0 ? v.operaciones / v.referencia : null; }
+  function cargarClase() {
+    return Promise.all([plat.admin.entregas(null, null), plat.admin.configuracion()]).then(function (rs) {
+      if (!rs[0].ok) { msg('cl-msg', errorDe(rs[0]), 'error'); return; }
+      ST.conf = rs[1].ok ? rs[1].datos : ST.conf;
+      var todas = (rs[0].datos.entregas || []).slice().sort(function (a, b) { return a.id - b.id; });
+      ST.viejas = todas.filter(function (e) { return e.anterior; }).length;
+      var ix = {}; todas.forEach(function (e) {
+        if (e.anterior) return;
+        var u = ix[e.usuario_id] = ix[e.usuario_id] || {}, o = u[e.practica] = u[e.practica] || { l: [], ks: [], racha: 0, ult: null };
+        var k = kDe(e); o.l.push(e); o.ult = e; if ((e.veredicto || {}).valido === true) { o.racha = 0; if (k != null) o.ks.push(k); } else if ((e.veredicto || {}).valido === false) o.racha++;
+      });
+      ST.ix = ix; if (!$('v-clase').hidden) pintarClase();
+    }, function () { msg('cl-msg', 'No se pudo conectar con el servidor.', 'error'); });
+  }
+  function de(e, p) { return (ST.ix && ST.ix[e.id] && ST.ix[e.id][p]) || null; }
+  function ultValida(o) { return !!o && !!o.ult && (o.ult.veredicto || {}).valido === true; }
+  function ultK(o) { return ultValida(o) ? kDe(o.ult) : null; }
+  /* días que lleva abierta la fase para el grupo del estudiante; null si está cerrada o no se sabe */
+  function diasAbierta(f, grupo) {
+    if (!ST.fases) return null;
+    var r = null; (grupo || '').split(',').forEach(function (g) { g = g.trim(); if (g && !r) r = reglaDe(g, f); }); r = r || reglaDe(null, f);
+    if (!r || !r.desde || !abiertaAhora(r)) return null;
+    return Math.floor((hoy() - new Date(r.desde.length === 10 ? r.desde + 'T00:00' : r.desde).getTime()) / DIA);
+  }
+  var TIPOS = [['atascado', 'Atascados', 'Dos o más entregas seguidas no válidas.'], ['sinentrar', 'Sin entrar', 'Nunca han entrado o llevan más de dos semanas fuera.'], ['sinentregar', 'Con entregas pendientes', 'Les falta una práctica abierta hace más de una semana.'], ['lento', 'Código lento', 'Entregan bien, pero su estructura hace más del doble de operaciones que la referencia.']];
+  /* por qué atender a alguien: grupo (el primero que se cumpla) y motivos escritos */
+  function motivos(e) {
+    var m = [], tipo = null, faltan = [];
+    if (!e.ultimo_acceso) return { tipo: 'sinentrar', t: ['No ha entrado todavía.'] };
+    PRACTICAS.forEach(function (p) { var o = de(e, p); if (o && o.racha >= 2) { tipo = 'atascado'; m.push(o.racha + ' entregas seguidas no válidas en la ' + p + '. La última: «' + (o.ult.veredicto.mensaje || 'sin mensaje') + '»'); } });
+    var dias = Math.floor((hoy() - Date.parse(e.ultimo_acceso)) / DIA);
+    PRACTICAS.forEach(function (p) { var d = diasAbierta(FDE[p], e.grupo); if (d != null && d >= CORTE && !de(e, p)) faltan.push(p); });
+    if (dias > 14) { tipo = tipo || 'sinentrar'; m.push('No entra desde el ' + fechaCorta(e.ultimo_acceso) + ', hace ' + dias + ' días.'); }
+    if (faltan.length) { tipo = tipo || 'sinentregar'; m.push('Sin entregar: ' + faltan.join(', ') + (faltan.length === 1 ? ', abierta hace ' + diasAbierta(FDE[faltan[0]], e.grupo) + ' días.' : '.')); }
+    var lentas = CONPR.filter(function (p) { var k = ultK(de(e, p)); return k != null && k > 2; });
+    if (lentas.length) { tipo = tipo || 'lento'; m.push('Código válido pero lento: ' + lentas.map(function (p) { return p + ' (' + equis(ultK(de(e, p))) + ')'; }).join(', ') + '.'); }
+    return tipo ? { tipo: tipo, t: m } : null;
+  }
+  function celdaK(e, col) {
+    var f = col[0], p = col[1], ob = objetivo(), c, t, sr;
+    if (!p) { var v = e.fases && e.fases[f], C = CAT[v]; return '<td class="k k-' + (v === 'virgen_extra' ? 'a' : v === 'virgen' ? 'b' : v === 'lampante' ? 'c' : 'x') + '">' + (C ? C[0] : '<span aria-hidden="true">·</span>') + '<span class="sr">' + (C ? ' (' + C[1] + ')' : 'sin jugar') + '</span></td>'; }
+    var o = de(e, p);
+    if (!o) { var vieja = e.practicas && e.practicas[p] && e.practicas[p].entregas; return '<td class="k k-x">' + (vieja ? '<span title="Entregada con una configuración anterior">ant.</span>' : '<span aria-hidden="true">·</span><span class="sr">sin entregar</span>') + '</td>'; }
+    var val = (o.ult.veredicto || {}).valido;
+    if (val === false) { c = 'd'; t = '✕ ' + o.racha; sr = ' entregas no válidas seguidas'; }
+    else if (val !== true) { c = 'x'; t = '?'; sr = ' sin veredicto'; }
+    else { var k = ultK(o); if (p === 'P0' || k == null) { c = 'a'; t = '✓'; sr = ' válida'; } else { c = k <= ob.extra ? 'a' : k <= ob.virgen ? 'b' : 'c'; t = equis(k); sr = c === 'a' ? ', con holgura' : c === 'b' ? ', cumple el objetivo' : ', no llega al objetivo'; } }
+    return '<td class="k k-' + c + '"><button type="button" data-ficha="' + e.id + '" data-pr="' + p + '" title="' + p + ' de ' + esc(nombre(e)) + '">' + (t.charAt(0) === '×' ? '<span class="k-g" aria-hidden="true">' + { a: '●', b: '◐', c: '○' }[c] + '</span>' : '') + t + '<span class="sr">' + sr + '</span></button></td>';
+  }
+  function mediana(l) { var s = l.slice().sort(function (a, b) { return a - b; }), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; }
+  function pos(k) { return 2 + 96 * Math.max(0, Math.min(1, Math.log(Math.max(0.5, k)) / Math.log(KMAX))); }
+  /* un punto por estudiante: operaciones de su última entrega válida frente a la referencia, en escala logarítmica de ×1 a ×4 */
+  function filaDist(p, lista) {
+    var ks = [], inv = 0, ent = 0; lista.forEach(function (e) { var o = de(e, p); if (!o) return; ent++; var k = ultK(o); if (k != null) ks.push(k); else if (!ultValida(o)) inv++; });
+    if (!ent) return '<div class="di-f"><b>' + p + '<small>fase ' + FDE[p] + '</small></b><p class="di-v">Sin entregas todavía.</p></div>';
+    var ob = objetivo(), pila = {}, md = mediana(ks), fuera = ks.filter(function (k) { return k > KMAX; });
+    var pts = ks.slice().sort(function (a, b) { return a - b; }).map(function (k) { var b = Math.round(pos(k) / 2.2), n = pila[b] = (pila[b] || 0) + 1; return '<circle class="' + (k <= ob.extra ? 'a' : k <= ob.virgen ? 'b' : 'c') + '" cx="' + (b * 11).toFixed(1) + '" cy="' + Math.max(7, 61 - (n - 1) * 10.5) + '" r="4.6"/>'; }).join('');
+    var txt = p + ': ' + ks.length + ' con entrega válida; mediana ' + (md != null ? equis(md) : 'sin datos') + (inv ? '; ' + inv + ' sin entrega válida' : '') + (fuera.length ? '; ' + fuera.length + ' por encima de ×4' : '');
+    return '<div class="di-f"><b>' + p + '<small>fase ' + FDE[p] + '</small></b><svg viewBox="0 0 500 76" role="img" aria-label="' + esc(txt) + '"><rect class="z1" x="' + pos(1) * 5 + '" y="2" width="' + ((pos(ob.virgen) - pos(1)) * 5).toFixed(1) + '" height="66"/><line class="ej" x1="0" x2="500" y1="68" y2="68"/><line class="ref" x1="' + pos(1) * 5 + '" x2="' + pos(1) * 5 + '" y1="2" y2="68"/>' + pts + (md != null ? '<path class="md" d="M' + (pos(md) * 5).toFixed(1) + ' 69l-6 7h12z"/>' : '') + '</svg>' +
+      '<p class="di-v">' + (md != null ? 'Mediana <b>' + equis(md) + '</b> · ' : '') + ks.length + (ks.length === 1 ? ' válida' : ' válidas') + (inv ? ' · <span class="plat-no">' + inv + ' sin válida</span>' : '') + (fuera.length ? ' · máx. ' + equis(Math.max.apply(null, fuera)) : '') + '</p></div>';
+  }
+  /* media de la clase en la 1.ª, 2.ª… entrega válida: quien ya no vuelve a entregar cuenta con su última. Recortada a ×10 para que un caso extremo no tape al resto */
+  function evolucionClase(p, lista) {
+    var series = [], tot = 0, rech = 0; lista.forEach(function (e) { var o = de(e, p); if (!o) return; tot += o.l.length; o.l.forEach(function (x) { if ((x.veredicto || {}).valido === false) rech++; }); if (o.ks.length) series.push(o.ks.map(function (k) { return Math.min(10, k); })); });
+    if (!series.length) return '';
+    var n = Math.max.apply(null, series.map(function (s) { return s.length; })), ms = [], i; for (i = 0; i < n; i++) ms.push(series.reduce(function (a, s) { return a + s[Math.min(i, s.length - 1)]; }, 0) / series.length);
+    var mx = 2.5, X = function (j) { return n > 1 ? 14 + 172 * j / (n - 1) : 100; }, Y = function (k) { return 62 - 52 * (Math.min(mx, k) - 1) / (mx - 1); };
+    var txt = p + ', media de operaciones de la estructura frente a la referencia por entrega válida: ' + ms.map(function (m, j) { return (j + 1) + '.ª ' + equis(m); }).join(', ');
+    return '<figure class="ev-f"><figcaption><b>' + p + '</b> ' + esc(String(Juego.PRACTICA_NOM && Juego.PRACTICA_NOM[p] || '').replace(/^[^·]*· ?/, '').split(':')[0]) + '</figcaption><svg viewBox="0 0 200 74" role="img" aria-label="' + esc(txt) + '"><line class="ref" x1="6" x2="194" y1="62" y2="62"/>' + (n > 1 ? '<polyline points="' + ms.map(function (m, j) { return X(j).toFixed(1) + ',' + Y(m).toFixed(1); }).join(' ') + '"/>' : '') + ms.map(function (m, j) { return '<circle cx="' + X(j).toFixed(1) + '" cy="' + Y(m).toFixed(1) + '" r="4"/>'; }).join('') + '</svg><p>' + (n > 1 ? '1.ª entrega <b>' + equis(ms[0]) + '</b> → ' + n + '.ª <b>' + equis(ms[n - 1]) + '</b>' : 'Media <b>' + equis(ms[0]) + '</b>') + '</p><p class="dc-nota">' + tot + (tot === 1 ? ' entrega' : ' entregas') + (rech ? ', ' + rech + (rech === 1 ? ' rechazada' : ' rechazadas') : '') + '</p></figure>';
+  }
+  function pintarClase() {
+    var v = $('v-clase');
+    if (!v.firstChild) v.innerHTML = '<header class="dc-cab"><h1 id="t-clase">Clase</h1><p class="dc-sub">Todos trabajan con la misma configuración y los mismos datos: lo que cambia entre estudiantes es su implementación.</p></header><div class="dc-barra"><label>Grupo <select id="cl-grupo"></select></label><span class="dc-cuenta" id="cl-cuenta" aria-live="polite"></span></div><div class="dc-msg" id="cl-msg" role="alert"></div><div id="cl-cuerpo"></div>';
+    $('cl-grupo').innerHTML = opcionesGrupo();
+    if (!ST.ix) { $('cl-cuerpo').innerHTML = '<p class="dc-vacio-t">Cargando…</p>'; cargarClase(); return; }
+    var lista = ST.est, entran = lista.filter(function (e) { return e.ultimo_acceso; }).length, ob = objetivo();
+    $('cl-cuenta').textContent = entran + ' de ' + lista.length + ' han entrado' + (ST.conf && ST.conf.version ? ' · configuración versión ' + ST.conf.version : '') + (ST.viejas ? ' · ' + ST.viejas + ' entregas de una configuración anterior, que aquí no cuentan' : '');
+    if (!lista.length) { $('cl-cuerpo').innerHTML = '<p class="dc-vacio-t">Aún no hay estudiantes' + (ST.grupo ? ' en este grupo' : '') + '. Importa el CSV de participantes de Platea en <a href="#cuentas">Cuentas</a>.</p>'; return; }
+    var at = lista.map(function (e) { var m = motivos(e); return m ? { e: e, m: m } : null; }).filter(Boolean);
+    $('cl-cuerpo').innerHTML =
+      '<section class="cl-s" aria-labelledby="cl-a"><h2 id="cl-a">A quién atender</h2>' + (at.length ? '<div class="at-g">' + TIPOS.map(function (t) {
+        var l = at.filter(function (x) { return x.m.tipo === t[0]; }); if (!l.length) return '';
+        return '<div class="at-c"><h3>' + t[1] + ' <span>' + l.length + '</span></h3><p class="dc-nota">' + t[2] + '</p><ul>' + l.map(function (x) { return '<li><button type="button" class="at-n" data-ficha="' + x.e.id + '">' + esc(nombre(x.e)) + '</button><span class="at-u">' + esc(x.e.grupo || 'sin grupo') + '</span><p>' + x.m.t.map(esc).join(' ') + '</p></li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>' : '<p>Nadie necesita atención ahora mismo: todos han entrado, entregan y sus entregas son válidas.</p>') + '</section>' +
+      '<section class="cl-s" aria-labelledby="cl-m"><h2 id="cl-m">Mapa de la clase</h2><p class="dc-nota">Operaciones de la estructura que programa cada estudiante, divididas entre las de la referencia.</p><p class="dc-leyenda cl-ley"><span><span class="k-l k-a"><i>●</i>×1</span> hasta ' + equis(ob.extra) + ', virgen extra</span><span><span class="k-l k-b"><i>◐</i>×1,3</span> hasta ' + equis(ob.virgen) + ', virgen</span><span><span class="k-l k-c"><i>○</i>×2</span> por encima, no llega al objetivo</span><span><span class="k-l k-d">✕ 2</span> no válidas seguidas</span><span><span class="k-l k-x">·</span> sin entregar o sin jugar</span></p>' +
+      '<div class="dc-matriz-c cl-mapa" tabindex="0" role="region" aria-label="Mapa de la clase"><table class="dc-matriz cl-t"><thead><tr><th scope="col" class="est">Estudiante</th>' + COLS.map(function (c) { return '<th scope="col" title="' + esc(NOMF[c[0]]) + '">' + c[0] + '<small>' + (c[1] || 'juego') + '</small></th>'; }).join('') + '</tr></thead><tbody>' + lista.map(function (e) { return '<tr><th scope="row" class="est"><button type="button" class="at-n" data-ficha="' + e.id + '">' + esc(nombre(e)) + '</button><span>' + esc(e.grupo || 'sin grupo') + '</span></th>' + COLS.map(function (c) { return celdaK(e, c); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>' +
+      '<section class="cl-s" aria-labelledby="cl-d"><h2 id="cl-d">Operaciones de la estructura frente a la referencia</h2><p class="dc-nota">Cada punto es la última entrega válida de un estudiante. La línea es la referencia (×1); la franja, el objetivo del curso (hasta ' + equis(ob.virgen) + '); el triángulo, la mediana.</p><div class="di">' + CONPR.map(function (p) { return filaDist(p, lista); }).join('') + '<div class="di-f di-e" aria-hidden="true"><b></b><div class="di-x">' + [1, 1.5, 2, 3, 4].map(function (k) { return '<span style="left:' + pos(k).toFixed(1) + '%">×' + nfe(k, k % 1 ? 1 : 0) + (k === 4 ? ' o más' : '') + '</span>'; }).join('') + '</div></div></div></section>' +
+      '<section class="cl-s" aria-labelledby="cl-e"><h2 id="cl-e">Cómo mejora la clase</h2><p class="dc-nota">Media de operaciones de la estructura frente a la referencia en cada entrega válida, todas a la misma escala: cuanto más cerca de la línea (×1), mejor. Los casos extremos cuentan como ×10.</p><div class="ev">' + CONPR.map(function (p) { return evolucionClase(p, lista); }).join('') + '</div></section>';
+  }
+  function opcionesGrupo() { return '<option value="">Todos los grupos</option>' + ST.grupos.map(function (g) { return '<option' + (g === ST.grupo ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join(''); }
+  function enlaceVer(id) { return (plat.demo ? 'index.html?demo=' : 'index.html?ver=') + id + '#jugar'; }
+  /* ficha: el recorrido de un estudiante */
+  function abrirFicha(id, p) {
+    var e = ST.est.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    if (!ST.ix) { cargarClase().then(function () { if (ST.ix) abrirFicha(id, p); }); return; }
+    var m = motivos(e), ob = objetivo();
+    var graf = CONPR.slice().sort().map(function (pr) {
+      var o = de(e, pr); if (!o) return '';
+      var n = o.l.length, ks = o.l.map(kDe), vs = ks.filter(function (k) { return k != null; }).map(function (k) { return Math.min(10, k); }), mx = Math.max.apply(null, vs.concat([2])), X = function (i) { return n > 1 ? 14 + 172 * i / (n - 1) : 100; }, Y = function (k) { return 62 - 48 * (Math.min(mx, k) - 1) / (mx - 1); };
+      var vals = ks.map(function (k, i) { return k == null ? null : [X(i), Y(k)]; }).filter(Boolean);
+      var txt = pr + ': ' + ks.map(function (k) { return k == null ? 'no válida' : equis(k); }).join(', ');
+      return '<figure class="ev-f"><figcaption><b>' + pr + '</b> fase ' + FDE[pr] + '</figcaption><svg viewBox="0 0 200 74" role="img" aria-label="' + esc(txt) + '"><rect class="z1" x="6" width="188" y="' + Y(ob.virgen).toFixed(1) + '" height="' + (62 - Y(ob.virgen)).toFixed(1) + '"/><line class="ref" x1="6" x2="194" y1="62" y2="62"/>' + (vals.length > 1 ? '<polyline points="' + vals.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '"/>' : '') + ks.map(function (k, i) { return k == null ? '<path class="no" d="M' + (X(i) - 4) + ' 4l8 8m0 -8l-8 8"/>' : '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(k).toFixed(1) + '" r="4"/>'; }).join('') + '</svg><p>' + ks.map(function (k) { return k == null ? '<span class="plat-no">✕</span>' : equis(k); }).join(' → ') + '</p></figure>';
+    }).join('');
+    var ents = []; PRACTICAS.forEach(function (pr) { var o = de(e, pr); if (o) ents = ents.concat(o.l); }); ents.sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; }); if (p) ents = ents.filter(function (x) { return x.practica === p; }).concat(ents.filter(function (x) { return x.practica !== p; }));
+    abrirCapa('<header class="dc-dcab"><div><p class="dc-kicker">' + esc(e.usuario) + ' · ' + esc(e.grupo || 'sin grupo') + '</p><h2 id="dc-fi-t">' + esc(nombre(e)) + '</h2>' + (e.perfil ? '<p class="dc-nota fi-p">En este ejemplo: ' + esc(e.perfil.charAt(0).toLowerCase() + e.perfil.slice(1)) + '</p>' : '') + '</div><button type="button" class="dc-x" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></header><div class="fi">' +
+      '<p class="dc-fila fi-acc">' + (e.ultimo_acceso ? '<a class="dc-b dc-pri" href="' + enlaceVer(e.id) + '">Ver como</a>' : '') + (ents.length ? '<button type="button" class="dc-b" data-codigo="' + e.id + '">Ver su código</button>' : '') + '<span class="dc-nota">Último acceso: ' + (e.ultimo_acceso ? fechaHora(e.ultimo_acceso) : 'nunca') + '</span></p>' +
+      (m ? '<div class="dc-msg aviso"><p><b>' + TIPOS.filter(function (t) { return t[0] === m.tipo; })[0][1] + '.</b> ' + m.t.map(esc).join(' ') + '</p></div>' : '') +
+      '<h3>Recorrido por las fases</h3><ol class="fi-f">' + FASES.map(function (f) { var c = CAT[e.fases && e.fases[f]]; return '<li><b>' + (f === 'final' ? 'Dic.' : f) + '</b>' + (c ? '<span class="cat cat-' + e.fases[f] + '" aria-hidden="true">' + c[0] + '</span><small>' + (e.fases[f] === 'jugada' ? 'sin código' : c[1]) + '</small>' : '<span class="cat fi-v" aria-hidden="true">·</span><small>sin jugar</small>') + '</li>'; }).join('') + '</ol>' +
+      (graf ? '<h3>Entrega a entrega</h3><p class="dc-nota">Operaciones de su estructura frente a la referencia. La franja es el objetivo del curso; las aspas, entregas no válidas.</p><div class="ev">' + graf + '</div>' : '') +
+      (ents.length ? '<h3>Entregas</h3><div class="dc-tabla-c" tabindex="0" role="region" aria-label="Entregas"><table class="dc-tabla fi-t"><thead><tr><th scope="col">Práctica</th><th scope="col">Fecha</th><th scope="col">Resultado</th><th scope="col">Tiempo</th></tr></thead><tbody>' + ents.map(function (x) { var v = x.veredicto || {}, k = kDe(x), de1 = function (q) { return nfe(q, q < 100 && q % 1 ? 2 : 0); }; return '<tr><td><button type="button" class="dc-b dc-mini" data-entrega="' + x.id + '" data-est="' + e.id + '" data-pr="' + x.practica + '" title="Ver el código">' + x.practica + '</button></td><td>' + fechaHora(x.fecha) + '</td><td>' + (v.valido === true ? '<b class="plat-si">Válida</b>' + (k != null && x.practica !== 'P0' ? ' · ' + equis(k) + (v.referencia ? ' <span class="dc-nota">' + de1(v.operaciones) + ' frente a ' + de1(v.referencia) + '</span>' : '') : '') : v.valido === false ? '<b class="plat-no">No válida</b> <span class="dc-nota">' + esc(v.mensaje || '') + '</span>' : 'Sin veredicto') + '</td><td>' + (typeof v.tiempo_ms === 'number' ? nfe(v.tiempo_ms, 1) + ' ms' : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p>Aún no ha entregado ninguna práctica' + (ST.viejas ? ' con la configuración vigente' : '') + '.</p>') + '</div>', 'dc-fi-t');
+  }
+
+  /* ---------- configuración del curso ---------- */
+  var ED = null, EDBASE = null;
+  function pintarConfiguracion() {
+    var v = $('v-configuracion');
+    v.innerHTML = '<header class="dc-cab"><h1 id="t-configuracion">Configuración del curso</h1><p class="dc-sub">La estructura y los parámetros de cada fase, iguales para todos los estudiantes: así trabajan sobre los mismos datos y sus resultados se pueden comparar. Lo que dejes libre lo decide cada uno. Las fechas de apertura se cambian en <a href="#fases">Fases</a>.</p></header><div id="cf-estado" class="cf-estado"><p class="dc-vacio-t">Cargando…</p></div><div class="dc-msg" id="cf-msg" role="status"></div><div id="cf-editor"></div>';
+    return plat.admin.configuracion().then(function (r) {
+      if (!r.ok) { $('cf-estado').innerHTML = ''; msg('cf-msg', errorDe(r), 'error'); return; }
+      ST.conf = r.datos; EDBASE = ConfigCurso.normaliza(r.datos.configuracion || ConfigCurso.porDefecto());
+      ED = crearEditorConfig($('cf-editor'), EDBASE, { alCambiar: barraConfig }); barraConfig();
+    }, function () { msg('cf-msg', 'No se pudo conectar con el servidor.', 'error'); });
+  }
+  function barraConfig() {
+    var d = ConfigCurso.diferencias(ED.leer(), EDBASE).length, pub = ST.conf.version > 0;
+    $('cf-estado').innerHTML = '<p>' + (pub ? '<b>Versión ' + ST.conf.version + '</b>, publicada el ' + fechaCorta(ST.conf.publicada) + (ST.conf.entregas ? ', con ' + ST.conf.entregas + (ST.conf.entregas === 1 ? ' entrega.' : ' entregas.') : ', aún sin entregas.') : '<b>Sin publicar.</b> Hasta que publiques una configuración, cada estudiante elige sus decisiones.') + (d ? ' <span class="cf-dif">' + d + (d === 1 ? ' cambio' : ' cambios') + ' sin publicar</span>' : '') + '</p>' +
+      '<p class="dc-fila"><button type="button" class="dc-b dc-pri" id="cf-pub"' + (pub && !d ? ' disabled' : '') + '>Publicar configuración</button>' + (d ? '<button type="button" class="dc-b" id="cf-des">Deshacer los cambios</button>' : '') + '<button type="button" class="dc-b dc-b-sec" id="cf-rec">Valores recomendados</button><button type="button" class="dc-b dc-b-sec" id="cf-bajar">Descargar curso.json</button></p>';
+  }
+  function pedirPublicar() {
+    var dif = ConfigCurso.diferencias(ED.leer(), EDBASE), n = ST.conf.entregas || 0, c = ED.leer();
+    abrirCapa('<header class="dc-dcab"><div><p class="dc-kicker">Configuración del curso</p><h2 id="dc-pu-t">Publicar para todo el curso</h2></div></header>' +
+      (dif.length ? '<p>Cambia: ' + dif.map(function (k) { if (k === 'semilla') return 'la semilla (' + c.semilla + ')'; var q = k.split('.'), dc = (Juego.DECISIONES[q[0]] || []).filter(function (x) { return x.id === q[1]; })[0]; return dc ? 'fase ' + q[0] + ', ' + esc(dc.etq.charAt(0).toLowerCase() + dc.etq.slice(1)) : 'el objetivo del código'; }).join('; ') + '.</p>' : '') +
+      (n ? '<div class="dc-msg error"><p><b>Ya hay ' + n + (n === 1 ? ' entrega hecha' : ' entregas hechas') + ' con la configuración actual.</b> Se conservan, marcadas como «de una configuración anterior», pero dejan de contar en las gráficas. Cada estudiante tendrá que descargar los datos de entrada nuevos y volver a ejecutar y entregar las prácticas.</p></div>' : '<p>Todos los estudiantes jugarán con esta configuración la próxima vez que abran el juego.</p>') +
+      '<div class="dc-msg" id="pu-msg" role="alert"></div><p class="dc-fila"><button type="button" class="dc-b ' + (n ? 'dc-peligro-b' : 'dc-pri') + '" id="pu-si">' + (n ? 'Publicar de todos modos' : 'Publicar') + '</button><button type="button" class="dc-b" data-cerrar' + (n ? ' autofocus' : '') + '>Cancelar</button></p>', 'dc-pu-t');
+  }
+  function publicar() {
+    var b = $('pu-si'), sabia = !!ST.conf.entregas; b.disabled = true;
+    plat.admin.publicarConfiguracion(ConfigCurso.paraPublicar(ED.leer()), ST.conf.version, sabia).then(function (r) {
+      if (!r.ok) {
+        b.disabled = false;
+        /* alguien ha entregado mientras se editaba: se avisa antes de publicar */
+        if (r.datos && r.datos.error === 'hay_entregas') { ST.conf.entregas = r.datos.entregas || 1; pedirPublicar(); return; }
+        msg('pu-msg', errorDe(r), 'error'); return;
+      }
+      cerrarCapa(); ST.ix = null;
+      pintarConfiguracion().then(function () { msg('cf-msg', 'Configuración publicada: versión ' + r.datos.version + '.', 'ok'); }); cargarEstudiantes();
+    }, function () { b.disabled = false; msg('pu-msg', 'No se pudo conectar con el servidor.', 'error'); });
+  }
+  /* para usar la misma configuración sin servidor (SCORM o ?modo=curso): curso.json con las huellas que ya tenga */
+  function bajarCurso() {
+    function baja(o) {
+      o.configuracion = ConfigCurso.paraPublicar(ED.leer()); o.configuracion.version = Math.max(1, o.configuracion.version || 1);
+      var a = D.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2) + '\n'], { type: 'application/json' })); a.download = 'curso.json'; D.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      msg('cf-msg', 'Descargado curso.json. Colócalo junto a index.html, o dentro del paquete SCORM, para que el modo curso use esta configuración.', 'ok');
+    }
+    function sin() { msg('cf-msg', 'No se pudo leer el curso.json actual, que lleva los códigos de apertura. Genera uno completo en <a href="profesor.html">profesor.html</a>.', 'error'); }
+    if (!W.fetch || !/^https?:$/.test(location.protocol)) { sin(); return; }
+    fetch('curso.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('curso.json'); return r.json(); }).then(baja).then(null, sin);
+  }
+
   /* ---------- eventos ---------- */
   function clic(e) {
     var t = e.target.closest ? e.target.closest('button, a') : null; if (!t) return;
+    if (t.hasAttribute('data-ficha')) { abrirFicha(+t.getAttribute('data-ficha'), t.getAttribute('data-pr')); return; }
+    if (t.id === 'cf-pub') { pedirPublicar(); return; }
+    if (t.id === 'cf-des') { ED.poner(EDBASE); return; }
+    if (t.id === 'cf-rec') { var rec = ConfigCurso.porDefecto(); rec.version = EDBASE.version; ED.poner(rec); return; }
+    if (t.id === 'cf-bajar') { bajarCurso(); return; }
+    if (t.id === 'pu-si') { publicar(); return; }
     if (t.hasAttribute('data-cerrar')) { cerrarCapa(); return; }
     if (t.hasAttribute('data-entrega')) { abrirEntregas(+t.getAttribute('data-est'), t.getAttribute('data-pr'), +t.getAttribute('data-entrega')); return; }
     if (t.hasAttribute('data-codigo')) { abrirEntregas(+t.getAttribute('data-codigo'), null, null); return; }
@@ -2459,7 +2871,7 @@ function arrancarPlataforma(win, op, listo) {
   }
   function cambio(e) {
     var t = e.target;
-    if (t.id === 'f-grupo') { ST.grupo = t.value; cargarEstudiantes(); }
+    if (t.id === 'f-grupo' || t.id === 'cl-grupo') { ST.grupo = t.value; cargarEstudiantes(); }
     else if (t.id === 'fz-grupo') { ST.grupoFases = t.value; pintarFases(); }
     else if (t.id === 'vis-pr') { VIS.practica = t.value || null; cargarEntregas(null); }
     else if (/^estado-/.test(t.name || '')) { var f = t.name.slice(7), fm = $('f-fases'), h = t.value === 'hereda'; fm['desde-' + f].disabled = h; fm['hasta-' + f].disabled = h; }

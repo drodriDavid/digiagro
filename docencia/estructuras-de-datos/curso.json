@@ -13,15 +13,66 @@
     "final": "2026-12-10"
   },
   "huellas": {
-    "A": "b1dbbc130f5c8e47857a57a3740c03f617b81e02fe4596fa81583651bdea0342",
-    "B": "7d565c9ade1ab42a4cadd83d97cd4156eee531d370ce26356324d6d24288b519",
-    "C": "a261fae0c475981f0df4a33a7ddd1913eef35ff8b57527da704f089182fbbb5a",
-    "D": "94c5d070d995c205478c0cb10c379e4d7d010091b1608d3c11b0b901efdc6220",
-    "E": "0eab41d3145b304afa6ada0f5a96377ada17ec6a1ebab033363265ed6d1035bd",
-    "F": "b2562a950e5a5f43c1d303aef969cdea1376b218cd0a2dfea35d050fe302afcd",
-    "G": "748ea8b5c04f205d03e0a31563f299eb7050846bb49ecbf99839e93e273a858a",
-    "H": "9896e00b932adfa0713e092710566b7b47a843cbb8ccd027ebc580fd7d8dc010",
-    "final": "d3c6781d34f40134384088171e9136bfadaf27c4a0b9b34eef4a9c59b9c83e2f"
+    "A": "339ba708eb10480c1b43f4865ec5078da05187bd2c95fa09d2de7ea1151efa35",
+    "B": "dd7cd7f956ff3ea7ed5aaa8c78b7c5eefafcee651026c7f55fabf09ec1f45076",
+    "C": "8fce49de9d66f845b873856d5f7c859e8942e8378550655dc26193ebd8716811",
+    "D": "9326100e094e275f805ab77c39763819a3e2a4c266a074bdf463c279f923d6db",
+    "E": "b1e6a2809db62d85a666c3cd36e626c7d93730bbc59131ae45227f79b6f050b2",
+    "F": "247e8899f6bb60efab4279d501d2635e16104f326ae5e5c3c0493bc27b91f8d8",
+    "G": "e862045a9b9c4fb51a83f17549498a438cfd857cecb15d0bb5fdc4c322c74e8c",
+    "H": "bfe7f33462e58e1e4e7c74b4fd0c6a8dd0a1ea0f3358f1520c5149b0d21c3017",
+    "final": "17fc93ae2a2d5adcb88d7200cfc8744abe48887458310ca24aa024be2c8cfe32"
   },
-  "maestro": "9e17c6fc45b7d921caf700377e6515c65dbefc77f527e2a899c0f004ccb85302"
+  "maestro": "fb61bf79fcd90e07edfb977b3ab8507e9ca2a72c6e4fe26d612f7e3c3127374e",
+  "configuracion": {
+    "version": 1,
+    "semilla": 2627,
+    "decisiones": {
+      "A": {
+        "metodo": "mezcla",
+        "volumen": "nov"
+      },
+      "B": {
+        "estructura": "lista",
+        "capacidad": 2000,
+        "k": 64,
+        "inicial": 64
+      },
+      "C": {
+        "organizacion": "separada",
+        "basculas": 3,
+        "patio": "cola"
+      },
+      "D": {
+        "orden": "vuelo",
+        "wEdad": 1,
+        "wTipo": 0,
+        "indice": "avl"
+      },
+      "E": {
+        "alfa": 0.75,
+        "tamano": "primo",
+        "sondeo": "doble"
+      },
+      "F": {
+        "recorrido": "bfs",
+        "valvulas": "fecha"
+      },
+      "G": {
+        "metodo": "malla",
+        "celda": 250,
+        "capacidad": 64
+      },
+      "H": {
+        "org": "arbolb",
+        "m": 128
+      }
+    },
+    "libres": [],
+    "objetivo": {
+      "virgen": 1.5,
+      "extra": 1.15
+    },
+    "cadena": "2:1~3:2000:64:64~1:3:1~1:1:0:2~0.75:1:2~1:2~1:250:64~2:128"
+  }
 }

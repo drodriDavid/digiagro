@@ -1435,6 +1435,104 @@ body.modo-manual [data-page]{display:block!important}
 .con-arrastre .jg-ajustes{outline:3px dashed var(--uja);outline-offset:4px}
 .inf-pr{font-size:14px;margin:10px 0 0;padding:6px 10px;background:#eef5ef;border-left:3px solid var(--uja)}
 @media (max-width:700px){.aj-pr-f{grid-template-columns:1fr}.aj-pr-b{justify-content:flex-start}}
+/* ================= ronda 1: ejecutar con el código del estudiante ================= */
+.ini-pr{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#eef5ef;border:1.5px solid #cfe3d6}
+.ini-pr p{margin:0;font-size:14px;line-height:1.4}
+.ini-pr .ini-k{margin-bottom:2px;color:var(--uja-osc)}
+.ini-pr-no{background:#f6f4ee;border-color:var(--filete);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ini-pr-no p{flex:1;min-width:200px;color:var(--gris)}
+.ini-pr-no button{font:700 14px var(--display);background:#fff;border:1.5px solid var(--marco);border-bottom-width:3px;border-radius:12px;padding:7px 12px;cursor:pointer}
+.ini-acc .ini-ejecutar,.inf-acc [data-acc="ejecutar"]{display:inline-flex;align-items:center;gap:8px}
+.ini-acc .ini-ejecutar{font-size:17px;padding:13px 22px}
+.ini-ejecutar svg,.inf-acc [data-acc="ejecutar"] svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.jg-cmp{position:absolute;left:50%;top:calc(var(--m) + 64px);transform:translateX(-50%);width:min(380px,calc(100% - 2*var(--m) - 2*330px));min-width:280px;padding:12px 16px 10px;z-index:18;background:rgba(255,255,255,.95);border-bottom:3px solid var(--marco);box-shadow:var(--sombra)}
+.con-informe .jg-cmp,.con-inicio .jg-cmp{display:none}
+.cmp-t{margin:0 0 8px;font-size:14px;color:var(--gris)}
+.cmp-t b{color:var(--tinta)}
+.cmp-t span{float:right;font:700 12px var(--display);color:var(--uja-osc);background:#eef5ef;border-radius:8px;padding:2px 7px}
+.cmp-f{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:10px;margin:4px 0}
+.cmp-n{font-size:13px;font-weight:700}
+.cmp-f b{font:600 17px var(--mono);font-variant-numeric:tabular-nums;min-width:8ch;text-align:right}
+.cmp-b{height:12px;border-radius:6px;background:#eceee9;overflow:hidden;display:block}
+.cmp-b span{display:block;height:100%;border-radius:6px;width:0}
+#cmp-b-yo{background:var(--uja)}
+#cmp-b-ref{background:repeating-linear-gradient(135deg,#9aa197 0 4px,#b9beb5 4px 8px)}
+.cmp-d{margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--gris)}
+.cmp-d.peor{color:#8a2d1b}.cmp-d.mejor{color:var(--uja-osc)}
+.cmp-d.peor::before{content:"▲ "}.cmp-d.mejor::before{content:"▼ "}
+.inf-cmp{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#f6f8f5;border:1.5px solid var(--filete)}
+.cmp-tabla{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 0}
+.cmp-tabla th,.cmp-tabla td{padding:5px 6px;border-bottom:1px solid var(--filete);text-align:right}
+.cmp-tabla th[scope=row]{text-align:left;font-weight:600;color:var(--gris)}
+.cmp-tabla thead th{font-size:12.5px;color:var(--gris);font-weight:700}
+.cmp-tabla td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.cmp-tabla td svg{width:14px;height:14px;vertical-align:-2px}
+.cmp-donde{margin:10px 0 0;font-size:14px;line-height:1.45}
+.cmp-donde.peor{padding:8px 10px;border-left:4px solid #9b3a26;background:#f7ece8;border-radius:0 8px 8px 0}
+.cmp-ev{margin:10px 0 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cmp-ev svg{flex:none;overflow:visible}
+.cmp-ev polyline{fill:none;stroke:var(--uja);stroke-width:2;stroke-linejoin:round}
+.cmp-ev-ref{stroke:#8c9388;stroke-width:1.5;stroke-dasharray:4 3}
+.cmp-ev circle{stroke:#fff;stroke-width:1.5}
+.cmp-ev circle.cat-virgen_extra{fill:var(--uja)}.cmp-ev circle.cat-virgen{fill:#7cb896}.cmp-ev circle.cat-lampante{fill:#c9a24a}
+.cmp-ev figcaption{flex:1;min-width:160px;font-size:13px;color:var(--gris);line-height:1.4}
+.cmp-ev-n{font-size:13px;color:var(--gris);margin:8px 0 0}
+.aj-pr .cmp-ev{margin:6px 0 4px}
+@media (max-width:1100px) and (min-width:701px){.jg-cmp{width:min(380px,calc(100% - 2*var(--m)));top:auto;bottom:calc(var(--ch) + var(--m) + 70px)}}
+@media (max-width:700px){
+  .jg-cmp{top:calc(var(--m) + 56px);width:calc(100% - 2*var(--m));min-width:0;padding:8px 12px 6px}
+  .cmp-t{margin-bottom:4px;font-size:13px}.cmp-f{grid-template-columns:72px 1fr auto;margin:2px 0}.cmp-f b{font-size:15px}.cmp-d{font-size:13px;margin-top:2px}
+  .con-cmp .jg-obj{display:none}
+}
+.aj-pr-f{grid-template-columns:1fr}.aj-pr-b{justify-content:flex-start}
+.cmp-antes{margin:8px 0 0;font-size:14px;font-weight:700;padding:6px 10px;border-radius:8px;background:#eef1ec;color:var(--tinta)}
+.cmp-antes.mejor{background:#e3f0e7;color:var(--uja-osc)}.cmp-antes.mejor::before{content:"▼ "}
+.cmp-antes.peor{background:#f7ece8;color:#8a2d1b}.cmp-antes.peor::before{content:"▲ "}
+.cmp-ev figcaption::after{content:" Los puntos: dorado lampante, verde claro virgen, verde virgen extra.";}
+/* móvil: la tarjeta de encargo y el informe ocupan el ancho (la regla de escritorio restaba los dos paneles laterales) */
+@media (max-width:700px){.jg-inicio,.jg-informe{width:calc(100% - 2*var(--m));left:var(--m)}}
+/* un solo panel de comparación: el del HUD, con las cifras del motor (el de la escena cuenta la muestra de eventos) */
+.con-cmp .e3d-comp{display:none!important}
+@media (max-width:700px){
+  .jg-inicio,.jg-informe{animation:jg-asienta .32s cubic-bezier(.2,.9,.3,1.25)}
+  .ini-her li:nth-child(n+3){display:none}
+  .ini-her li{gap:8px}.ini-her li b{white-space:normal;text-align:right}
+  /* las acciones siempre a la vista, aunque la tarjeta haga scroll */
+  .ini-acc,.inf-acc{position:sticky;bottom:-16px;margin:12px -16px -16px;padding:10px 16px 12px;background:rgba(255,255,255,.97);border-top:1px solid var(--filete);z-index:2}
+  .ini-acc .ini-ejecutar{font-size:16px;padding:11px 16px}
+}
+@media (prefers-reduced-motion:reduce){.jg-inicio,.jg-informe,.jg-cmp{animation:none!important}}
+/* las tarjetas se asientan con un leve rebote */
+@keyframes jg-asienta{from{opacity:0;transform:translateY(14px)}60%{opacity:1;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes jg-asienta-c{from{opacity:0;transform:translate(-50%,14px)}60%{opacity:1;transform:translate(-50%,-3px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (min-width:701px){.jg-inicio,.jg-informe{animation:jg-asienta-c .34s cubic-bezier(.2,.9,.3,1.25)}}
+@media (prefers-reduced-motion:reduce){.jg-inicio,.jg-informe{animation:none!important}}
+.cmp-momento{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#fff;border:1.5px solid var(--filete);font-size:14.5px;font-weight:600}
+.cmp-momento .ini-k{display:block;margin:0 0 2px}
+.cmp-leccion{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fbf6e9;border-left:4px solid #b8892a}
+.cmp-leccion p{margin:0 0 6px;font-size:14px;line-height:1.45}.cmp-leccion p:last-child{margin:0}
+/* ================= ronda 2: decisión, diciembre e informe ================= */
+.inf-4 small{display:block;font-size:12.5px;color:var(--gris);margin-top:2px}
+.inf-4 small b{font:700 12.5px var(--display);display:inline}
+.inf-4 li.t-mejor{box-shadow:inset 0 -3px 0 var(--uja)}.inf-4 li.t-mejor small b{color:var(--uja-osc)}
+.inf-4 li.t-peor{box-shadow:inset 0 -3px 0 #b5532f}.inf-4 li.t-peor small b{color:#8a2d1b}
+.cmp-momento.peor{border-color:#e2b8a8;background:#fbf1ed}
+.inf-lastre{margin:10px 0 0}
+.inf-lastre-b{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.inf-lastre-b button{display:inline-flex;align-items:center;gap:6px;font:600 13.5px var(--display);padding:6px 10px;border-radius:10px;border:1.5px solid var(--marco);background:#fff;color:var(--tinta);cursor:pointer}
+.inf-lastre-b button svg{width:13px;height:13px}
+.inf-lastre-b button:focus-visible{outline:2px solid var(--uja-osc);outline-offset:2px}
+.ini-juego ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.ini-fases{margin:8px 0 0;font-size:14px;color:var(--gris)}
+.carta.asienta{animation:jg-carta-asienta .42s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes jg-carta-asienta{0%{translate:0 -14px}55%{translate:0 3px}100%{translate:0 0}}
+/* diciembre: el tercer día y el cuarto se notan en la cápsula del reloj */
+.juego[data-dia="3"] #jg-fecha{color:var(--uja-osc);font-weight:700}
+.juego[data-dia="4"] #jg-fecha{color:#8a2d1b;font-weight:700}
+@media (max-width:700px){.ini-juego ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.carta.asienta{animation:none}}
+.ini-juego ul li:nth-child(n+3){display:flex!important}
+.cmp-tabla td{white-space:nowrap}
 
 /* ---------- láminas: colores del olivar, por escena ---------- */
 .simbolos{position:absolute;width:0;height:0;overflow:hidden}
@@ -4143,6 +4241,8 @@ var Juego = (function () {
         L = [cabeceraPr(seed, decs, p, { celda: cel, radio: SUPUESTOS.radioRepilo, ancho: ANCHO, alto: ALTO }), '@parcelas'].concat(P6.parcelas.map(function (q) { return q.id + ';' + q.x + ';' + q.y; }), ['@focos'], P6.focos.map(function (f) { return f.x + ';' + f.y; }));
         resp = { focos: foc }; med = ops / P6.focos.length;
       } else throw new Error('No existe la práctica ' + p + '.');
+      /* operaciones de referencia en la cabecera: el banco las imprime junto a las del estudiante */
+      L[0] += ';ref_ops=' + Math.round(ops) + (p === 'P5' ? ';ref_sondeos_carga=' + X.carga : '');
       return { lineas: L, respuestas: resp, ops: ops, medida: med, datos: X };
     });
   }
@@ -4150,6 +4250,104 @@ var Juego = (function () {
   /* operaciones del estudiante que se comparan con la referencia */
   function opsAlumno(p, o) { o = o || {}; if (p === 'P5') return +o.sondeos_consulta; var t = 0; Object.keys(o).forEach(function (k) { if (k !== 'lecturas' && k !== 'sondeos_carga') t += +o[k] || 0; }); return t; }
   function fallo(t) { return { ok: false, error: t }; }
+  /* traza: muestra acotada (≤ 2.000 eventos, ≤ 200 KB) de lo que hizo la estructura en cada operación, escrita por el banco.
+     Cada evento es [op, datos..., incrementos de los contadores..., extra]; TRAZA_FORMA da su longitud y dónde empiezan los incrementos.
+     «sumas» trae, por tipo de evento, cuántos hubo (n) y la suma de cada contador en todos ellos, también en los no muestreados. */
+  var TRAZA_FORMA = {
+    P0: { L: [4, 2] }, P1: { O: [3, 1], B: [6, 3] }, P2: { A: [4, 2], C: [6, 3], X: [4, 2] }, P3: { A: [5, 2], B: [5, 2] },
+    P4: { M: [6, 3], S: [6, 2] }, P5: { I: [3, 2], B: [5, 3] }, P6: { F: [5, 2] }
+  };
+  var TRAZA_CONT = { P0: ['lecturas'], P1: ['comparaciones', 'movimientos'], P2: ['pasos', 'accesos'], P3: ['comparaciones', 'rotaciones'], P4: ['push', 'pop'], P5: ['sondeos'], P6: ['celdas', 'comparaciones'] };
+  function seccionPr(L, nom) { var i = L.indexOf('@' + nom), out = []; if (i < 0) return out; for (var j = i + 1; j < L.length && L[j].charAt(0) !== '@'; j++) out.push(L[j]); return out; }
+  function validarTraza(p, obj, ref, seed, decs) {
+    var t = obj.traza, ops = obj.operaciones || {}, a = obj.respuestas || {}, F = TRAZA_FORMA[p], C = TRAZA_CONT[p], L = ref.lineas, n = {}, sd = {}, i, j, e;
+    if (!t || typeof t !== 'object' || !Array.isArray(t.eventos) || !t.sumas || typeof t.sumas !== 'object') return 'le faltan los eventos o las sumas';
+    if (+t.version !== 1) return 'es de otra versión del banco';
+    if (t.eventos.length > 2000) return 'trae ' + nf(t.eventos.length) + ' eventos y el máximo es 2.000';
+    if (JSON.stringify(t).length > 200000) return 'ocupa más de 200 KB';
+    for (i = 0; i < t.eventos.length; i++) {
+      e = t.eventos[i];
+      var fm = Array.isArray(e) && F[e[0]];
+      if (!fm) return 'el evento ' + (i + 1) + ' no es de la ' + p;
+      if (e.length !== fm[0] && !(p === 'P6' && e.length === fm[0] + 1 && Array.isArray(e[fm[0]]))) return 'el evento ' + (i + 1) + ' («' + e[0] + '») no tiene ' + (fm[0] - 1) + ' datos';
+      for (j = 1; j < fm[0]; j++) if (typeof e[j] !== 'number' || !isFinite(e[j]) || (j >= fm[1] && j < fm[1] + C.length && e[j] < 0)) return 'el evento ' + (i + 1) + ' («' + e[0] + '») tiene un dato que no es válido';
+      n[e[0]] = (n[e[0]] || 0) + 1; sd[e[0]] = sd[e[0]] || {};
+      C.forEach(function (c, q) { sd[e[0]][c] = (sd[e[0]][c] || 0) + e[fm[1] + q]; });
+    }
+    var tot = 0, ops2 = {};
+    for (var op in t.sumas) {
+      if (!F[op]) return 'las sumas traen eventos «' + op + '», que no son de la ' + p;
+      var s = t.sumas[op]; if (!(s.n >= (n[op] || 0))) return 'dice que hubo ' + (s.n || 0) + ' eventos «' + op + '» y la muestra trae ' + (n[op] || 0);
+      tot += s.n;
+      for (j = 0; j < C.length; j++) {
+        var v = +s[C[j]] || 0, vm = (sd[op] && sd[op][C[j]]) || 0;
+        if (vm > v || (s.n === (n[op] || 0) && vm !== v)) return 'los eventos «' + op + '» suman ' + nf(vm) + ' ' + C[j] + ' y las sumas dicen ' + nf(v);
+        if (p === 'P5') ops2[op === 'I' ? 'sondeos_carga' : 'sondeos_consulta'] = v; else ops2[C[j]] = (ops2[C[j]] || 0) + v;
+      }
+    }
+    for (op in n) if (!t.sumas[op]) return 'faltan las sumas de los eventos «' + op + '»';
+    /* estos eventos el banco los escribe todos (no se muestrean): la escena los reproduce uno a uno */
+    var COMPLETOS = { P1: 'O', P2: 'X', P3: 'AB', P5: 'B', P6: 'F' }[p] || '';
+    for (j = 0; j < COMPLETOS.length; j++) { op = COMPLETOS.charAt(j); if (t.sumas[op] && (n[op] || 0) !== +t.sumas[op].n) return 'faltan eventos «' + op + '»: dice que hubo ' + t.sumas[op].n + ' y trae ' + (n[op] || 0); }
+    if (t.total != null && +t.total !== tot) return 'dice tener ' + t.total + ' eventos y sus sumas cuentan ' + tot;
+    for (var c in ops2) if ((+ops[c] || 0) !== ops2[c]) return 'suma ' + nf(ops2[c]) + ' ' + c.replace('_', ' de ') + ' y el resultado declara ' + nf(+ops[c] || 0);
+    var N = function (op) { return t.sumas[op] ? +t.sumas[op].n : 0; }, ev = function (op) { return t.eventos.filter(function (x) { return x[0] === op; }); };
+    var malo = null;
+    if (p === 'P0') {
+      if (N('L') !== ref.ops) return 'recorre ' + nf(N('L')) + ' líneas y el fichero tiene ' + nf(ref.ops);
+      var er = {}; (a.lineas_erroneas || []).forEach(function (x) { er[+x] = 1; });
+      var inv = ev('L').filter(function (x) { return x[3] === 0; });
+      malo = inv.filter(function (x) { return !er[x[1]]; })[0]; if (malo) return 'marca la línea ' + malo[1] + ' como errónea y las respuestas no';
+      if (inv.length !== (a.lineas_erroneas || []).length) return 'trae ' + inv.length + ' líneas erróneas y las respuestas ' + (a.lineas_erroneas || []).length;
+    } else if (p === 'P1') {
+      var cq = seccionPr(L, 'consultas');
+      if (N('B') !== cq.length) return 'hace ' + nf(N('B')) + ' búsquedas y el día tiene ' + nf(cq.length);
+      malo = ev('B').filter(function (x) { return String(x[2]) !== cq[x[1]] || x[5] !== +(a.posiciones || [])[x[1]]; })[0];
+      if (malo) return 'la búsqueda n.º ' + (malo[1] + 1) + ' (socio ' + malo[2] + ', posición ' + malo[5] + ') no coincide con la consulta ni con la respuesta';
+    } else if (p === 'P2') {
+      var co = a.consultas || [];
+      if (N('C') !== co.length) return 'hace ' + nf(N('C')) + ' consultas y las respuestas traen ' + nf(co.length);
+      malo = ev('C').filter(function (x) { return x[5] !== +co[x[1]]; })[0];
+      if (malo) return 'la consulta n.º ' + (malo[1] + 1) + ' devuelve el lote ' + malo[5] + ' y la respuesta dice ' + co[malo[1]];
+    } else if (p === 'P3') {
+      var oq = seccionPr(L, 'operaciones'), al = oq.filter(function (x) { return x.charAt(0) === 'A'; }), bu = oq.length - al.length;
+      if (N('A') !== al.length || N('B') !== bu) return 'tiene ' + N('A') + ' altas y ' + N('B') + ' búsquedas, y el día ' + al.length + ' y ' + bu;
+      if (n.A === N('A') && n.B === N('B')) {
+        for (i = 0; i < t.eventos.length; i++) if (t.eventos[i][0] + ';' + t.eventos[i][1] !== oq[i]) return 'el evento ' + (i + 1) + ' no sigue el orden de altas y búsquedas del día';
+        var ult = ev('A').pop(); if (ult && ult[4] !== +a.altura) return 'la altura tras la última alta es ' + ult[4] + ' y la respuesta dice ' + a.altura;
+        var enc = ev('B').filter(function (x) { return x[4] === 1; }).length; if (enc !== +a.encontrados) return 'encuentra ' + enc + ' socios y la respuesta dice ' + a.encontrados;
+      }
+    } else if (p === 'P4') {
+      var or = a.orden || [], en = {}; or.forEach(function (x) { en[+x] = 1; });
+      if (N('S') !== or.length || N('M') !== or.length) return 'mete ' + N('M') + ' y saca ' + N('S') + ' lotes, y se muelen ' + or.length;
+      malo = ev('S').filter(function (x) { return x[4] !== +or[x[1]] || x[5] < 0; })[0];
+      if (malo) return 'saca el lote ' + malo[4] + ' en el puesto ' + (malo[1] + 1) + ' y el orden de molienda dice ' + or[malo[1]];
+      malo = ev('M').filter(function (x) { return !en[x[2]] || x[5] < 1; })[0];
+      if (malo) return 'mete en el patio el lote ' + malo[2] + ', que no se muele, o el patio queda con tamaño ' + malo[5];
+    } else if (p === 'P5') {
+      var q5 = seccionPr(L, 'consultas'), pa = a.partidas || [];
+      if (N('I') !== seccionPr(L, 'codigos').length) return 'inserta ' + nf(N('I')) + ' códigos y el fichero trae ' + nf(seccionPr(L, 'codigos').length);
+      if (N('B') !== q5.length) return 'hace ' + nf(N('B')) + ' consultas y la alerta tiene ' + nf(q5.length);
+      malo = ev('B').filter(function (x) { return String(x[2]) !== q5[x[1]] || x[4] !== +pa[x[1]] || x[3] < 1; })[0];
+      if (malo) return 'la consulta n.º ' + (malo[1] + 1) + ' (botella ' + malo[2] + ', ' + malo[3] + ' sondeos, partida ' + malo[4] + ') no coincide con la alerta ni con las respuestas';
+      malo = ev('I').filter(function (x) { return x[2] < 1; })[0];
+      if (malo) return 'la inserción de la botella ' + malo[1] + ' no examina ninguna celda';
+    } else if (p === 'P6') {
+      var fo = padron(seed).focos, R = SUPUESTOS.radioRepilo, cel = decs.G.celda, nx = Math.ceil(ANCHO / cel), ny = Math.ceil(ALTO / cel), af = a.focos || [];
+      if (N('F') !== fo.length) return 'consulta ' + N('F') + ' focos y hay ' + fo.length;
+      for (i = 0; i < t.eventos.length; i++) {
+        e = t.eventos[i]; var f = fo[e[1]];
+        if (!f) return 'el evento ' + (i + 1) + ' es de un foco que no existe';
+        if (e[4] !== (af[e[1]] || []).length) return 'el foco ' + (e[1] + 1) + ' encuentra ' + e[4] + ' parcelas y la respuesta trae ' + (af[e[1]] || []).length;
+        /* las celdas anotadas deben estar en la malla; si cubren todo el cuadrado de 500 m, se pueden dibujar como recorrido */
+        var cs = e[5] || [];
+        if (cs.length > e[2]) return 'el foco ' + (e[1] + 1) + ' anota ' + cs.length + ' celdas y cuenta ' + e[2];
+        malo = cs.filter(function (q) { return !Array.isArray(q) || q[0] < 0 || q[0] >= nx || q[1] < 0 || q[1] >= ny; })[0];
+        if (malo) return 'el foco ' + (e[1] + 1) + ' visita la celda (' + malo + '), fuera de la malla de ' + nx + ' × ' + ny;
+      }
+    }
+    return null;
+  }
   function validarPractica(obj, ctx) {
     if (typeof obj === 'string') { try { obj = JSON.parse(obj.replace(/^﻿/, '')); } catch (e) { return fallo('El archivo no es JSON: elige el resultado_Px.json que escribe tu práctica.'); } }
     if (!obj || typeof obj !== 'object' || !PRACTICAS[obj.practica]) return fallo('El archivo no es un resultado de práctica: falta «practica» (P0 a P6).');
@@ -4181,7 +4379,10 @@ var Juego = (function () {
     } else if (p === 'P3') {
       if (+a.nodos !== b.nodos) return fallo('Tu AVL tiene ' + nf(+a.nodos || 0) + ' personas socias y deben ser ' + nf(b.nodos) + NO);
       if (+a.encontrados !== b.encontrados) return fallo('Tu AVL encuentra ' + nf(+a.encontrados || 0) + ' de las ' + nf(b.encontrados) + ' búsquedas del día' + NO);
-      if (+a.altura !== b.altura) return fallo('Tu AVL tiene altura ' + a.altura + ' y un AVL con esas inserciones tiene ' + b.altura + ' (¿falta alguna rotación?)' + NO);
+      /* un árbol sin equilibrar responde bien, pero más despacio: se acepta y se simula con su coste; una altura imposible, no */
+      var hMin = Math.floor(Math.log(b.nodos) / Math.LN2);
+      if (!(+a.altura >= hMin) || +a.altura >= b.nodos) return fallo('Tu AVL dice tener altura ' + a.altura + ', imposible con ' + nf(b.nodos) + ' nodos (la mínima es ' + hMin + ')' + NO);
+      var avisoP3 = +a.altura > b.altura ? 'Tu árbol tiene altura ' + a.altura + ' y un AVL con esas inserciones tiene ' + b.altura + ': no se está equilibrando (¿falta alguna rotación?). El juego lo simula con su coste real.' : null;
     } else if (p === 'P4') {
       var ao = a.orden || [];
       for (i = 0; i < b.orden.length; i++) if (+ao[i] !== b.orden[i]) return fallo('Tu patio muele el lote ' + (ao[i] == null ? 'ninguno' : ao[i]) + ' en el puesto ' + (i + 1) + ' y con un' + (decs.C.patio === 'pila' ? 'a pila' : 'a cola') + ' toca el ' + b.orden[i] + NO);
@@ -4205,9 +4406,13 @@ var Juego = (function () {
     }
     var oa = opsAlumno(p, obj.operaciones), k = p === 'P0' ? 1 : ref.ops > 0 && oa > 0 ? oa / ref.ops : 1, ms = +obj.tiempo_ms || 0;
     if (p !== 'P0' && !(oa > 0)) return fallo('El resultado no trae operaciones: llama a Contador en los puntos del enunciado.');
+    var eT = obj.traza == null ? null : validarTraza(p, obj, ref, seed, decs);
+    if (eT) return fallo('La traza de tu práctica no cuadra: ' + eT + '. El juego no puede usar este resultado; vuelve a ejecutar la práctica sin modificar banco/.');
     var sin = p === 'P5' ? Math.max(0, (+a.sin_sitio || 0) - b.sin_sitio) : 0;
     var r = { ok: true, practica: p, fase: f, semilla: seed, decisiones: decs, k: Math.round(k * 1000) / 1000, ms: ms, opsAlumno: oa, opsRef: ref.ops, sinSitio: sin };
-    r.comparativa = comparativa(r, ref);
+    if (obj.traza != null) r.traza = obj.traza;
+    if (p === 'P3' && avisoP3) r.aviso = avisoP3;
+    r.comparativa = comparativa(r, ref) + (r.aviso ? ' ' + r.aviso : '');
     return r;
   }
   function comparativa(r, ref) {
@@ -6175,6 +6380,31 @@ var JuegoUI = (function () {
     return CACHE[k];
   }
   function base() { return cadenaDe(Juego.normaliza(Juego.BASE)); }
+  /* la misma cadena con la implementación de referencia (sin prácticas cargadas): lo que se compara al ejecutar con tu código */
+  var CACHE_REF = {};
+  function cadenaRef(decs) {
+    var k = JE.semilla + '|' + Juego.decsAStr(decs);
+    if (!CACHE_REF[k]) { if (Object.keys(CACHE_REF).length > 6) CACHE_REF = {}; CACHE_REF[k] = Juego.cadena(JE.semilla, decs, 'H', 'nov', {}); }
+    return CACHE_REF[k];
+  }
+  /* historial de ejecuciones con tu código: en la plataforma va en la partida; sin ella, en este navegador */
+  var CLAVE_EJ = 'ed-juego-2627-ejecuciones';
+  function listaEj() {
+    if (!JE.ej) { JE.ej = []; if (!PLAT) { try { JE.ej = JSON.parse(localStorage.getItem(CLAVE_EJ) || '[]') || []; } catch (e) { JE.ej = []; } } }
+    return JE.ej;
+  }
+  function ejecuciones(p) { return listaEj().filter(function (x) { return !p || x.p === p; }); }
+  function registrarEjecucion(o) {
+    var l = listaEj(), u = l[l.length - 1];
+    /* repetir la misma ejecución no añade un punto nuevo a la evolución */
+    if (u && u.p === o.p && u.k === o.k && u.ops === o.ops && u.cat === o.cat) { u.fecha = o.fecha; return; }
+    l.push(o);
+    var por = {}; JE.ej = l.filter(function (x, i) { por[x.p] = (por[x.p] || 0) + 1; return true; });
+    /* como mucho 12 por práctica (la partida del servidor no pasa de 64 KB): se quitan las más antiguas */
+    Object.keys(por).forEach(function (p) { var sobra = por[p] - 12; if (sobra > 0) JE.ej = JE.ej.filter(function (x) { if (x.p === p && sobra > 0) { sobra--; return false; } return true; }); });
+    if (!PLAT) { try { localStorage.setItem(CLAVE_EJ, JSON.stringify(JE.ej)); } catch (e) { /* sin almacenamiento */ } }
+    guardar();
+  }
 
   /* ---------- esquema de la cadena: cada eslabón con su cifra clave; se enciende al superarse ---------- */
   var REDUCIDO = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -6696,15 +6926,19 @@ var JuegoUI = (function () {
   function cargarPractica(texto) {
     var r = Juego.validarPractica(texto, { semilla: JE.semilla, dec: JE.dec });
     if (!r.ok) return r;
+    /* la traza solo vive en esta sesión (no cabe en suspend_data): la escena la pide con trazaPractica(p) */
+    if (r.traza) TRAZAS[r.practica] = r.traza; else delete TRAZAS[r.practica];
     JE.pr[r.practica] = Juego.prDeValidacion(r); aplicar(r.fase, JE.dec[r.fase]);
     return r;
   }
-  function quitarPractica(p) { if (!JE.pr[p]) return; var f = Juego.PRACTICAS[p]; delete JE.pr[p]; aplicar(f, JE.dec[f]); }
+  var TRAZAS = {};
+  function trazaPractica(p) { return JE.pr[p] && TRAZAS[p] ? TRAZAS[p] : null; }
+  function quitarPractica(p) { delete TRAZAS[p]; if (!JE.pr[p]) return; var f = Juego.PRACTICAS[p]; delete JE.pr[p]; aplicar(f, JE.dec[f]); }
   function categoria(f) { return JE.ult[f] ? Juego.categoria(f, cadenaDe(JE.dec)) : null; }
   function enMin(f, t) { return enMinutos(f, [{ t: t }])[0].t; }
   /* ---------- plataforma web con cuentas: la partida pasa al servidor (o, en «Ver como», a un almacén de solo lectura) ---------- */
-  function aDatos(E) { return JSON.parse(JSON.stringify({ semilla: E.semilla, dec: E.dec, sup: E.sup, fase: E.fase, prev: E.prev, ult: E.ult, campana: E.campana, des: E.des, pr: E.pr })); }
-  function deDatos(o) { if (!o) return null; return Juego.deserializarEstado(typeof o === 'string' ? o : JSON.stringify(o)); }
+  function aDatos(E) { return JSON.parse(JSON.stringify({ semilla: E.semilla, dec: E.dec, sup: E.sup, fase: E.fase, prev: E.prev, ult: E.ult, campana: E.campana, des: E.des, pr: E.pr, ej: E.ej || [] })); }
+  function deDatos(o) { if (!o) return null; var E = Juego.deserializarEstado(typeof o === 'string' ? o : JSON.stringify(o)); if (E && o && o.ej && o.ej.slice) E.ej = o.ej.slice(-84); return E; }
   /* lo que ve el profesorado en su matriz: categoría de cada fase jugada y de la campaña */
   function resumenPlat() {
     var fases = {}, cats = {};
@@ -6750,7 +6984,8 @@ var JuegoUI = (function () {
     api: {
       JE: function () { return JE; }, cadenaDe: cadenaDe, base: base, aplicar: aplicar, campana: campanaJuego, campanaRes: function () { return campanaRes; }, campanaOk: campanaOk,
       disponible: disponible, todas: todas, cerradaTxt: cerradaTxt, desbloquear: desbloquear, modo: function () { return MODO; }, cargarCurso: cargarCurso, categoria: categoria,
-      cifraClave: cifraClave, heredaHTML: heredaHTML, decTxt: decTxt, fmtVal: fmtVal, nf: nf, signo: signo, enMinutos: enMinutos, enMin: enMin, IND: IND, celda: celda, BASE_TXT: BASE_TXT, practicaDe: practicaDe, fechaCorta: fechaCorta, Almacen: Almacen, descargarEntrada: descargarEntrada, cargarPractica: cargarPractica, quitarPractica: quitarPractica,
+      cifraClave: cifraClave, heredaHTML: heredaHTML, decTxt: decTxt, fmtVal: fmtVal, nf: nf, signo: signo, enMinutos: enMinutos, enMin: enMin, IND: IND, celda: celda, BASE_TXT: BASE_TXT, practicaDe: practicaDe, fechaCorta: fechaCorta, Almacen: Almacen, descargarEntrada: descargarEntrada, cargarPractica: cargarPractica, quitarPractica: quitarPractica, trazaPractica: trazaPractica,
+      cadenaRef: cadenaRef, ejecuciones: ejecuciones, registrarEjecucion: registrarEjecucion,
       plataforma: function () { return PLAT; }, soloLectura: function () { return !!(PLAT && PLAT.soloLectura); }, cerrarSesion: cerrarSesion
     }
   };
@@ -6867,6 +7102,7 @@ var JuegoHUD = (function () {
       '<section class="panel jg-obj" aria-label="Objetivos"><button type="button" class="jg-plegar" data-plegar="obj" aria-expanded="true"><span class="pl-t" id="jg-obj-t">Objetivos</span><span class="pl-p" id="jg-pill"></span><svg class="pl-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="jg-obj-c" id="jg-obj"></div></section>' +
       '<section class="panel jg-mando" aria-label="Cuadro de mando en vivo"><button type="button" class="jg-plegar" data-plegar="mando" aria-expanded="true"><span class="pl-t">Cuadro de mando</span><span class="pl-p" id="jg-pill-m"></span><svg class="pl-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="jg-mando-c" id="jg-mando"></div></section>' +
       '<div class="panel jg-rx" id="jg-rx" hidden aria-label="Leyenda de la vista de datos"></div>' +
+      '<section class="panel jg-cmp" id="jg-cmp" hidden aria-label="Tu código frente a la referencia"></section>' +
       '<div class="jg-mano" id="jg-bandeja"></div>' +
       '<div class="panel jg-ajustes" id="jg-ajustes" hidden></div>' +
       '<div class="panel jg-centrado jg-inicio" id="jg-inicio" role="dialog" aria-modal="false" aria-labelledby="jg-ini-tit" hidden></div>' +
@@ -6994,7 +7230,7 @@ var JuegoHUD = (function () {
 
   /* ---------- pantalla de fase ---------- */
   function fase(p) {
-    cerrarInforme(); S.vista = 'fase'; S.f = p; ponerClase('en-fase');
+    cerrarInforme(); S.cmp = null; S.vista = 'fase'; S.f = p; ponerClase('en-fase');
     q('#jg-mapa2d').hidden = true; q('#jg-obj-t').textContent = p === 'final' ? 'Campaña' : 'Fase ' + p;
     llama('irA', LUGAR[p]);
     pintarObjetivos(); pintarBandeja(); S.esperando = true; arrancarDia(false); inicio(p);
@@ -7021,12 +7257,21 @@ var JuegoHUD = (function () {
     var box = q('#jg-inicio');
     box.innerHTML = '<div class="ini-cab">' + (img ? '<img src="' + img.getAttribute('src') + '" alt="" class="ini-foto">' : '') + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre · ' : 'Fase ' + p + ' · ') + esc(A.fechaCorta(Juego.APERTURA[p])) + '</p><h2 id="jg-ini-tit">' + esc(p === 'final' ? 'El pico de diciembre' : REL_T[p]) + '</h2><p class="ini-h">' + esc(historia(p)) + '</p>' + (sectorDe(p) ? '<p class="ini-sec"><b>En el sector:</b> ' + esc(sectorDe(p).ancla) + '</p>' : '') + '</div></div>' +
       (her.length ? '<div class="ini-her"><p class="ini-k">Lo que heredas</p><ul>' + her.slice(0, 3).map(function (r) { return '<li><span>' + esc(r[1]) + ' <small>' + esc(r[0]) + '</small></span><b>' + esc(r[2]) + '</b></li>'; }).join('') + '</ul></div>' : '') +
-      '<p class="ini-acc"><button type="button" class="pri" data-acc="empezar">Empezar el día</button><span>Elige antes tu carta de estructura en la mano. Si la cambias durante el día, el día vuelve a empezar.</span></p>';
+      (p === 'final' ? iniCampana() : iniPractica(p)) +
+      '<p class="ini-acc">' + (prLista(p) ? '<button type="button" class="pri ini-ejecutar" data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button><button type="button" data-acc="empezar">Empezar sin comparar</button>' : '<button type="button" class="pri" data-acc="empezar">Empezar el día</button>') + '<span>Elige antes tu carta de estructura en la mano. Si la cambias durante el día, el día vuelve a empezar.</span></p>';
     box.hidden = false; J.classList.add('con-inicio');
-    var b = box.querySelector('[data-acc="empezar"]'); if (b) b.focus({ preventScroll: true });
+    var b = box.querySelector('.ini-acc .pri'); if (b) b.focus({ preventScroll: true });
+  }
+  function iniCampana() {
+    var b = Juego.campanaBase(A.JE().semilla), n = { virgen_extra: 0, virgen: 0, lampante: 0, nada: 0 };
+    FASES.forEach(function (f) { n[A.categoria(f) || 'nada']++; });
+    return '<div class="ini-her ini-juego"><p class="ini-k">Para mejorar a la campaña pasada</p><ul>' +
+      '<li><span>Operaciones</span><b>menos de ' + nf(Math.round(b.ops)) + '</b></li><li><span>Espera media</span><b>menos de ' + nf(b.espera, 1) + ' min</b></li>' +
+      '<li><span>Virgen extra</span><b>más de ' + nf(b.calidad, 1) + ' %</b></li><li><span>Resultado</span><b>más de ' + A.signo(Math.round(b.euros)) + ' €</b></li></ul>' +
+      '<p class="ini-fases">Llegas con ' + [[n.virgen_extra, 'en virgen extra'], [n.virgen, 'en virgen'], [n.lampante, 'en lampante'], [n.nada, 'sin jugar']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + (x[0] === 1 ? 'fase' : 'fases') + ' ' + x[1]; }).join(', ') + '. Cada fase entrega su estructura a diciembre.</p></div>';
   }
   function cerrarInicio() { var b = q('#jg-inicio'); if (b) { b.hidden = true; b.innerHTML = ''; } J.classList.remove('con-inicio'); }
-  function empezar() { S.esperando = false; cerrarInicio(); arrancarDia(false); }
+  function empezar(conCodigo) { if (!conCodigo) S.cmp = null; S.esperando = false; cerrarInicio(); arrancarDia(false); }
 
   /* ---------- aviso breve sobre el mundo ---------- */
   var avisoT = 0;
@@ -7129,14 +7374,125 @@ var JuegoHUD = (function () {
       practica: p, nombre: Juego.PRACTICA_NOM[p], resultado: S.prJson && S.prJson[p],
       validar: function (texto) {
         var r = A.cargarPractica(texto);
-        if (r.ok) { S.prTxt = S.prTxt || {}; S.prTxt[r.practica] = r.comparativa; S.prJson = S.prJson || {}; S.prJson[r.practica] = { texto: texto, nombre: 'resultado_' + r.practica + '.json' }; }
+        if (r.ok) { S.prTxt = S.prTxt || {}; S.prTxt[r.practica] = r.comparativa; S.prAviso = S.prAviso || {}; S.prAviso[r.practica] = r.aviso || null; S.prJson = S.prJson || {}; S.prJson[r.practica] = { texto: texto, nombre: 'resultado_' + r.practica + '.json' }; }
         else { try { var o = JSON.parse(texto.replace(/^﻿/, '')); r.opsReportadas = Juego.opsAlumno(p, o.operaciones); } catch (e) { /* sin operaciones */ } }
         return r;
       },
-      alSubir: function () { if (S.vista === 'fase') { pintarBandeja(); arrancarDia(true); } }
+      /* tras subir, el día arranca con tu código frente a la referencia si la carta en uso la emplea */
+      alSubir: function () { if (S.vista !== 'fase') return; pintarBandeja(); if (prLista(S.f)) { if (S.esperando) cerrarInicio(); S.esperando = false; ejecutar(); } else arrancarDia(true); }
     });
   }
   /* ---------- tu práctica en C++: datos de entrada, cargar resultado_Px.json (lectura local) y comparativa ---------- */
+  /* ---------- ejecutar la fase con el código del estudiante: comparación en vivo, ficha y evolución ---------- */
+  var ORDEN_N = { lampante: 0, virgen: 1, virgen_extra: 2 }, ICO_EJ = '<path d="M6 4l10 6-10 6z"/>';
+  function prActiva(f) {
+    if (!f || f === 'final') return null;
+    var R = A.cadenaDe(A.JE().dec)[f], u = (R && R.practicas) || {}, pr = A.JE().pr || {}, ps = practicasDe(f);
+    var act = ps.filter(function (p) { return pr[p] && u[p] && u[p].usada && u[p].vigente; })[0];
+    if (act) return { p: act, k: u[act].k, ms: pr[act].ms, estado: 'lista' };
+    var car = ps.filter(function (p) { return pr[p] && p !== 'P0'; })[0];
+    if (car) return { p: car, estado: u[car] && !u[car].vigente ? 'antigua' : 'otra' };
+    ps = ps.filter(function (p) { return p !== 'P0'; });
+    return ps.length ? { p: ps[0], estado: 'falta' } : null;
+  }
+  function prLista(f) { var a = prActiva(f); return !!(a && a.estado === 'lista'); }
+  function nomCorto(p) { return String(Juego.PRACTICA_NOM[p]).split(' · ')[0]; }
+  function iniPractica(f) {
+    var a = prActiva(f); if (!a) return '';
+    if (a.estado === 'lista') return '<div class="ini-pr"><p class="ini-k">Tu código en C++ · ' + esc(nomCorto(a.p)) + '</p><p>' + esc((S.prTxt && S.prTxt[a.p]) || 'Cargada: operaciones ×' + nf(a.k, 2) + ' frente a la referencia.') + '</p></div>';
+    var t = a.estado === 'antigua' ? 'Tu ' + nomCorto(a.p) + ' se ejecutó con otras decisiones: descarga de nuevo los datos de entrada y vuelve a ejecutarla.' : a.estado === 'otra' ? 'Tu ' + nomCorto(a.p) + ' está cargada, pero la carta en uso no la emplea: elige la estructura de tu práctica para ejecutar el día con tu código.' : '¿Tienes tu ' + nomCorto(a.p) + ' en C++? Cárgala y ejecuta el día con tu código.';
+    return '<div class="ini-pr ini-pr-no"><p>' + esc(t) + '</p>' + (a.estado === 'falta' ? '<button type="button" data-acc="pr-cargar" data-pr="' + a.p + '">Cargar mi práctica</button>' : '') + '</div>';
+  }
+  function ejecutar() {
+    var a = prActiva(S.f); if (!a || a.estado !== 'lista') return;
+    S.cmp = { f: S.f, p: a.p };
+    if (S.esperando) empezar(true); else arrancarDia(true);
+  }
+  /* se llama al arrancar el día: fija tu cuadro, el de la referencia y su categoría */
+  function prepararCmp(p) {
+    if (!S.cmp || S.cmp.f !== p) { S.cmp = null; }
+    else {
+      var a = prActiva(p);
+      if (!a || a.estado !== 'lista') S.cmp = null;
+      else { var Rr = A.cadenaRef(A.JE().dec); S.cmp.p = a.p; S.cmp.k = a.k; S.cmp.ms = a.ms; S.cmp.mine = S.R[p].cuadro; S.cmp.ref = Rr[p].cuadro; S.cmp.catRef = Juego.categoria(p, Rr); }
+    }
+    var b = q('#jg-cmp'); J.classList.toggle('con-cmp', !!S.cmp);
+    if (S.cmp && !J.classList.contains('aj-plegado')) { J.classList.add('aj-plegado'); var bt0 = q('.aj-t'); if (bt0) bt0.setAttribute('aria-expanded', 'false'); margenes(); }
+    if (!S.cmp) { b.hidden = true; b.innerHTML = ''; return; }
+    var c = S.cmp, dif = c.ref.ops ? c.mine.ops / c.ref.ops - 1 : 0;
+    b.innerHTML = '<p class="cmp-t"><b>Tu código</b> frente a la referencia <span>' + esc(nomCorto(c.p)) + '</span></p>' +
+      '<div class="cmp-f cmp-yo"><span class="cmp-n">Tu código</span><span class="cmp-b"><span id="cmp-b-yo"></span></span><b id="cmp-yo">0</b></div>' +
+      '<div class="cmp-f cmp-ref"><span class="cmp-n">Referencia</span><span class="cmp-b"><span id="cmp-b-ref"></span></span><b id="cmp-ref">0</b></div>' +
+      '<p class="cmp-d ' + (dif > 0.005 ? 'peor' : dif < -0.005 ? 'mejor' : '') + '" id="cmp-d">operaciones del día</p>';
+    b.hidden = false;
+  }
+  function vivoCmp(p) {
+    var c = S.cmp; if (!c) return;
+    var mx = Math.max(c.mine.ops, c.ref.ops) || 1, y = c.mine.ops * p, r = c.ref.ops * p, dif = c.ref.ops ? c.mine.ops / c.ref.ops - 1 : 0;
+    var e1 = q('#cmp-yo'); if (!e1) return;
+    e1.textContent = nf(Math.round(y)); q('#cmp-ref').textContent = nf(Math.round(r));
+    q('#cmp-b-yo').style.width = (100 * y / mx).toFixed(1) + '%'; q('#cmp-b-ref').style.width = (100 * r / mx).toFixed(1) + '%';
+    q('#cmp-d').textContent = p < 0.04 ? 'operaciones del día' : Math.abs(dif) < 0.005 ? 'Igual que la referencia' : dif >= 1 ? '×' + nf(dif + 1, 0) + ' las operaciones de la referencia' : (dif > 0 ? '+' : '−') + nf(Math.abs(dif) * 100, 0) + ' % de operaciones ' + (dif > 0 ? 'que la referencia' : 'frente a la referencia');
+  }
+  function fichaCmp(p, cat) {
+    var c = S.cmp, ms = Juego.SUPUESTOS.msPorOperacion, dif = c.ref.ops ? c.mine.ops / c.ref.ops - 1 : 0, pct = nf(Math.abs(dif) * 100, 0);
+    var carta = CARTAS[p].c[A.JE().dec[p][CARTAS[p].ctl]][0], dn = ORDEN_N[cat] - ORDEN_N[c.catRef], donde;
+    if (dn < 0) donde = '<b>Se pierde en la implementación, no en la decisión.</b> Con «' + esc(carta) + '», la referencia llega a ' + esc(CAT[c.catRef].toLowerCase()) + ' y tu código se queda en ' + esc(CAT[cat].toLowerCase()) + ': ' + (cat === 'lampante' ? esc(S.R[p].objetivo.texto.replace(/\.$/, '')) : 'falla el umbral de virgen extra: ' + esc(String(Juego.CALIFICACION[p].texto).replace(/\.$/, ''))) + '. Mejora tu ' + esc(nomCorto(c.p)) + ' y vuelve a ejecutar.';
+    else if (dn > 0) donde = '<b>Tu código mejora a la referencia:</b> sube la fase a ' + esc(CAT[cat].toLowerCase()) + '.';
+    else if (cat !== 'virgen_extra') donde = '<b>Tu código no cambia la categoría:</b> la referencia también se queda en ' + esc(CAT[cat].toLowerCase()) + '. Lo que falta está en la decisión «' + esc(carta) + '» o en sus ajustes.';
+    else donde = '<b>Tu código mantiene el virgen extra</b>' + (dif > 0.005 ? ', aunque gasta un ' + pct + ' % más de operaciones que la referencia.' : dif < -0.005 ? ' y ahorra un ' + pct + ' % de operaciones.' : '.');
+    return '<section class="inf-cmp" aria-label="Ejecución con tu código"><p class="ini-k">Ejecución con tu código · ' + esc(nomCorto(c.p)) + '</p>' +
+      '<table class="cmp-tabla"><thead><tr><th scope="col"><span class="sr">Indicador</span></th><th scope="col">Tu código</th><th scope="col">Referencia</th></tr></thead><tbody>' +
+      '<tr><th scope="row">Operaciones del día</th><td>' + nf(Math.round(c.mine.ops)) + '</td><td>' + nf(Math.round(c.ref.ops)) + '</td></tr>' +
+      '<tr><th scope="row">Tiempo de servidor</th><td>' + nf(c.mine.ops * ms / 1000, 1) + ' s</td><td>' + nf(c.ref.ops * ms / 1000, 1) + ' s</td></tr>' +
+      (c.ms ? '<tr><th scope="row">Tu programa en C++</th><td>' + nf(c.ms, 1) + ' ms</td><td>—</td></tr>' : '') +
+      '<tr><th scope="row">Aceite</th><td>' + gota(cat) + ' ' + esc(CAT[cat]) + '</td><td>' + gota(c.catRef) + ' ' + esc(CAT[c.catRef]) + '</td></tr></tbody></table>' +
+      '<p class="cmp-donde' + (dn < 0 ? ' peor' : '') + '">' + donde + '</p>' + momentoTraza(c.p) + leccionD(c) + antes(c.p, cat) + evolucion(c.p, false) + '</section>';
+  }
+  /* momento destacado: lo que dice la traza de tu estructura (el banco la escribe con tus llamadas a Contador) */
+  function momentoTraza(pr) {
+    var t = A.trazaPractica ? A.trazaPractica(pr) : null; if (!t || !t.eventos || !t.sumas) return '';
+    var ev = function (op) { return t.eventos.filter(function (x) { return x[0] === op; }); }, max = function (l, i) { return l.reduce(function (m, x) { return !m || x[i] > m[i] ? x : m; }, null); }, sum = function (op, c) { return t.sumas[op] ? +t.sumas[op][c] || 0 : 0; }, txt = '';
+    if (pr === 'P3') {
+      var al = ev('A'), h = al.length ? al[al.length - 1][4] : null, rot = sum('A', 'rotaciones'), b = max(ev('B'), 2), m3 = /tiene (\d+): no se está/.exec((S.prAviso && S.prAviso.P3) || '');
+      txt = rot === 0 ? 'Tu árbol nunca rotó' + (h != null ? ': altura ' + nf(h) + (m3 ? ' frente a ' + m3[1] + ' de un AVL' : '') : '') + '.' : 'Tu árbol hizo ' + nf(rot) + ' rotaciones' + (h != null ? ' y acabó con altura ' + nf(h) : '') + '.';
+      if (b) txt += ' La búsqueda más cara bajó ' + nf(b[2]) + ' niveles.';
+    } else if (pr === 'P5') {
+      var b5 = max(ev('B'), 3), n5 = sum('B', 'n') || (t.sumas.B && t.sumas.B.n);
+      if (b5) txt = 'La botella ' + b5[2] + ' necesitó ' + nf(b5[3]) + ' sondeos para encontrarse; la media de la alerta fue ' + nf(sum('B', 'sondeos') / Math.max(1, t.sumas.B.n), 2) + '.';
+    } else if (pr === 'P1') { var b1 = max(ev('B'), 3); if (b1) txt = 'La búsqueda más cara (socio ' + b1[2] + ') hizo ' + nf(b1[3]) + ' comparaciones.'; }
+    else if (pr === 'P2') { var c2 = max(ev('C'), 3); if (c2) txt = 'Tu iterador recorrió ' + nf(c2[3]) + ' pasos para llegar a la posición ' + nf(c2[2]) + '.'; }
+    else if (pr === 'P4') { var m4 = max(ev('M').concat(ev('S')), 5); if (m4) txt = 'Tu patio llegó a tener ' + nf(m4[5]) + ' lotes a la vez.'; }
+    else if (pr === 'P6') { var f6 = max(ev('F'), 2); if (f6) txt = 'El foco más caro miró ' + nf(f6[2]) + ' celdas de la malla.'; }
+    else if (pr === 'P0') { var l0 = ev('L').filter(function (x) { return x[3] === 0; }).length; txt = 'Tu lector rechazó ' + nf(l0) + ' líneas.'; }
+    return txt ? '<p class="cmp-momento"><span class="ini-k">Momento del día</span>' + esc(txt) + '</p>' : '';
+  }
+  /* fase D: un árbol sin equilibrar responde bien, pero se simula con su coste real */
+  function leccionD(c) {
+    if (c.p !== 'P3' || !(S.prAviso && S.prAviso.P3)) return '';
+    return '<div class="cmp-leccion"><p><b>Tu árbol responde bien, pero no se equilibra.</b> Encuentra a todas las personas socias, así que el juego lo acepta. Pero las altas llegan casi en orden y, sin rotaciones, cada una cuelga de la anterior: el árbol se convierte en una lista y cada búsqueda recorre muchos niveles en lugar de unos pocos (del orden de log₂ n).</p>' +
+      '<p>Por eso tu índice hace ×' + nf(c.k, 0) + ' las operaciones del de referencia. Revisa el factor de equilibrio y las cuatro rotaciones del AVL (simple a izquierda y derecha, doble izquierda-derecha y derecha-izquierda) y vuelve a ejecutar.</p></div>';
+  }
+  /* frente a tu ejecución anterior de la misma práctica */
+  function antes(pr, cat) {
+    var l = A.ejecuciones(pr); if (l.length < 2) return '';
+    var a = l[l.length - 2], b = l[l.length - 1], d = a.ops ? b.ops / a.ops - 1 : 0, sube = ORDEN_N[cat] - ORDEN_N[a.cat];
+    var t = Math.abs(d) < 0.005 ? 'Mismas operaciones que en tu ejecución anterior' : (d < 0 ? 'Un ' + nf(-d * 100, 0) + ' % menos de operaciones' : 'Un ' + nf(d * 100, 0) + ' % más de operaciones') + ' que en tu ejecución anterior';
+    if (sube) t += sube > 0 ? ', y la fase sube de ' + CAT[a.cat].toLowerCase() + ' a ' + CAT[cat].toLowerCase() : ', y la fase baja de ' + CAT[a.cat].toLowerCase() + ' a ' + CAT[cat].toLowerCase();
+    return '<p class="cmp-antes' + (sube > 0 || (!sube && d < -0.005) ? ' mejor' : sube < 0 || d > 0.005 ? ' peor' : '') + '">' + esc(t) + '.</p>';
+  }
+  /* evolución: operaciones frente a la referencia (×k) en tus últimas ejecuciones */
+  function evolucion(p, mini) {
+    var l = A.ejecuciones(p).slice(-12); if (!l.length) return '';
+    if (l.length < 2) return '<p class="cmp-ev-n">Primera ejecución registrada. Mejora tu código y vuelve a ejecutar para ver tu evolución.</p>';
+    var W = mini ? 200 : 280, H = mini ? 44 : 64, pd = 8, ks = l.map(function (x) { return x.k; }), mx = Math.max.apply(null, ks.concat([1])), mn = Math.min.apply(null, ks.concat([1])); if (mx - mn < 0.1) { mx += 0.05; mn -= 0.05; }
+    var X = function (i) { return pd + i * (W - 2 * pd) / (l.length - 1); }, Y = function (k) { return pd + (H - 2 * pd) * (mx - k) / (mx - mn); };
+    var txt = 'Operaciones frente a la referencia en tus últimas ' + l.length + ' ejecuciones: ' + l.map(function (x) { return '×' + nf(x.k, 2) + ' (' + CAT[x.cat].toLowerCase() + ')'; }).join(', ') + '.';
+    return '<figure class="cmp-ev"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(txt) + '"><path class="cmp-ev-ref" d="M' + pd + ' ' + Y(1).toFixed(1) + 'H' + (W - pd) + '"/>' +
+      '<polyline points="' + l.map(function (x, i) { return X(i).toFixed(1) + ',' + Y(x.k).toFixed(1); }).join(' ') + '"/>' +
+      l.map(function (x, i) { return '<circle class="cat-' + x.cat + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(x.k).toFixed(1) + '" r="' + (i === l.length - 1 ? 4.5 : 3) + '"/>'; }).join('') + '</svg>' +
+      '<figcaption><b>Tu evolución</b> · ×' + nf(l[0].k, 2) + ' → ×' + nf(l[l.length - 1].k, 2) + ' de operaciones frente a la referencia (línea discontinua, ×1).</figcaption></figure>';
+  }
   function practicasDe(f) { return Object.keys(Juego.PRACTICAS).filter(function (p) { return Juego.PRACTICAS[p] === f; }); }
   function practicaHTML(f) {
     var ps = practicasDe(f); if (!ps.length) return '';
@@ -7145,7 +7501,7 @@ var JuegoHUD = (function () {
       var o = pr[p], u = usos[p], est = '';
       if (o) est = u && !u.vigente ? 'Cargada con otras decisiones de la fase: vuelve a descargar los datos y a ejecutarla.' : u && !u.usada && p !== 'P0' ? 'Cargada; el juego la usa cuando eliges esa estructura en la fase.' : (S.prTxt && S.prTxt[p]) || 'Cargada: la fase se simula con tus operaciones (×' + A.nf(o.k, 2) + ' frente a la referencia).';
       return '<div class="aj-pr-f"><p class="aj-pr-n"><b>' + esc(Juego.PRACTICA_NOM[p]) + '</b>' + (est ? '<span class="aj-pr-e' + (u && !u.vigente ? ' aviso' : '') + '">' + esc(est) + '</span>' : '') + '</p>' +
-        '<p class="aj-pr-b"><button type="button" data-acc="pr-datos" data-pr="' + p + '">Datos de entrada</button><button type="button" class="pri" data-acc="pr-cargar" data-pr="' + p + '">Cargar mi práctica</button>' + (o ? '<button type="button" data-acc="pr-quitar" data-pr="' + p + '">Quitar</button>' : '') + (A.plataforma() && !A.soloLectura() ? '<button type="button" data-acc="pr-subir" data-pr="' + p + '">Subir mi proyecto</button>' : '') + '</p></div>';
+        (o ? evolucion(p, true) : '') + '<p class="aj-pr-b">' + (o && u && u.usada && u.vigente ? '<button type="button" class="pri" data-acc="ejecutar">Ejecutar con mi código</button>' : '') + '<button type="button" data-acc="pr-datos" data-pr="' + p + '">Datos de entrada</button><button type="button"' + (o ? '' : ' class="pri"') + ' data-acc="pr-cargar" data-pr="' + p + '">' + (o ? 'Cargar otra versión' : 'Cargar mi práctica') + '</button>' + (o ? '<button type="button" data-acc="pr-quitar" data-pr="' + p + '">Quitar</button>' : '') + (A.plataforma() && !A.soloLectura() ? '<button type="button" data-acc="pr-subir" data-pr="' + p + '">Subir mi proyecto</button>' : '') + '</p></div>';
     }).join('') + '<p class="aj-pr-d">También puedes arrastrar tu <code>resultado_' + ps[ps.length - 1] + '.json</code> sobre el juego. Se lee en tu navegador: no se sube a ningún sitio.</p>' + (A.plataforma() && !A.soloLectura() ? '<p class="aj-pr-d">Con «Subir mi proyecto» envías el zip y el resultado al profesorado y ves tu historial de entregas.</p>' : '') + '<p class="aj-pr-m" id="jg-pr-msg" role="alert"></p><input type="file" id="jg-pr-file" accept=".json,application/json" hidden></div>';
   }
   function leerPractica(file) {
@@ -7166,8 +7522,11 @@ var JuegoHUD = (function () {
     if (!r.ok) { mensajePr(r.error, true); return; }
     S.prJson = S.prJson || {}; S.prJson[r.practica] = { texto: texto, nombre: nombre || 'resultado_' + r.practica + '.json' };
     S.prTxt = S.prTxt || {}; S.prTxt[r.practica] = r.comparativa;
+    S.prAviso = S.prAviso || {}; S.prAviso[r.practica] = r.aviso || null;
     if (S.f !== r.fase) { irA(r.fase); setTimeout(function () { mensajePr(r.comparativa, false); }, 400); return; }
-    pintarBandeja(); arrancarDia(true); mensajePr(r.comparativa, false);
+    pintarBandeja(); mensajePr(r.comparativa, false);
+    /* recién cargada y en uso: el día arranca ya con tu código frente a la referencia */
+    if (prLista(r.fase)) { if (S.esperando) cerrarInicio(); S.esperando = false; ejecutar(); } else arrancarDia(true);
   }
   function arrastre(e) {
     if (!S.f || S.f === 'final' || S.vista !== 'fase' || !e.dataTransfer || [].indexOf.call(e.dataTransfer.types || [], 'Files') < 0) return;
@@ -7192,8 +7551,13 @@ var JuegoHUD = (function () {
   }
   /* cambiar una carta o un ajuste reinicia el día con la nueva estructura */
   function decidir(d, repintar, motivo) {
-    var p = S.f; if (!S.esperando && motivo) aviso(motivo === 'carta' ? 'Nueva estructura: el día vuelve a empezar' : 'Nuevos ajustes: el día vuelve a empezar'); A.aplicar(p, d); probar(p);
-    if (repintar) { var foco = document.activeElement && document.activeElement.id; pintarBandeja(); if (foco && document.getElementById(foco)) document.getElementById(foco).focus(); }
+    var p = S.f, antes0 = S.R && S.R[p] ? S.R[p].cuadro.ops : null, catA = A.categoria(p);
+    var R2 = A.aplicar(p, d).R; probar(p);
+    if (motivo) {
+      var nuevo = R2[p].cuadro.ops, dif = antes0 ? nuevo / antes0 - 1 : 0, nom = motivo === 'carta' ? '«' + CARTAS[p].c[d[CARTAS[p].ctl]][0] + '»' : 'Nuevos ajustes', catN = Juego.categoria(p, R2);
+      aviso(nom + ': ' + nf(Math.round(nuevo)) + ' operaciones previstas' + (antes0 && Math.abs(dif) >= 0.005 ? ' (' + (dif < 0 ? '−' : '+') + nf(Math.abs(dif) * 100, 0) + ' %)' : '') + (catA && catN !== catA ? ' · pasa a ' + CAT[catN].toLowerCase() : '') + (S.esperando ? '.' : '. El día vuelve a empezar.'));
+    }
+    if (repintar) { var foco = document.activeElement && document.activeElement.id; pintarBandeja(); if (foco && document.getElementById(foco)) document.getElementById(foco).focus(); var ce = q('.mano .carta.elegida'); if (ce && motivo === 'carta') { ce.classList.add('asienta'); setTimeout(function () { ce.classList.remove('asienta'); }, 500); } }
     arrancarDia(true);
   }
 
@@ -7203,18 +7567,20 @@ var JuegoHUD = (function () {
     var p = S.f, JE = A.JE();
     if (p === 'final') { S.R = null; S.camp = A.campana(); }
     else { S.R = JE.ult[p] ? A.cadenaDe(JE.dec) : A.aplicar(p, JE.dec[p]).R; }
+    if (p !== 'final') prepararCmp(p); else prepararCmp(null);
     var ev = p === 'final' ? S.camp.eventos : S.R[p].eventos;
     S.ev = ev.slice().sort(function (a, b) { return a.t - b.t; });
     var ts = S.ev.map(function (e) { return e.t; });
     S.t0 = ts.length ? ts[0] : 0; S.t1 = ts.length ? ts[ts.length - 1] : 1; if (S.t1 <= S.t0) S.t1 = S.t0 + 1;
     if (!S.esperando) S.pausa = false;
+    S.diaAnt = null; J.removeAttribute('data-dia');
     S.t = S.t0; S.idx = 0; S.fin = false; S.muestras = []; S.rxT = -1; S.informe = false; S.ultEv = null;
     if (p !== 'final') probar(p);
     var est0 = q('#jg-est'); if (est0) est0.textContent = ''; var pt0 = q('#jg-prog-t'); if (pt0) pt0.textContent = S.esperando ? 'Antes de empezar' : 'Día en curso';
     q('#jg-escena').setAttribute('data-fase', p); montada();
     var evm = A.enMinutos(p === 'final' ? 'campana' : p, S.ev), dec = p === 'final' ? JE.dec : JE.dec[p];
-    llama('reproducir', p, evm, dec, { velocidad: S.vel, pausado: S.esperando, resumen: p === 'final' ? S.camp : S.R[p], onTick: function (tm) { if (S.esperando) return; S.extT = performance.now(); S.t = Math.max(S.t0, desdeMin(tm)); } });
-    llama('velocidad', S.vel); if (!S.esperando) llama('pausa', S.pausa);
+    llama('reproducir', p, evm, dec, { velocidad: S.vel, pausado: S.esperando, resumen: p === 'final' ? S.camp : S.R[p], practica: S.cmp ? { k: S.cmp.k, valida: true, etiqueta: 'Tu ' + nomCorto(S.cmp.p), traza: A.trazaPractica ? A.trazaPractica(S.cmp.p) : null } : null, onTick: function (tm) { if (S.esperando) return; S.extT = performance.now(); S.t = Math.max(S.t0, desdeMin(tm)); } });
+    llama('velocidad', S.vel); if (!S.esperando) llama('pausa', S.pausa); llama('modoComparar', !!S.cmp);
     pintarMando(); tic(); pintarRx(); marcarBotones();
     if (S.esperando) return;
     q('#jg-vivo').textContent = (reinicio ? 'Día reiniciado. ' : '') + (p === 'final' ? 'Pico de diciembre en marcha.' : 'Día en marcha con ' + CARTAS[p].c[JE.dec[p][CARTAS[p].ctl]][0] + '.');
@@ -7241,9 +7607,11 @@ var JuegoHUD = (function () {
     q('#jg-pill').textContent = Math.round(100 * p) + ' % del día';
     if (S.rx && (Math.abs(S.t - S.rxT) > (S.t1 - S.t0) / 120 || S.fin)) pintarRx();
   }
+  var DIAS_DIC = ['Día 1 de 3 · empieza el pico: 4.000 lotes al día', 'Día 2 de 3 · el pico en lo más alto', 'Día 3 de 3 · último día de la auditoría', 'Día 4 · la molienda se alarga fuera del pico'];
   function reloj() {
     var f = S.f, tm = A.enMin(f === 'final' ? 'campana' : f, S.t), dia = Math.floor(tm / 1440), h = Math.floor(tm % 1440 / 60), m = Math.floor(tm % 60);
-    q('#jg-fecha').textContent = A.fechaCorta(Juego.APERTURA[f]) + (f === 'C' || f === 'D' || f === 'final' ? ' · día ' + (dia + 1) : '');
+    q('#jg-fecha').textContent = A.fechaCorta(Juego.APERTURA[f]) + (f === 'C' || f === 'D' ? ' · día ' + (dia + 1) : f === 'final' ? (dia < 3 ? ' · día ' + (dia + 1) + ' de 3' : ' · día ' + (dia + 1) + ', fuera del pico') : '');
+    if (f === 'final' && !S.esperando && !S.fin && S.diaAnt !== dia) { var primero = S.diaAnt == null; S.diaAnt = dia; if (!primero || dia === 0) aviso(DIAS_DIC[Math.min(dia, 3)]); J.setAttribute('data-dia', String(Math.min(dia, 3) + 1)); }
     q('#jg-hora').textContent = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
   /* cifras en vivo: operaciones y euros crecen con el día; espera y calidad, con los lotes ya pesados y molidos */
@@ -7262,6 +7630,7 @@ var JuegoHUD = (function () {
     q('#jg-eur').textContent = A.signo(Math.round(v.euros)) + ' €';
     q('#jg-pill-m').textContent = A.signo(Math.round(v.euros)) + ' €';
     var t = q('#jg-filas'); if (t) t.innerHTML = filasMando(v, S.base, p);
+    vivoCmp(p);
   }
   function pintarMando() {
     var p = S.f; S.base = p === 'final' ? Juego.campanaBase(A.JE().semilla) : A.base()[p].cuadro;
@@ -7271,7 +7640,7 @@ var JuegoHUD = (function () {
   function fmt(k, v) { return v == null ? '—' : k === 'euros' ? A.signo(Math.round(v)) + ' €' : k === 'ops' ? nf(Math.round(v)) : k === 'espera' ? nf(v, 1) + ' min' : nf(v, 1) + ' %'; }
   function filasMando(c, b, p, sinSpark) {
     return '<ul class="filas">' + IND.map(function (I) {
-      var k = I[0], v = c[k], bv = b[k], fin = p >= 1, mejor = v != null && bv != null && fin && Math.abs(v - bv) > 1e-9 ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null;
+      var k = I[0], v = c[k], bv = b[k], fin = p >= 1, mejor = v != null && bv != null && fin && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null;
       return '<li class="fila-m' + (mejor === true ? ' t-mejor' : mejor === false ? ' t-peor' : '') + '"><span class="t-n">' + I[1] + '</span><span class="t-v">' + fmt(k, v) + '</span>' + (sinSpark ? '' : spark(k)) +
         '<span class="t-b">pasada ' + fmt(k, bv) + (mejor === true ? ' · <b>mejor</b>' : mejor === false ? ' · <b>peor</b>' : '') + '</span></li>';
     }).join('') + '</ul>';
@@ -7296,6 +7665,7 @@ var JuegoHUD = (function () {
     var est = q('#jg-est'); if (est) est.innerHTML = gota(cat) + ' <b>' + nombre + '</b>';
     var pt = q('#jg-prog-t'); if (pt) pt.textContent = 'Día terminado';
     if (cat !== 'lampante') { llama('celebrar', p === 'final' ? 'final' : p, cat); campana(cat); }
+    if (S.cmp && p !== 'final') A.registrarEjecucion({ p: S.cmp.p, f: p, fecha: Date.now(), k: S.cmp.k, ops: Math.round(S.cmp.mine.ops), opsRef: Math.round(S.cmp.ref.ops), cat: cat, catRef: S.cmp.catRef, ms: S.cmp.ms || null });
     informe(p, cat, nombre, txt); marcarBotones();
     q('#jg-vivo').textContent = 'Fin del día. ' + nombre + '. ' + txt;
   }
@@ -7310,6 +7680,14 @@ var JuegoHUD = (function () {
     var t0 = performance.now();
     (function paso(t) { var k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); els.forEach(function (x) { var n = +x.getAttribute('data-n'), d = +x.getAttribute('data-d'); x.textContent = A.signo ? (n < 0 ? '−' : '') + nf(Math.abs(n) * e, d) : nf(n * e, d); }); if (k < 1) requestAnimationFrame(paso); })(t0);
   }
+  /* el momento de diciembre: cuándo se cerró el pico y qué fases lo lastran */
+  function momentoCampana(cat) {
+    var tm = A.enMin('campana', S.t1), dia = Math.floor(tm / 1440), h = Math.floor(tm % 1440 / 60), mi = Math.floor(tm % 60), hora = (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi;
+    var txt = dia >= 3 ? 'La molienda no cabe en los tres días: se alarga al día ' + (dia + 1) + ' y termina a las ' + hora + '. Ese retraso es la espera que ves arriba.' : 'Cerraste el pico el día ' + (dia + 1) + ' a las ' + hora + ', dentro de los tres días de la auditoría.';
+    var malas = FASES.filter(function (f) { return A.categoria(f) !== 'virgen_extra'; });
+    return '<p class="cmp-momento' + (dia >= 3 ? ' peor' : '') + '"><span class="ini-k">Momento de la campaña</span>' + esc(txt) + '</p>' +
+      (malas.length && cat !== 'virgen_extra' ? '<div class="inf-lastre"><p class="ini-k">Dónde mejorar</p><p class="inf-lastre-b">' + malas.map(function (f) { var ct = A.categoria(f); return '<button type="button" data-ir="' + f + '">' + gota(ct) + 'Fase ' + f + ' · ' + esc(ct ? CAT[ct] : 'sin jugar') + '</button>'; }).join('') + '</p></div>' : '');
+  }
   function infPractica(p) {
     var u = p !== 'final' && S.R && S.R[p] && S.R[p].practicas; if (!u) return '';
     var ps = Object.keys(u).filter(function (k) { return u[k].usada; }); if (!ps.length) return '';
@@ -7320,13 +7698,14 @@ var JuegoHUD = (function () {
     var sector = p === 'final' ? null : pagina(p).querySelector('.sector');
     var sd = sectorDe(p), sec = sd ? '<p class="sec-ancla">' + esc(sd.ancla) + '</p>' + (sd.resto ? '<p>' + esc(sd.resto) + '</p>' : '') + (sd.sin ? '<p class="sector-sin">' + sd.sin + '</p>' : '') : '';
     box.innerHTML = '<div class="inf-cat cat-' + cat + '">' + gota(cat, 84) + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre' : 'Fase ' + p + ' · fin del día') + '</p><h2 id="jg-inf-tit">' + nombre + '</h2><p>' + esc(CAT_TXT[cat]) + '</p></div></div>' +
+      (S.cmp && p !== 'final' ? fichaCmp(p, cat) : '') +
       (cif ? '<p class="inf-cifra"><b>' + numHTML(cif[0]) + '</b> ' + esc(cif[1]) + '</p>' : '') +
-      '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var v = c[I[0]]; return '<li><span>' + I[1] + '</span><b>' + (v == null ? '—' : numHTML(fmt(I[0], v))) + '</b></li>'; }).join('') + '</ul>' +
-      '<p class="inf-obj">' + esc(txt) + '</p>' + infPractica(p) +
+      '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var k = I[0], v = c[k], bv = S.base && S.base[k], m = v != null && bv != null && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null; return '<li' + (m === true ? ' class="t-mejor"' : m === false ? ' class="t-peor"' : '') + '><span>' + I[1] + '</span><b>' + (v == null ? '—' : numHTML(fmt(k, v))) + '</b>' + (bv != null ? '<small>pasada ' + esc(fmt(k, bv)) + (m === true ? ' · <b>mejor</b>' : m === false ? ' · <b>peor</b>' : '') + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (p === 'final' ? momentoCampana(cat) : '') +
+      '<p class="inf-obj">' + esc(txt) + '</p>' + (S.cmp && p !== 'final' ? '' : infPractica(p)) +
       (p !== 'final' ? '<p class="inf-ent"><b>Entrega a la ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) + ':</b> ' + esc(cif[0] + ' ' + cif[1]) + '.' + (cat === 'lampante' ? ' La cadena hereda este resultado.' : '') + '</p>' : '') +
       (sec ? '<section class="inf-sector" aria-label="En el sector"><p class="ini-k">En el sector</p>' + sec + '</section>' : '') +
       '<p class="inf-acc">' + (sig ? '<button type="button" class="pri" data-ir="' + sig + '"' + (sigAb ? '' : ' aria-disabled="true"') + '>' + (sigAb ? 'Siguiente: ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) : 'La ' + (sig === 'final' ? 'campaña' : 'fase ' + sig) + ' está cerrada') + '</button>' : '<a class="boton pri" href="#epilogo" data-salir>Ir al epílogo</a>') +
-      '<button type="button" data-acc="repetir">Repetir el día</button><button type="button" data-acc="mapa">Volver al mapa</button></p>' +
+      (p !== 'final' && prLista(p) && !S.cmp ? '<button type="button" data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>' : '') + '<button type="button" data-acc="repetir">' + (S.cmp ? 'Ejecutar otra vez' : 'Repetir el día') + '</button><button type="button" data-acc="mapa">Volver al mapa</button></p>' +
       (sig && !sigAb ? '<p class="nota">' + esc(A.cerradaTxt(sig)) + '</p>' : '');
     box.hidden = false; S.informe = true; J.classList.add('con-informe');
     rodar(box);
@@ -7403,6 +7782,7 @@ var JuegoHUD = (function () {
     switch (b.getAttribute('data-acc')) {
       case 'pausa': pausa(); break;
       case 'empezar': empezar(); break;
+      case 'ejecutar': ejecutar(); break;
       case 'sonido': S.sonido = !S.sonido; sonidoAmbiente(S.sonido && S.vista === 'fase' && !S.esperando); if (S.sonido) clic1(); marcarBotones(); break;
       case 'rx': S.rx = !S.rx; pintarRx(); marcarBotones(); margenes(); break;
       case 'manual': S.manual ? cerrarManual() : abrirManual(); break;
@@ -7749,6 +8129,6 @@ arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || doc
 }
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="escena3d.js?v=2735752e88" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
+<script type="module" src="escena3d.js?v=519ea85975" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
 </body>
 </html>

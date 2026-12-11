@@ -135,9 +135,9 @@ const ARISTAS_DEP = (() => {
 /* Encuadres: objetivo, distancia, acimut y ángulo polar (desde la vertical) */
 const VISTAS = {
   AB: { t: [-31, 2, 5], d: 30, az: -0.55, po: 1.06 },
-  C: { t: [-7, 3, -4], d: 40, az: 0.16, po: 1.1 },
+  C: { t: [-15, 2, 0], d: 52, az: 0.12, po: 0.98 },   // ronda 1: la cola de tractores entra en cuadro (es la estructura)
   D: { t: [29, 9, 6], d: 50, az: -0.62, po: 1.08 },
-  E: { t: [32.5, 5.2, 21], d: 15, az: 0.1, po: 1.22 },
+  E: { t: [31.4, 1.8, 20.8], d: 21, az: 0.04, po: 1.02 },   // ronda 4: casilleros y botellero enteros
   F: { t: [64, 6, -2], d: 58, az: 0.14, po: 0.78 },
   G: { t: [-71, 0, -50], d: 42, az: 0.12, po: 0.9 },
   H: { t: [95, 2, -2], d: 32, az: -0.4, po: 1.02 },
@@ -427,6 +427,9 @@ function construirMundo() {
   extrasDepositos(E);
   construirEntorno7(E);
   construirDetalleCerca(E);
+  construirPractica();
+  construirMaquinaria(E);
+  construirCasilleros(E);
 
   // Valla del recinto y farolas
   const R = L.recinto, postes = [];
@@ -599,6 +602,7 @@ function construirMundo() {
   M.trCubo = instanciada(geoRacimo(S.movil ? 10 : 18, 0.55, 0.45, 3), 16, matPlano());
   M.trLosa = instanciada(geoBisel(1.5, 0.45, 1.5, 0.08), 16, mat(P.suelo));
   M.palets = instanciada(geoBisel(1.4, 1.0, 1.2, 0.08), 36, mat(P.palet));
+  M.carretillasH = instanciada(geoCarretilla(), 3, matPlano()); M.carretillasH.count = 0;
   const aroB = new THREE.TorusGeometry(0.45, 0.07, 6, 18); aroB.rotateX(Math.PI / 2);
   M.aroBot = malla(aroB, P.uja, 0, -50, 0);
 
@@ -838,7 +842,7 @@ function construirSoleras(E, M) {
   const ch = new THREE.Mesh(mergeGeometries(charcos), new THREE.MeshPhongMaterial({ color: '#6a5140', specular: '#b0a08a', shininess: 80, polygonOffset: true, polygonOffsetFactor: -1 }));
   ch.receiveShadow = true; E.add(ch);
   // Aceituna caída: grupitos de 5 a 8 junto a los focos de trasiego (nunca sueltas)
-  const focos = [[16.8, 2], [16.8, 6.5], [17, 11], [1, 15], [6, 15.2], [-19, 9.5], [-8, 4.2]], r = prng(31), nG = S.movil ? 2 : 4, gs = [];
+  const focos = [[16.8, 2], [16.8, 6.5], [17, 11]], r = prng(31), nG = S.movil ? 1 : 2, gs = [];
   focos.forEach(([fx, fz], f) => { for (let g = 0; g < nG; g++) { const a = r() * 6.28, d = r() * 1.3, x = fx + Math.cos(a) * d, z = Math.min(15.6, fz + Math.sin(a) * d);
     gs.push(geoRacimo(5 + Math.floor(r() * 4), 0.22, 0.02, f * 10 + g).translate(x, ALTO - 0.02, z)); } });
   const ac = new THREE.Mesh(mergeGeometries(gs), matPlano()); ac.receiveShadow = true; E.add(ac);
@@ -1094,6 +1098,295 @@ function volcarDetalleCerca() {
   for (const o of M.detalleCerca) o.visible = cerca;
 }
 
+/* ================================================================== */
+/* Práctica del estudiante: «Tu código frente a la referencia»         */
+/* ================================================================== */
+/* practica = { k, valida, etiqueta, traza? }
+   - k: coste de la implementación del estudiante respecto a la referencia (1 = igual; 2 = el doble de operaciones).
+   - valida: si supera las pruebas. Si es false, el día se reproduce con la referencia y se dice.
+   - etiqueta: nombre corto de la implementación («Tu cola enlazada»).
+   - traza: opcional, [{ t, ops }] con las operaciones acumuladas del estudiante en las unidades de t de los eventos. */
+function normPractica(p) {
+  if (!p || typeof p !== 'object') return null;
+  const k = Number(p.k);
+  const traza = Array.isArray(p.traza) ? p.traza.filter((x) => x && isFinite(x.t) && isFinite(x.ops)).map((x) => ({ t: +x.t, ops: +x.ops })).sort((a, b) => a.t - b.t) : null;
+  let T = p.traza && !Array.isArray(p.traza) && Array.isArray(p.traza.eventos) ? p.traza : null;
+  if (!T) T = trazaDeLaCapa(p);
+  const eventos = T ? {} : null;
+  if (T) for (const e of T.eventos) if (Array.isArray(e) && typeof e[0] === 'string') (eventos[e[0]] = eventos[e[0]] || []).push(e);
+  return { k: isFinite(k) && k > 0 ? clamp(k, 0.1, 50) : 1, valida: p.valida !== false, etiqueta: String(p.etiqueta || 'Tu implementación').slice(0, 48), traza: traza && traza.length ? traza : null, eventos, sumas: T && T.sumas || null };
+}
+/* Traza real del banco de pruebas (JUEGO.md, «La traza»): la capa la guarda en la sesión; null si no hay */
+const PRACTICA_FASE = { A: 'P1', B: 'P2', C: 'P4', D: 'P3', E: 'P5', G: 'P6' };
+function trazaDeLaCapa(p) {
+  try {
+    const api = window.JuegoUI && window.JuegoUI.api; if (!api || typeof api.trazaPractica !== 'function') return null;
+    const id = p.practica || p.id || PRACTICA_FASE[S.fase]; if (!id) return null;
+    const t = api.trazaPractica(id);
+    return t && Array.isArray(t.eventos) ? t : null;
+  } catch (e) { return null; }
+}
+/* Siguiente evento de la traza del estudiante de un tipo (cíclico: la traza está muestreada); solo en la fase de su práctica */
+function trazaSig(tipo, fase) {
+  const P_ = S.practica; if (!P_ || !P_.valida || !P_.eventos || S.fase !== fase) return null;
+  const L_ = P_.eventos[tipo]; if (!L_ || !L_.length) return null;
+  S.trIdx = S.trIdx || {}; const i = S.trIdx[tipo] || 0; S.trIdx[tipo] = i + 1;
+  return L_[i % L_.length];
+}
+function opsEvento(e) { const d = e.datos || {}; return Number(d.ops) || Number(d.sondeos) || Number(d.accesos) || Number(d.comparaciones) || 1; }
+/* Operaciones acumuladas de la referencia (eventos ya aplicados) y del estudiante (traza o k × referencia) */
+function contarOps() {
+  const P_ = S.practica; if (!P_) return null;
+  if (S.opsIdx == null || S.idx < S.opsIdx) { S.opsIdx = 0; S.opsRef = 0; }
+  while (S.opsIdx < S.idx && S.opsIdx < S.eventos.length) S.opsRef += opsEvento(S.eventos[S.opsIdx++]);
+  let tuyo = S.opsRef * (P_.valida ? P_.k : 1);
+  if (P_.traza && P_.valida) {
+    const T = P_.traza, t = S.simT;
+    if (t <= T[0].t) tuyo = T[0].ops * clamp(t / Math.max(1e-6, T[0].t), 0, 1);
+    else if (t >= T[T.length - 1].t) tuyo = T[T.length - 1].ops;
+    else { let i = 1; while (T[i].t < t) i++; const a = T[i - 1], b = T[i]; tuyo = lerp(a.ops, b.ops, (t - a.t) / Math.max(1e-6, b.t - a.t)); }
+  }
+  return { ref: Math.round(S.opsRef), tuyo: Math.round(tuyo) };
+}
+/* Factor visible del coste: más espera en la báscula y más cola cuando el código es lento */
+function kPractica() { const P_ = S.practica; return P_ && P_.valida ? P_.k : 1; }
+function extraCola() { const k = kPractica(); return k > 1.12 ? Math.min(6, Math.round((k - 1) * 2.5)) : 0; }
+function textoVeredicto(k, valida) {
+  if (!valida) return { nivel: 'lento', txt: 'No válida: no supera las pruebas y el día se reproduce con la referencia.' };
+  if (k > 1.12) return { nivel: 'lento', txt: `Más lento: ×${fmt1.format(k)} operaciones: más espera${S.fase === 'C' ? `, +${extraCola()} en cola` : ''} y la aceituna pierde categoría.` };
+  if (k < 0.9) return { nivel: 'igual', txt: `Más rápido: ×${fmt1.format(k)} operaciones frente a la referencia.` };
+  return { nivel: 'igual', txt: 'A la par de la referencia.' };
+}
+/* Mundo: cola fantasma de la referencia (C), tractores de más por el sobrecoste, rastro de saltos del hash (E) */
+function geoTractorFantasma() {
+  return unir([caja3(2.1, 1.0, 1.6, 0.6, 0.95, 0), caja3(1.0, 1.0, 1.2, 0.2, 1.9, 0), caja3(1.2, 0.6, 1.4, 2.2, 0.75, 0),
+    new THREE.CylinderGeometry(0.78, 0.78, 0.4, 10).rotateX(Math.PI / 2).translate(0.5, 0.78, 0.84), new THREE.CylinderGeometry(0.78, 0.78, 0.4, 10).rotateX(Math.PI / 2).translate(0.5, 0.78, -0.84),
+    caja3(3.6, 0.9, 1.9, -2.4, 1.0, 0)], ['#ffffff', '#ffffff', '#ffffff', '#ffffff', '#ffffff', '#ffffff']);
+}
+function construirPractica() {
+  const M = S.M;
+  M.fantasma = new THREE.InstancedMesh(geoTractorFantasma(), new THREE.MeshLambertMaterial({ color: '#1f9a5f', emissive: '#00704a', emissiveIntensity: 0.3, transparent: true, opacity: 0.35, depthWrite: false }), 12);
+  M.fantasma.count = 0; M.fantasma.frustumCulled = false; M.fantasma.renderOrder = 3; S.escena.add(M.fantasma);
+  M.saltos = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.07, 1, 6).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: '#e39a12', toneMapped: false }), 96);
+  M.saltos.count = 0; M.saltos.frustumCulled = false; S.escena.add(M.saltos);
+}
+function registrarSaltos(posiciones) {
+  const D = S.D; if (!D || S.reducido || posiciones.length < 2) return;
+  D.saltos = { pts: posiciones, vida: 3.6 };
+}
+function animarPractica(dt) {
+  const D = S.D; if (!D) return false;
+  if (D.saltos) { D.saltos.vida -= dt * Math.sqrt(S.vel); if (D.saltos.vida <= 0) D.saltos = null; return true; }
+  return false;
+}
+function volcarPractica() {
+  const M = S.M, D = S.D; if (!M.fantasma || !D) return;
+  // Cola fantasma de la referencia, en el carril de al lado: la de verdad lleva además los tractores del sobrecoste
+  let nf = 0;
+  if (S.comparar && S.practica && S.fase === 'C' && S.modo !== 'mapa') {
+    const n = Math.min(12, D.colas.reduce((s, c) => s + c.length, 0)), zf = Math.max(...(L.carriles[D.colas.length] || [7])) + 4.6;
+    for (let i = 0; i < n; i++) { _m.compose(_v.set(L.colaX0 - 13 - i * L.sepCola, 0.02, zf), _q.identity(), _s.set(1, 1, 1)); M.fantasma.setMatrixAt(nf++, _m); }
+  }
+  M.fantasma.count = nf; marcar(M.fantasma);
+  if (nf) etiqueta('fantasma', `referencia · ${nf} en cola`, new THREE.Vector3(L.colaX0 - 13 - (nf - 1) * L.sepCola / 2, 3.6, Math.max(...(L.carriles[D.colas.length] || [7])) + 4.6), { clase: 'e3d-etq--sec', prio: 4 });
+  else quitarEtiqueta('fantasma');
+}
+/* Tractores de más por el sobrecoste del código del estudiante: se suman a la cola visible, con un rótulo */
+function tractoresSobrecoste() {
+  const D = S.D, n = S.fase === 'C' && S.modo !== 'mapa' && S.D ? extraCola() : 0;
+  if (!n) { quitarEtiqueta('sobrecoste'); return []; }
+  const base = D.colas.reduce((s, c) => s + c.length, 0), out = [];
+  for (let i = 0; i < n; i++) out.push({ id: 'sc' + i, tipo: i % 2 ? 'suelo' : 'vuelo', pos: new THREE.Vector3(L.colaX0 - (base + i) * L.sepCola, 0, carrilZ(0)), head: 0, recorrido: 0 });
+  const ult = out[out.length - 1].pos;
+  etiqueta('sobrecoste', `más lento: +${n} en cola por tu código (×${fmt1.format(kPractica())}) · la aceituna espera y pierde categoría`, new THREE.Vector3(ult.x + (n - 1) * L.sepCola / 2, 4.6, ult.z), { clase: 'e3d-etq--error', prio: 5 });
+  return out;
+}
+
+/* ================================================================== */
+/* Ronda nocturna 1: maquinaria viva, hojas y celebración sobria        */
+/* ================================================================== */
+const DECANTER = { x: 45, z: 17.2 };
+function construirMaquinaria(E) {
+  const M = S.M;
+  // Aceitunas que avanzan por las cintas: la de alimentación (foso → tolvas) y las cuatro de salida de las tolvas
+  const cintas = [[12.5, 18, 1.88, 5.8], ...L.tolvas.map(([, z]) => [19.8, 25.4, 2.42, z])];
+  const porCinta = S.movil ? 5 : 12;
+  M.cintas = { lista: cintas, n: porCinta, im: instanciada(geoAceituna(0.16), cintas.length * porCinta, matPlano()) };
+  M.cintas.im.count = cintas.length * porCinta;
+  for (let i = 0; i < M.cintas.im.count; i++) M.cintas.im.setColorAt(i, cc(TONOS_ACEITUNA[i % 2]));
+  M.cintas.im.castShadow = false; E.add(M.cintas.im);
+  // Rodillos de cabeza de las cintas (giran)
+  const rod = new THREE.CylinderGeometry(0.2, 0.2, 1.0, 10).rotateX(Math.PI / 2);
+  M.rodillos = { pos: cintas.flatMap(([x0, x1, y, z]) => [[x0, y - 0.2, z], [x1, y - 0.2, z]]), im: instanciada(rod, cintas.length * 2, mat('#4a4f55')) };
+  M.rodillos.im.count = M.rodillos.pos.length; E.add(M.rodillos.im);
+  // Decantador horizontal (centrífuga) con bastidor, bandas que giran, caño y bandeja de acero donde cae el hilo de aceite
+  const g = new THREE.Group(); g.position.set(DECANTER.x, 0, DECANTER.z); E.add(g);
+  const p = [], c = [], pz = (geo, h) => { p.push(geo); c.push(h); };
+  pz(bisel3(5.6, 0.5, 2.0, 0.06, 0, 0.25, 0), '#cfc8bb');
+  for (const x of [-2.1, 2.1]) pz(caja3(0.35, 1.2, 1.4, x, 1.1, 0), '#7a8186');
+  pz(new THREE.CylinderGeometry(0.55, 0.55, 1.2, 12).rotateZ(Math.PI / 2).translate(-3.1, 1.6, 0), '#3d6a48');      // motor
+  pz(caja3(0.9, 0.5, 0.9, 2.3, 2.45, 0.35), '#9aa1a4');                                                                   // salida
+  pz(new THREE.CylinderGeometry(0.09, 0.09, 0.9, 8).rotateX(Math.PI / 2).translate(2.3, 2.3, 1.05), '#c9ced0');          // caño
+  pz(bisel3(1.6, 0.5, 1.2, 0.05, 2.3, 0.75, 1.75), '#b9c0c3');                                                            // bandeja
+  pz(caja3(1.4, 0.04, 1.0, 2.3, 0.98, 1.75), P.aceite);
+  const fijo = new THREE.Mesh(unir(p, c), matPlano()); fijo.castShadow = fijo.receiveShadow = !S.movil; g.add(fijo);
+  const tambor = new THREE.Mesh(unir([new THREE.CylinderGeometry(0.7, 0.62, 4.0, 16).rotateZ(Math.PI / 2),
+    ...[-1.4, -0.5, 0.4, 1.3].map((x) => new THREE.CylinderGeometry(0.73, 0.73, 0.16, 16).rotateZ(Math.PI / 2).translate(x, 0, 0)),
+    caja3(3.6, 0.1, 0.12, 0, 0.7, 0)], ['#d3d8da', '#8f969a', '#8f969a', '#8f969a', '#8f969a', '#5d6266']), matPlano());
+  tambor.position.set(0, 1.75, 0); tambor.castShadow = !S.movil; g.add(tambor);
+  // Hilo dorado: cilindro fino que tiembla y gotas que caen por él
+  const hilo = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 1, 8).translate(0, -0.5, 0), new THREE.MeshBasicMaterial({ color: '#e0a92a', toneMapped: false }));
+  hilo.position.set(2.3, 2.25, 1.5); g.add(hilo);
+  const gotas = instanciada(new THREE.SphereGeometry(0.075, 6, 4), 6, new THREE.MeshBasicMaterial({ color: '#f2c24b', toneMapped: false })); gotas.count = 6; g.add(gotas);
+  M.decanter = { tambor, hilo, gotas, ang: 0 };
+  // Hojas de olivo que caen y giran cerca del encuadre (solo escritorio)
+  if (!S.movil) {
+    const hoja = new THREE.PlaneGeometry(0.16, 0.05);
+    const im = instanciada(hoja, 36, new THREE.MeshLambertMaterial({ color: '#6f7d4a', side: THREE.DoubleSide }));
+    im.count = 36; im.frustumCulled = false; E.add(im);
+    const r = prng(77);
+    M.hojas = { im, lista: Array.from({ length: 36 }, () => ({ p: new THREE.Vector3(), v: 0.5 + r() * 0.5, f: r() * 6.28, w: 1 + r() * 2, vida: -1, r })) };
+  }
+  // Gota dorada de la celebración
+  const gota = new THREE.Mesh(geoGota(), new THREE.MeshLambertMaterial({ color: '#c98a0b', emissive: '#a86a00', emissiveIntensity: 0.6 }));
+  gota.visible = false; S.escena.add(gota); M.gotaCeleb = gota;
+}
+function animarMaquinaria(dt) {
+  const M = S.M, D = S.D; if (!M.cintas || S.reducido) return false;
+  const t = performance.now() / 1000;
+  // Las cintas van más deprisa cuando hay molienda reciente; nunca del todo paradas mientras hay jornada
+  const act = D && D.pulso ? Math.max(...D.pulso) : 0, vc = 0.6 + 1.6 * act;
+  M.cintas.s = (M.cintas.s || 0) + dt * vc;
+  let k = 0;
+  for (const [x0, x1, y, z] of M.cintas.lista) {
+    const L_ = x1 - x0;
+    for (let i = 0; i < M.cintas.n; i++) {
+      const u = ((M.cintas.s / L_ + i / M.cintas.n + hash01(k) * 0.04) % 1);
+      _m.compose(_v.set(x0 + u * L_, y + 0.12, z + (hash01(k + 9) - 0.5) * 0.5), _q.identity(), _s.set(1, 0.8, 0.8)); M.cintas.im.setMatrixAt(k++, _m);
+    }
+  }
+  M.cintas.im.instanceMatrix.needsUpdate = true;
+  M.rodillos.pos.forEach(([x, y, z], i) => { _m.compose(_v.set(x, y, z), _q.setFromAxisAngle(_ejeZ, -M.cintas.s * 5), _s.set(1, 1, 1)); M.rodillos.im.setMatrixAt(i, _m); });
+  M.rodillos.im.instanceMatrix.needsUpdate = true;
+  // Decantador: gira siempre (a 3 vueltas/s visibles) y el hilo palpita con el caudal
+  const Dc = M.decanter; Dc.ang += dt * (8 + 10 * act); Dc.tambor.rotation.x = Dc.ang;
+  const caudal = 0.75 + 0.25 * Math.sin(t * 7) * Math.sin(t * 3.1);
+  Dc.hilo.scale.set(caudal * (1 + act * 0.6), 1.28, caudal * (1 + act * 0.6));
+  for (let i = 0; i < 6; i++) { const u = (t * 1.4 + i / 6) % 1; _m.compose(_v.set(2.3, 2.25 - u * 1.28, 1.5), _q.identity(), _s.setScalar(0.7 + 0.5 * Math.sin(i * 2.1 + t))); Dc.gotas.setMatrixAt(i, _m); }
+  Dc.gotas.instanceMatrix.needsUpdate = true;
+  // Hojas: caen en espiral alrededor del centro de la vista
+  if (M.hojas && S.vista && S.modo !== 'mapa') {
+    const c = S.vista.t, R = clamp(S.vista.d * 0.45, 8, 30);
+    M.hojas.lista.forEach((h, i) => {
+      if (h.vida < 0 || h.p.y < 0.05) { const a = h.r() * 6.28, rr = Math.sqrt(h.r()) * R; h.p.set(c.x + Math.cos(a) * rr, 6 + h.r() * 8, c.z + Math.sin(a) * rr); h.vida = 0; }
+      h.vida += dt; h.p.y -= h.v * dt; h.p.x += Math.sin(t * h.w + h.f) * dt * 0.9 + dt * 0.4; h.p.z += Math.cos(t * h.w * 0.7 + h.f) * dt * 0.6;
+      _q.setFromEuler(_eu.set(t * h.w + h.f, t * 1.3 + h.f, Math.sin(t * h.w) * 0.8)); _m.compose(h.p, _q, _s.set(1, 1, 1)); M.hojas.im.setMatrixAt(i, _m);
+    });
+    M.hojas.im.count = 36; M.hojas.im.instanceMatrix.needsUpdate = true;
+  } else if (M.hojas) M.hojas.im.count = 0;
+  return true;
+}
+const _eu = new THREE.Euler();
+/* Celebración sobria: luz dorada que sube y baja y una gota de aceite que asciende sobre el lugar */
+function volcarCelebracion() {
+  const M = S.M, g = M.gotaCeleb; if (!g) return;
+  if (!S.celeb) { g.visible = false; return; }
+  const k = clamp((performance.now() - S.celeb.t0) / S.celeb.dur, 0, 1), b = Math.sin(k * Math.PI);
+  const [h] = S.celeb.halos[0] || [];
+  if (!h) { g.visible = false; return; }
+  g.visible = true;
+  const y = S.reducido ? 14 : 9 + 11 * (1 - Math.pow(1 - k, 2.2));
+  g.position.set(h.position.x, y, h.position.z);
+  g.scale.setScalar(S.reducido ? 2.2 : 1.2 + 1.4 * Math.sqrt(k));
+  g.rotation.y = S.reducido ? 0 : k * Math.PI;
+  g.material.emissiveIntensity = 0.9 + 0.6 * b;
+  M.sol.intensity *= 1 + 0.35 * b; M.sol.color.lerp(cc('#ffc46b'), 0.5 * b);
+}
+
+/* ================================================================== */
+/* Ronda 4: tabla hash como objeto del mundo (fila de casilleros)       */
+/* ================================================================== */
+const CASILLEROS = { n: 16, x0: 31.0, z: 23.7, paso: 0.95, lado: 0.8, alto: 0.34 };
+function xCasillero(i) { return CASILLEROS.x0 + (i - (CASILLEROS.n - 1) / 2) * CASILLEROS.paso; }
+function construirCasilleros(E) {
+  const M = S.M, C = CASILLEROS;
+  // Bancada de hormigón con bordillo y los 16 casilleros encima, numerados en la cara superior
+  const largo = C.n * C.paso + 0.6;
+  const base = new THREE.Mesh(unir([bisel3(largo, 0.16, 1.5, 0.05, C.x0, 0.08, C.z), bisel3(largo, 0.08, 0.12, 0.02, C.x0, 0.2, C.z + 0.72)], ['#cfc8bb', '#9aa1a4']), matPlano());
+  base.receiveShadow = !S.movil; E.add(base);
+  const cas = instanciada(geoBisel(C.lado, C.alto, C.lado, 0.06), C.n, mat('#ffffff')); cas.count = C.n; cas.castShadow = !S.movil;
+  E.add(cas);
+  const cv = lienzo(512, 128), g = cv.getContext('2d');
+  g.font = '700 46px "JetBrains Mono",Consolas,monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff';
+  g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#1d2b24';   // contorno oscuro: el número se lee en casillas claras y oscuras
+  for (let i = 0; i < C.n; i++) { const x = (i % 8) * 64 + 32, y = Math.floor(i / 8) * 64 + 34; g.strokeText(String(i), x, y); g.fillText(String(i), x, y); }
+  const tex = texturaDe(cv), ps = [];
+  for (let i = 0; i < C.n; i++) {
+    const pl = new THREE.PlaneGeometry(C.lado * 0.8, C.lado * 0.8), uv = pl.attributes.uv, c0 = i % 8, r0 = Math.floor(i / 8);
+    for (let k = 0; k < uv.count; k++) uv.setXY(k, (c0 + uv.getX(k)) / 8, 1 - (r0 + 1 - uv.getY(k)) / 2);
+    ps.push(pl.rotateX(-Math.PI / 2).translate(xCasillero(i), 0.16 + C.alto + 0.012, C.z));
+  }
+  const num = new THREE.Mesh(mergeGeometries(ps), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  num.renderOrder = 2; E.add(num);
+  const bola = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), new THREE.MeshBasicMaterial({ color: '#f2b51d', toneMapped: false }));
+  bola.visible = false; E.add(bola);
+  M.casilleros = { im: cas, num, base, bola };
+}
+/* Estado de la tabla en este momento: casillas ocupadas (α), camino del último sondeo y casilla final */
+function caminoHash() {
+  const D = S.D, m = CASILLEROS.n, u = D && D.ultimaE, alfa = parseFloat(decFase('E').alfa) || 0.75, modo = decFase('E').sondeo || 'lineal';
+  if (!u) return { u: null, camino: [], alfa, modo, h0: -1 };
+  const h0 = numId(u.clave, m), paso = (i) => (modo === 'cuadratico' ? i * i : modo === 'doble' ? i * (1 + (h0 % 5)) : i);
+  const camino = []; for (let i = 0; i < Math.min(u.s, 24); i++) camino.push((h0 + paso(i)) % m);
+  return { u, camino, alfa, modo, h0 };
+}
+function volcarCasilleros() {
+  const M = S.M, K = M.casilleros; if (!K) return;
+  const ver = S.fase === 'E' && S.modo !== 'mapa';
+  K.im.visible = K.num.visible = K.base.visible = ver;
+  if (!ver || !S.D) { K.bola.visible = false; if (M.saltos && S.fase !== 'E') M.saltos.count = 0; quitarEtiqueta('hash'); return; }
+  const C = CASILLEROS, { u, camino, alfa, modo, h0 } = caminoHash();
+  const t0 = u && u.t0 ? u.t0 : 0, sv = Math.sqrt(S.vel || 1), salto = 0.32 / sv;
+  // Cuántos saltos lleva el punto: uno por casilla sondeada (instantáneo con movimiento reducido)
+  const prog = !u ? 0 : S.reducido || !t0 ? camino.length : clamp((performance.now() - t0) / 1000 / salto, 0, camino.length);
+  const hecho = Math.floor(prog);
+  for (let i = 0; i < C.n; i++) {
+    const lleno = hash01(i * 13.7 + 3) < alfa, k = camino.indexOf(i), ultimo = u && i === camino[camino.length - 1];
+    let col = lleno ? '#2f6b4f' : '#e8e2d4';
+    if (k >= 0 && k < hecho) col = '#d98a00';                                    // sondeada
+    if (ultimo && hecho >= camino.length) col = u.ok ? '#00a35c' : '#c0553f';     // encontrada o no existe
+    const sube = ultimo && hecho >= camino.length ? 0.12 : 0;
+    _m.compose(_v.set(xCasillero(i), 0.16 + C.alto / 2 + sube, C.z), _q.identity(), _s.set(1, 1, 1));
+    K.im.setMatrixAt(i, _m); K.im.setColorAt(i, cc(col));
+  }
+  marcar(K.im);
+  // Rastro: arcos dorados de casilla en casilla (solo los ya saltados) y el punto que salta por el que toca
+  let ns = 0; const top = 0.16 + C.alto + 0.05;
+  const arco = (a, b, w, out) => { const pa = xCasillero(a), pb = xCasillero(b), alto = 0.5 + 0.18 * Math.abs(pb - pa); out.set(lerp(pa, pb, w), top + Math.sin(w * Math.PI) * alto, C.z); return out; };
+  for (let j = 1; j < camino.length && ns < 92; j++) {
+    const lim = clamp(prog - (j - 1), 0, 1); if (lim <= 0) break;
+    let prev = arco(camino[j - 1], camino[j], 0, new THREE.Vector3());
+    for (let q = 1; q <= 8 && ns < 92; q++) { const w = Math.min(q / 8, lim), cur = arco(camino[j - 1], camino[j], w, new THREE.Vector3()); tuboEntre(M.saltos, ns++, prev, cur, 1.1); prev = cur; if (w >= lim) break; }
+  }
+  M.saltos.count = ns; marcar(M.saltos);
+  if (u && camino.length) {
+    K.bola.visible = true;
+    if (camino.length === 1 || hecho >= camino.length - 1) K.bola.position.set(xCasillero(camino[camino.length - 1]), top + 0.2, C.z);
+    else arco(camino[hecho], camino[hecho + 1], prog - hecho, K.bola.position).y += 0.2;
+  } else K.bola.visible = false;
+  etiqueta('hash', u ? `h(${corto(u.clave)}) = ${h0} · ${u.s} ${u.s === 1 ? 'sondeo' : 'sondeos'} (${modo})${u.ok ? '' : ' · no existe'}` : `Tabla hash · 16 casillas · α = ${String(alfa).replace('.', ',')}`,
+    new THREE.Vector3(C.x0, 2.2, C.z), { clase: u && !u.ok ? 'e3d-etq--error' : 'e3d-etq--uja', prio: 6 });
+  if (u && hecho < camino.length && !S.reducido) S.sucio = true;
+}
+/* Fantasma de la referencia con el mismo modelo de tractor (cuerpo, remolque y ruedas en una sola geometría) */
+function geoFantasmaKenney(cuerpoG, rem, ruedas, remRuedas) {
+  const limpia = (g, m4) => { let h = g.index ? g.toNonIndexed() : g.clone(); if (m4) h.applyMatrix4(m4); const o = new THREE.BufferGeometry(); o.setAttribute('position', h.attributes.position); if (h.attributes.normal) o.setAttribute('normal', h.attributes.normal); else { o.setAttribute('normal', h.attributes.position.clone()); } return o; };
+  const partes = [limpia(cuerpoG), limpia(rem)];
+  for (const w of ruedas) partes.push(limpia(w.im.geometry, w.base));
+  if (remRuedas) for (const ld of remRuedas.lados) partes.push(limpia(remRuedas.im.geometry, ld));
+  const g = mergeGeometries(partes, false); if (g) g.computeVertexNormals(); return g;
+}
+
 /* Une piezas en una geometría no indexada con color por vértice (colores: uno por pieza, o los de userData.colores) */
 /* Aceituna: elipsoide pequeño (1 : 0,8 : 0,8) en dos tonos de envero; siempre en grupitos */
 const TONOS_ACEITUNA = ['#3b1f33', '#5a2d4a'];
@@ -1272,14 +1565,17 @@ function construirVida() {
   nubes.frustumCulled = false; S.escena.add(nubes);
   M.nubes = { im: nubes, bolas };
   // Trabajadores: muñecos de cabeza grande, chaleco naranja y casco
+  // Ronda 2: piernas y brazos aparte, con pivote en cadera y hombro, para un ciclo de paso de verdad
   const cuerpo = unir([
-    bisel3(0.17, 0.62, 0.2, 0.04, 0, 0.31, 0.12), bisel3(0.17, 0.62, 0.2, 0.04, 0, 0.31, -0.12),
-    bisel3(0.36, 0.66, 0.58, 0.08, 0, 0.95, 0), bisel3(0.14, 0.5, 0.14, 0.04, 0, 0.98, 0.36), bisel3(0.14, 0.5, 0.14, 0.04, 0, 0.98, -0.36),
+    bisel3(0.36, 0.66, 0.58, 0.08, 0, 0.95, 0),
     bisel3(0.46, 0.46, 0.46, 0.1, 0, 1.55, 0), new THREE.SphereGeometry(0.29, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 1.74, 0), new THREE.CylinderGeometry(0.33, 0.33, 0.04, 8).translate(0, 1.74, 0)
-  ], ['#3d4a5c', '#3d4a5c', '#f08a24', '#e9b48c', '#e9b48c', '#e9b48c', '#f7f3e8', '#f7f3e8']);
+  ], ['#f08a24', '#e9b48c', '#f7f3e8', '#f7f3e8']);
   const nO = S.movil ? 4 : 7, tr = new THREE.InstancedMesh(cuerpo, matPlano(), nO); tr.castShadow = !S.movil; tr.frustumCulled = false; S.escena.add(tr);
+  const pierna = new THREE.InstancedMesh(unir([bisel3(0.17, 0.62, 0.2, 0.04, 0, -0.31, 0), caja3(0.26, 0.1, 0.2, 0.04, -0.6, 0)], ['#3d4a5c', '#2a2b30']), matPlano(), nO * 2);
+  const brazo = new THREE.InstancedMesh(unir([bisel3(0.14, 0.5, 0.14, 0.04, 0, -0.25, 0)], ['#e9b48c']), matPlano(), nO * 2);
+  for (const im of [pierna, brazo]) { im.castShadow = !S.movil; im.frustumCulled = false; S.escena.add(im); }
   const zonas = [[-8, 12, 1, 14], [-20, -10, 0, 15], [16, 24, -2, 13], [-30, -18, -2, 2], [24, 40, 16, 19]];
-  M.obreros = { im: tr, lista: Array.from({ length: nO }, (_, i) => { const z = zonas[i % zonas.length]; return { z, p: new THREE.Vector3(lerp(z[0], z[1], r()), 0, lerp(z[2], z[3], r())), meta: null, espera: r() * 2, fase: r() * 6, rot: r() * 6 }; }) };
+  M.obreros = { im: tr, pierna, brazo, lista: Array.from({ length: nO }, (_, i) => { const z = zonas[i % zonas.length]; return { z, p: new THREE.Vector3(lerp(z[0], z[1], r()), 0, lerp(z[2], z[3], r())), meta: null, espera: r() * 2, fase: r() * 6, rot: r() * 6 }; }) };
   // Estorninos: bandadas con reglas de boids sencillas; solo en escritorio y con movimiento
   if (S.movil) return;
   const g = new THREE.BufferGeometry();
@@ -1339,12 +1635,20 @@ function animarVida(dt) {
       if (!w.meta) w.meta = new THREE.Vector3(lerp(w.z[0], w.z[1], Math.random()), 0, lerp(w.z[2], w.z[3], Math.random()));
       _bv.subVectors(w.meta, w.p); const d = _bv.length();
       if (d < 0.1) { w.meta = null; w.espera = 1.5 + Math.random() * 3.5; }
-      else { w.p.addScaledVector(_bv.normalize(), Math.min(d, 1.3 * dt)); w.rot = Math.atan2(_bv.x, _bv.z); w.fase += dt * 10; anda = true; }
+      else { w.p.addScaledVector(_bv.normalize(), Math.min(d, 1.3 * dt)); w.rot = Math.atan2(_bv.x, _bv.z); w.fase += dt * 7.5; anda = true; }
     }
-    _bq.setFromAxisAngle(_up, w.rot + Math.PI / 2).multiply(_q.setFromAxisAngle(_bz, anda ? Math.sin(w.fase) * 0.09 : 0));
-    _m.compose(_bc.set(w.p.x, anda ? Math.abs(Math.sin(w.fase)) * 0.08 : 0, w.p.z), _bq, _s.set(1, 1, 1)); M.obreros.im.setMatrixAt(k++, _m);
+    _bq.setFromAxisAngle(_up, w.rot + Math.PI / 2).multiply(_q.setFromAxisAngle(_bz, anda ? 0.06 : 0));
+    _m.compose(_bc.set(w.p.x, anda ? Math.abs(Math.cos(w.fase)) * 0.06 : 0, w.p.z), _bq, _s.set(1, 1, 1)); M.obreros.im.setMatrixAt(k, _m);
+    // Ciclo de paso: piernas en oposición (±28°) y brazos contrarios; parado, brazos quietos y un leve balanceo
+    const sw = anda ? Math.sin(w.fase) : Math.sin(t * 1.3 + w.fase) * 0.06;
+    for (let l = 0; l < 2; l++) {
+      const sg = l ? 1 : -1;
+      _mk.copy(_m).multiply(_mr.makeTranslation(0, 0.62, sg * 0.12)).multiply(_ml.makeRotationZ(sg * sw * 0.5)); M.obreros.pierna.setMatrixAt(k * 2 + l, _mk);
+      _mk.copy(_m).multiply(_mr.makeTranslation(0, 1.23, sg * 0.36)).multiply(_ml.makeRotationZ(-sg * sw * 0.42)); M.obreros.brazo.setMatrixAt(k * 2 + l, _mk);
+    }
+    k++;
   }
-  M.obreros.im.instanceMatrix.needsUpdate = true;
+  M.obreros.im.instanceMatrix.needsUpdate = true; M.obreros.pierna.instanceMatrix.needsUpdate = true; M.obreros.brazo.instanceMatrix.needsUpdate = true;
   if (M.vareadores) for (const v of M.vareadores) { const u = v.userData; u.palo.rotation.x = -0.55 + Math.sin(t * 3.2 + u.fase) * 0.42; u.palo.rotation.z = Math.sin(t * 1.6 + u.fase) * 0.15; }
   return true;
 }
@@ -1468,6 +1772,7 @@ function montarTractor(raiz) {
   for (const k of ['tCuerpo', 'tCab', 'tTecho', 'tRem', 'tRueda']) { S.escena.remove(M[k]); M[k].count = 0; }
   M.tPico.position.y = M.tPlana.position.y = -0.12;
   M.kt = { cuerpos, ruedas, rem: remIm, remRuedas };
+  if (M.fantasma) { const gf = geoFantasmaKenney(cuerpoG, rem, ruedas, remRuedas); if (gf) { M.fantasma.geometry.dispose(); M.fantasma.geometry = gf; } }
   S.sucio = true;
 }
 /* Volcado de los tractores de Kenney (llamado desde volcar) */
@@ -1478,11 +1783,14 @@ function volcarTractoresKenney(lista) {
   const quat = new THREE.Quaternion();
   // Tractores de ambiente: aparcados en la zona de espera y junto al patio; decorativos, fuera de cualquier recuento
   if (!M.ambiente) M.ambiente = [[-42.2, -2.6, 'vuelo', Math.PI / 2], [-38.6, -2.4, 'suelo', Math.PI / 2], [-35, -2.7, 'vuelo', Math.PI / 2], [-31.4, -2.5, 'suelo', Math.PI / 2], [-21.6, 14.7, 'vuelo', 0], [-104.5, 49.5, 'vuelo', 0]].map(([x, z, tipo, h], i) => ({ id: 'amb' + i, tipo, pos: new THREE.Vector3(x, 0, z), head: h, recorrido: 0 }));
-  lista = lista.slice(0, M.MAXT - M.ambiente.length).concat(M.ambiente);
+  const sc = tractoresSobrecoste();
+  lista = lista.slice(0, M.MAXT - M.ambiente.length - sc.length).concat(M.ambiente, sc);
   for (const t of lista) {
     const rec = t.recorrido || 0;
-    quat.setFromAxisAngle(_up, t.head).multiply(_qr.setFromAxisAngle(_ejeX, Math.sin(rec * 1.7) * 0.03));
-    _m.compose(_v.copy(t.pos).setY(Math.abs(Math.sin(rec * 2.3)) * 0.04), quat, _s.set(1, 1, 1));
+    // Suspensión: cabeceo y botes sobre el terreno al rodar; al ralentí, el motor hace vibrar el chasis
+    const vib = S.reducido ? 0 : Math.sin(performance.now() * 0.045 + numId(t.id, 97)) * 0.012;
+    quat.setFromAxisAngle(_up, t.head).multiply(_qr.setFromAxisAngle(_ejeX, Math.sin(rec * 1.7) * 0.045 + vib)).multiply(_qr.setFromAxisAngle(_ejeZ, Math.sin(rec * 0.9 + 1) * 0.03));
+    _m.compose(_v.copy(t.pos).setY(Math.abs(Math.sin(rec * 2.3)) * 0.1 + Math.abs(vib) * 0.6), quat, _s.set(1, 1, 1));
     const pi = numId(t.id, 3);
     K.cuerpos[pi].setMatrixAt(cuenta[pi]++, _m); K.rem.setMatrixAt(n, _m);
     if (t.tipo === 'suelo') M.tPlana.setMatrixAt(nL++, _m); else M.tPico.setMatrixAt(nP++, _m);
@@ -1533,7 +1841,7 @@ function aplicarSecundarios(mod) {
   const tCar = texDe(mod.camion), tSur = texDe(mod.barril || mod.cajon);
   const mCar = tCar ? matKit('car', () => recolorear(tCar, templar)) : null, mSur = tSur ? matKit('sur', () => tSur) : null;
   const Mu = L.muelle;
-  if (mod.camion && mCar) { M.camionProc.forEach((m) => { m.visible = false; }); colocarModelo(mod.camion, mCar, Mu.x - 1.5, Mu.z + 9.6, 3.0, Math.PI / 2); colocarModelo(mod.camion, mCar, -30.5, 14.6, 2.8, Math.PI / 2); }
+  if (mod.camion && mCar) { M.camionProc.forEach((m) => { m.visible = false; }); colocarModelo(mod.camion, mCar, Mu.x - 1.5, Mu.z + 9.6, 3.0, Math.PI / 2); }
   if (mInd) {
     if (mod.tanque) { colocarModelo(mod.tanque, mInd, 79, -17, 4.2, -Math.PI / 2); colocarModelo(mod.tanque, mInd, 50, -19, 3.4, 0); }
     if (mod.contA) colocarModelo(mod.contA, mInd, 86, -23.5, 2.2, Math.PI / 2);
@@ -1810,7 +2118,9 @@ function sacarMonton(id) {
   return { m: D.montones.splice(i, 1)[0], i };
 }
 function degradacion(m) {
-  let d = clamp((S.simT - m.t - 40) / 160, 0, 1);
+  // Con un código lento la aceituna espera más en el patio: se atroja antes (k > 1 acorta los plazos)
+  const kk = clamp(kPractica(), 1, 4);
+  let d = clamp((S.simT - m.t - 40 / kk) / (160 / kk), 0, 1);
   if (typeof m.cal === 'number' && m.cal < 0.8) d = Math.max(d, 1 - m.cal);
   return d;
 }
@@ -1940,7 +2250,7 @@ function aplicar(e, inst) {
       if (t && inst) { quitarTractor(t); t = null; }
       if (!t && !inst) t = nuevoTractor(e.id, (ent && ent.tipo) || D.tipoLote.get(e.id), L.colaX0, carrilZ(q));
       if (t) {
-        t.estado = 'bascula'; t.ruta = [new THREE.Vector3(L.colaX0 + 3, 0, z), new THREE.Vector3(L.basculaX + 1.6, 0, z)]; t.espera = 0.9;
+        t.estado = 'bascula'; t.ruta = [new THREE.Vector3(L.colaX0 + 3, 0, z), new THREE.Vector3(L.basculaX + 1.6, 0, z)]; t.espera = 0.9 * clamp(kPractica(), 1, 4);
         t.tras = [new THREE.Vector3(-8, 0, z), new THREE.Vector3(L.patio.x + 6, 0, 7)];
       }
       sincronizarColas();
@@ -1969,8 +2279,13 @@ function aplicar(e, inst) {
       if (!isNaN(clave)) {
         if (D.avlN >= 15) { D.avl = null; D.avlN = 0; }
         const rot = []; rot.equilibrar = (decFase('D').indice || 'avl') === 'avl';
+        const ta = trazaSig('A', 'D');
+        if (ta) {
+          rot.equilibrar = (+ta[3] || 0) > 0;   // un «AVL» que no rota crece en cadena, y se ve
+          if (!inst) etiqueta('alturaTu', `${S.practica.etiqueta}: altura ${ta[4]} · ${ta[3]} ${+ta[3] === 1 ? 'rotación' : 'rotaciones'}`, enPlano(new THREE.Vector3(22.5, 17.5, 1.0), 'D', 21, 3), { clase: +ta[3] > 0 ? 'e3d-etq--uja' : 'e3d-etq--error', prio: 5, seg: 1.6, soloRayos: true });
+        }
         D.avl = avlInsertar(D.avl, clave, rot); D.avlN++;
-        if (rot.length) { D.rotaciones.push(rot[0]); if (!inst) etiqueta('rot', `Rotación ${rot[0]}`, enPlano(new THREE.Vector3(19, 9.5, 5.8), 'D', 21, 7.5), { clase: 'e3d-etq--uja', prio: 4, seg: 1.6, soloRayos: true }); }
+        if (rot.length) { D.rotaciones.push(rot[0]); if (!inst) etiqueta('rot', `Rotación ${rot[0]}`, enPlano(new THREE.Vector3(22.5, 17.5, 1.0), 'D', 21, 2), { clase: 'e3d-etq--uja', prio: 4, seg: 1.6, soloRayos: true }); }
       }
       if (!inst) {
         const desde = pSale ? new THREE.Vector3(pSale.x, pSale.y + 1.2, pSale.z) : new THREE.Vector3(L.patio.x + 6, 1.2, 7);
@@ -2049,13 +2364,15 @@ function consulta(e, inst) {
     lineaRegistro(`${hhmm(e.t)}  lote ${corto(e.id)} → socio ${d.socio != null ? d.socio : '?'}`);
     if (!inst) pasoTractor(e.id, 'vuelo');
   } else if (amb === 'botella') {
-    const k = numId(e.id, NBOT), s = Math.max(1, parseInt(d.sondeos, 10) || 1);
+    const tb = trazaSig('B', 'E'), k = numId(e.id, NBOT), s = Math.max(1, parseInt(tb ? tb[3] : d.sondeos, 10) || 1);
     const modo = decFase('E').sondeo || 'lineal';
     const f = (i) => (modo === 'cuadratico' ? i * i : modo === 'doble' ? i * (1 + (k % 7)) : i);
-    for (let i = 0; i < s - 1; i++) { const j = ((k - f(s - 1) + f(i)) % NBOT + NBOT * 64) % NBOT; D.bot[j].sondeo = inst ? 0 : 1.2; }
+    const ruta = [];
+    for (let i = 0; i < s - 1; i++) { const j = ((k - f(s - 1) + f(i)) % NBOT + NBOT * 64) % NBOT; D.bot[j].sondeo = inst ? 0 : 1.2; ruta.push(posBotella(j)); }
+    ruta.push(posBotella(k));
     D.bot[k].vista++; D.bot[k].flash = inst ? 0 : 1.5;
     D.consultasBot++; D.sondeos += s; D.botActual = k;
-    D.ultimaE = { clave: e.id, s, ok: e.a !== 'no-existe' };
+    D.ultimaE = { clave: e.id, s, ok: e.a !== 'no-existe', t0: inst ? 0 : performance.now() };
     if (!inst) etiqueta('botella', `Código ${corto(e.id)} · ${s} ${s === 1 ? 'sondeo' : 'sondeos'}${e.a === 'no-existe' ? ' · no existe' : ''}`, posBotella(k).add(new THREE.Vector3(0, 1.5, 0)), { clase: e.a === 'no-existe' ? 'e3d-etq--error' : 'e3d-etq--uja', prio: 4 });
   } else if (amb === 'deposito') {
     let k = idDeposito(e.id); if (k < 0) k = numId(e.id, NDEP);
@@ -2075,7 +2392,8 @@ function consulta(e, inst) {
     if (D.focos.length > 12) D.focos.shift();
     if (atiempo) D.focosATiempo++;
     D.opsG += d.ops || 0;
-    D.foco = p;
+    D.foco = p; D.focoT = inst ? 0 : performance.now();
+    { const tf = trazaSig('F', 'G'); D.focoTraza = tf ? { celdas: Array.isArray(tf[5]) ? tf[5].slice(0, 64) : [], n: +tf[2] || 0 } : null; }
     for (let k = 0; k < NPAR; k++) {
       const pp = posParcela(k);
       if (pp.distanceTo(p) <= 0.5 * L.campo.ukm + 1.2) { const q = D.par[k]; if (!q.ex) { q.ex = true; D.parEx++; } if (atiempo && !q.dentro) { q.dentro = true; D.parDentro++; } q.flash = inst ? 0 : 1; }
@@ -2097,7 +2415,7 @@ function consulta(e, inst) {
     if ((e.a === 'disco' || d.encontrada || d.venta) && D.palets.length < 36) {
       const m = D.palets.length;
       const destino = new THREE.Vector3(L.muelle.x - 7.6 + (m % 6) * 1.5, 2.0 + Math.floor(m / 12) * 1.05, L.muelle.z + 9.0 + (Math.floor(m / 6) % 2) * 1.3);
-      D.palets.push({ pos: inst ? destino.clone() : new THREE.Vector3(L.muelle.x + 4, 1.2, L.muelle.z - 2), ruta: inst ? [] : [new THREE.Vector3(L.muelle.x - 2, 1.6, L.muelle.z + 4), destino] });
+      D.palets.push({ head: Math.PI * 0.75, pos: inst ? destino.clone() : new THREE.Vector3(L.muelle.x + 4, 1.2, L.muelle.z - 2), ruta: inst ? [] : [new THREE.Vector3(L.muelle.x - 2, 1.6, L.muelle.z + 4), destino] });
     }
   } else {
     lineaRegistro(`${hhmm(e.t)}  consulta ${corto(e.id)}`);
@@ -2199,9 +2517,9 @@ function anclaEstructura(e, fase) {
   if (t === 'grafo') return { c: new THREE.Vector3(63, 9.2, 4), v: 'F', modo: 'deposito' };
   if (t === 'tabla') return { c: new THREE.Vector3(L.botellas.x0 + 6, 5.6, L.botellas.z + 0.6), v: 'E', modo: 'estanteria', paso: 2.7, w: 2.4 };
   if (t === 'malla' || t === 'quadtree') return { c: null, v: 'G', modo: 'campo' };
-  if (t === 'monticulo') return { c: enPlano(new THREE.Vector3(19, 8.5, 5.8), 'D', -6, 0), v: 'D', modo: 'arbol', ancho: 23, alto: 2.3, w: 2.6 };
+  if (t === 'monticulo') return { c: enPlano(new THREE.Vector3(22.5, 15.5, 1.0), 'D', -6, 0), v: 'D', modo: 'arbol', ancho: 23, alto: 2.3, w: 2.6 };
   if (fase === 'H' || t === 'arbolB') return t === 'vector' ? { c: new THREE.Vector3(L.archivo.x, 10, L.archivo.z + 1.5), v: 'H', modo: 'fila', paso: 1.5, w: 1.3 } : { c: new THREE.Vector3(L.archivo.x, 13, L.archivo.z + 1.5), v: 'H', modo: 'arbol', ancho: 18, alto: 2.3, w: 3.4 };
-  if (fase === 'D' && (t === 'arbol' || t === 'vector')) return { c: enPlano(new THREE.Vector3(19, 11.5, 5.8), 'D', 22, 0), v: 'D', modo: t === 'arbol' ? 'arbol' : 'fila', ancho: 19, alto: 2.3, paso: 3, w: 2.6 };
+  if (fase === 'D' && (t === 'arbol' || t === 'vector')) return { c: enPlano(new THREE.Vector3(22.5, 17.5, 1.0), 'D', 22, 0), v: 'D', modo: t === 'arbol' ? 'arbol' : 'fila', ancho: 19, alto: 2.3, paso: 3, w: 2.6 };
   if (/^patio/i.test(ti) && fase === 'D') return { c: new THREE.Vector3(17, 7.5, 5.8), v: 'D', modo: 'fila', paso: 3.4, w: 3.0, lim: 6 };
   if (/^patio/i.test(ti)) return { c: new THREE.Vector3(L.patio.x + 5, 5, L.patio.z + 7), v: 'C', modo: t === 'pila' ? 'columna' : 'fila', paso: t === 'pila' ? 1.8 : 2.9, w: 3.0 };
   if (t === 'cola' || t === 'pila') return { c: null, v: 'C', modo: 'tractores', w: 3.6 };
@@ -2327,6 +2645,7 @@ function holoInstantanea(X, nodo, ptr, flecha, linea) {
       return;
     }
     if (an.modo === 'estanteria') {
+      if (fase === 'E') return;   // ronda 4: la tabla la dibujan los casilleros del suelo
       // Tabla hash como estantería: casillas con su índice debajo y el camino del sondeo en arcos
       const vis = ns.slice(0, 9), m = vis.length, pu = e.punteros || {};
       vis.forEach((n, k2) => {
@@ -2410,30 +2729,35 @@ function holoFase(f) {
     });
     const items = X && X.patio ? X.patio.items : D.montones;
     const tipoP = (X && X.patio && X.patio.tipo) || D.patio;
-    const vis = items.slice(tipoP === 'pila' ? -7 : -10);
-    const base = new THREE.Vector3(L.patio.x + 5, 5, L.patio.z + 7);
+    const vis = items.slice(tipoP === 'pila' ? -5 : -10);
+    const base = new THREE.Vector3(L.patio.x + 3, 3.4, L.patio.z + 6);
+    // Pila: separación fija en pantalla (alto de placa + 10 px), apilado vertical estricto que no recoloca la relajación
+    const Hh = S.altoEsc || 720, dist = S.camara.position.distanceTo(base), mpp = 2 * dist * Math.tan(THREE.MathUtils.degToRad(S.camara.fov / 2)) / Hh;
+    const sepP = (clamp(Hh / 27, 14, 40) + 10) * mpp;
     vis.forEach((m, i) => {
       const deg = m.edad_h != null ? m.edad_h > 48 : degradacion(m) >= 1;
-      const p = tipoP === 'pila' ? enPlano(base, 'C', 0, i * 1.2) : enPlano(base, 'C', (i - (vis.length - 1) / 2) * 2.5, 0);
+      const p = tipoP === 'pila' ? enPlano(base, 'C', 0, i * sepP) : enPlano(base, 'C', (i - (vis.length - 1) / 2) * 2.5, 0);
       const est = (tipoP === 'pila' ? i === vis.length - 1 : i === 0) ? 'act' : deg ? 'err' : 'normal';
-      nodo('p' + m.id, p, corto(m.id) + (deg ? ' !' : ''), est, 3.0, 1.1);
-      if (i > 0) flecha('p' + (tipoP === 'pila' ? m.id : vis[i - 1].id), 'p' + (tipoP === 'pila' ? vis[i - 1].id : m.id));
+      nodo('p' + m.id, p, corto(m.id) + (deg ? ' !' : ''), est, 3.0, 1.1, tipoP === 'pila' ? { fijo: true } : undefined);
+      if (i > 0 && tipoP !== 'pila') flecha('p' + vis[i - 1].id, 'p' + m.id);   // la pila se lee por el apilado estricto
     });
     if (vis.length) {
-      if (tipoP === 'pila') ptr('cima', enPlano(base, 'C', 0, (vis.length - 1) * 1.2 + 1.2), items.length > 7 ? `cima (${items.length} en la pila)` : 'cima');
+      if (tipoP === 'pila') ptr('cima', enPlano(base, 'C', 0, vis.length * sepP + 0.3), items.length > 5 ? `cima (${items.length} en la pila)` : 'cima');
       else { ptr('pfr', enPlano(base, 'C', -(vis.length - 1) / 2 * 2.5, 1.3), 'frente'); ptr('pfi', enPlano(base, 'C', (vis.length - 1) / 2 * 2.5, 1.3), 'final'); }
     }
   }
   if (f === 'D' || f === 'final') {
-    const H = X && X.heap ? X.heap : D.heap, c = new THREE.Vector3(19, 9.5, 5.8);
-    H.slice(0, 15).forEach((x, i) => {
+    const H = X && X.heap ? X.heap : D.heap, c = new THREE.Vector3(22.5, 15.5, 1.0);
+    // Tres niveles (7 placas): con cuatro, las hojas se pisaban en perspectiva; el resto se resume
+    if (H.length > 7) ptr('hmas', enPlano(c, 'D', 0, 6 - 2 * 2.1 - 1.6), `… +${H.length - 7} lotes más abajo`);
+    H.slice(0, 7).forEach((x, i) => {
       const lv = Math.floor(Math.log2(i + 1)), j = i - (2 ** lv - 1), ancho = 21 / 2 ** lv;
       nodo('h' + x.id, enPlano(c, 'D', -10.5 + ancho * (j + 0.5), 6 - lv * 2.1), corto(x.id) + ' ' + (x.tipo === 'suelo' ? 's' : 'v'), i === 0 ? 'act' : x.tipo === 'suelo' ? 'dim' : 'normal', 2.1, 0.95);
       if (i > 0) linea('h' + H[(i - 1) >> 1].id, 'h' + x.id);
     });
     if (H.length) ptr('hr', enPlano(c, 'D', 0, 7.4), 'montículo · la raíz se muele primero');
     if (f === 'D') {
-      const raiz = X && X.avl !== undefined ? X.avl : D.avl, ca = enPlano(new THREE.Vector3(19, 9.5, 5.8), 'D', 21, 0);
+      const raiz = X && X.avl !== undefined ? X.avl : D.avl, ca = enPlano(new THREE.Vector3(22.5, 17.5, 1.0), 'D', 21, 0);
       if (raiz) {
         const orden = [];
         (function rec(n, dep) { if (!n) return; rec(n.l || n.izq, dep + 1); orden.push([n, dep]); rec(n.r || n.der, dep + 1); })(raiz, 0);
@@ -2449,20 +2773,7 @@ function holoFase(f) {
       }
     }
   }
-  if (f === 'E') {
-    const m = 16, c = new THREE.Vector3(L.botellas.x0 + 6, 6.2, L.botellas.z), alfa = parseFloat(decFase('E').alfa) || 0.75;
-    const u = (X && X.ventana) ? null : D.ultimaE;
-    const h0 = u ? numId(u.clave, m) : -1, s = u ? u.s : 0, modo = decFase('E').sondeo || 'lineal';
-    const paso = (i) => (modo === 'cuadratico' ? i * i : modo === 'doble' ? i * (1 + (h0 % 5)) : i);
-    const camino = []; for (let i = 0; i < s; i++) camino.push((h0 + paso(i)) % m);
-    for (let i = 0; i < m; i++) {
-      const lleno = hash01(i * 13.7 + 3) < alfa || (camino.includes(i) && (i !== camino[camino.length - 1] || (u && u.ok)));
-      const enC = camino.indexOf(i), ult = enC === camino.length - 1 && enC >= 0;
-      nodo('e' + i, enPlano(c, 'E', (i - 7.5) * 0.86, 0), lleno ? String(i) : '·', ult ? (u.ok ? 'act' : 'err') : enC >= 0 ? 'normal' : lleno ? 'dim' : 'dim', 0.78, 0.95);
-    }
-    for (let i = 1; i < camino.length; i++) flecha('e' + camino[i - 1], 'e' + camino[i], 'act');
-    ptr('eh', enPlano(c, 'E', 0, 1.6), u ? `h(${corto(u.clave)}) = ${h0} · ${s} ${s === 1 ? 'sondeo' : 'sondeos'} (${modo})` : `tabla hash · α = ${String(alfa).replace('.', ',')}`);
-  }
+  // E: la tabla hash es un objeto del mundo (fila de casilleros, volcarCasilleros); sin placas flotantes
   if (f === 'F') {
     const ests = X && X.nodos ? new Map(X.nodos.map((n) => [idDeposito(n.id), n])) : null;
     for (let k = 0; k < NDEP; k++) {
@@ -2471,10 +2782,12 @@ function holoFase(f) {
       if (ex) est = ex.estado === 'frente' ? 'act' : ex.estado === 'cerrado' ? 'normal' : 'dim';
       else if (dep.orden) est = D.ultimoCierre.includes(k) ? 'act' : 'normal';
       if ((ex && ex.contaminado) || dep.foco) est = est === 'dim' ? 'err' : est === 'act' ? 'act' : 'err';
+      if (est === 'dim') continue;   // ronda 2: sin placas para los no visitados; el recorrido se lee de un vistazo
       nodo('g' + k, p, 'D-' + String(k + 1).padStart(2, '0') + (dep.orden ? ' ' + ordinal(dep.orden) : ''), est, 2.3, 0.95);
     }
     const ar = X && X.aristas ? X.aristas.map(([a, b]) => [idDeposito(a), idDeposito(b)]).filter(([a, b]) => a >= 0 && b >= 0) : ARISTAS_DEP;
-    ar.forEach(([a, b]) => { const va = D.dep[a].orden && D.dep[b].orden; (X && X.aristas ? flecha : linea)('g' + a, 'g' + b, va ? 'act' : 'dim'); });
+    const conPlaca = new Set(N.filter((n) => /^g\d+$/.test(n.k)).map((n) => n.k));
+    ar.forEach(([a, b]) => { if (!conPlaca.has('g' + a) || !conPlaca.has('g' + b)) return; const va = D.dep[a].orden && D.dep[b].orden; (X && X.aristas ? flecha : linea)('g' + a, 'g' + b, va ? 'act' : 'dim'); });
     const otros = D.otrosCerrados.slice(-6);
     otros.forEach((o, i) => nodo('o' + o.id, new THREE.Vector3(L.muelle.x - 12 + (i % 3) * 2.8, 8 + Math.floor(i / 3) * 1.5, L.muelle.z + 2), o.id, o.cont ? 'err' : 'normal', 2.4, 0.9));
     const rec = String((X && X.recorrido) || decFase('F').recorrido || 'bfs').toUpperCase();
@@ -2516,16 +2829,29 @@ function holoFase(f) {
     const fo = D.foco;
     if (fo) {
       const r = 0.5 * L.campo.ukm;
-      if (met === 'malla') {
+      const onda = S.reducido || !D.focoT ? 1e9 : (performance.now() - D.focoT) / 1000 * 22 * Math.sqrt(S.vel);
+      if (met === 'malla' || (D.focoTraza && D.focoTraza.celdas.length)) {
         const cel = clamp((parseFloat(dG.celda) || 500) / 1000 * L.campo.ukm, 0.8, 30);
         const x0 = L.campo.x0, z0 = L.campo.z0;
         const i0 = Math.floor((fo.x - r - x0) / cel), i1 = Math.floor((fo.x + r - x0) / cel), j0 = Math.floor((fo.z - r - z0) / cel), j1 = Math.floor((fo.z + r - z0) / cel);
         let n = 0;
-        for (let i = i0; i <= i1 && n < 60; i++) for (let j = j0; j <= j1 && n < 60; j++, n++) N.push({ k: 'gc' + i + ':' + j, p: new THREE.Vector3(x0 + (i + 0.5) * cel, 1.2, z0 + (j + 0.5) * cel), txt: '', est: 'act', w: cel * 0.96, h: 0.08, d: cel * 0.96, plano: true });
-        ptr('gt', fo.clone().setY(7.5), `malla · ${n} celdas revisadas`);
-      } else if (met === 'quadtree') {
-        ptr('gt', fo.clone().setY(7.5), 'quadtree · nodos que tocan el círculo');
-      } else ptr('gt', fo.clone().setY(7.5), `búsqueda exhaustiva · ${NPAR} parcelas`);
+        const FT = D.focoTraza;
+        if (FT && FT.celdas.length) {
+          // Celdas de la malla del estudiante, en su orden de visita: aparecen una a una y la última va resaltada
+          const vis = S.reducido || !D.focoT ? FT.celdas.length : Math.min(FT.celdas.length, Math.floor((performance.now() - D.focoT) / 1000 * 14 * Math.sqrt(S.vel)) + 1);
+          for (let q = 0; q < vis; q++) { const [ci, cj] = FT.celdas[q]; N.push({ k: 'gt' + ci + ':' + cj, p: new THREE.Vector3(x0 + (ci + 0.5) * cel, 5.6, z0 + (cj + 0.5) * cel), txt: '', est: q === vis - 1 ? 'act' : 'normal', w: cel * 0.96, h: 0.08, d: cel * 0.96, plano: true }); }
+          ptr('gt', fo.clone().setY(9), `${S.practica.etiqueta} · ${FT.n || FT.celdas.length} celdas en su orden de visita`);
+          n = -1;
+        }
+        if (n >= 0) for (let i = i0; i <= i1 && n < 60; i++) for (let j = j0; j <= j1 && n < 60; j++, n++) { const cx = x0 + (i + 0.5) * cel, cz = z0 + (j + 0.5) * cel; if (Math.hypot(cx - fo.x, cz - fo.z) > onda) continue; N.push({ k: 'gc' + i + ':' + j, p: new THREE.Vector3(cx, 5.6, cz), txt: '', est: 'act', w: cel * 0.96, h: 0.08, d: cel * 0.96, plano: true }); }
+        if (n >= 0) ptr('gt', fo.clone().setY(9), `malla · ${n} celdas revisadas`);
+      } else {
+        // Quadtree y búsqueda exhaustiva: cada parcela examinada se enciende cuando le llega el frente de la búsqueda
+        const cw = L.campo.w / L.campo.cols * 0.9, cd = L.campo.d / L.campo.filas * 0.9;
+        let n = 0;
+        for (let k = 0; k < NPAR && n < 110; k++) { const q = D.par[k]; if (!q.ex && met !== 'exhaustiva') continue; /* la exhaustiva examina las 104: se ve lo que cuesta */ const pp = posParcela(k), dd = Math.hypot(pp.x - fo.x, pp.z - fo.z); if (dd > onda) continue; n++; N.push({ k: 'gp' + k, p: new THREE.Vector3(pp.x, 5.6, pp.z), txt: '', est: q.dentro ? 'act' : 'normal', w: cw, h: 0.08, d: cd, plano: true }); }
+        ptr('gt', fo.clone().setY(9), met === 'quadtree' ? `quadtree · ${D.parEx} parcelas tocadas` : `búsqueda exhaustiva · ${NPAR} parcelas`);
+      }
     }
   }
   return { N, A };
@@ -2572,7 +2898,7 @@ function actualizarHolo(dt) {
     const firma = n.est + '|' + n.txt;
     if (anim && HOLO.listoPulso && (nuevo || (o.firma && o.firma !== firma) || (o.meta && o.meta.distanceToSquared(n.p) > 0.36))) o.pulso = ahora;
     o.firma = firma;
-    Object.assign(o, { meta: n.p, txt: n.txt, est: n.est, w: n.w, h: n.h, d: n.d || Math.min(n.w, 1.0), plano: n.plano, vivo: true, ord: n.ord || 0, anillo: n.anillo || null, banda: n.banda || null, aspa: n.aspa || null, tallo: n.tallo || null });
+    Object.assign(o, { meta: n.p, txt: n.txt, est: n.est, w: n.w, h: n.h, d: n.d || Math.min(n.w, 1.0), plano: n.plano, vivo: true, ord: n.ord || 0, fijo: !!n.fijo, anillo: n.anillo || null, banda: n.banda || null, aspa: n.aspa || null, tallo: n.tallo || null });
   }
   HOLO.listoPulso = HOLO.mezcla > 0.9;
   const k = 1 - Math.exp(-dt * 7);
@@ -2612,7 +2938,7 @@ function actualizarHolo(dt) {
     let px = clamp(H / 27, 14, 40) * (o.est === 'ptr' ? 0.82 : 1) * e;
     if (o.pulso) { const k2 = (ahora - o.pulso) / 200; if (k2 < 1 && anim) { px *= 1 + 0.08 * Math.sin(Math.PI * k2); pulsos = true; } else o.pulso = 0; }
     items.push({ o, t, px, w: px * t.userData.aspecto, h: px, sx: (_hv.x * 0.5 + 0.5) * W, sy: (-_hv.y * 0.5 + 0.5) * H,
-      rango: o.est === 'act' || o.est === 'err' ? 0 : o.est === 'normal' ? 1 : o.est === 'ptr' ? (o.txt.length > 14 ? 4 : 2) : 3 });
+      rango: o.fijo ? -1 : o.est === 'act' || o.est === 'err' ? 0 : o.est === 'normal' ? 1 : o.est === 'ptr' ? (o.txt.length > 14 ? 4 : 2) : 3 });
   }
   // Sin solapes en pantalla: mismo x, desplazamiento vertical; recorte a la zona libre
   items.sort((a, b) => a.rango - b.rango);
@@ -2623,8 +2949,9 @@ function actualizarHolo(dt) {
     const g = 3, paso = it.h + g, x = clamp(it.sx - it.w / 2, Z.x0, Math.max(Z.x0, Z.x1 - it.w));
     const yA = (dy) => clamp(it.sy - it.h / 2 + dy, Z.y0, Math.max(Z.y0, Z.y1 - it.h));
     let r = null;
-    for (const dy of [it.o.dy || 0, 0, -paso, paso, -2 * paso, 2 * paso, -3 * paso, 3 * paso]) {
-      const q = { x, y: yA(dy), w: it.w, h: it.h };
+    const pasoX = it.w + g, cand = it.o.fijo ? [[0, 0]] : [[0, it.o.dy || 0], [0, 0], [0, -paso], [0, paso], [-pasoX, 0], [pasoX, 0], [0, -2 * paso], [0, 2 * paso], [-pasoX, -paso], [pasoX, -paso], [0, -3 * paso], [0, 3 * paso]];
+    for (const [dx, dy] of cand) {
+      const q = { x: clamp(x + dx, Z.x0, Math.max(Z.x0, Z.x1 - it.w)), y: yA(dy), w: it.w, h: it.h };
       if (!puestos.some((p2) => solapa(q, p2, g))) { r = q; it.o.dy = dy; break; }
     }
     if (!r) { if (it.rango >= 3) continue; r = { x, y: yA(0), w: it.w, h: it.h }; it.o.dy = 0; }
@@ -2652,7 +2979,7 @@ function actualizarHolo(dt) {
     if (tp != null) { const k2 = (ahora - tp) / 450; if (k2 < 1) { brillo = 1 - k2; pulsos = true; } else HOLO.aPulso.delete(key); }
     _hc.set(a.est === 'act' ? '#1fae62' : a.est === 'dim' ? '#7d8a84' : a.est === 'err' ? '#c0553f' : '#0b6b3e');
     if (brillo) _hc.lerp(_hb, brillo);
-    const rad = (a.est === 'act' ? 0.17 : 0.11) * (1 + brillo * 0.8);
+    const rad = (a.est === 'act' ? 0.26 : 0.19) * (1 + brillo * 0.8);   // ronda 4: aristas con cuerpo, no líneas de 1 px
     if (a.arco) {
       const pa = oa.pos.clone().add(_hv.set(0, 0.42, 0)), pb = ob.pos.clone().add(_hv.set(0, 0.42, 0)), alto = 0.55 + 0.22 * pa.distanceTo(pb);
       let prev = pa.clone(); const cur = new THREE.Vector3();
@@ -2932,7 +3259,7 @@ function reiniciarDia() {
   limpiarEtiquetas();
   HOLO.nodos.clear();
   S.D = nuevoEstado();
-  S.simT = S.t0; S.idx = 0; S.fin = false; S.ultimoTick = -1;
+  S.simT = S.t0; S.idx = 0; S.fin = false; S.ultimoTick = -1; S.opsIdx = null; S.trIdx = {};
   configurarMaqueta();
   iniciarHeap();
   S.M.pantalla.sucia = true;
@@ -3036,7 +3363,7 @@ function animar(dt) {
   for (const p of D.par) if (p.flash > 0) p.flash = Math.max(0, p.flash - dt * sv);
   for (const c of D.caj) if (c.flash > 0) c.flash = Math.max(0, c.flash - dt * sv * 0.7);
   for (const dep of D.dep) dep.nivel += (dep.meta - dep.nivel) * Math.min(1, dt * 3);
-  for (const pl of D.palets) moverHacia(pl, dt, 14 * sv);
+  for (const pl of D.palets) moverHacia(pl, dt, 6 * sv);   // ronda 2: a paso de carretilla
   if (D.general) D.general = Math.max(0, D.general - dt * sv * 1.5);
   if (D.pulso) for (let i = 0; i < 4; i++) D.pulso[i] = Math.max(0, D.pulso[i] - dt * sv * 2);
 }
@@ -3193,6 +3520,17 @@ function volcar() {
   marcar(M.cajones);
   D.palets.forEach((pl, i) => { _m.makeTranslation(pl.pos.x, pl.pos.y, pl.pos.z); M.palets.setMatrixAt(i, _m); });
   M.palets.count = D.palets.length; marcar(M.palets);
+  // Carretillas que cargan el camión del mercado: cada palé en camino va en las horquillas de una
+  if (M.carretillasH) {
+    let nk = 0;
+    for (const pl of D.palets) {
+      if (!pl.ruta.length || nk >= 3) continue;
+      const h = pl.head || 0;
+      _q.setFromAxisAngle(_up, h); _m.compose(_v.set(pl.pos.x - Math.cos(h) * 1.55, 0, pl.pos.z + Math.sin(h) * 1.55), _q, _s.set(1, 1, 1));
+      M.carretillasH.setMatrixAt(nk++, _m);
+    }
+    M.carretillasH.count = nk; marcar(M.carretillasH);
+  }
 
   // Partículas
   const np = Math.min(180, D.particulas.length);
@@ -3206,7 +3544,7 @@ function volcar() {
   M.gotas.count = ng;
   const vol = (lista, im, s0, s1) => {
     let i = 0;
-    for (const p of lista) { if (i >= im.instanceMatrix.count) break; const u = p.vida / p.max, s = lerp(s0, s1, u) * (u > 0.7 ? (1 - u) / 0.3 : 1); _m.compose(p.pos, _q.identity(), _s.set(s, s, s)); im.setMatrixAt(i++, _m); }
+    for (const p of lista) { if (i >= im.instanceMatrix.count) break; const u = p.vida / p.max, s = lerp(s0, s1, u) * (u > 0.7 ? (1 - u) / 0.3 : 1) * (p.vapor ? 0.42 : 1); _m.compose(p.pos, _q.identity(), _s.set(s, s, s)); im.setMatrixAt(i++, _m); }
     im.count = i;
   };
   vol(D.polvo, M.polvo, 0.5, 1.5); vol(D.humo, M.humo, 0.9, 3.2);
@@ -3360,7 +3698,9 @@ function vistaMeta() {
 }
 function transicion() {
   if (!S.vista || S.reducido) return;
-  S.trans = { desde: { t: S.vista.t.clone(), d: S.vista.d, az: S.vista.az, po: S.vista.po }, t0: performance.now(), dur: 1200 };
+  // Ronda 3: vuelo más largo cuanto más lejos está el destino (1,2 s a 2,2 s), con entrada y salida suaves
+  const lejos = S.vista.t.distanceTo(vistaMeta().t);
+  S.trans = { desde: { t: S.vista.t.clone(), d: S.vista.d, az: S.vista.az, po: S.vista.po }, t0: performance.now(), dur: clamp(1200 + lejos * 8, 1200, 2200) };
 }
 const _pc = new THREE.Vector3();
 function colocarCamara(dt) {
@@ -3384,10 +3724,12 @@ function colocarCamara(dt) {
   // Márgenes del HUD: el encuadre se centra en la zona libre y se aleja lo justo para caber
   const W = S.anchoEsc || 1, Hh = S.altoEsc || 1, Mg = margenEf(W, Hh);
   const fw = Math.max(200, W - Mg.izquierda - Mg.derecha), fh = Math.max(160, Hh - Mg.arriba - Mg.abajo);
-  const asp = fw / fh, aleja = clamp(Hh / fh, 1, 1.25), ajuste = clamp(1.6 / asp, 1, 1.9) * aleja;
+  // Ronda 4: el encuadre de fase es determinista. Sale de la caja fija de cada vista y del formato del lienzo,
+  // no de los paneles del HUD ni del contenido animado (antes los márgenes cambiantes movían la cámara).
+  const asp = W / Hh, ajuste = clamp(1.6 / asp, 1, 1.9);
   // En el mapa la peana se encuadra sobre el ancho completo (como una lámina) y sin desplazar en vertical: los paneles flotan encima
   const enMapa = S.modo === 'mapa' && !S.irA;
-  const ox = enMapa ? 0 : Math.round((Mg.izquierda - Mg.derecha) / 2), oy = enMapa ? 0 : Math.round((Mg.arriba - Mg.abajo) / 2), vw = S.camara.view;
+  const ox = 0, oy = 0, vw = S.camara.view;
   if (ox || oy) { if (!vw || !vw.enabled || vw.offsetX !== -ox || vw.offsetY !== -oy || vw.fullWidth !== W || vw.fullHeight !== Hh) S.camara.setViewOffset(W, Hh, -ox, -oy, W, Hh); }
   else if (vw && vw.enabled) S.camara.clearViewOffset();
   const mapa = S.modo === 'mapa' && !S.irA;
@@ -3525,7 +3867,7 @@ function renderizar() {
     r.toneMappingExposure = 1;
   }
   if (HOLO.mezcla > 0.02) {
-    HOLO.escena.traverse((o) => { if (o.material) o.material.opacity = o.isSprite ? o.material.opacity : (o === HOLO.cajas ? 0.22 : o === HOLO.barras ? 0.8 : 0.95) * HOLO.mezcla; });
+    HOLO.escena.traverse((o) => { if (o.material) o.material.opacity = o.isSprite ? o.material.opacity : (o === HOLO.cajas ? (S.fase === 'G' ? 0.5 : 0.22) : o === HOLO.barras ? 0.8 : 0.95) * HOLO.mezcla; });
     r.autoClear = false; r.render(HOLO.escena, S.camara); r.autoClear = true;
   }
 }
@@ -3555,6 +3897,8 @@ function cuadro(ahora) {
   if (D && (D.tractores.length || D.transitos.length || D.particulas.length || D.flujos.length || D.polvo.length || D.palets.some((p) => p.ruta.length) || D.montones.some((m) => m.ap < 1) || S.M.basculas.some((g) => g.userData.t0))) ocupado = true;
   if (D) animar(dt);
   if (animarVida(dt)) ocupado = true;
+  if (animarPractica(dt)) ocupado = true;
+  if (animarMaquinaria(dt)) ocupado = true;
   const cam = colocarCamara(dt);
   let holo = false;
   if (HOLO.activo || HOLO.mezcla > 0.02) holo = actualizarHolo(dt) || Math.abs(HOLO.mezcla - (HOLO.activo ? 1 : 0)) > 0.01;
@@ -3609,7 +3953,10 @@ function pintar(dt) {
   if (dt === 0 && (HOLO.activo || HOLO.mezcla > 0)) actualizarHolo(-1);
   U_TIEMPO.value = S.reducido ? 0 : performance.now() / 1000;
   volcarDetalleCerca();
+  volcarPractica();
+  volcarCasilleros();
   luz();
+  volcarCelebracion();
   renderizar();
   if (S.medidor) pintarMedidor(performance.now());
   const r = S.ui.escenario.getBoundingClientRect();
@@ -3989,6 +4336,7 @@ const Escena3D = {
     if (!ok) { if (S.ui.reloj) S.ui.reloj.textContent = hhmm(S.t1); return; }
     if (o.velocidad) S.vel = clamp(Number(o.velocidad) || 1, 0.25, 64);
     S.resumen = o.resumen && typeof o.resumen === 'object' ? o.resumen : null;
+    S.practica = normPractica(o.practica); S.opsIdx = null; S.trIdx = {};
     S.onTick = typeof o.onTick === 'function' ? o.onTick : (S.montado ? S.onTick : null);
     transicion(); S.modo = 'fase'; S.irA = null; S.usuario = { az: 0, po: 0, zoom: 1 }; S.general = false; S.celeb = null;
     S.M.halos.forEach((h) => { h.visible = false; });
@@ -4011,7 +4359,7 @@ const Escena3D = {
     S.D = nuevoEstado();
     configurarMaqueta(true);
     iniciarHeap();
-    S.idx = 0; S.simT = tt;
+    S.idx = 0; S.simT = tt; S.trIdx = {};
     avanzarEventos(tt, true);
     asentar();
     S.fin = !S.reducido && tt >= S.t1;
@@ -4019,6 +4367,22 @@ const Escena3D = {
     pintarLeyenda(); actualizarControles(); actualizarAria(false);
     S.sucio = true;
     if (S.reducido) pintar(0); else despertar();
+  },
+  /* ---------- práctica del estudiante (contrato v3) ---------- */
+  modoComparar(activar) {
+    S.comparar = !!activar;
+    // La estructura se ve trabajando en el mundo: el modo comparar enciende la vista de datos (y la deja como estaba al salir)
+    if (S.comparar && S.practica && S.listo && !HOLO.activo) { S.rayosPorComparar = true; Escena3D.rayosX(true); }
+    else if (!S.comparar && S.rayosPorComparar) { S.rayosPorComparar = false; if (HOLO.activo) Escena3D.rayosX(false); }
+    if (S.comparar && !S.practica) anunciar('Modo comparar: aún no hay práctica cargada.');
+    else if (S.practica) { const V = textoVeredicto(S.practica.k, S.practica.valida); anunciar(S.comparar ? `Tu código frente a la referencia. ${V.txt}` : 'Modo comparar desactivado.'); }
+    S.sucio = true; if (S.reducido) pintar(0); else despertar();
+    return S.comparar;
+  },
+  practica(p) {
+    S.practica = normPractica(p); S.opsIdx = null; S.trIdx = {};
+    S.sucio = true; if (S.listo && S.ui) { if (S.reducido) pintar(0); else despertar(); }
+    return S.practica ? Object.assign({}, S.practica) : null;
   },
   celebrar(fase, categoria) {
     if (!S.listo || !S.ui) return;

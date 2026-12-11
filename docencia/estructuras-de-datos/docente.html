@@ -352,6 +352,13 @@ select, input[type=search], input[type=date], input:not([type]), input[type=file
 .dc-matriz { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
 .dc-matriz th, .dc-matriz td { padding: 7px 6px; border-bottom: 1px solid var(--filete); text-align: center; vertical-align: middle; }
 .dc-matriz thead th { position: sticky; top: 0; z-index: 2; background: #fff; font-size: 13px; color: var(--gris); border-bottom: 1.5px solid var(--marco); }
+.dc-matriz tfoot th, .dc-matriz tfoot td { position: sticky; bottom: 0; background: #f3f6f2; border-top: 1.5px solid var(--marco); border-bottom: 0; z-index: 1; }
+.dc-matriz tfoot th.est { z-index: 3; background: #f3f6f2; }
+.dc-matriz td.res { font-size: 13px; line-height: 1.25; }
+.res-n { display: block; font: 600 14px var(--mono, monospace); }
+.res-c { display: block; font-size: 12.5px; color: var(--uja-osc, #00512a); font-weight: 700; }
+.res-c.res-l { color: #8a5a12; }
+.res-ayuda { font-size: 12.5px; color: var(--gris); text-align: left !important; max-width: 16rem; }
 .dc-matriz th.est { text-align: left; position: sticky; left: 0; z-index: 1; background: #fff; min-width: 15rem; padding-left: 14px; font-weight: 400; }
 .dc-matriz thead th.est { z-index: 3; }
 .dc-matriz th.est b { display: block; font-size: 15px; color: var(--tinta); }
@@ -1437,6 +1444,8 @@ var Juego = (function () {
         L = [cabeceraPr(seed, decs, p, { celda: cel, radio: SUPUESTOS.radioRepilo, ancho: ANCHO, alto: ALTO }), '@parcelas'].concat(P6.parcelas.map(function (q) { return q.id + ';' + q.x + ';' + q.y; }), ['@focos'], P6.focos.map(function (f) { return f.x + ';' + f.y; }));
         resp = { focos: foc }; med = ops / P6.focos.length;
       } else throw new Error('No existe la práctica ' + p + '.');
+      /* operaciones de referencia en la cabecera: el banco las imprime junto a las del estudiante */
+      L[0] += ';ref_ops=' + Math.round(ops) + (p === 'P5' ? ';ref_sondeos_carga=' + X.carga : '');
       return { lineas: L, respuestas: resp, ops: ops, medida: med, datos: X };
     });
   }
@@ -1444,6 +1453,104 @@ var Juego = (function () {
   /* operaciones del estudiante que se comparan con la referencia */
   function opsAlumno(p, o) { o = o || {}; if (p === 'P5') return +o.sondeos_consulta; var t = 0; Object.keys(o).forEach(function (k) { if (k !== 'lecturas' && k !== 'sondeos_carga') t += +o[k] || 0; }); return t; }
   function fallo(t) { return { ok: false, error: t }; }
+  /* traza: muestra acotada (≤ 2.000 eventos, ≤ 200 KB) de lo que hizo la estructura en cada operación, escrita por el banco.
+     Cada evento es [op, datos..., incrementos de los contadores..., extra]; TRAZA_FORMA da su longitud y dónde empiezan los incrementos.
+     «sumas» trae, por tipo de evento, cuántos hubo (n) y la suma de cada contador en todos ellos, también en los no muestreados. */
+  var TRAZA_FORMA = {
+    P0: { L: [4, 2] }, P1: { O: [3, 1], B: [6, 3] }, P2: { A: [4, 2], C: [6, 3], X: [4, 2] }, P3: { A: [5, 2], B: [5, 2] },
+    P4: { M: [6, 3], S: [6, 2] }, P5: { I: [3, 2], B: [5, 3] }, P6: { F: [5, 2] }
+  };
+  var TRAZA_CONT = { P0: ['lecturas'], P1: ['comparaciones', 'movimientos'], P2: ['pasos', 'accesos'], P3: ['comparaciones', 'rotaciones'], P4: ['push', 'pop'], P5: ['sondeos'], P6: ['celdas', 'comparaciones'] };
+  function seccionPr(L, nom) { var i = L.indexOf('@' + nom), out = []; if (i < 0) return out; for (var j = i + 1; j < L.length && L[j].charAt(0) !== '@'; j++) out.push(L[j]); return out; }
+  function validarTraza(p, obj, ref, seed, decs) {
+    var t = obj.traza, ops = obj.operaciones || {}, a = obj.respuestas || {}, F = TRAZA_FORMA[p], C = TRAZA_CONT[p], L = ref.lineas, n = {}, sd = {}, i, j, e;
+    if (!t || typeof t !== 'object' || !Array.isArray(t.eventos) || !t.sumas || typeof t.sumas !== 'object') return 'le faltan los eventos o las sumas';
+    if (+t.version !== 1) return 'es de otra versión del banco';
+    if (t.eventos.length > 2000) return 'trae ' + nf(t.eventos.length) + ' eventos y el máximo es 2.000';
+    if (JSON.stringify(t).length > 200000) return 'ocupa más de 200 KB';
+    for (i = 0; i < t.eventos.length; i++) {
+      e = t.eventos[i];
+      var fm = Array.isArray(e) && F[e[0]];
+      if (!fm) return 'el evento ' + (i + 1) + ' no es de la ' + p;
+      if (e.length !== fm[0] && !(p === 'P6' && e.length === fm[0] + 1 && Array.isArray(e[fm[0]]))) return 'el evento ' + (i + 1) + ' («' + e[0] + '») no tiene ' + (fm[0] - 1) + ' datos';
+      for (j = 1; j < fm[0]; j++) if (typeof e[j] !== 'number' || !isFinite(e[j]) || (j >= fm[1] && j < fm[1] + C.length && e[j] < 0)) return 'el evento ' + (i + 1) + ' («' + e[0] + '») tiene un dato que no es válido';
+      n[e[0]] = (n[e[0]] || 0) + 1; sd[e[0]] = sd[e[0]] || {};
+      C.forEach(function (c, q) { sd[e[0]][c] = (sd[e[0]][c] || 0) + e[fm[1] + q]; });
+    }
+    var tot = 0, ops2 = {};
+    for (var op in t.sumas) {
+      if (!F[op]) return 'las sumas traen eventos «' + op + '», que no son de la ' + p;
+      var s = t.sumas[op]; if (!(s.n >= (n[op] || 0))) return 'dice que hubo ' + (s.n || 0) + ' eventos «' + op + '» y la muestra trae ' + (n[op] || 0);
+      tot += s.n;
+      for (j = 0; j < C.length; j++) {
+        var v = +s[C[j]] || 0, vm = (sd[op] && sd[op][C[j]]) || 0;
+        if (vm > v || (s.n === (n[op] || 0) && vm !== v)) return 'los eventos «' + op + '» suman ' + nf(vm) + ' ' + C[j] + ' y las sumas dicen ' + nf(v);
+        if (p === 'P5') ops2[op === 'I' ? 'sondeos_carga' : 'sondeos_consulta'] = v; else ops2[C[j]] = (ops2[C[j]] || 0) + v;
+      }
+    }
+    for (op in n) if (!t.sumas[op]) return 'faltan las sumas de los eventos «' + op + '»';
+    /* estos eventos el banco los escribe todos (no se muestrean): la escena los reproduce uno a uno */
+    var COMPLETOS = { P1: 'O', P2: 'X', P3: 'AB', P5: 'B', P6: 'F' }[p] || '';
+    for (j = 0; j < COMPLETOS.length; j++) { op = COMPLETOS.charAt(j); if (t.sumas[op] && (n[op] || 0) !== +t.sumas[op].n) return 'faltan eventos «' + op + '»: dice que hubo ' + t.sumas[op].n + ' y trae ' + (n[op] || 0); }
+    if (t.total != null && +t.total !== tot) return 'dice tener ' + t.total + ' eventos y sus sumas cuentan ' + tot;
+    for (var c in ops2) if ((+ops[c] || 0) !== ops2[c]) return 'suma ' + nf(ops2[c]) + ' ' + c.replace('_', ' de ') + ' y el resultado declara ' + nf(+ops[c] || 0);
+    var N = function (op) { return t.sumas[op] ? +t.sumas[op].n : 0; }, ev = function (op) { return t.eventos.filter(function (x) { return x[0] === op; }); };
+    var malo = null;
+    if (p === 'P0') {
+      if (N('L') !== ref.ops) return 'recorre ' + nf(N('L')) + ' líneas y el fichero tiene ' + nf(ref.ops);
+      var er = {}; (a.lineas_erroneas || []).forEach(function (x) { er[+x] = 1; });
+      var inv = ev('L').filter(function (x) { return x[3] === 0; });
+      malo = inv.filter(function (x) { return !er[x[1]]; })[0]; if (malo) return 'marca la línea ' + malo[1] + ' como errónea y las respuestas no';
+      if (inv.length !== (a.lineas_erroneas || []).length) return 'trae ' + inv.length + ' líneas erróneas y las respuestas ' + (a.lineas_erroneas || []).length;
+    } else if (p === 'P1') {
+      var cq = seccionPr(L, 'consultas');
+      if (N('B') !== cq.length) return 'hace ' + nf(N('B')) + ' búsquedas y el día tiene ' + nf(cq.length);
+      malo = ev('B').filter(function (x) { return String(x[2]) !== cq[x[1]] || x[5] !== +(a.posiciones || [])[x[1]]; })[0];
+      if (malo) return 'la búsqueda n.º ' + (malo[1] + 1) + ' (socio ' + malo[2] + ', posición ' + malo[5] + ') no coincide con la consulta ni con la respuesta';
+    } else if (p === 'P2') {
+      var co = a.consultas || [];
+      if (N('C') !== co.length) return 'hace ' + nf(N('C')) + ' consultas y las respuestas traen ' + nf(co.length);
+      malo = ev('C').filter(function (x) { return x[5] !== +co[x[1]]; })[0];
+      if (malo) return 'la consulta n.º ' + (malo[1] + 1) + ' devuelve el lote ' + malo[5] + ' y la respuesta dice ' + co[malo[1]];
+    } else if (p === 'P3') {
+      var oq = seccionPr(L, 'operaciones'), al = oq.filter(function (x) { return x.charAt(0) === 'A'; }), bu = oq.length - al.length;
+      if (N('A') !== al.length || N('B') !== bu) return 'tiene ' + N('A') + ' altas y ' + N('B') + ' búsquedas, y el día ' + al.length + ' y ' + bu;
+      if (n.A === N('A') && n.B === N('B')) {
+        for (i = 0; i < t.eventos.length; i++) if (t.eventos[i][0] + ';' + t.eventos[i][1] !== oq[i]) return 'el evento ' + (i + 1) + ' no sigue el orden de altas y búsquedas del día';
+        var ult = ev('A').pop(); if (ult && ult[4] !== +a.altura) return 'la altura tras la última alta es ' + ult[4] + ' y la respuesta dice ' + a.altura;
+        var enc = ev('B').filter(function (x) { return x[4] === 1; }).length; if (enc !== +a.encontrados) return 'encuentra ' + enc + ' socios y la respuesta dice ' + a.encontrados;
+      }
+    } else if (p === 'P4') {
+      var or = a.orden || [], en = {}; or.forEach(function (x) { en[+x] = 1; });
+      if (N('S') !== or.length || N('M') !== or.length) return 'mete ' + N('M') + ' y saca ' + N('S') + ' lotes, y se muelen ' + or.length;
+      malo = ev('S').filter(function (x) { return x[4] !== +or[x[1]] || x[5] < 0; })[0];
+      if (malo) return 'saca el lote ' + malo[4] + ' en el puesto ' + (malo[1] + 1) + ' y el orden de molienda dice ' + or[malo[1]];
+      malo = ev('M').filter(function (x) { return !en[x[2]] || x[5] < 1; })[0];
+      if (malo) return 'mete en el patio el lote ' + malo[2] + ', que no se muele, o el patio queda con tamaño ' + malo[5];
+    } else if (p === 'P5') {
+      var q5 = seccionPr(L, 'consultas'), pa = a.partidas || [];
+      if (N('I') !== seccionPr(L, 'codigos').length) return 'inserta ' + nf(N('I')) + ' códigos y el fichero trae ' + nf(seccionPr(L, 'codigos').length);
+      if (N('B') !== q5.length) return 'hace ' + nf(N('B')) + ' consultas y la alerta tiene ' + nf(q5.length);
+      malo = ev('B').filter(function (x) { return String(x[2]) !== q5[x[1]] || x[4] !== +pa[x[1]] || x[3] < 1; })[0];
+      if (malo) return 'la consulta n.º ' + (malo[1] + 1) + ' (botella ' + malo[2] + ', ' + malo[3] + ' sondeos, partida ' + malo[4] + ') no coincide con la alerta ni con las respuestas';
+      malo = ev('I').filter(function (x) { return x[2] < 1; })[0];
+      if (malo) return 'la inserción de la botella ' + malo[1] + ' no examina ninguna celda';
+    } else if (p === 'P6') {
+      var fo = padron(seed).focos, R = SUPUESTOS.radioRepilo, cel = decs.G.celda, nx = Math.ceil(ANCHO / cel), ny = Math.ceil(ALTO / cel), af = a.focos || [];
+      if (N('F') !== fo.length) return 'consulta ' + N('F') + ' focos y hay ' + fo.length;
+      for (i = 0; i < t.eventos.length; i++) {
+        e = t.eventos[i]; var f = fo[e[1]];
+        if (!f) return 'el evento ' + (i + 1) + ' es de un foco que no existe';
+        if (e[4] !== (af[e[1]] || []).length) return 'el foco ' + (e[1] + 1) + ' encuentra ' + e[4] + ' parcelas y la respuesta trae ' + (af[e[1]] || []).length;
+        /* las celdas anotadas deben estar en la malla; si cubren todo el cuadrado de 500 m, se pueden dibujar como recorrido */
+        var cs = e[5] || [];
+        if (cs.length > e[2]) return 'el foco ' + (e[1] + 1) + ' anota ' + cs.length + ' celdas y cuenta ' + e[2];
+        malo = cs.filter(function (q) { return !Array.isArray(q) || q[0] < 0 || q[0] >= nx || q[1] < 0 || q[1] >= ny; })[0];
+        if (malo) return 'el foco ' + (e[1] + 1) + ' visita la celda (' + malo + '), fuera de la malla de ' + nx + ' × ' + ny;
+      }
+    }
+    return null;
+  }
   function validarPractica(obj, ctx) {
     if (typeof obj === 'string') { try { obj = JSON.parse(obj.replace(/^﻿/, '')); } catch (e) { return fallo('El archivo no es JSON: elige el resultado_Px.json que escribe tu práctica.'); } }
     if (!obj || typeof obj !== 'object' || !PRACTICAS[obj.practica]) return fallo('El archivo no es un resultado de práctica: falta «practica» (P0 a P6).');
@@ -1475,7 +1582,10 @@ var Juego = (function () {
     } else if (p === 'P3') {
       if (+a.nodos !== b.nodos) return fallo('Tu AVL tiene ' + nf(+a.nodos || 0) + ' personas socias y deben ser ' + nf(b.nodos) + NO);
       if (+a.encontrados !== b.encontrados) return fallo('Tu AVL encuentra ' + nf(+a.encontrados || 0) + ' de las ' + nf(b.encontrados) + ' búsquedas del día' + NO);
-      if (+a.altura !== b.altura) return fallo('Tu AVL tiene altura ' + a.altura + ' y un AVL con esas inserciones tiene ' + b.altura + ' (¿falta alguna rotación?)' + NO);
+      /* un árbol sin equilibrar responde bien, pero más despacio: se acepta y se simula con su coste; una altura imposible, no */
+      var hMin = Math.floor(Math.log(b.nodos) / Math.LN2);
+      if (!(+a.altura >= hMin) || +a.altura >= b.nodos) return fallo('Tu AVL dice tener altura ' + a.altura + ', imposible con ' + nf(b.nodos) + ' nodos (la mínima es ' + hMin + ')' + NO);
+      var avisoP3 = +a.altura > b.altura ? 'Tu árbol tiene altura ' + a.altura + ' y un AVL con esas inserciones tiene ' + b.altura + ': no se está equilibrando (¿falta alguna rotación?). El juego lo simula con su coste real.' : null;
     } else if (p === 'P4') {
       var ao = a.orden || [];
       for (i = 0; i < b.orden.length; i++) if (+ao[i] !== b.orden[i]) return fallo('Tu patio muele el lote ' + (ao[i] == null ? 'ninguno' : ao[i]) + ' en el puesto ' + (i + 1) + ' y con un' + (decs.C.patio === 'pila' ? 'a pila' : 'a cola') + ' toca el ' + b.orden[i] + NO);
@@ -1499,9 +1609,13 @@ var Juego = (function () {
     }
     var oa = opsAlumno(p, obj.operaciones), k = p === 'P0' ? 1 : ref.ops > 0 && oa > 0 ? oa / ref.ops : 1, ms = +obj.tiempo_ms || 0;
     if (p !== 'P0' && !(oa > 0)) return fallo('El resultado no trae operaciones: llama a Contador en los puntos del enunciado.');
+    var eT = obj.traza == null ? null : validarTraza(p, obj, ref, seed, decs);
+    if (eT) return fallo('La traza de tu práctica no cuadra: ' + eT + '. El juego no puede usar este resultado; vuelve a ejecutar la práctica sin modificar banco/.');
     var sin = p === 'P5' ? Math.max(0, (+a.sin_sitio || 0) - b.sin_sitio) : 0;
     var r = { ok: true, practica: p, fase: f, semilla: seed, decisiones: decs, k: Math.round(k * 1000) / 1000, ms: ms, opsAlumno: oa, opsRef: ref.ops, sinSitio: sin };
-    r.comparativa = comparativa(r, ref);
+    if (obj.traza != null) r.traza = obj.traza;
+    if (p === 'P3' && avisoP3) r.aviso = avisoP3;
+    r.comparativa = comparativa(r, ref) + (r.aviso ? ' ' + r.aviso : '');
     return r;
   }
   function comparativa(r, ref) {
@@ -2083,7 +2197,21 @@ function arrancarPlataforma(win, op, listo) {
         return '<tr><th scope="row" class="est"><b>' + esc(nombre(e)) + '</b><span>' + esc(e.usuario) + ' · ' + esc(e.grupo || 'sin grupo') + (e.debe_cambiar ? ' · <i>sin primer acceso</i>' : '') + '</span><span>Último acceso: ' + (e.ultimo_acceso ? fechaHora(e.ultimo_acceso) : 'nunca') + '</span></th>' +
           FASES.map(function (x) { return celdaFase(e.fases && e.fases[x]); }).join('') + PRACTICAS.map(function (p) { return celdaPr(p, e.practicas && e.practicas[p], e); }).join('') +
           '<td class="acc"><a class="dc-b" href="index.html?ver=' + e.id + '#jugar">Ver como</a><button type="button" class="dc-b" data-codigo="' + e.id + '">Entregas</button><button type="button" class="dc-b dc-b-sec" data-reset="' + e.id + '">Restablecer contraseña</button></td></tr>';
-      }).join('') + '</tbody></table>';
+      }).join('') + '</tbody>' + resumenGrupo(lista) + '</table>';
+  }
+  /* fila de resumen: cuántos estudiantes de la lista hay en cada categoría por fase y cuántos tienen la práctica válida */
+  function resumenGrupo(lista) {
+    if (lista.length < 2) return '';
+    return '<tfoot><tr><th scope="row" class="est"><b>Resumen</b><span>' + lista.length + ' estudiantes en la lista</span></th>' +
+      FASES.map(function (x) {
+        var n = { virgen_extra: 0, virgen: 0, lampante: 0 }, j = 0;
+        lista.forEach(function (e) { var v = e.fases && e.fases[x]; if (v) { j++; if (n[v] != null) n[v]++; } });
+        return '<td class="f res">' + (j ? '<span class="res-n" title="' + j + ' de ' + lista.length + ' la han jugado">' + j + '</span>' + (n.virgen_extra ? '<span class="res-c">' + n.virgen_extra + ' VE</span>' : '') + (n.lampante ? '<span class="res-c res-l">' + n.lampante + ' L</span>' : '') : '<span aria-hidden="true">·</span><span class="sr">nadie la ha jugado</span>') + '</td>';
+      }).join('') +
+      PRACTICAS.map(function (p) {
+        var ok = 0, ent = 0; lista.forEach(function (e) { var o = e.practicas && e.practicas[p]; if (o && o.entregas) { ent++; if (o.valida === true) ok++; } });
+        return '<td class="p res">' + (ent ? '<span class="res-n">' + ok + '/' + ent + '</span><span class="sr"> válidas de las que han entregado</span>' : '<span aria-hidden="true">·</span><span class="sr">sin entregas</span>') + '</td>';
+      }).join('') + '<td class="acc res-ayuda">Jugadas · en virgen extra · en lampante. Prácticas: válidas / entregadas.</td></tr></tfoot>';
   }
 
   /* ---------- capa común (código, confirmaciones) ---------- */

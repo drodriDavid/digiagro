@@ -2534,10 +2534,12 @@ function crearConfigCurso(Juego) {
   function catDeK(c, k) { return k <= c.objetivo.extra + 1e-9 ? 'virgen_extra' : k <= c.objetivo.virgen + 1e-9 ? 'virgen' : 'lampante'; }
   /* pone en la cadena R el objetivo y la categoría por código de cada fase fijada con práctica. ref: es la cadena de la referencia */
   function evaluar(c, R, ref) {
-    if (!c) return R;
+    /* sin configuración del curso, una fase jugada con código propio se valora igual: por ese código frente a la referencia */
+    var libreM = !c; if (libreM) { if (ref) return R; c = normaliza({}); }
     FASES.forEach(function (f) {
-      if (!R[f] || !porCodigo(c, f)) return;
+      if (!R[f] || !(libreM ? PRINC[f] : porCodigo(c, f))) return;
       var p = PRINC[f], u = R[f].practicas && R[f].practicas[p], on = u && u.usada && u.vigente;
+      if (libreM && !on) return;
       var cat = ref ? 'virgen_extra' : on ? catDeK(c, u.k) : 'jugada', ok = cat === 'virgen' || cat === 'virgen_extra';
       R[f].catCurso = cat;
       R[f].objetivo = { ok: ok, texto: ref ? 'La referencia.' : on ? (ok ? 'Objetivo cumplido: ' : 'Objetivo no cumplido: ') + 'las operaciones de tu estructura son ' + x(u.k) + ' las de la referencia' + (ok ? '.' : ' y el objetivo es ' + x(c.objetivo.virgen) + '.') : 'Has visto el día con la implementación de referencia. El objetivo se cumple con tu código: ' + objetivoTxt(c) };
@@ -3008,7 +3010,7 @@ function crearCodigo(win) {
     cont.innerHTML = '<div class="cx-aviso" role="group" aria-label="Descarga del compilador"><p><b>La primera vez se descarga el compilador: unos ' + MB + ' MB.</b> Después queda guardado en este navegador.</p><p class="cx-b"><button type="button" class="cx-bt cx-pri" data-cx-si>Descargar y ejecutar</button><button type="button" class="cx-bt" data-cx-no>Ahora no</button></p></div>';
     cont.querySelector('[data-cx-si]').onclick = function () { cont.innerHTML = ''; hacer(); };
     cont.querySelector('[data-cx-no]').onclick = function () { cont.innerHTML = ''; };
-    cont.querySelector('[data-cx-si]').focus();
+    var si = cont.querySelector('[data-cx-si]'); si.focus(); if (cont.scrollIntoView) cont.scrollIntoView({ block: 'end' });
   }
   function nf(x, d) { return Number(x).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−'); }
   function resultadoHTML(r) {
@@ -3035,7 +3037,7 @@ function crearCodigo(win) {
     var el = D.createElement('div'); el.className = 'cx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'cx-t');
     el.innerHTML = '<div class="cx-caja"><header class="cx-cab"><div><p class="cx-k">Práctica ' + p.slice(1) + ' → ' + esc(PROCESOS[p]) + '</p><h2 id="cx-t" tabindex="-1">Tu código</h2></div><button type="button" class="cx-x" data-cx="cerrar" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></header>' +
       '<div class="cx-cu"><section class="cx-ed" aria-label="Editor"><div class="cx-pes" role="group" aria-label="Ficheros"></div><div class="cx-edi"><div class="cx-num" aria-hidden="true"></div><textarea class="cx-ta" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Código"></textarea></div>' +
-      '<p class="cx-b"><button type="button" class="cx-bt" data-cx="elegir">Elegir ficheros</button><button type="button" class="cx-bt" data-cx="bajar">Descargar mi código</button><button type="button" class="cx-bt" data-cx="esq">Volver al esqueleto</button></p><p class="cx-n">También puedes arrastrar aquí tus .h y .cpp, o pegar el código. Se guarda en este navegador.</p><input type="file" multiple accept=".h,.hpp,.cpp" hidden></section>' +
+      '<p class="cx-b"><button type="button" class="cx-bt" data-cx="elegir">Elegir ficheros</button><button type="button" class="cx-bt" data-cx="bajar">Descargar mi código</button><button type="button" class="cx-bt" data-cx="esq">Volver al esqueleto</button></p><p class="cx-n">También puedes arrastrar aquí tus .h y .cpp, o pegar el código. Se guarda en este navegador' + (op.entregar ? '.' : '; para seguir en otro dispositivo, guarda una copia en «Mi semana».') + '</p><input type="file" multiple accept=".h,.hpp,.cpp" hidden></section>' +
       '<section class="cx-la" aria-label="Ejecución">' + (typeof guiaHTML === 'function' ? guiaHTML(p, !op.hecho && window.innerWidth > 700 && window.innerHeight > 520) : '') + '<p class="cx-b cx-go"><button type="button" class="cx-bt cx-pri cx-gr" data-cx="va">Ejecutar mi código</button><button type="button" class="cx-bt cx-gr" data-cx="para" hidden>Detener</button>' + (op.entregar ? '<button type="button" class="cx-bt" data-cx="entregar">Entregar</button>' : '') + '</p>' +
       '<div class="cx-prog" hidden><progress max="100" value="0" aria-label="Descarga del compilador"></progress></div><p class="cx-est" role="status" aria-live="polite"></p><div class="cx-res"></div>' +
       '<p class="cx-n cx-que">Se compila y se ejecuta aquí, en tu navegador, con los datos del día. Si es válido, la cooperativa trabaja con tu código.' + (descargado() ? '' : ' La primera vez se descargan unos ' + MB + ' MB.') + '</p>' +

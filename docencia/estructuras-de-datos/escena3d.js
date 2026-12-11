@@ -135,6 +135,7 @@ const ARISTAS_DEP = (() => {
 /* Encuadres: objetivo, distancia, acimut y ángulo polar (desde la vertical) */
 const VISTAS = {
   AB: { t: [-31, 2, 5], d: 30, az: -0.55, po: 1.06 },
+  B: { t: [-28.5, 2.8, 1.5], d: 29, az: -0.3, po: 0.86 },   // el registro: la hilera de cajones (la lista) en primer plano
   C: { t: [-11, 2, 6], d: 58, az: 0.12, po: 0.98 },   // ronda 1: la cola de tractores entra en cuadro (es la estructura)
   D: { t: [29, 14.8, 6], d: 60, az: -0.62, po: 1.08 },   // ronda 5: franja libre arriba para el montículo y el AVL
   DM: { t: [8.6, 2, 7.2], d: 44, az: -0.16, po: 0.92 },   // D sin la vista de datos: la carretilla y las tolvas trabajando
@@ -147,7 +148,7 @@ const VISTAS = {
   TODO: { t: [22, 0, 3], d: 100, az: -0.12, po: 1.0 },
   MAPA: { t: [20, 0, -4], d: 150, az: 0.0, po: 1.2 }
 };
-const VISTA_FASE = { A: 'AB', B: 'AB', C: 'C', D: 'D', E: 'E', F: 'F', G: 'G', H: 'H', final: 'TODO' };
+const VISTA_FASE = { A: 'AB', B: 'B', C: 'C', D: 'D', E: 'E', F: 'F', G: 'G', H: 'H', final: 'TODO' };
 const RECORRIDO = ['G', 'AB', 'C', 'D', 'E', 'F', 'H', 'TODO'];
 const LUGARES = {
   campo: { nombre: 'Campo', rect: [-94, -66, -48, -34], vista: 'G', fase: 'G' },

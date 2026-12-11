@@ -282,7 +282,6 @@ const ENLACES = [
   { n: "Espacio de Datos Federado de Suelos", l: "assets/proyectos/soil-dataspace.png", u: "https://soildataspace.es/home" },
   { n: "SAVIA", l: "assets/logos/savia-logo-vertical.png", u: "https://savia.ujaen.es/" },
   { n: "AeroLab", l: "assets/logos/aerolab.svg", u: "aerolab/?v=2" },
-  { n: "Innovación docente: O(livo), el juego de Estructuras de Datos", l: "assets/logos/estructuras-datos.svg", u: "docencia/estructuras-de-datos/" },
 ];
 
 const PASOS = [

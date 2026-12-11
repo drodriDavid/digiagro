@@ -1,0 +1,6 @@
+Compilador de C++ que se ejecuta en el navegador.
+
+- YoWASP Clang/LLD 22.0.0-git20695-13 (@yowasp/clang), licencia ISC. https://github.com/YoWASP/clang
+  Contiene LLVM, Clang y LLD, licencia Apache 2.0 con excepciones LLVM. https://llvm.org/
+- wasi-sdk 34, biblioteca de C y C++ (wasi-libc: Apache 2.0 con excepciones LLVM, Apache 2.0 y MIT; libc++, libc++abi y
+  libunwind: Apache 2.0 con excepciones LLVM). https://github.com/WebAssembly/wasi-sdk

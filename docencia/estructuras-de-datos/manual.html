@@ -2391,6 +2391,17 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .dc-barra label.cl-pj input{width:20px;height:20px;margin:0;box-shadow:none}
 .dc-barra #cl-act{align-self:flex-end}
 
+/* condiciones del día para toda la clase */
+.cl-cond{border:1px solid #d9cfb4;border-radius:12px;padding:14px 16px;background:#fffdf7}
+.cl-cond h2{margin-top:0}
+.cd-f{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;align-items:center;max-width:720px;margin:10px 0}
+.cd-f select,.cd-f input{min-height:44px;font:inherit;padding:6px 10px;border:1px solid #b9ad8c;border-radius:8px;background:#fff;max-width:100%}
+.cd-f .cd-l{grid-column:1/-1;margin-top:4px}.cd-f input{grid-column:1/-1}
+.cd-prev{margin:6px 0 10px;line-height:1.5}.cd-prev span{display:block}.cd-prev span+span{margin-top:4px}
+.cd-ahora{margin:8px 0 0}
+.cl-proyecta .cl-cond{display:none}
+@media (max-width:600px){.cd-f{grid-template-columns:1fr}}
+
 
 /* mi semana */
 .juego .jg-semana{width:min(720px,calc(100% - 24px));top:calc(var(--m) + 64px);transform:translateX(-50%);max-height:calc(100% - var(--m)*2 - 64px);overflow:auto;z-index:45;padding:20px 24px}
@@ -2545,6 +2556,12 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .ini-prep{margin-top:12px;padding:10px 12px;border:2px dashed var(--borde,#cdb583);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ini-prep p{margin:0;flex:1 1 260px;font-size:.92em}
 .ini-prep button{flex:0 0 auto}
+
+/* condiciones del día que fija el profesorado */
+.cond-dia{border-left:4px solid #8a6d1f;background:#fbf5e3;border-radius:0 10px 10px 0;padding:8px 12px;margin:10px 0}
+.cond-dia p{margin:4px 0;font-size:15px;line-height:1.45}.cond-dia .ini-k{margin:0}
+.jg-pop .ini-av{font-size:12px}
+.cur-pico{margin:10px 0 0;padding:8px 10px;background:#fbf5e3;border-radius:8px;font-size:15px}
 
 
 /* ================= manual en el panel lateral del juego: cabecera compacta, el texto a la vista al abrir ================= */
@@ -6482,6 +6499,8 @@ function crearPlataforma(win, opciones) {
     fasesAbiertas: function () { return peticion('GET', 'fases-abiertas'); },
     /* configuración del curso que ha publicado el profesorado: { version, publicada, configuracion }. La versión acompaña a cada entrega */
     configuracion: function () { return peticion('GET', 'configuracion').then(function (r) { if (r.ok && r.json && r.datos) verConf = +r.datos.version || null; return r; }); },
+    /* condiciones del día que fija el profesorado para toda la clase: { version, desde, carga, precio, aviso } */
+    condiciones: function () { return peticion('GET', 'condiciones'); },
     entregas: function (p) { return peticion('GET', 'entregas' + q({ practica: p })); },
     entrega: function (id) { return peticion('GET', 'entregas/' + (+id)); },
     archivos: function (id) { return peticion('GET', 'entregas/' + (+id) + '/archivos'); },
@@ -6505,6 +6524,7 @@ function crearPlataforma(win, opciones) {
       guardarFases: function (reglas) { return peticion('PUT', 'admin/fases', { reglas: reglas }); },
       configuracion: function () { return peticion('GET', 'admin/configuracion'); },
       publicarConfiguracion: function (c, versionBase, confirmar) { return peticion('PUT', 'admin/configuracion', { configuracion: c, version_base: versionBase, confirmar: !!confirmar }); },
+      publicarCondiciones: function (c) { return peticion('PUT', 'admin/condiciones', c); },
       urlExport: function () { return BASE + 'admin/export.csv'; },
       borrarCurso: function (confirmacion) { return peticion('DELETE', 'admin/curso', { confirmacion: confirmacion }); },
       auditoria: function (limite, antes) { return peticion('GET', 'admin/auditoria' + q({ limite: limite, antes_de: antes })); }
@@ -8197,6 +8217,29 @@ var JuegoUI = (function () {
   function ctxApertura() { return { modo: MODO, curso: CURSO, desbloqueos: JE.des, ahora: Date.now() }; }
   /* con la plataforma, las fases las abre el profesorado por grupo (GET api/fases-abiertas) y sustituyen a curso.json */
   var PLAT = null;
+  /* condiciones del día que fija el profesorado para toda la clase: carga de aceituna, precio del aceite y un aviso. Solo cambian la
+     jornada que se ve (cuánto trabajo asume la almazara y cuánto gana), nunca las entregas, los objetivos ni la evaluación.
+     Con la plataforma llegan de api/condiciones; sin ella, de condiciones.json junto a index.html. Se consultan al entrar y cada dos minutos */
+  var COND = { version: 0, carga: 1, precio: 1, aviso: '', desde: null }, condT = null;
+  function normCond(o) {
+    o = o || {}; var n = function (x, a, b) { x = +x; return isFinite(x) && x > 0 ? Math.max(a, Math.min(b, x)) : 1; };
+    return { version: Math.max(0, Math.floor(+o.version || 0)), carga: Math.round(n(o.carga, 1, 3) * 4) / 4, precio: Math.round(n(o.precio, 0.5, 1.5) * 100) / 100, aviso: String(o.aviso || '').replace(/\s+/g, ' ').trim().slice(0, 300), desde: o.desde || null };
+  }
+  function condNormales(c) { c = c || COND; return c.carga === 1 && c.precio === 1 && !c.aviso; }
+  function leerCond() {
+    if (document.hidden) return;
+    var pr = PLAT && PLAT.plat && PLAT.plat.condiciones ? PLAT.plat.condiciones().then(function (r) { return r.ok && r.json ? r.datos : null; })
+      : window.fetch && /^https?:$/.test(location.protocol) && !(PLAT && PLAT.demo) ? fetch('condiciones.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : r.status === 404 ? {} : null; }) : null;
+    if (pr) pr.then(function (o) {
+      if (!o) return; var n = normCond(o), a = COND;
+      if (n.version === a.version && n.carga === a.carga && n.precio === a.precio && n.aviso === a.aviso) return;
+      COND = n; if (window.JuegoHUD && JuegoHUD.condiciones) JuegoHUD.condiciones(n, a);
+    }, function () { /* sin red: siguen las que había */ });
+  }
+  function vigilarCond() {
+    if (condT) return; leerCond(); condT = setInterval(leerCond, 120000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) leerCond(); });
+  }
   function aperturaDe(p) {
     if (PLAT) { var r = PLAT.fases && PLAT.fases[p]; return { abierta: !!(r && r.abierta), fecha: r && r.desde ? r.desde : null }; }
     return Juego.apertura(p, ctxApertura());
@@ -8826,7 +8869,7 @@ var JuegoUI = (function () {
     if (ajustarPartida()) guardar();
     var nom = Almacen.nombre(); if (nom) { var cj = $('cab-jugador'); cj.textContent = 'Campaña de ' + nom + ' · '; cj.hidden = false; }
     FASES.forEach(function (f) { montarForm(f); $('ia-' + f).innerHTML = iaHTML(f); });
-    pasar(); pintarSupuestos(); refreshIndex();
+    pasar(); pintarSupuestos(); refreshIndex(); setTimeout(vigilarCond, 1200);
     document.addEventListener('submit', function (e) {
       var fm = e.target; if (fm.matches && fm.matches('form.decisiones')) { e.preventDefault(); clearTimeout(espera[fm.getAttribute('data-fase')]); simular(fm.getAttribute('data-fase')); }
       else if (fm.id === 'ajeno-form') { e.preventDefault(); reproducirAjeno(); }
@@ -8936,7 +8979,7 @@ var JuegoUI = (function () {
     if (window.JuegoHUD && JuegoHUD.plataforma) JuegoHUD.plataforma();
   }
   function usarPlataforma(ctx) {
-    PLAT = ctx; MODO = 'plataforma';
+    PLAT = ctx; MODO = 'plataforma'; setTimeout(leerCond, 300);
     var nombre = nombreDe(ctx.soloLectura ? ctx.estudiante : ctx.usuario);
     Almacen = ctx.soloLectura ? crearAlmacenLectura(ctx.inicial && ctx.inicial.datos, deDatos, nombre) : crearAlmacenServidor(ctx.plat, ctx.inicial, {
       win: window, serializar: aDatos, deserializar: deDatos, resumen: resumenPlat, nombre: nombre,
@@ -8968,7 +9011,7 @@ var JuegoUI = (function () {
       JE: function () { return JE; }, cadenaDe: cadenaDe, base: base, aplicar: aplicar, campana: campanaJuego, campanaRes: function () { return campanaRes; }, campanaOk: campanaOk,
       disponible: disponible, todas: todas, cerradaTxt: cerradaTxt, desbloquear: desbloquear, modo: function () { return MODO; }, cargarCurso: cargarCurso, categoria: categoria,
       cifraClave: cifraClave, heredaHTML: heredaHTML, decTxt: decTxt, fmtVal: fmtVal, nf: nf, signo: signo, enMinutos: enMinutos, enMin: enMin, IND: IND, celda: celda, BASE_TXT: BASE_TXT, practicaDe: practicaDe, fechaCorta: fechaCorta, Almacen: Almacen, descargarEntrada: descargarEntrada, cargarPractica: cargarPractica, quitarPractica: quitarPractica, trazaPractica: trazaPractica, trazaCorta: trazaCorta, gDia: gDia, puedeCopia: puedeCopia, copiaGuardar: copiaGuardar, copiaLeer: copiaLeer, prepararCurso: prepararCurso,
-      conf: function () { return CONF; }, fijada: fijada, objetivoCurso: objetivoCurso, encargoCurso: encargoCurso, cat: ConfigCurso.categoria, ejAnteriores: ejAnteriores,
+      conf: function () { return CONF; }, cond: function () { return COND; }, condNormales: condNormales, fijada: fijada, objetivoCurso: objetivoCurso, encargoCurso: encargoCurso, cat: ConfigCurso.categoria, ejAnteriores: ejAnteriores,
       cadenaRef: cadenaRef, ejecuciones: ejecuciones, registrarEjecucion: registrarEjecucion, semana: listaSem, notaSemana: notaSemana,
       plataforma: function () { return PLAT; }, soloLectura: function () { return !!(PLAT && PLAT.soloLectura); }, cerrarSesion: cerrarSesion
     }
@@ -9371,11 +9414,64 @@ var JuegoHUD = (function () {
     final: '«La auditora del Consejo Regulador llega en pleno pico: 4.000 lotes al día durante tres días. Todo lo que habéis montado tiene que aguantar a la vez.»'
   };
   function vozHTML(p, txt) { var u = PUESTO[p] || PUESTO.A; return '<div class="ini-voz"><span class="ini-av" aria-hidden="true">' + u[1] + '</span><p><b>' + u[0] + '</b>' + txt + '</p></div>'; }
+  /* lo que gana la almazara en el proceso de la práctica con las condiciones del día. base: lo que gana en un día normal si lo asume
+     todo, al precio del día. Con más carga llega más trabajo y el servidor es el mismo: la parte que se asume baja (1 / (k · carga)) y
+     lo procesado, carga · parte, no pasa de 1 / k. Sin código propio, el sistema antiguo, como k = 2 */
+  /* con más carga hay más datos: si el código crece más deprisa que la referencia (medido con «Ver cómo crece»), sus operaciones
+     frente a la referencia suben. g = cuánto más crece al duplicar los datos; sin medir, se supone que crece como la referencia */
+  function crecDe(p, k) {
+    var o = CREC[p];
+    if (o === undefined) { try { o = JSON.parse(localStorage.getItem('ed-crec-' + p) || 'null'); } catch (e) { o = null; } CREC[p] = o; }
+    return o && isFinite(o.g) && k != null && Math.abs(o.k - k) < 0.0006 ? Math.max(0.5, Math.min(4, o.g)) : null;
+  }
+  function econ(k, vt, p) {
+    var C = A.cond(), b = A.gDia() / Semana.PR.length * C.precio, g = p ? crecDe(p, k) : null, kq = k == null ? 1 / Semana.SIN : k * Math.max(1, Math.min(2, Math.round((vt || 1) * 4) / 4));
+    var kc = g && C.carga > 1 ? kq * Math.pow(g, Math.log(C.carga) / Math.LN2) : kq, fY = Semana.rinde(kc * C.carga), fR = Semana.rinde(C.carga);
+    return { base: b, carga: C.carga, g: g, kc: k == null ? null : kc, fY: fY, fR: fR, euYo: Math.round(b * C.carga * fY), euR: Math.round(b * C.carga * fR) };
+  }
+  /* en el pico: qué pasa con las operaciones del código según cómo crece */
+  function picoTxt(c) {
+    var C = A.cond(); if (C.carga <= 1 || c.k == null) return '';
+    if (!c.g) return 'En el pico, la diferencia con la referencia depende de cómo crece tu código con más datos. Aquí se supone que crece como ella; mídelo con «Ver cómo crece».';
+    if (c.g > 1.12) return 'Tu código crece más deprisa que la referencia: con ' + xTxt(C.carga) + ' de aceituna hace ' + veces(c.kc) + ' sus operaciones (en un día normal, ' + veces(c.k) + ').';
+    if (c.g < 0.9) return 'Tu código crece más despacio que la referencia: con ' + xTxt(C.carga) + ' de aceituna hace ' + veces(c.kc) + ' sus operaciones (en un día normal, ' + veces(c.k) + ').';
+    return 'Tu código crece al mismo ritmo que la referencia: con más aceituna, la proporción de operaciones no cambia (' + veces(c.k) + ').';
+  }
+  var CREC = {};
+  function xTxt(x) { return '×' + nf(x, x % 1 ? 2 : 0).replace(/(,\d)0$/, '$1'); }
+  function pctTxt(x) { return Math.round(100 * Math.abs(x - 1)) + ' %'; }
+  /* las condiciones del día en una frase, o '' si son las normales */
+  function condTxt(C) {
+    C = C || A.cond(); var l = [];
+    if (C.carga > 1) l.push('llega ' + xTxt(C.carga) + ' de la aceituna de un día normal');
+    if (C.precio !== 1) l.push('el aceite se paga un ' + pctTxt(C.precio) + (C.precio > 1 ? ' más' : ' menos'));
+    return l.length ? 'Hoy ' + l.join(' y ') + '.' : '';
+  }
+  function condHTML() {
+    var C = A.cond(); if (A.condNormales(C)) return '';
+    var t = condTxt(C);
+    return '<div class="cond-dia"><p class="ini-k">Condiciones del día · las fija el profesorado</p>' + (t ? '<p>' + esc(t) + ' No cambia tu entrega ni tu nota: solo lo que pasa hoy en la almazara.</p>' : '') + (C.aviso ? '<p class="cond-av"><b>Aviso del profesorado:</b> ' + esc(C.aviso) + '</p>' : '') + '</div>';
+  }
+  /* cambian las condiciones mientras se juega: se avisa y se repinta lo que está a la vista */
+  function condiciones(n, antes) {
+    if (!J) return;
+    var primera = !antes.version && A.condNormales(antes);
+    if (primera && A.condNormales(n)) return;
+    var cc = []; if (n.carga > 1) cc.push(xTxt(n.carga) + ' de aceituna'); if (n.precio !== 1) cc.push('aceite ' + (n.precio > 1 ? '+' : '−') + pctTxt(n.precio)); if (n.aviso) cc.push('aviso');
+    if (!primera) aviso(A.condNormales(n) ? 'Vuelve a ser un día normal' : 'Condiciones del día: ' + cc.join(' · '), 5000);
+    if (S.ini && !q('#jg-inicio').hidden) pintarIni();
+    if (S.cmp && S.cmp.eu != null) { var E = econ(S.cmp.k, S.cmp.vt, S.cmp.p); S.cmp.eu = E.euR; S.cmp.euYo = E.euYo; S.cmp.fY = E.fY; S.cmp.fR = E.fR; S.cmp.g = E.g; S.cmp.kc = E.kc; }
+    var b = q('#jg-pop'); if (!b || A.condNormales(n) || J.classList.contains('con-inicio') || J.classList.contains('con-informe')) return;
+    var t = condTxt(n);
+    b.innerHTML = '<button type="button" class="pop-x" data-acc="pop-x" aria-label="Cerrar el aviso">×</button><div class="ini-voz"><span class="ini-av" aria-hidden="true">Hoy</span><p><b>Condiciones del día</b>' + esc(t) + (n.aviso ? ' ' + esc(n.aviso) : '') + ' Solo cambia lo que pasa hoy en la almazara, no tu entrega ni tu nota.</p></div>';
+    pliegue(b, 'Aviso: condiciones del día'); b.hidden = false; clearTimeout(popT); popT = setTimeout(function () { if (!b.matches(':hover') && !b.contains(document.activeElement)) cerrarPop(); }, 16000);
+  }
   /* lo que se juega la almazara en el proceso de la práctica: el mismo modelo que «Mi semana» */
   function enJuegoHTML(p) {
-    var a = p !== 'final' && prActiva(p), eu = a && Guia[a.p] ? A.gDia() / Semana.PR.length : 0; if (!eu) return '';
-    var u = a.estado === 'lista' ? Math.round(eu * Semana.rinde(a.k)) : Math.round(eu * Semana.SIN);
-    return '<p class="ini-din"><span class="ini-k">Lo que se juega la almazara</span>' + (a.estado === 'lista' ? 'Con tu código, la almazara gana con este proceso <b>' + nf(u) + ' € al día</b>' + (u < eu * 0.99 ? '; con uno como el de la referencia, <b>' + nf(Math.round(eu)) + ' €</b>.' : ', lo mismo que la referencia.') : 'Con el sistema antiguo, la almazara solo asume parte del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b> (ingresos menos costes). Con un buen código lo asumiría todo: <b>' + nf(Math.round(eu)) + ' €</b>.') + '</p>';
+    var a = p !== 'final' && prActiva(p), eu = a && Guia[a.p] ? A.gDia() / Semana.PR.length : 0; if (!eu) return condHTML();
+    var E = econ(a.estado === 'lista' ? a.k : null, a.estado === 'lista' ? a.vt : 1, a.p), u = E.euYo; eu = E.euR;
+    if (E.carga > 1) return condHTML() + '<p class="ini-din"><span class="ini-k">Lo que se juega la almazara</span>' + (a.estado === 'lista' ? 'Con tu código, la almazara asume hoy el ' + Math.round(100 * Math.min(1, E.fY)) + ' % del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b>; con uno como el de la referencia asumiría el ' + Math.round(100 * Math.min(1, E.fR)) + ' % y ganaría <b>' + nf(eu) + ' €</b>.' : 'Con el sistema antiguo, la almazara asume hoy el ' + Math.round(100 * Math.min(1, E.fY)) + ' % del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b>. Con un código como el de la referencia: <b>' + nf(eu) + ' €</b>.') + '</p>';
+    return condHTML() + '<p class="ini-din"><span class="ini-k">Lo que se juega la almazara</span>' + (a.estado === 'lista' ? 'Con tu código, la almazara gana con este proceso <b>' + nf(u) + ' € al día</b>' + (u < eu * 0.99 ? '; con uno como el de la referencia, <b>' + nf(Math.round(eu)) + ' €</b>.' : ', lo mismo que la referencia.') : 'Con el sistema antiguo, la almazara solo asume parte del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b> (ingresos menos costes). Con un buen código lo asumiría todo: <b>' + nf(Math.round(eu)) + ' €</b>.') + '</p>';
   }
   function inicio(p) {
     S.ini = { p: p, i: p !== 'final' && (prLista(p) || A.JE().ult[p]) ? 1 : 0 };
@@ -9446,7 +9542,10 @@ var JuegoHUD = (function () {
   function cerrarPop() { clearTimeout(popT); var b = q('#jg-pop'); if (b) { b.hidden = true; b.innerHTML = ''; } }
   function popDia() {
     var p = S.f, c = S.cmp, a = prActiva(p), b = q('#jg-pop'), h = '', bt = ''; if (!b || p === 'final' || !a || !Guia[a.p]) return;
-    if (c && c.eu) {
+    if (c && c.eu && A.cond().carga > 1) {
+      h = '«' + esc(condTxt().replace(/^Hoy /, 'Hoy ').replace(/\.$/, '')) + ', y el servidor es el mismo.» Con tu ' + esc(nomCorto(c.p)) + ', la almazara asume el ' + Math.round(100 * Math.min(1, c.fY)) + ' % del trabajo y gana <b>' + nf(c.euYo) + ' € al día</b>; con la referencia asumiría el ' + Math.round(100 * Math.min(1, c.fR)) + ' % (' + nf(c.eu) + ' €). En un día así, cada operación que ahorra tu código son lotes que se muelen a tiempo.';
+      if (c.fY < 0.99 && puedeCod() && !A.soloLectura()) bt = '<button type="button" class="pri" data-acc="codigo" data-pr="' + c.p + '">Mejorar mi código</button>';
+    } else if (c && c.eu) {
       var d = c.euYo - c.eu;
       if (c.k > 1.5) { h = '«El servidor no da abasto: tu ' + esc(nomCorto(c.p)) + ' hace ' + veces(c.k) + ' las operaciones de la referencia.» ' + esc(mayus(efectoTxt(c.p, c.k))) + '. A este ritmo, la almazara gana <b>' + nf(-d) + ' € menos al día</b>: ahorra costes en lo que no procesa, pero pierde más en ingresos.'; bt = puedeCod() && !A.soloLectura() ? '<button type="button" class="pri" data-acc="codigo" data-pr="' + c.p + '">Mejorar mi código</button>' : ''; }
       else if (c.k > 1.15) h = '«Vamos bien, pero aún gastas ' + veces(c.k) + ' las operaciones de la referencia.» Te falta poco para el virgen extra' + (d < 0 ? ': son <b>' + nf(-d) + ' € al día</b>' : '') + '.';
@@ -9644,7 +9743,7 @@ var JuegoHUD = (function () {
     if (!S.cmp) { b.hidden = true; b.innerHTML = ''; return; }
     var c = S.cmp, l = A.ejecuciones(c.p), u = l[l.length - 1];
     c.tz = A.trazaCorta ? A.trazaCorta(c.p) : null; c.esT = -1;
-    c.eu = Math.round(A.gDia() / Semana.PR.length); c.euYo = Math.round(c.eu * Semana.rinde(c.k * Math.max(1, Math.min(2, Math.round((c.vt || 1) * 4) / 4))));
+    var E = econ(c.k, c.vt, c.p); c.eu = E.euR; c.euYo = E.euYo; c.fY = E.fY; c.fR = E.fR; c.g = E.g; c.kc = E.kc;
     c.antK = u && Math.abs(u.k - c.k) > 0.005 ? u.k : l.length > 1 && Math.abs(l[l.length - 2].k - c.k) > 0.005 ? l[l.length - 2].k : null;
     function carril(id, n, k) { return '<div class="du-f du-' + id + '"><span class="du-n">' + n + '<small>' + (id === 'ref' ? 'la marca a igualar' : 'operaciones ' + veces(k)) + '</small></span><span class="du-c"><span class="du-b" data-k="' + k + '">' + Estructura.icono(c.p) + '</span></span><b>0 %</b></div>'; }
     b.innerHTML = (c.tz ? '<figure class="es-f es-' + c.p + '"><figcaption><b>' + (A.soloLectura() ? 'Su código' : 'Tu código') + ' por dentro</b></figcaption><div class="es-d"></div><p class="es-p"><span class="es-c"></span><b class="es-n"></b></p></figure>' : '') +
@@ -10012,7 +10111,11 @@ var JuegoHUD = (function () {
     var mRef = /ref_ops=(\d+)/.exec(base), ref = mRef ? +mRef[1] : 0;
     b.disabled = true;
     (function sig(i) {
-      if (i >= escalas.length) { b.disabled = false; b.textContent = 'Medir otra vez'; g.innerHTML = curvaSVG(p, pts, ref); return; }
+      if (i >= escalas.length) {
+        b.disabled = false; b.textContent = 'Medir otra vez'; g.innerHTML = curvaSVG(p, pts, ref);
+        if (A.cond().carga > 1 && S.cmp && S.cmp.p === p) { var E = econ(S.cmp.k, S.cmp.vt, p); g.insertAdjacentHTML('beforeend', '<p class="cur-pico"><b>Con las condiciones de hoy.</b> ' + esc(picoTxt({ k: S.cmp.k, g: E.g, kc: E.kc })) + ' La almazara asumiría el ' + Math.round(100 * Math.min(1, E.fY)) + ' % del trabajo (con la referencia, el ' + Math.round(100 * Math.min(1, E.fR)) + ' %).</p>'); }
+        return;
+      }
       var r = recorta(p, base, escalas[i]); g.innerHTML = '<p role="status">Ejecutando con ' + (p === 'P5' ? 'la tabla al ' + r.n + ' %' : nf(r.n) + ' ' + CURVA[p][0]) + ' (' + (i + 1) + ' de 4)…</p>';
       cod().medir(p, fs, r.txt, function () {}).then(function (x) {
         var o = null; try { o = JSON.parse(x.json); } catch (e) { o = null; }
@@ -10028,6 +10131,7 @@ var JuegoHUD = (function () {
     var X = function (s) { return 36 + (W - 50) * s; }, Y = function (v) { return H - 26 - (H - 40) * v / mx; };
     var lin = function (vs, cl) { return '<polyline class="' + cl + '" points="' + pts.map(function (x, i) { return X(x.s).toFixed(1) + ',' + Y(vs[i]).toFixed(1); }).join(' ') + '"/>' + pts.map(function (x, i) { return '<circle class="' + cl + '" cx="' + X(x.s).toFixed(1) + '" cy="' + Y(vs[i]).toFixed(1) + '" r="4"/>'; }).join(''); };
     var yo = pts.map(function (x) { return x.ops; }), u = pts[pts.length - 1], m = pts[pts.length - 2], fx = m && m.ops ? u.ops / m.ops : 0, fr = rs ? rs[rs.length - 1] / rs[rs.length - 2] : 0;
+    if (fx && fr && S.cmp && S.cmp.p === p && S.cmp.k != null) { CREC[p] = { g: fx / fr, k: S.cmp.k }; try { localStorage.setItem('ed-crec-' + p, JSON.stringify(CREC[p])); } catch (e) { /* solo en esta sesión */ } }
     var txt = p === 'P2' ? 'Para añadir cada lote, tu lista da ' + nf(u.ops, u.ops < 10 ? 1 : 0) + ' pasos con todos los datos y ' + nf(m.ops, m.ops < 10 ? 1 : 0) + ' con la mitad' + (u.ops > 1.5 * m.ops ? ': cuanto más larga es la lista, más le cuesta. La referencia añade cada lote en 1 paso, tenga los lotes que tenga.' : ': lo mismo con pocos lotes que con muchos, como la referencia.') : p === 'P5' ? 'Con la tabla más llena, ' + (u.ops > 2.5 * pts[0].ops ? 'cada búsqueda mira bastantes más casillas: los códigos se amontonan.' : 'cada búsqueda apenas mira más casillas: los códigos se reparten bien.') + ' Mira ' + nf(u.ops, 1) + ' casillas por búsqueda con la tabla al ' + u.n + ' %.'
       : 'Al pasar de la mitad de los datos a todos, tus operaciones se multiplican por ' + nf(fx, 1) + (fr ? '; con un algoritmo de ' + C[1] + ', por ' + nf(fr, 1) : '') + '.' + (fr && fx > fr * 1.3 ? ' Tu código crece más deprisa: con más datos, la diferencia será aún mayor.' : fr ? ' Tu código crece al mismo ritmo que la referencia.' : '');
     return '<svg class="cur-s" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(txt) + '"><path class="cur-ej" d="M36 ' + (H - 26) + 'H' + (W - 10) + 'M36 ' + (H - 26) + 'V8"/>' +
@@ -10039,17 +10143,18 @@ var JuegoHUD = (function () {
     if (!c.eu) return '';
     var d = c.euYo - c.eu, dias = 7, t = A.soloLectura() ? 'su' : 'tu', T = A.soloLectura() ? 'Su' : 'Tu', ob = S.R[p] && S.R[p].objetivo, sat = ob && !ob.ok && /umbral|límite|tableta/.test(ob.texto) ? ob.texto.replace(/^Objetivo no cumplido: /, '') : '', h;
     /* cuenta del proceso: ingresos por lo que asume, costes de procesarlo (60 % de los ingresos, supuesto del juego), ganancia */
-    var f = c.euYo / c.eu, MG = 0.4, iR = c.eu / MG, iY = iR * f, asume = function (x) { return x > 1.005 ? 'todos los lotes y un ' + Math.round(100 * (x - 1)) + ' % más' : Math.round(100 * Math.min(1, x)) + ' %'; };
+    var f = c.fY != null ? c.fY : c.euYo / c.eu, fR = c.fR != null ? c.fR : 1, MG = 0.4, iR = c.eu / MG, iY = c.euYo / MG, asume = function (x) { return x > 1.005 ? 'todos los lotes y un ' + Math.round(100 * (x - 1)) + ' % más' : Math.round(100 * Math.min(1, x)) + ' %'; };
     var cuenta = '<table class="inf-cta"><thead><tr><th></th><th>' + T + ' código</th><th>Referencia</th></tr></thead><tbody>' +
-      '<tr><th>Trabajo del día que asume</th><td>' + asume(f) + '</td><td>100 %</td></tr>' +
+      '<tr><th>Trabajo del día que asume</th><td>' + asume(f) + '</td><td>' + asume(fR) + '</td></tr>' +
       '<tr><th>Ingresos</th><td>' + nf(Math.round(iY)) + ' €</td><td>' + nf(Math.round(iR)) + ' €</td></tr>' +
       '<tr><th>Costes de procesarlo</th><td>−' + nf(Math.round(iY - c.euYo)) + ' €</td><td>−' + nf(Math.round(iR - c.eu)) + ' €</td></tr>' +
       '<tr class="cta-g"><th>Ganancia al día</th><td>' + nf(c.euYo) + ' €</td><td>' + nf(c.eu) + ' €</td></tr></tbody></table>' + '<p class="cta-n">Supuestos del juego, no datos reales: los costes de procesar son el 60 % de los ingresos, y la parte del trabajo que se asume sale de las operaciones de tu código frente a la referencia. No cuenta para la nota.</p>';
-    if (Math.abs(d) < c.eu * 0.01) h = '<b>Con ' + t + ' código, la almazara asume todo el trabajo del día y gana lo mismo que con la referencia.</b>';
+    if (Math.abs(d) < c.eu * 0.01) h = f >= 0.995 ? '<b>Con ' + t + ' código, la almazara asume todo el trabajo del día y gana lo mismo que con la referencia.</b>' : '<b>Con ' + t + ' código, la almazara asume el ' + Math.round(100 * f) + ' % del trabajo del día, lo mismo que con la referencia.</b> Hoy llega más aceituna de la que puede procesar el servidor.';
+    else if (d > 0 && f < 0.995) h = '<b>Con ' + t + ' código, la almazara asume el ' + Math.round(100 * f) + ' % del trabajo del día, más que con la referencia (' + Math.round(100 * fR) + ' %).</b> Con el mismo servidor muele más: gana ' + nf(d) + ' € más al día que con la referencia.';
     else if (d < 0) h = '<b>Con ' + t + ' código, la almazara solo puede asumir el ' + Math.round(100 * f) + ' % del trabajo del día.</b> Se ahorra los costes de lo que no procesa, pero pierde más en ingresos: gana <b>' + nf(-d) + ' € menos al día, ' + nf(-d * dias) + ' € en una semana</b>.';
     else h = '<b>' + T + ' código asume todo el trabajo del día y aún deja capacidad libre</b> para lotes de otras cooperativas: la almazara gana ' + nf(d) + ' € más al día que con la referencia (' + nf(d * dias) + ' € en una semana).';
     h += cuenta;
-    return '<div class="inf-din' + (d < -c.eu * 0.01 ? ' peor' : ' mejor') + '"><p>' + h.split('<table')[0] + (efectoTxt(c.p, c.k) ? ' <span class="inf-sat">En la almazara: ' + esc(efectoTxt(c.p, c.k)) + '.</span>' : '') + (sat ? ' <span class="inf-sat">El servidor no da abasto: ' + esc(sat) + '</span>' : '') + '</p>' + (h.indexOf('<table') > 0 ? '<table' + h.split('<table')[1] : '') + '</div>';
+    return condHTML() + '<div class="inf-din' + (d < -c.eu * 0.01 ? ' peor' : ' mejor') + '"><p>' + h.split('<table')[0] + (efectoTxt(c.p, c.k) ? ' <span class="inf-sat">En la almazara: ' + esc(efectoTxt(c.p, c.k)) + '.</span>' : '') + (sat ? ' <span class="inf-sat">El servidor no da abasto: ' + esc(sat) + '</span>' : '') + (picoTxt(c) ? ' <span class="inf-sat">' + esc(picoTxt(c)) + '</span>' : '') + '</p>' + (h.indexOf('<table') > 0 ? '<table' + h.split('<table')[1] : '') + '</div>';
   }
   function informe(p, cat, nombre, txt) {
     var box = q('#jg-informe'), i = PARTES.indexOf(p), sig = PARTES[i + 1], sigAb = sig && A.disponible(sig), cif = p === 'final' ? null : A.cifraClave(p, S.R), c = cuadroFinal();
@@ -10423,7 +10528,7 @@ var JuegoHUD = (function () {
     A.cargarCurso(function () { if (S.vista === 'mapa') mapa(); });
     ruta();
   }
-  return { init: init, escenaLista: escenaLista, estado: function () { return S; }, LUGAR: LUGAR, CARTAS: CARTAS, plataforma: plataforma, aviso: function (t) { if (J) aviso(t); } };
+  return { init: init, escenaLista: escenaLista, estado: function () { return S; }, LUGAR: LUGAR, CARTAS: CARTAS, plataforma: plataforma, aviso: function (t) { if (J) aviso(t); }, condiciones: condiciones, econ: econ };
 })();
 
 /* ================= calendario de la campaña y temario detallado ================= */

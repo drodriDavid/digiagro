@@ -1189,6 +1189,17 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .dc-barra label.cl-pj{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;align-self:flex-end;min-height:44px;font-weight:700}
 .dc-barra label.cl-pj input{width:20px;height:20px;margin:0;box-shadow:none}
 .dc-barra #cl-act{align-self:flex-end}
+
+/* condiciones del día para toda la clase */
+.cl-cond{border:1px solid #d9cfb4;border-radius:12px;padding:14px 16px;background:#fffdf7}
+.cl-cond h2{margin-top:0}
+.cd-f{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;align-items:center;max-width:720px;margin:10px 0}
+.cd-f select,.cd-f input{min-height:44px;font:inherit;padding:6px 10px;border:1px solid #b9ad8c;border-radius:8px;background:#fff;max-width:100%}
+.cd-f .cd-l{grid-column:1/-1;margin-top:4px}.cd-f input{grid-column:1/-1}
+.cd-prev{margin:6px 0 10px;line-height:1.5}.cd-prev span{display:block}.cd-prev span+span{margin-top:4px}
+.cd-ahora{margin:8px 0 0}
+.cl-proyecta .cl-cond{display:none}
+@media (max-width:600px){.cd-f{grid-template-columns:1fr}}
 </style>
 <script>window.CLAUSULA_HTML = "<h2>Información sobre protección de datos</h2><p>Antes de entrar, te contamos qué datos tuyos usa esta plataforma y para qué, según el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018.</p><p><b>Responsable.</b> La Universidad de Jaén.</p><p><b>Finalidad.</b> La docencia de la asignatura Estructuras de Datos: que juegues «O(livo)», que subas tus prácticas y que el profesorado siga tu progreso, revise tu código y <b>evalúe tus prácticas</b>. No se usan para ningún otro fin ni para tomar decisiones automatizadas sobre ti: cada práctica la evalúa una persona del profesorado, con la rúbrica de la asignatura. Los resultados del juego son solo un indicio: ni son una nota ni la determinan.</p><p><b>Tus calificaciones.</b> Aquí ves la evaluación de cada práctica cuando el profesorado la publica. Es información de seguimiento: las calificaciones definitivas son las que constan en los sistemas oficiales de la Universidad de Jaén, a los que se trasladan. Si no estás de acuerdo con una evaluación, habla primero con el profesorado; la revisión y la reclamación siguen la normativa de evaluación de la Universidad.</p><p><b>Base jurídica.</b> El cumplimiento de una misión realizada en interés público, la docencia universitaria (artículo 6.1.e del RGPD).</p><p><b>Qué datos se tratan.</b></p><ul><li>Tu nombre y apellidos, tu usuario de la UJA y tu grupo, tal como figuran en Platea.</li><li>Tu partida guardada en el juego.</li><li>El código de tus prácticas que subas, junto con el resultado de sus pruebas.</li><li>La evaluación de tus prácticas: la puntuación de cada criterio, la nota, si has explicado la autoría de tu código y los comentarios del profesorado.</li><li>Por seguridad, un registro técnico de accesos: usuario, fecha y dirección IP.</li></ul><p>No se guarda tu correo electrónico ni ningún otro dato personal.</p><p><b>Quién accede.</b> Solo el profesorado de la asignatura, que puede ver tu partida y tus evaluaciones publicadas en modo de solo lectura. Cada una de esas consultas, y cada cambio en una evaluación, queda registrado. Ningún otro estudiante puede ver tus evaluaciones. Los datos se guardan en servidores de la Universidad de Jaén y no se ceden a terceros, salvo obligación legal.</p><p><b>Cuánto tiempo.</b> Hasta el cierre de las actas del curso. Después se borran, una vez trasladadas las calificaciones a los sistemas oficiales.</p><p><b>Tus derechos.</b> Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento y oposición ante la Universidad de Jaén, por los cauces que indica en su sede electrónica. Puedes consultar también a la Delegación de Protección de Datos de la Universidad de Jaén. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es\">www.aepd.es</a>).</p>";</script>
 </head>
@@ -3238,6 +3249,8 @@ function crearPlataforma(win, opciones) {
     fasesAbiertas: function () { return peticion('GET', 'fases-abiertas'); },
     /* configuración del curso que ha publicado el profesorado: { version, publicada, configuracion }. La versión acompaña a cada entrega */
     configuracion: function () { return peticion('GET', 'configuracion').then(function (r) { if (r.ok && r.json && r.datos) verConf = +r.datos.version || null; return r; }); },
+    /* condiciones del día que fija el profesorado para toda la clase: { version, desde, carga, precio, aviso } */
+    condiciones: function () { return peticion('GET', 'condiciones'); },
     entregas: function (p) { return peticion('GET', 'entregas' + q({ practica: p })); },
     entrega: function (id) { return peticion('GET', 'entregas/' + (+id)); },
     archivos: function (id) { return peticion('GET', 'entregas/' + (+id) + '/archivos'); },
@@ -3261,6 +3274,7 @@ function crearPlataforma(win, opciones) {
       guardarFases: function (reglas) { return peticion('PUT', 'admin/fases', { reglas: reglas }); },
       configuracion: function () { return peticion('GET', 'admin/configuracion'); },
       publicarConfiguracion: function (c, versionBase, confirmar) { return peticion('PUT', 'admin/configuracion', { configuracion: c, version_base: versionBase, confirmar: !!confirmar }); },
+      publicarCondiciones: function (c) { return peticion('PUT', 'admin/condiciones', c); },
       urlExport: function () { return BASE + 'admin/export.csv'; },
       borrarCurso: function (confirmacion) { return peticion('DELETE', 'admin/curso', { confirmacion: confirmacion }); },
       auditoria: function (limite, antes) { return peticion('GET', 'admin/auditoria' + q({ limite: limite, antes_de: antes })); }
@@ -4042,8 +4056,9 @@ function arrancarPlataforma(win, op, listo) {
   }
   function pintarClase() {
     var v = $('v-clase');
-    if (!v.firstChild) v.innerHTML = '<header class="dc-cab"><h1 id="t-clase">Clase</h1><p class="dc-sub">Todos trabajan con la misma configuración y los mismos datos: lo que cambia entre estudiantes es su implementación.</p></header>' + guionHTML() + ejemplosHTML() + '<div class="dc-barra"><label>Grupo <select id="cl-grupo"></select></label><label class="cl-pj"><input type="checkbox" id="cl-proy"> Proyectar sin nombres</label><button type="button" class="dc-b" id="cl-act">Actualizar</button><span class="dc-cuenta" id="cl-cuenta" aria-live="polite"></span></div><div class="dc-msg" id="cl-msg" role="alert"></div><div id="cl-cuerpo"></div>';
+    if (!v.firstChild) v.innerHTML = '<header class="dc-cab"><h1 id="t-clase">Clase</h1><p class="dc-sub">Todos trabajan con la misma configuración y los mismos datos: lo que cambia entre estudiantes es su implementación.</p></header>' + guionHTML() + condHTML() + ejemplosHTML() + '<div class="dc-barra"><label>Grupo <select id="cl-grupo"></select></label><label class="cl-pj"><input type="checkbox" id="cl-proy"> Proyectar sin nombres</label><button type="button" class="dc-b" id="cl-act">Actualizar</button><span class="dc-cuenta" id="cl-cuenta" aria-live="polite"></span></div><div class="dc-msg" id="cl-msg" role="alert"></div><div id="cl-cuerpo"></div>';
     $('cl-grupo').innerHTML = opcionesGrupo();
+    if (!ST.condLeidas) { ST.condLeidas = true; leerCondiciones(); } else previaCond();
     if (!ST.ix) { $('cl-cuerpo').innerHTML = '<p class="dc-vacio-t">Cargando…</p>'; cargarClase(); return; }
     var lista = ST.est, entran = lista.filter(function (e) { return e.ultimo_acceso; }).length, ob = objetivo();
     $('cl-cuenta').textContent = entran + ' de ' + lista.length + ' han entrado' + (ST.conf && ST.conf.version ? ' · configuración versión ' + ST.conf.version : '') + (ST.viejas ? ' · ' + ST.viejas + ' entregas de una configuración anterior, que aquí no cuentan' : '');
@@ -4073,11 +4088,57 @@ function arrancarPlataforma(win, op, listo) {
     if (ST.tAct) return;
     ST.tAct = W.setInterval(function () {
       var cu = $('cl-cuerpo');
-      if ($('v-clase').hidden || D.hidden || !$('dc-capa').hidden || (cu && D.activeElement && cu.contains(D.activeElement))) return;
+      var cd = D.querySelector('.cl-cond');
+      if ($('v-clase').hidden || D.hidden || !$('dc-capa').hidden || (cu && D.activeElement && cu.contains(D.activeElement)) || (cd && D.activeElement && cd.contains(D.activeElement))) return;
       actualizarClase();
     }, 60000);
   }
   function actualizarClase() { var r = cargarClase(); ST.actH = new Date().toTimeString().slice(0, 5); return r; }
+  /* condiciones del día para toda la clase: carga de aceituna, precio del aceite y un aviso. Cambian la jornada que ve cada estudiante
+     en el juego (lo recoge en menos de dos minutos), nunca las entregas, los objetivos ni la evaluación */
+  var CARGAS = [[1, 'Día normal'], [1.25, '×1,25 · campaña alta'], [1.5, '×1,5 · pico de campaña'], [2, '×2 · pico extremo'], [3, '×3 · el servidor colapsa']];
+  var PRECIOS = [[0.8, 'Un 20 % más barato'], [0.9, 'Un 10 % más barato'], [1, 'Precio normal'], [1.1, 'Un 10 % más caro'], [1.2, 'Un 20 % más caro']];
+  function condHTML() {
+    var op = function (l, id) { return '<select id="' + id + '">' + l.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === 1 ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>'; };
+    return '<section class="cl-s cl-cond" aria-labelledby="cd-t"><h2 id="cd-t">Condiciones del día para toda la clase</h2><p class="dc-nota">Cambian lo que pasa hoy en la almazara de cada estudiante: cuánto trabajo asume con su código y cuánto gana. No tocan entregas, objetivos ni notas. El juego lo recoge en menos de dos minutos.</p>' +
+      '<div class="cd-f"><label for="cd-carga">Aceituna que llega</label>' + op(CARGAS, 'cd-carga') + '<label for="cd-precio">Precio del aceite</label>' + op(PRECIOS, 'cd-precio') +
+      '<label for="cd-aviso" class="cd-l">Aviso para la clase <small>(opcional, hasta 300 caracteres)</small></label><input type="text" id="cd-aviso" maxlength="300" placeholder="Por ejemplo: hoy llega el pico de la campaña. ¿Aguanta vuestra estructura?"></div>' +
+      '<p class="cd-prev" id="cd-prev" aria-live="polite"></p><p class="dc-fila"><button type="button" class="dc-b dc-pri" id="cd-ap">Aplicar a toda la clase</button><button type="button" class="dc-b" id="cd-norm">Volver a un día normal</button></p><p class="cd-ahora" id="cd-ahora"></p><div class="dc-msg" id="cd-msg" role="status"></div></section>';
+  }
+  function condTexto(c) {
+    var l = []; if (c.carga > 1) l.push('llega ' + equis(c.carga).replace(/,00$/, '').replace(/(,\d)0$/, '$1') + ' de aceituna'); if (c.precio !== 1) l.push('aceite ' + (c.precio > 1 ? '+' : '−') + Math.round(100 * Math.abs(c.precio - 1)) + ' %'); if (c.aviso) l.push('con aviso: «' + esc(c.aviso) + '»');
+    return l.length ? l.join(' · ') : 'día normal';
+  }
+  function leerCondiciones() {
+    if (!plat.condiciones) return;
+    plat.condiciones().then(function (r) { if (r.ok && r.datos) { ST.cond = r.datos; pintarCondAhora(true); } }, function () {});
+  }
+  function pintarCondAhora(poner) {
+    var c = ST.cond, a = $('cd-ahora'); if (!c || !a) return;
+    a.innerHTML = '<b>Ahora:</b> ' + condTexto(c) + (c.version && c.desde ? ' <span class="dc-nota">(desde las ' + new Date(c.desde).toTimeString().slice(0, 5) + ')</span>' : '');
+    if (poner) { $('cd-carga').value = String(c.carga); $('cd-precio').value = String(c.precio); $('cd-aviso').value = c.aviso || ''; if (!$('cd-carga').value) $('cd-carga').value = '1'; if (!$('cd-precio').value) $('cd-precio').value = '1'; }
+    previaCond();
+  }
+  /* qué pasaría con las entregas válidas de la clase: parte del trabajo que asume cada código con esa carga (1 / (k · carga), como en el juego) */
+  function previaCond() {
+    var el = $('cd-prev'); if (!el) return;
+    var ca = +$('cd-carga').value || 1, lista = ST.est || [], fr = Math.min(1, 1 / ca), partes = [];
+    CONPR.forEach(function (p) {
+      var ks = []; lista.forEach(function (e) { var k = ultK(de(e, p)); if (k != null) ks.push(k); }); if (!ks.length) return;
+      var ok = ks.filter(function (k) { return k * ca <= 1.005; }).length, ig = ks.filter(function (k) { return k <= 1.005; }).length, md = mediana(ks.map(function (k) { return Math.min(1, 1 / (k * ca)); }));
+      partes.push('<b>' + p + '</b>: la mitad de la clase asume al menos el ' + Math.round(100 * md) + ' % del trabajo; ' + (ca > 1 ? ig + ' de ' + ks.length + (ig === 1 ? ' iguala o mejora' : ' igualan o mejoran') + ' a la referencia' : ok + ' de ' + ks.length + (ok === 1 ? ' lo asume' : ' lo asumen') + ' todo'));
+    });
+    el.innerHTML = ca === 1 ? (partes.length ? 'Con la carga normal, quien llega a la referencia asume todo el trabajo del día.' : '') : '<span>Con ' + equis(ca).replace(/,00$/, '').replace(/(,\d)0$/, '$1') + ' de aceituna, la referencia solo asume el ' + Math.round(100 * fr) + ' % del trabajo: hace falta un código más eficiente que ella para molerlo todo.</span>' + (partes.length ? ' <span>Con las últimas entregas válidas: ' + partes.join('. ') + '.</span>' : '') + '<span class="dc-nota">La previsión supone que cada código crece como la referencia. En el juego, quien haya medido «Ver cómo crece» verá su caso: si su estructura crece más deprisa, en el pico asume aún menos. Buena pregunta para la puesta en común.</span>';
+  }
+  function aplicarCond(normal) {
+    var b = $(normal ? 'cd-norm' : 'cd-ap'), c = normal ? { carga: 1, precio: 1, aviso: '' } : { carga: +$('cd-carga').value, precio: +$('cd-precio').value, aviso: $('cd-aviso').value.trim() };
+    b.disabled = true; msg('cd-msg', '');
+    plat.admin.publicarCondiciones(c).then(function (r) {
+      b.disabled = false;
+      if (!r.ok) { msg('cd-msg', errorDe(r), 'error'); return; }
+      ST.cond = r.datos; pintarCondAhora(true); msg('cd-msg', normal ? 'Vuelve a ser un día normal para toda la clase.' : 'Aplicado a toda la clase. Cada estudiante lo verá en su juego en menos de dos minutos.', 'ok');
+    }, function () { b.disabled = false; msg('cd-msg', 'No se pudo conectar con el servidor.', 'error'); });
+  }
   function guionHTML() {
     return '<details class="cl-s cl-guion"><summary>Cómo usar esta vista en una sesión de prácticas</summary><ol>' +
       '<li><b>Antes de la sesión.</b> Abre la fase según la temporización y pide que cada estudiante prepare el compilador en casa (botón «Preparar el compilador» en la ventana de su práctica). Así nadie descarga 29 MB en el aula a la vez.</li>' +
@@ -4337,6 +4398,7 @@ function arrancarPlataforma(win, op, listo) {
     var t = e.target.closest ? e.target.closest('button, a') : null; if (!t) return;
     if (t.hasAttribute('data-atendido')) { marcarAtendido(+t.getAttribute('data-atendido')); pintarClase(); var sig = D.querySelector('.at-ok') || $('cl-a'); if (sig) { if (sig.id === 'cl-a') sig.setAttribute('tabindex', '-1'); sig.focus(); } return; }
     if (t.id === 'cl-aten-0') { marcarAtendido(null); pintarClase(); return; }
+    if (t.id === 'cd-ap' || t.id === 'cd-norm') { aplicarCond(t.id === 'cd-norm'); return; }
     if (t.id === 'cl-act') { t.disabled = true; actualizarClase().then(function () { var b2 = $('cl-act'); if (b2) { b2.disabled = false; b2.focus(); } }); return; }
     if (t.hasAttribute('data-ficha')) { abrirFicha(+t.getAttribute('data-ficha'), t.getAttribute('data-pr')); return; }
     if (t.id === 'cf-pub') { pedirPublicar(); return; }
@@ -4374,6 +4436,7 @@ function arrancarPlataforma(win, op, listo) {
     else if (t.id === 'ea-grupo') { (EDV ? EDV.guardar() : Promise.resolve()).then(function () { ST.grupo = t.value; EVS.sucio = false; cerrarEditorEv(); EVS.id = null; EVS.datos = null; cargarEstudiantes(); }); }
     else if (t.id === 'ea-pr') { cerrarEditorEv(); EVS.pr = t.value; msg('ea-msg', ''); pintarEvaluar(); }
     else if (t.id === 'cl-proy') { ST.proy = t.checked; pintarClase(); }
+    else if (t.id === 'cd-carga') previaCond();
     else if (t.id === 'f-grupo' || t.id === 'cl-grupo') { ST.grupo = t.value; EVS.datos = null; EVS.id = null; cargarEstudiantes(); }
     else if (t.id === 'fz-grupo') { ST.grupoFases = t.value; pintarFases(); }
     else if (t.id === 'vis-pr') { VIS.practica = t.value || null; cargarEntregas(null); }

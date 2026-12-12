@@ -3139,7 +3139,7 @@ function crearCodigo(win) {
     }).catch(function (e) { estado(e.message, 'mal'); q('[data-cx="va"]').disabled = true; q('.cx-vs').open = true; });
     return { cerrar: cerrar };
   }
-  return { posible: posible, taller: taller, panelEntrega: panelEntrega, ejecutarEntrega: ejecutarEntrega, conAviso: conAviso, estadoTxt: estadoTxt, zip: zip, resultadoHTML: resultadoHTML };
+  return { medir: ejecuta, leerCodigo: function (u, p) { try { return JSON.parse(leer('ed-codigo:' + (u || 'local') + ':' + p) || 'null'); } catch (e) { return null; } }, posible: posible, taller: taller, panelEntrega: panelEntrega, ejecutarEntrega: ejecutarEntrega, conAviso: conAviso, estadoTxt: estadoTxt, zip: zip, resultadoHTML: resultadoHTML };
 }
 /* CODIGO-UI-FIN */
 /* PLATAFORMA-INICIO */

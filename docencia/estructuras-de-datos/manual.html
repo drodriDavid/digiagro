@@ -2467,6 +2467,67 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 @media (max-width:700px) and (orientation:portrait){.juego .jg-cmp.con-es{left:8px!important;right:8px!important;transform:none!important;width:auto!important;max-width:none!important}.es-f{display:block!important}.es-d svg{max-height:104px}.es-d{margin-bottom:2px}.es-p{display:flex!important;justify-content:space-between;gap:10px}.es-n{margin:0!important;text-align:right!important;white-space:nowrap}.con-vivo .mano{padding-top:14px}}
 .jg-semana{overflow-x:hidden}
 
+.du-e{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0!important;font-size:14px}.du-e b{font:700 15px 'JetBrains Mono',monospace;color:#1e4424}.du-e .peor b{color:#8a3d1f}
+.du-s{margin:6px 0 0!important;text-align:right}.du-s button{font-size:14px;padding:6px 12px}
+.inf-din{font-size:17px;line-height:1.4;margin:10px 0;padding:12px 14px;border-radius:12px;background:#e6efd8}.inf-din.peor{background:#f6e0d2}.inf-sat{display:block;font-size:15px;margin-top:6px;color:#6b2e14}
+.inf-mas{margin-top:12px}
+@media (max-width:700px){.inf-din{font-size:15px;padding:10px}.du-e{font-size:13px}.du-s{margin-top:2px!important}}
+@media (max-height:520px) and (orientation:landscape){.du-e{font-size:12px;margin-top:2px!important}.du-s button{padding:3px 10px;font-size:12px}}
+
+.inf-cur{margin:10px 0;padding:10px 14px;border-radius:12px;background:#f4ead0}.inf-cur p{margin:4px 0}.cur-s{display:block;width:100%;max-width:460px;height:auto}.cur-s text{font:600 11px 'Source Sans 3',sans-serif;fill:#5a5242}
+.cur-ej{stroke:#8a7a4c;stroke-width:1.5;fill:none}polyline.cur-y{stroke:#8a3d1f;stroke-width:3;fill:none}circle.cur-y{fill:#8a3d1f}polyline.cur-r{stroke:#2f7a32;stroke-width:2.5;stroke-dasharray:6 4;fill:none}circle.cur-r{fill:#2f7a32}
+.cur-l{font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cur-ly,.cur-lr{display:inline-block;width:18px;height:3px;background:#8a3d1f}.cur-lr{background:#2f7a32;margin-left:10px}
+
+/* ventanas del encargo: en el centro, sobre la escena oscurecida */
+.juego .jg-inicio{left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(560px,calc(100% - 24px))!important;max-height:min(88vh,calc(100% - 24px))!important;overflow:auto;z-index:52;box-shadow:0 0 0 100vmax rgba(20,24,21,.42),0 18px 50px rgba(0,0,0,.35)!important;animation:ini-pop .22s ease-out!important}
+@keyframes ini-pop{from{opacity:0}to{opacity:1}}
+.ini-voz{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;margin:12px 0}.ini-voz p{margin:0;font-size:16px;line-height:1.45}.ini-voz p b{display:block;font-size:14px;color:#6b5a2e}
+.ini-av{width:44px;height:44px;border-radius:50%;background:#2f5e2f;color:#fff;display:grid;place-items:center;font:700 14px 'Source Sans 3',sans-serif}
+.ini-din{background:#e6efd8;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px;line-height:1.45}.ini-din .ini-k{display:block}
+.ini-vuelve{margin:6px 0 0;text-align:center}.ini-vuelve .lnk{background:none;border:0;box-shadow:none;color:#5a5242;text-decoration:underline;font-size:14px;padding:4px}
+.jg-pop{position:absolute;z-index:47;right:84px;top:90px;width:min(380px,calc(100% - 24px));padding:12px 14px 12px!important;animation:ini-pop .25s ease-out}.jg-pop[hidden]{display:none}
+.jg-pop .ini-voz{margin:0 18px 0 0}.jg-pop .ini-voz p{font-size:15px}.pop-acc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 56px}.pop-acc button{font-size:14px;padding:6px 12px}
+.pop-x{position:absolute;top:6px;right:8px;background:none!important;border:0!important;box-shadow:none!important;font-size:22px;line-height:1;padding:2px 6px;color:#5a5242}
+.con-informe .jg-pop,.con-tour .jg-pop,.con-inicio .jg-pop{display:none}
+@media (max-width:700px){.jg-pop{left:8px;right:8px;top:auto;bottom:calc(100% - 100% + 8px);width:auto;bottom:auto;top:116px}.pop-acc{margin-left:0}.juego .jg-inicio{width:calc(100% - 16px)!important;max-height:calc(100% - 16px)!important}.ini-voz p{font-size:15px}}
+@media (max-height:520px) and (orientation:landscape){.jg-pop{top:8px;right:70px;width:340px}.juego .jg-inicio{max-height:calc(100% - 12px)!important}.ini-foto{display:none}}
+.ini-voz p b{display:inline;font-size:inherit;color:inherit}.ini-voz p>b:first-child{display:block;font-size:14px;color:#6b5a2e}
+.jg-pop .pri,.jg-pop .pri:hover{color:#fff!important}
+/* plegar y desplegar cualquier ventana */
+.pl-v{position:absolute;top:8px;right:10px;z-index:2;width:32px;height:32px;padding:0!important;border-radius:50%;display:grid;place-items:center;background:#f4ead0!important;border:1px solid #d8c79a!important;box-shadow:none!important}
+.pl-v svg{width:14px;height:14px;fill:none;stroke:#3d3424;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.jg-pop .pl-v{right:40px;top:6px;width:28px;height:28px}
+.pl-t{display:none;margin:0!important;padding-right:44px;font:700 15px 'Source Sans 3',sans-serif;color:#2d2618}
+.panel.plegada>*:not(.pl-v):not(.pl-t){display:none!important}.panel.plegada .pl-t{display:block}.panel.plegada .pl-v svg{transform:rotate(180deg)}
+.panel.plegada{max-height:none!important;overflow:hidden!important;padding:10px 14px!important;cursor:default}
+.juego .jg-inicio.plegada,.juego .jg-informe.plegada{top:auto!important;bottom:14px!important;transform:translateX(-50%)!important;left:50%!important;width:min(420px,calc(100% - 24px))!important;box-shadow:0 8px 24px rgba(0,0,0,.25)!important;animation:none!important}
+.juego .jg-cmp.plegada{display:block!important;width:min(360px,calc(100% - 24px))!important}
+.ventana-plegada .jg-mano{opacity:1!important;pointer-events:auto!important}
+@media (max-width:700px){.juego .jg-inicio.plegada,.juego .jg-informe.plegada{left:8px!important;right:8px!important;width:auto!important;transform:none!important}}
+.jg-inicio>.ini-cab,.jg-informe>.inf-cat{padding-right:40px}
+.jg-semana>.pl-v{right:56px;top:14px}
+.juego .jg-inicio.plegada,.juego .jg-informe.plegada{top:74px!important;bottom:auto!important}
+@media (max-width:700px){.juego .jg-inicio.plegada,.juego .jg-informe.plegada{top:112px!important}}
+@media (max-height:520px) and (orientation:landscape){.juego .jg-inicio.plegada,.juego .jg-informe.plegada{top:8px!important;width:300px!important}}
+.inf-cta{width:100%;border-collapse:collapse;margin:10px 0 2px;font-size:14px;font-variant-numeric:tabular-nums}
+.inf-cta th,.inf-cta td{padding:4px 6px;text-align:right;border-bottom:1px solid rgba(61,52,36,.15);font-weight:400}
+.inf-cta th:first-child,.inf-cta tbody th{text-align:left}.inf-cta thead th{font-weight:700;font-size:13px;color:#5a5242}
+.inf-cta .cta-g th,.inf-cta .cta-g td{font-weight:700;border-bottom:0;border-top:2px solid rgba(61,52,36,.35)}
+.inf-din>p{margin:0}
+/* móvil: todas las cartas a la vista, sin desplazarse ni cortarse */
+@media (max-width:700px){
+  .jg-mano .mano:not(.mano-final){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible!important;gap:6px!important;padding:26px 8px 6px!important;scroll-snap-type:none}
+  .jg-mano .mano:not(.mano-final) .carta{width:auto!important;min-width:0;margin:0!important}
+  .jg-mano .carta .c-dorso{font-size:13px;line-height:1.25;padding:6px}
+  .jg-mano .carta .c-tit{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+  .jg-mano .carta [class*="c-cab"],.jg-mano .carta .c-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:700px){.jg-mano .carta .c-coste{max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}}
+.ventana-plegada.con-informe .jg-mano{display:block!important;transform:none!important;opacity:1!important;pointer-events:auto!important}
+.cta-n{font-size:12.5px;color:#5a5242;margin:4px 0 0!important;line-height:1.35}
+.inf-acc button svg,.jg-pop button svg{width:16px;height:16px;fill:currentColor;stroke:none;flex:none}.inf-acc button{display:inline-flex;align-items:center;gap:6px}
+.jg-pop .ini-voz{margin-right:62px!important}
+
 
 /* ================= manual en el panel lateral del juego: cabecera compacta, el texto a la vista al abrir ================= */
 body.jg-manual>.hoja .apertura{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:stretch;padding:0!important;margin:0 0 18px!important;min-height:0;background:none;border:0}
@@ -2655,14 +2716,14 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
       <h2 id="rep-tit">Reparto</h2>
       <ul>
         <li><b>Tú</b>, con el título de Ingeniería Informática recién terminado, en el equipo de sistemas</li>
-        <li><b>Marta Expósito</b>, jefa de sistemas: «Si no lo has medido, no lo sabes»</li>
-        <li><b>Rafael Ortega</b>, gerente: «¿Para cuándo?»</li>
-        <li><b>Paco Jiménez</b>, maestro de almazara, en su última campaña</li>
-        <li><b>Lucía Garrido</b>, ingeniera agrónoma y responsable de calidad</li>
-        <li><b>Inés Moral</b>, báscula y recepción</li>
-        <li><b>Nerea Molina</b>, laboratorio</li>
-        <li><b>Carmen Ruiz</b>, presidenta del Consejo Rector</li>
-        <li><b>Sergio Lara</b>, técnico de sistemas</li>
+        <li><b>La jefa de sistemas</b>: «Si no lo has medido, no lo sabes»</li>
+        <li><b>El gerente</b>: «¿Para cuándo?»</li>
+        <li><b>El maestro de almazara</b>, en su última campaña</li>
+        <li><b>La responsable de calidad</b>, ingeniera agrónoma</li>
+        <li><b>La encargada de báscula</b>, en la recepción</li>
+        <li><b>La técnica de laboratorio</b></li>
+        <li><b>La presidenta del Consejo Rector</b></li>
+        <li><b>El técnico de sistemas</b></li>
         <li><b>El asistente</b>, la IA de programación del equipo</li>
       </ul>
     </section>
@@ -2702,8 +2763,8 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   <div class="fase-intro">
     <section class="apartado encargo" aria-labelledby="a-enc"><h2 id="a-enc">El encargo</h2>
       <div class="escena">
-      <p>Martes 8 de septiembre. Marta Expósito abre el registro del 19 de diciembre pasado: en octubre el ticket salía en una décima de segundo; en el pico tardaba veinte y a las seis de la tarde el servidor dejó de responder.</p>
-      <p>El sistema viejo, por cada lote que entra en báscula, busca a su socio recorriendo el padrón entero: 2.000 personas guardadas por orden de nombre, no de código. Rafael Ortega quiere dos cifras para el viernes: cuánto cuesta hoy y cuánto costará en diciembre.</p>
+      <p>Martes 8 de septiembre. La jefa de sistemas abre el registro del 19 de diciembre pasado: en octubre el ticket salía en una décima de segundo; en el pico tardaba veinte y a las seis de la tarde el servidor dejó de responder.</p>
+      <p>El sistema viejo, por cada lote que entra en báscula, busca a su socio recorriendo el padrón entero: 2.000 personas guardadas por orden de nombre, no de código. El gerente quiere dos cifras para el viernes: cuánto cuesta hoy y cuánto costará en diciembre.</p>
       <p>Tu encargo es elegir cómo se cuadra cada lote con su socio y medir el coste con el volumen de septiembre, de noviembre y del pico.</p>
       </div>
       <p class="objetivo"><b>Objetivo:</b> el pico de diciembre (4.000 lotes al día) por debajo del umbral de saturación del servidor, 360.000 operaciones al día.</p>
@@ -2797,7 +2858,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   <div class="fase-intro">
     <section class="apartado encargo" aria-labelledby="b-enc"><h2 id="b-enc">El encargo</h2>
       <div class="escena">
-      <p>Lunes 5 de octubre. La prueba de resistencia ha caído al séptimo día y Marta quiere el registro del día rehecho antes de la recogida general.</p>
+      <p>Lunes 5 de octubre. La prueba de resistencia ha caído al séptimo día y la jefa de sistemas quiere el registro del día rehecho antes de la recogida general.</p>
       <p>Cada lote que pasa por la báscula se da de alta al final del registro. El panel de informes consulta lotes por su posición, uno por cada alta, y la báscula anula de vez en cuando un lote en mitad del registro. Si el registro se llena y no puede crecer, el lote se pierde y el tractor tiene que volver a pesar.</p>
       <p>Tu encargo es elegir la estructura del registro y su parámetro.</p>
       </div>
@@ -2882,7 +2943,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   <div class="fase-intro">
     <section class="apartado encargo" aria-labelledby="c-enc"><h2 id="c-enc">El encargo</h2>
       <div class="escena">
-      <p>Jueves 15 de octubre, seis menos veinte. Inés Moral tiene la cola descolocada y Paco Jiménez acaba de parar a gritos un remolque de suelo que iba a la tolva de vuelo.</p>
+      <p>Jueves 15 de octubre, seis menos veinte. La encargada de báscula tiene la cola descolocada y el maestro de almazara acaba de parar a gritos un remolque de suelo que iba a la tolva de vuelo.</p>
       <p>Cada báscula abierta cuesta 400 € al día. Lo pesado va al patio, que espera a la almazara. La aceituna de vuelo que pasa más de 48 horas en el patio pierde el virgen extra; la de suelo, a partir de 24 horas, da lampante; y una partida que mezcla suelo con vuelo baja a virgen. Se simulan tres días seguidos de noviembre, porque el patio arrastra de un día a otro.</p>
       <p>Tu encargo es organizar la báscula y el patio con el registro que entregaste en la fase B.</p>
       </div>
@@ -2939,7 +3000,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
       <p class="narr" id="c-narr" aria-live="polite"></p>
     </div>
     <figcaption class="pie"><b>Figura C.1.</b> Pila, cola, cola con prioridad y expresión postfija.
-      <span class="datos-coop">Datos de la cooperativa: en la pila, las pesadas 412, 413 y 414 del puesto 1 (en el tope, la 414, mal registrada). En la cola, los turnos 31 a 34 de la báscula. En la cola con prioridad, 1 es aceituna de vuelo y 3 de suelo. La expresión es la liquidación del ticket de Manuel: (4380 − 1980) × 21 / 100.</span>
+      <span class="datos-coop">Datos de la cooperativa: en la pila, las pesadas 412, 413 y 414 del puesto 1 (en el tope, la 414, mal registrada). En la cola, los turnos 31 a 34 de la báscula. En la cola con prioridad, 1 es aceituna de vuelo y 3 de suelo. La expresión es la liquidación del ticket de un socio: (4380 − 1980) × 21 / 100.</span>
       <span class="legend"><span><i class="sw act"></i>elemento activo (trazo grueso, cifra subrayada)</span><span><i class="sw path"></i>elementos ya comparados</span><span><i class="sw gone"></i>tokens ya procesados</span></span>
     </figcaption>
   </figure>
@@ -2969,8 +3030,8 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   <div class="fase-intro">
     <section class="apartado encargo" aria-labelledby="d-enc"><h2 id="d-enc">El encargo</h2>
       <div class="escena">
-      <p>Martes 3 de noviembre, turno de noche. En el patio esperan cuarenta y ocho partidas y Paco las lleva en una pizarra: «Lo que no espera es la de suelo. La de vuelo aguanta un día».</p>
-      <p>Rafael trae otro problema: en plena campaña se dan de alta unas 60 personas socias al día y cada lote necesita encontrar a su socio para la liquidación. El índice de socios se carga con el padrón tal como lo dejaste en la fase A.</p>
+      <p>Martes 3 de noviembre, turno de noche. En el patio esperan cuarenta y ocho partidas y el maestro de almazara las lleva en una pizarra: «Lo que no espera es la de suelo. La de vuelo aguanta un día».</p>
+      <p>El gerente trae otro problema: en plena campaña se dan de alta unas 60 personas socias al día y cada lote necesita encontrar a su socio para la liquidación. El índice de socios se carga con el padrón tal como lo dejaste en la fase A.</p>
       <p>Tu encargo es decidir qué se muele primero y con qué índice se atienden las altas y las búsquedas.</p>
       </div>
       <p class="objetivo"><b>Objetivo:</b> al menos un 65 % del aceite virgen extra y el índice de socios por debajo de 360.000 operaciones al día.</p>
@@ -2997,7 +3058,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
     <p class="sector-sin"><b>Sin ella:</b> Sin una cola de prioridad la molienda sigue el orden de llegada y no el de la calidad; sin un índice equilibrado, cada búsqueda de una persona socia recorre medio padrón.</p>
   </section>
   <section class="apartado taller" aria-labelledby="d-tal"><h2 id="d-tal">Taller</h2>
-    <p class="presenta">Para entender lo que decides, prueba la estructura paso a paso. Un montículo devuelve siempre el elemento de menor clave en O(log n): la clave es la regla de Paco escrita como número. Un ABB solo es rápido si está equilibrado: cargado con claves ordenadas degenera en una lista de n niveles. Un AVL rota para mantener la altura en unos 1,44 log₂ n. Un vector ordenado busca en log₂ n, pero cada alta desplaza la mitad del vector.</p>
+    <p class="presenta">Para entender lo que decides, prueba la estructura paso a paso. Un montículo devuelve siempre el elemento de menor clave en O(log n): la clave es la regla del maestro de almazara escrita como número. Un ABB solo es rápido si está equilibrado: cargado con claves ordenadas degenera en una lista de n niveles. Un AVL rota para mantener la altura en unos 1,44 log₂ n. Un vector ordenado busca en log₂ n, pero cada alta desplaza la mitad del vector.</p>
     <div class="fig-par"><figure class="fig" data-fig="Figura D.1">
     <div class="marco">
       <div class="barra">
@@ -3071,7 +3132,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
       <p class="narr" id="hp-narr" aria-live="polite"></p>
     </div>
     <figcaption class="pie"><b>Figura D.3.</b> Heap mínimo: vista de árbol y vista de vector. Hijos de la posición i: 2i+1 y 2i+2; padre: (i−1)/2 (división entera). «Borrar» extrae el mínimo; «Buscar» recorre el vector.
-      <span class="datos-coop">La pizarra de Paco: cada valor es el margen en horas de una partida. 3 es P-118 (suelo), 5 es P-121 (suelo), 8 es P-119 (vuelo), 9 es P-120 (vuelo) y 6 es P-122 (suelo). Llega P-123, de suelo tras la lluvia, con margen 4.</span>
+      <span class="datos-coop">La pizarra del maestro de almazara: cada valor es el margen en horas de una partida. 3 es P-118 (suelo), 5 es P-121 (suelo), 8 es P-119 (vuelo), 9 es P-120 (vuelo) y 6 es P-122 (suelo). Llega P-123, de suelo tras la lluvia, con margen 4.</span>
       <span class="legend"><span><i class="sw act"></i>posición i (texto «i»)</span><span><i class="sw unb"></i>padre (texto «padre»)</span><span><i class="sw path"></i>hijo comparado (texto «hijo»)</span><span><i class="sw vis"></i>propiedad de heap cumplida (doble círculo)</span></span>
     </figcaption>
   </figure>
@@ -3101,7 +3162,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   <div class="fase-intro">
     <section class="apartado encargo" aria-labelledby="e-enc"><h2 id="e-enc">El encargo</h2>
       <div class="escena">
-      <p>Miércoles 11 de noviembre. Lucía Garrido ha tardado una mañana en cruzar a mano los códigos del lote E-2209 y ha encontrado aceite de parcelas fuera de la zona de la Denominación.</p>
+      <p>Miércoles 11 de noviembre. La responsable de calidad ha tardado una mañana en cruzar a mano los códigos del lote E-2209 y ha encontrado aceite de parcelas fuera de la zona de la Denominación.</p>
       <p>Las partidas que molió la fase D se envasan con un código por cada 50 litros, y cada código termina en el dígito de su línea de envasado. Se prepara una alerta sanitaria: 400 consultas «botella → partida → lote → socio → parcela», una de cada cinco con códigos que no existen, que es justo el caso del fraude. La memoria del servidor no da para una tabla de más de n/0,6 celdas.</p>
       <p>Tu encargo es dimensionar la tabla de trazabilidad y elegir cómo se resuelven las colisiones.</p>
       </div>
@@ -3126,7 +3187,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   </div>
   <section class="apartado sector" aria-labelledby="e-sec"><h2 id="e-sec">En el sector</h2>
     <p>El Reglamento (CE) n.º 178/2002, en su artículo 18, exige trazabilidad en toda la cadena alimentaria: «un paso atrás y un paso adelante». Los códigos de lote y de producto, por ejemplo con el estándar GS1, se resuelven con búsquedas por clave en tiempo constante.</p>
-    <p class="sector-sin"><b>Sin ella:</b> Sin una tabla de dispersión bien dimensionada, una alerta sanitaria se responde cruzando listados a mano, como hizo Lucía con el lote E-2209.</p>
+    <p class="sector-sin"><b>Sin ella:</b> Sin una tabla de dispersión bien dimensionada, una alerta sanitaria se responde cruzando listados a mano, como hizo la responsable de calidad con el lote E-2209.</p>
   </section>
   <section class="apartado taller" aria-labelledby="e-tal"><h2 id="e-tal">Taller</h2>
     <p class="presenta">Para entender lo que decides, prueba la estructura paso a paso. En dispersión cerrada cada clave tiene una posición de partida, k mod m, y si está ocupada se sigue una secuencia de sondeo. El sondeo lineal forma agrupamientos que crecen solos; el cuadrático los rompe pero puede no encontrar sitio; la doble dispersión salta con un paso que depende de la clave. Si m es múltiplo de 10 y los códigos acaban en el dígito de la línea, todos caen en las mismas posiciones: por eso se pide m primo.</p>
@@ -3189,7 +3250,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   <div class="fase-intro">
     <section class="apartado encargo" aria-labelledby="f-enc"><h2 id="f-enc">El encargo</h2>
       <div class="escena">
-      <p>Jueves 19 de noviembre. Nerea Molina trae del laboratorio un residuo de fitosanitario por encima del límite en un depósito de la bodega. Desde que entró la contaminación ha habido trasiegos, envasados y cisternas de granel.</p>
+      <p>Jueves 19 de noviembre. La técnica de laboratorio trae un residuo de fitosanitario por encima del límite en un depósito de la bodega. Desde que entró la contaminación ha habido trasiegos, envasados y cisternas de granel.</p>
       <p>Las partidas están repartidas en 24 depósitos unidos por tuberías, 30 lotes envasados y 10 cisternas. Cerrar y revisar cada uno lleva 6 minutos, y lo más cercano al depósito contaminado es lo que antes sale por la puerta. Si se bloquea de más, se pierden ventas; si se bloquea de menos, sale aceite contaminado y hay que retirarlo.</p>
       <p>Tu encargo es elegir el recorrido y qué se cierra.</p>
       </div>
@@ -3282,8 +3343,8 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   <div class="fase-intro">
     <section class="apartado encargo" aria-labelledby="g-enc"><h2 id="g-enc">El encargo</h2>
       <div class="escena">
-      <p>Viernes 27 de noviembre. Diez días de lluvia y el olivar con repilo. Lucía marca los focos en la tableta y pide las parcelas a menos de 500 metros de cada uno.</p>
-      <p>La tableta de campo aguanta unas 600 operaciones por consulta; si una consulta pasa de ahí, Lucía no espera y esa zona se queda fuera del plan. Las parcelas que sí entran se recogen aparte en diciembre. Las que no, mezclan su aceituna con la sana y bajan la categoría de sus partidas: lo verás en la campaña completa.</p>
+      <p>Viernes 27 de noviembre. Diez días de lluvia y el olivar con repilo. La responsable de calidad marca los focos en la tableta y pide las parcelas a menos de 500 metros de cada uno.</p>
+      <p>La tableta de campo aguanta unas 600 operaciones por consulta; si una consulta pasa de ahí, la responsable de calidad no espera y esa zona se queda fuera del plan. Las parcelas que sí entran se recogen aparte en diciembre. Las que no, mezclan su aceituna con la sana y bajan la categoría de sus partidas: lo verás en la campaña completa.</p>
       <p>Tu encargo es elegir el índice espacial de las parcelas del padrón y su parámetro.</p>
       </div>
       <p class="objetivo"><b>Objetivo:</b> al menos un 95 % de las consultas de foco respondidas dentro del límite de la tableta.</p>
@@ -3375,7 +3436,7 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   <div class="fase-intro">
     <section class="apartado encargo" aria-labelledby="h-enc"><h2 id="h-enc">El encargo</h2>
       <div class="escena">
-      <p>Martes 1 de diciembre. El histórico de veinte campañas vive en el sótano, en ficheros de texto sin índice. Marta: «No cabe en memoria. En disco cada acceso cuesta. Cuenta los accesos, no las comparaciones».</p>
+      <p>Martes 1 de diciembre. El histórico de veinte campañas vive en el sótano, en ficheros de texto sin índice. La jefa de sistemas: «No cabe en memoria. En disco cada acceso cuesta. Cuenta los accesos, no las comparaciones».</p>
       <p>Los compradores preguntan por las partidas de un día concreto de una campaña concreta, y al cerrar el día hay que archivar las partidas que la fase F dejó libres para la venta.</p>
       <p>Tu encargo es organizar el histórico en disco.</p>
       </div>
@@ -3489,10 +3550,10 @@ body.modo-manual #tabla-supuestos,body.modo-manual #tabla-supuestos caption{disp
   </header>
   <div class="escena">
     <p>Viernes 19 de febrero de 2027. Esta mañana ha entrado el último remolque de la campaña. La sala del Consejo Rector huele a café y a papel. Proyectas el cuadro de mando de la campaña frente al de la campaña pasada, y debajo, veinte campañas en una gráfica. Para llegar aquí has recorrido el árbol B en orden, has agrupado con tablas de dispersión y has ordenado con lo que aprendiste en septiembre.</p>
-    <p>La gráfica cuenta cosas que todo el mundo intuía y nadie había medido. La recogida empieza cada vez antes. Hay campañas cortas por la sequía que se ven desde lejos. Y la aceituna de vuelo, separada desde el patio, rinde mejor aceite campaña tras campaña. Carmen pide dos decisiones para el acta: mantener la separación de vuelo y suelo en todas las básculas, y estudiar con la orujera un contrato para el alperujo y otro para vender el hueso como biomasa.</p>
-    <p>Paco se jubila hoy. Ha traído su última libreta de báscula.</p>
+    <p>La gráfica cuenta cosas que todo el mundo intuía y nadie había medido. La recogida empieza cada vez antes. Hay campañas cortas por la sequía que se ven desde lejos. Y la aceituna de vuelo, separada desde el patio, rinde mejor aceite campaña tras campaña. La presidenta pide dos decisiones para el acta: mantener la separación de vuelo y suelo en todas las básculas, y estudiar con la orujera un contrato para el alperujo y otro para vender el hueso como biomasa.</p>
+    <p>El maestro de almazara se jubila hoy. Ha traído su última libreta de báscula.</p>
     <p>—Tu árbol y mi libreta dicen lo mismo —te dice—. La diferencia es que tu árbol lo dice en un segundo, y que mi libreta no la va a leer nadie más.</p>
-    <p>Marta te pasa un sobre: un contrato para la próxima campaña. Al salir, abres el asistente para empezar el informe y te propone, en dos segundos, un resumen perfecto. Lo lees entero antes de aceptarlo. Ya sabes que lo difícil no es escribir el código, sino saber por qué funciona y cuándo deja de hacerlo.</p>
+    <p>La jefa de sistemas te pasa un sobre: un contrato para la próxima campaña. Al salir, abres el asistente para empezar el informe y te propone, en dos segundos, un resumen perfecto. Lo lees entero antes de aceptarlo. Ya sabes que lo difícil no es escribir el código, sino saber por qué funciona y cuándo deja de hacerlo.</p>
   </div>
   <section class="apartado mando" aria-labelledby="epi-man"><h2 id="epi-man">El cuadro final</h2>
     <div class="mando-cuerpo" id="mando-epilogo" aria-live="polite"></div>
@@ -6317,7 +6378,7 @@ function crearCodigo(win) {
     }).catch(function (e) { estado(e.message, 'mal'); q('[data-cx="va"]').disabled = true; q('.cx-vs').open = true; });
     return { cerrar: cerrar };
   }
-  return { posible: posible, taller: taller, panelEntrega: panelEntrega, ejecutarEntrega: ejecutarEntrega, conAviso: conAviso, estadoTxt: estadoTxt, zip: zip, resultadoHTML: resultadoHTML };
+  return { medir: ejecuta, leerCodigo: function (u, p) { try { return JSON.parse(leer('ed-codigo:' + (u || 'local') + ':' + p) || 'null'); } catch (e) { return null; } }, posible: posible, taller: taller, panelEntrega: panelEntrega, ejecutarEntrega: ejecutarEntrega, conAviso: conAviso, estadoTxt: estadoTxt, zip: zip, resultadoHTML: resultadoHTML };
 }
 /* CODIGO-UI-FIN */
 
@@ -7536,7 +7597,7 @@ makeTreeLab('d', [301, 302, 303, 304, 305, 306, 307], false);
   on('hp-del', 'click', function () { var fr = [], F = snapF(fr), m = Logic.heapExtract(A, F); if (m !== null) F('Extracción de ' + m + ' terminada: [' + A.join(', ') + ']. Coste O(log n).', {}); pl.load(fr); });
   on('hp-find', 'click', function () { var r = readInt('hp-val', -999, 999); if (r.err) { pl.say(r.err); return; } var fr = []; Logic.heapSearch(A, r.v, snapF(fr)); pl.load(fr); });
   on('hp-rand', 'click', function () { if (A.length > 3 && Math.random() < 0.3) $('hp-del').click(); else { var v = randInt(1, 60); $('hp-val').value = v; ins(v); } });
-  function reset() { A = [3, 5, 8, 9, 6]; var fr = []; snapF(fr)('La pizarra de Paco como heap mínimo por margen en horas: [3, 5, 8, 9, 6]. Arriba, la partida que menos puede esperar. Inserta 4: llega P-123, de suelo tras la lluvia.', {}); pl.load(fr); }
+  function reset() { A = [3, 5, 8, 9, 6]; var fr = []; snapF(fr)('La pizarra del maestro de almazara como heap mínimo por margen en horas: [3, 5, 8, 9, 6]. Arriba, la partida que menos puede esperar. Inserta 4: llega P-123, de suelo tras la lluvia.', {}); pl.load(fr); }
   on('hp-reset', 'click', reset);
   reset();
   watch(stage, function () { pl.redraw(); });
@@ -8037,7 +8098,7 @@ var IA = {
 (function () {
   QS.A.push({ q: 'En las pruebas de octubre, con 1.000 entregas acumuladas, el ticket tardaba 0,1 s. Con el mismo código, ¿cuánto tardará con 10.000?', o: ['1 s', '3,3 s', '10 s', '100 s'], c: 2, e: 'El coste es cuadrático: con 10 veces más entregas hay unas 100 veces más comparaciones, así que 0,1 s × 100 = 10 s. El 19 de diciembre, con 14.000 entregas, eran 19,6 s por pesada.' });
   QS.B.push({ q: 'El VDinamico<Entrega> empieza con capacidad 1 y duplica al llenarse. Tras insertar las 20.000 entregas de la campaña, ¿qué capacidad tiene?', o: ['20.000', '20.480', '32.768', '40.000'], c: 2, e: 'Las capacidades son potencias de 2, y la primera mayor o igual que 20.000 es 2¹⁵ = 32.768. El precio es memoria ociosa, como mucho el doble de la necesaria, a cambio de menos de 2n copias en total.' });
-  QS.C.push({ q: 'La cola de la báscula es [31, 32, 33, 34], con el turno 31 al frente. Llegan los remolques 35 y 36 y se atienden tres turnos. ¿Quién está ahora al frente?', o: ['31', '33', '34', '36'], c: 2, e: 'Salen 31, 32 y 33 en orden de llegada y queda [34, 35, 36]. Y el evaluador del asistente, con el ticket de Manuel (4380 1980 - 21 * 100 /), da −2400, luego −50400 y al final 100 / −50400 = 0 en división entera: los «cero kilos».' });
+  QS.C.push({ q: 'La cola de la báscula es [31, 32, 33, 34], con el turno 31 al frente. Llegan los remolques 35 y 36 y se atienden tres turnos. ¿Quién está ahora al frente?', o: ['31', '33', '34', '36'], c: 2, e: 'Salen 31, 32 y 33 en orden de llegada y queda [34, 35, 36]. Y el evaluador del asistente, con el ticket de un socio (4380 1980 - 21 * 100 /), da −2400, luego −50400 y al final 100 / −50400 = 0 en división entera: los «cero kilos».' });
   QS.D[0] = { q: 'En un AVL vacío se insertan los lotes 301, 302 y 303, en ese orden. ¿Qué ocurre al insertar 303?', o: ['301 queda con FE = −2: rotación simple a la izquierda y 302 pasa a ser la raíz', 'Rotación doble derecha-izquierda y la raíz es 301', 'No hace falta rotar: queda una lista de tres niveles', 'Rotación simple a la derecha y la raíz es 303'], c: 0, e: 'Con FE = h(izq) − h(der), 301 tiene −1 − 1 = −2 y su hijo derecho 302 tiene FE −1: caso derecha-derecha, rotación simple a la izquierda. Compruébalo en la figura D.2 en modo AVL.' };
   QS.D.push({ q: 'Se insertan en orden los siete lotes del 15 de diciembre, del 301 al 307. ¿Qué altura tiene el ABB y cómo queda el AVL?', o: ['ABB de altura 6; AVL con raíz 304 y altura 2', 'ABB de altura 3; AVL con raíz 304 y altura 2', 'ABB de altura 6; AVL con raíz 301 y altura 3', 'Los dos tienen altura 6'], c: 0, e: 'Con claves crecientes cada lote cuelga a la derecha del anterior: siete niveles, altura 6 (la de una hoja es 0). El AVL rota al insertar 303, 305, 306 y 307 y termina en un árbol perfecto de raíz 304 y altura 2. Es la figura D.2: ábrela como ABB y cambia a AVL.' });
   QS.E.push({ q: 'Tabla de tamaño m = 10, exploración lineal. Se insertan los siete códigos de la línea 3, todos terminados en 3: 40213, 40223, 40233, 40243, 51303, 62113 y 62123. ¿Cuántas colisiones hay en total?', o: ['0', '7', '14', '21'], c: 3, e: 'Todos tienen h(k) = 3. El k-ésimo código insertado choca k − 1 veces: 0 + 1 + … + 6 = 21. Con m = 11 los mismos códigos producen 7 colisiones: la diferencia la marca solo el tamaño primo. Pruébalo en la figura cambiando m.' });
@@ -8048,25 +8109,25 @@ var IA = {
   QS.H[0] = { q: 'Árbol B de orden 3 (como mucho 2 claves por nodo). Se insertan los socios 318, 105 y 533 en un árbol vacío. ¿Resultado?', o: ['Un único nodo [105, 318, 533]', 'Raíz [318] con hojas [105] y [533]', 'Raíz [105] con hoja [318, 533]', 'Raíz [533] con hoja [105, 318]'], c: 1, e: 'Al entrar 533, la hoja [105, 318, 533] se desborda y se divide por la mediana, 318, que sube y forma una raíz nueva. El árbol B crece por arriba.' };
   QS.H.push({ q: 'El histórico tiene 10⁸ lecturas de sensores. ¿Cuántos accesos a disco necesita como mucho una búsqueda con un árbol B de unas 200 claves por nodo, y cuántos con un AVL?', o: ['Unos 5 con el árbol B y unos 38 con el AVL', 'Unos 27 con los dos', 'Unos 2 con el árbol B y unos 20 con el AVL', 'Uno con cada uno'], c: 0, e: 'Con al menos 100 hijos por nodo, la altura del árbol B es ≤ 1 + log₁₀₀(10⁸/2), unos 5 niveles; con los dos superiores en caché quedan 2 o 3 lecturas. Un AVL llega a 1,44·log₂(10⁸), unos 38 niveles: a 10 ms por acceso, 0,4 s por consulta.' });
 
-  DBG.A.intro = 'Es la función tieneRepetidos tal como la devolvió el asistente, antes del parche de Sergio. Validaba cada pesada de la campaña pasada, y su comentario prometía O(n log n):';
+  DBG.A.intro = 'Es la función tieneRepetidos tal como la devolvió el asistente, antes del parche del técnico de sistemas. Validaba cada pesada de la campaña pasada, y su comentario prometía O(n log n):';
   DBG.A.hint += ' Después calcula cuánto tarda con 14.000 entregas a 5·10⁶ comparaciones por segundo.';
   DBG.A.sol += ' En la historia, el fallo de corrección se habría detectado con una prueba de un minuto; el de eficiencia no se ve con 1.000 datos y tumbó la báscula el 19 de diciembre.';
   DBG.B.intro = 'Es el destructor que el asistente propuso para las listas del panel de liquidación. Compilaba y pasaba las pruebas funcionales, porque una fuga no rompe ninguna prueba que dure un segundo:';
   DBG.B.sol += ' En la cooperativa: un nodo por lista y 1.800 listas por minuto son unos 520 MB al día, y la caída del séptimo día de la prueba de resistencia.';
   DBG.C.intro = 'El módulo de fórmulas de la liquidación lo generó el asistente. La suma y el producto salían bien en todas las pruebas; la resta y la división nunca se probaron con el orden de los operandos:';
-  DBG.C.hint = 'Prueba con «5 3 -» y «8 2 /», y después con el ticket de Manuel, «4380 1980 - 21 * 100 /». ¿Qué valores salen? ¿Cuál de los dos operandos está en el tope?';
-  DBG.C.sol += ' Con el ticket de Manuel da −2400, luego −50400 y al final 100 / −50400 = 0 en división entera: los «cero kilos» de la aplicación del socio.';
+  DBG.C.hint = 'Prueba con «5 3 -» y «8 2 /», y después con el ticket del socio, «4380 1980 - 21 * 100 /». ¿Qué valores salen? ¿Cuál de los dos operandos está en el tope?';
+  DBG.C.sol += ' Con el ticket del socio da −2400, luego −50400 y al final 100 / −50400 = 0 en división entera: los «cero kilos» de la aplicación del socio.';
   DBG.D.intro = 'La clase AVL<Lote> del índice salió del asistente; esta es su rotación simple a la derecha (altura(nullptr) devuelve −1). El árbol no se rompió de golpe: el viernes 6 de noviembre, el listado para el Consejo Rector tardó 40 segundos:';
   DBG.E.intro = 'Tras el cambio a m primo, el asistente propuso la dispersión doble para la tabla de envases. La madrugada del jueves 12 de noviembre, la carga informó de «tabla llena» con la tabla al 40 %:';
   DBG.E.hint = 'Con tamF = 11 y primoR = 7, ¿qué paso da el código 40243? ¿Y el 51303? ¿Qué posiciones se exploran entonces?';
   DBG.E.sol = DBG.E.sol.replace('Pruébalo en el simulador con dispersión doble insertando 7 y 18 (ambas con h = 7).', 'Pruébalo en la figura E.1 con dispersión doble y m = 11 insertando 40232 y 40243, las dos con h = 5: el simulador usa la versión corregida, y 40243 avanza con paso 7.');
   DBG.F.intro = 'El informe de nueve líneas con duplicados salió de este BFS del asistente: E-2207 entró dos veces en la cola, desde G-118 y desde D-09, antes de procesarse:';
   DBG.F.hint += ' Repítelo después con el grafo del D-07 de la figura F.1.';
-  DBG.G.intro = 'La función buscarRadio de la aplicación de campo la escribió el asistente. Con ella, Lucía pidió los sensores a 500 m del foco y la tableta respondió «uno»:';
+  DBG.G.intro = 'La función buscarRadio de la aplicación de campo la escribió el asistente. Con ella, la responsable de calidad pidió los sensores a 500 m del foco y la tableta respondió «uno»:';
   DBG.G.hint = 'Con los datos de la figura G.1 (foco en (50, 50) y radio 25), ¿qué sensores acepta esta función? Añade la prueba del borde: S15, a 24,1 unidades, debe entrar; S16, a 26,9, no.';
-  DBG.G.sol += ' Con radio 25 solo acepta sensores a menos de 5 unidades, unos 100 m: solo S05, a distancia √20. Por eso Lucía vio «uno».';
+  DBG.G.sol += ' Con radio 25 solo acepta sensores a menos de 5 unidades, unos 100 m: solo S05, a distancia √20. Por eso la responsable de calidad vio «uno».';
   DBG.H.intro = 'La búsqueda del prototipo del histórico la escribió el asistente. Con ella, el socio 851 apareció en la campaña 2009/10, tres años antes de entrar en la cooperativa:';
-  DBG.H.sol = DBG.H.sol.replace('Prueba: insertar', 'En el archivo, allí quedaba el 851 de una división anterior: el falso positivo que Paco detectó de memoria. Prueba: insertar');
+  DBG.H.sol = DBG.H.sol.replace('Prueba: insertar', 'En el archivo, allí quedaba el 851 de una división anterior: el falso positivo que el maestro de almazara detectó de memoria. Prueba: insertar');
 })();
 
 /* ================= juego: estado guardado, cadena y páginas de fase ================= */
@@ -8227,7 +8288,9 @@ var JuegoUI = (function () {
 
   /* la semana de la cooperativa: un punto cada vez que cambia lo que rinde tu código (ver semana.js) */
   var CLAVE_SEM = 'ed-juego-2627-semana', SEM_OCUPADA = false;
-  function gDia() { try { return Math.max(0, cadenaRef(JE.dec).H.cuadro.euros) / Juego.SUPUESTOS.dias; } catch (e) { return 0; } }
+  var G_DIA = {};
+  /* € al día de la almazara con la referencia: con las decisiones del curso, para que no cambie al probar cartas */
+  function gDia() { var d = CONF ? CONF.decisiones : ConfigCurso.porDefecto().decisiones, k = Juego.decsAStr(d) + JE.semilla; if (G_DIA[k] == null) { try { G_DIA[k] = Math.max(0, cadenaRef(d).H.cuadro.euros) / Juego.SUPUESTOS.dias; } catch (e) { return 0; } } return G_DIA[k]; }
   function listaSem() {
     if (!JE.sem) {
       JE.sem = null; if (!PLAT && !window.CLASE_EJEMPLO) { try { JE.sem = JSON.parse(localStorage.getItem(CLAVE_SEM) || 'null'); } catch (e) { JE.sem = null; } }
@@ -8347,7 +8410,7 @@ var JuegoUI = (function () {
     if (f === 'D') rs = [['Fase C', 'Báscula y patio: ' + esc(decTxt('C')), ''], ['Fase C', 'Espera media en la báscula', nf(R.C.esperaMin, 1) + ' min'], ['Fase C', 'Virgen extra con el orden del patio', nf(R.C.molienda.ve, 1) + ' %'], ['Fase A', 'Padrón con el que se carga el índice', A.ordenado ? 'ordenado por código' : 'por orden de nombre']];
     if (f === 'E') rs = [['Fase D', 'Partidas molidas en tres días', nf(R.D.partidas.length)], ['Fase D', 'Litros: virgen extra · virgen · lampante', nf(R.D.molienda.litros.VE) + ' · ' + nf(R.D.molienda.litros.V) + ' · ' + nf(R.D.molienda.litros.L)], ['Fase D', 'Índice de socios para la cadena «lote → socio»', esc(decTxt('D').split('; ').pop())], ['Fase D', 'Búsqueda media en ese índice', nf(R.D.opsIndice / (SUP.lotesDia.nov + SUP.altasDia), 1) + ' op.']];
     if (f === 'F') rs = [['Fase D', 'Litros en bodega, repartidos en 24 depósitos', nf(R.D.molienda.litrosTot) + ' L'], ['Fase E', 'Códigos de envase en la tabla', nf(R.E.n)], ['Fase E', 'Códigos sin trazabilidad', nf(R.E.fallos)], ['Bodega', 'Depósito contaminado', R.F.origen]];
-    if (f === 'G') rs = [['Fase A', 'Parcelas del padrón, en una malla de 6 × 4 km', nf(P.parcelas.length)], ['Campo', 'Focos de repilo marcados por Lucía', nf(P.focos.length)], ['Fases C y D', 'Línea de molienda que recibirá la aceituna apartada', R.C.separada ? 'línea de suelo' : 'línea única']];
+    if (f === 'G') rs = [['Fase A', 'Parcelas del padrón, en una malla de 6 × 4 km', nf(P.parcelas.length)], ['Campo', 'Focos de repilo marcados por la responsable de calidad', nf(P.focos.length)], ['Fases C y D', 'Línea de molienda que recibirá la aceituna apartada', R.C.separada ? 'línea de suelo' : 'línea única']];
     if (f === 'H') rs = [['Fase F', 'Litros liberados para la venta', nf(R.F.liberados) + ' L'], ['Fase D', 'Partidas de la campaña que se archivan', nf(R.D.partidas.length)], ['Archivo', 'Histórico de veinte campañas', '24.000 partidas aprox.']];
     if (f === 'H') rs[2][2] = nf(R.H.detalle[0][1].replace(/\./g, '')) + ' registros';
     return aviso + filas(rs);
@@ -8886,7 +8949,7 @@ var JuegoUI = (function () {
     api: {
       JE: function () { return JE; }, cadenaDe: cadenaDe, base: base, aplicar: aplicar, campana: campanaJuego, campanaRes: function () { return campanaRes; }, campanaOk: campanaOk,
       disponible: disponible, todas: todas, cerradaTxt: cerradaTxt, desbloquear: desbloquear, modo: function () { return MODO; }, cargarCurso: cargarCurso, categoria: categoria,
-      cifraClave: cifraClave, heredaHTML: heredaHTML, decTxt: decTxt, fmtVal: fmtVal, nf: nf, signo: signo, enMinutos: enMinutos, enMin: enMin, IND: IND, celda: celda, BASE_TXT: BASE_TXT, practicaDe: practicaDe, fechaCorta: fechaCorta, Almacen: Almacen, descargarEntrada: descargarEntrada, cargarPractica: cargarPractica, quitarPractica: quitarPractica, trazaPractica: trazaPractica, trazaCorta: trazaCorta, puedeCopia: puedeCopia, copiaGuardar: copiaGuardar, copiaLeer: copiaLeer, prepararCurso: prepararCurso,
+      cifraClave: cifraClave, heredaHTML: heredaHTML, decTxt: decTxt, fmtVal: fmtVal, nf: nf, signo: signo, enMinutos: enMinutos, enMin: enMin, IND: IND, celda: celda, BASE_TXT: BASE_TXT, practicaDe: practicaDe, fechaCorta: fechaCorta, Almacen: Almacen, descargarEntrada: descargarEntrada, cargarPractica: cargarPractica, quitarPractica: quitarPractica, trazaPractica: trazaPractica, trazaCorta: trazaCorta, gDia: gDia, puedeCopia: puedeCopia, copiaGuardar: copiaGuardar, copiaLeer: copiaLeer, prepararCurso: prepararCurso,
       conf: function () { return CONF; }, fijada: fijada, objetivoCurso: objetivoCurso, encargoCurso: encargoCurso, cat: ConfigCurso.categoria, ejAnteriores: ejAnteriores,
       cadenaRef: cadenaRef, ejecuciones: ejecuciones, registrarEjecucion: registrarEjecucion, semana: listaSem, notaSemana: notaSemana,
       plataforma: function () { return PLAT; }, soloLectura: function () { return !!(PLAT && PLAT.soloLectura); }, cerrarSesion: cerrarSesion
@@ -9013,7 +9076,7 @@ var JuegoHUD = (function () {
       '<div class="panel jg-centrado jg-inicio" id="jg-inicio" role="dialog" aria-modal="false" aria-labelledby="jg-ini-tit" hidden></div>' +
       '<div class="panel jg-centrado jg-informe" id="jg-informe" role="dialog" aria-modal="false" aria-labelledby="jg-inf-tit" hidden></div>' +
       '<div class="panel jg-centrado jg-semana" id="jg-semana" role="dialog" aria-modal="false" aria-labelledby="jg-sem-tit" hidden></div>' +
-      '<p class="sr" id="jg-vivo" aria-live="polite"></p><p class="jgc jg-aviso" id="jg-aviso" role="status" hidden></p>' +
+      '<p class="sr" id="jg-vivo" aria-live="polite"></p><p class="jgc jg-aviso" id="jg-aviso" role="status" hidden></p><div class="panel jg-pop" id="jg-pop" role="status" hidden></div>' +
       '<div class="jg-tour-capa" id="jg-tour" hidden></div>' +
       '<button type="button" class="jgc jg-cerrar-manual" data-acc="manual" hidden>Cerrar el manual</button>' +
     '</div>');
@@ -9131,7 +9194,7 @@ var JuegoHUD = (function () {
       '<path class="m-nave" d="M42 48h22v12H42z"/><path class="m-nave" d="M66 24h22v12H66z"/><path class="m-nave" d="M30 30h12v8H30z"/></svg>';
   }
   var EST_F = { A: 'Práctica 1: vector', B: 'Práctica 2: lista', C: 'Práctica 4: pila y cola', D: 'Práctica 3: árbol AVL', E: 'Práctica 5: dispersión', F: 'Grafo', G: 'Práctica 6: malla', H: 'Árbol B' };
-  function retrato(txt) { return '<div class="jg-retrato"><span class="ini" aria-hidden="true">ME</span><p><b>Marta Expósito</b>' + esc(txt) + '</p></div>'; }
+  function retrato(txt) { var u = PUESTO[S.f] || PUESTO.A; return '<div class="jg-retrato"><span class="ini" aria-hidden="true">' + u[1] + '</span><p><b>' + u[0].replace(/^(La|El) /, function (m, x) { return ''; }).replace(/^./, function (c) { return c.toUpperCase(); }) + '</b>' + esc(txt) + '</p></div>'; }
   function mandoMapa() { return smMapa() + mandoCampana(); }
   function mandoCampana() {
     var JE = A.JE(), b = Juego.campanaBase(JE.semilla);
@@ -9208,6 +9271,7 @@ var JuegoHUD = (function () {
       (l.length > 1 && r.enCurso ? '<section class="sm-sim"><p class="sm-st">¿Cuánto vale ' + (sl ? 'su' : 'tu') + ' último cambio en una semana entera?</p><div id="sm-sim"></div><p><button type="button" data-acc="sem-simular">Simular la semana</button></p></section>' : '') +
       smProcesos(u) + '<h3>Historial</h3>' + smHistorial(l) + smCopia() +
       '<p class="nota">Cada proceso rinde según ' + (sl ? 'su' : 'tu') + ' código: con las mismas operaciones que la referencia, al 100 %; con el doble, al 50 %. Si cada operación tarda más (copias, memoria), rinde menos. Son euros del juego y no cuentan para la nota.</p>');
+    pliegue(b, sl ? 'Su semana' : 'Mi semana');
   }
   /* seguir en otro dispositivo: la copia viaja en un fichero que guarda el propio estudiante */
   var COPIA = null;
@@ -9274,17 +9338,42 @@ var JuegoHUD = (function () {
   }
   /* tarjeta de encargo: la historia, la foto, lo que hereda y «Empezar el día» */
   function procesoHTML(f) { return practicasDe(f).map(function (p) { return '<span>Práctica ' + p.slice(1) + ' → ' + esc(PROCESOS[p]) + '</span>'; }).join(''); }
+  /* quién te hace el encargo en cada fase (puestos, sin nombres) */
+  var PUESTO = { A: ['La jefa de sistemas', 'JS'], B: ['La jefa de sistemas', 'JS'], C: ['La encargada de báscula', 'EB'], D: ['El maestro de almazara', 'MA'], E: ['La responsable de calidad', 'RC'], F: ['La técnica de laboratorio', 'TL'], G: ['La responsable de calidad', 'RC'], H: ['La jefa de sistemas', 'JS'], final: ['La presidenta del Consejo Rector', 'PC'] };
+  /* el encargo, dicho por quien lo pide */
+  var PEDIDO = {
+    A: '«El año pasado, en pleno pico, el ticket de báscula tardaba veinte segundos y a las seis de la tarde el servidor se cayó. Cada lote busca a su socio recorriendo el padrón entero. Necesito que lo encuentre al momento, también con 4.000 lotes al día.»',
+    B: '«La prueba de resistencia se cayó al séptimo día. El registro de lotes tiene que aguantar la campaña entera: apuntar cada lote al final, consultarlo y anularlo sin que la báscula espere.»',
+    C: '«Tengo la cola descolocada y casi se nos cuela un remolque de suelo en la tolva de vuelo. Decide en qué orden se muele lo que espera en el patio: si la aceituna espera demasiado, pierde el virgen extra.»',
+    D: '«Llevo cuarenta y ocho partidas apuntadas en una pizarra. Y cada día se dan de alta unas sesenta personas socias: cada lote tiene que encontrar la suya para la liquidación, y enseguida.»',
+    E: '«He tardado una mañana entera en cruzar a mano los códigos de un lote. Si llega una alerta sanitaria, necesito saber al momento de qué partida es cada botella.»',
+    F: '«Un depósito tiene un residuo por encima del límite, y desde entonces ha habido trasiegos y envasados. Hay que encontrar todo lo que tocó antes de que salga por la puerta, sin bloquear de más.»',
+    G: '«Llevamos diez días de lluvia y hay repilo. Marco los focos en la tableta y necesito las parcelas a menos de 500 metros de cada uno. Si la consulta tarda, esa zona se queda fuera del plan.»',
+    H: '«El histórico de veinte campañas está en el sótano, en ficheros sin índice. No cabe en memoria y cada acceso a disco cuesta: cuenta los accesos, no las comparaciones.»',
+    final: '«La auditora del Consejo Regulador llega en pleno pico: 4.000 lotes al día durante tres días. Todo lo que habéis montado tiene que aguantar a la vez.»'
+  };
+  function vozHTML(p, txt) { var u = PUESTO[p] || PUESTO.A; return '<div class="ini-voz"><span class="ini-av" aria-hidden="true">' + u[1] + '</span><p><b>' + u[0] + '</b>' + txt + '</p></div>'; }
+  /* lo que se juega la almazara en el proceso de la práctica: el mismo modelo que «Mi semana» */
+  function enJuegoHTML(p) {
+    var a = p !== 'final' && prActiva(p), eu = a && Guia[a.p] ? A.gDia() / Semana.PR.length : 0; if (!eu) return '';
+    var u = a.estado === 'lista' ? Math.round(eu * Semana.rinde(a.k)) : Math.round(eu * Semana.SIN);
+    return '<p class="ini-din"><span class="ini-k">Lo que se juega la almazara</span>' + (a.estado === 'lista' ? 'Con tu código, la almazara gana con este proceso <b>' + nf(u) + ' € al día</b>' + (u < eu * 0.99 ? '; con uno como el de la referencia, <b>' + nf(Math.round(eu)) + ' €</b>.' : ', lo mismo que la referencia.') : 'Con el sistema antiguo, la almazara solo asume parte del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b> (ingresos menos costes). Con un buen código lo asumiría todo: <b>' + nf(Math.round(eu)) + ' €</b>.') + '</p>';
+  }
   function inicio(p) {
-    var pg = pagina(p), img = pg && pg.querySelector('.ap-lamina img'), her = [];
+    S.ini = { p: p, i: p !== 'final' && (prLista(p) || A.JE().ult[p]) ? 1 : 0 };
+    pintarIni();
+  }
+  function pintarIni() {
+    var p = S.ini.p, i = S.ini.i, pg = pagina(p), img = pg && pg.querySelector('.ap-lamina img'), her = [];
     if (p !== 'final') { var d = document.createElement('div'); d.innerHTML = A.heredaHTML(p); d.querySelectorAll('tbody tr').forEach(function (tr) { var c = tr.children; if (c.length === 3 && c[2].textContent.trim()) her.push([c[0].textContent, c[1].textContent, c[2].textContent]); }); }
     var box = q('#jg-inicio');
     var gp = p !== 'final' && prActiva(p); gp = gp && Guia[gp.p] ? gp.p : null;
-    box.innerHTML = '<div class="ini-cab">' + (img ? '<img src="' + img.getAttribute('src') + '" alt="" class="ini-foto">' : '') + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre · ' : 'Fase ' + p + ' · ') + esc(A.fechaCorta(Juego.APERTURA[p])) + '</p><h2 id="jg-ini-tit">' + esc(p === 'final' ? 'El pico de diciembre' : REL_T[p]) + '</h2>' + (p !== 'final' && practicasDe(p).length ? '<p class="ini-proc">' + procesoHTML(p) + '</p>' : '') + (gp ? '' : '<p class="ini-h">' + esc(historia(p)) + '</p>') + '</div></div>' +
-      (p === 'final' ? iniCampana() : iniGuia(p) + iniPractica(p)) +
-      (gp ? '<details class="gu"><summary>La historia y el sector</summary><p>' + esc(historia(p)) + '</p>' + (sectorDe(p) ? '<p><b>En el sector:</b> ' + esc(sectorDe(p).ancla) + '</p>' : '') + '</details>' : '') +
-      (her.length && !gp ? '<div class="ini-her"><p class="ini-k">Lo que heredas</p><ul>' + her.slice(0, 3).map(function (r) { return '<li><span>' + esc(r[1]) + ' <small>' + esc(r[0]) + '</small></span><b>' + esc(r[2]) + '</b></li>'; }).join('') + '</ul></div>' : '') +
-      '<p class="ini-acc">' + accInicio(p) + '</p>';
-    box.hidden = false; J.classList.add('con-inicio');
+    var cab = '<div class="ini-cab">' + (img && !i ? '<img src="' + img.getAttribute('src') + '" alt="" class="ini-foto">' : '') + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre · ' : 'Fase ' + p + ' · ') + esc(A.fechaCorta(Juego.APERTURA[p])) + ' · ' + (i + 1) + ' de 2</p><h2 id="jg-ini-tit">' + esc(i ? (p === 'final' ? 'Qué tienes que hacer' : gp ? 'Tu práctica' : 'Qué tienes que hacer') : (p === 'final' ? 'El pico de diciembre' : REL_T[p])) + '</h2>' + (p !== 'final' && practicasDe(p).length ? '<p class="ini-proc">' + procesoHTML(p) + '</p>' : '') + '</div></div>';
+    if (!i) box.innerHTML = cab + vozHTML(p, esc((p !== 'final' && A.encargoCurso(p)) || PEDIDO[p] || historia(p))) + enJuegoHTML(p) +
+      '<p class="ini-acc"><button type="button" class="pri" data-acc="ini-sig">Siguiente</button></p>';
+    else box.innerHTML = cab + (p === 'final' ? iniCampana() : iniGuia(p) + iniPractica(p)) + (gp && i ? enJuegoHTML(p) : '') +
+      '<p class="ini-acc">' + accInicio(p) + '</p><p class="ini-vuelve"><button type="button" class="lnk" data-acc="ini-ant">Volver al encargo</button></p>';
+    pliegue(box, (p === 'final' ? 'Campaña' : 'Fase ' + p) + ' · ' + (i ? 'tu práctica' : 'el encargo')); box.hidden = false; J.classList.add('con-inicio');
     var b = box.querySelector('.ini-acc .pri'); if (b && !enCajon()) b.focus({ preventScroll: true });
   }
   /* qué se puede hacer al empezar: si la estructura la fija el profesorado, lo principal es el código propio */
@@ -9310,6 +9399,45 @@ var JuegoHUD = (function () {
 
   /* ---------- aviso breve sobre el mundo ---------- */
   var avisoT = 0;
+  /* a una cuarta parte del día, quien te hizo el encargo te cuenta qué está pasando y qué puedes hacer */
+  var popT = 0;
+  /* lo que se nota en la almazara cuando el proceso rinde menos: f = parte que se pierde (0 = como la referencia) */
+  var EFECTO = {
+    P1: [12, function (n) { return n + (n === 1 ? ' remolque espera' : ' remolques esperan') + ' en la báscula a que salga el ticket, con sus tractoristas parados'; }],
+    P2: [6, function (n) { return 'la descarga va a trompicones: ' + n + (n === 1 ? ' peón espera' : ' peones esperan') + ' a que el registro apunte cada lote'; }],
+    P3: [20, function (n) { return n + (n === 1 ? ' persona socia espera' : ' personas socias esperan') + ' en la oficina porque la liquidación tarda en encontrarlas'; }],
+    P4: [8, function (n) { return 'la tolva se queda sin aceituna a ratos y ' + n + (n === 1 ? ' operario de molienda se queda' : ' operarios de molienda se quedan') + ' sin trabajo'; }],
+    P5: [10, function (n) { return 'la línea de envasado se para mientras se busca el lote: ' + n + (n === 1 ? ' trabajador sin trabajo' : ' trabajadores sin trabajo'); }],
+    P6: [5, function (n) { return n + (n === 1 ? ' cuadrilla espera' : ' cuadrillas esperan') + ' en el tajo sin saber a qué parcelas ir'; }]
+  };
+  function mayus(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+  function efectoTxt(pr, k) { var e = EFECTO[pr], f = 1 - Semana.rinde(k == null ? null : k); if (!e || f < 0.08) return ''; return e[1](Math.max(1, Math.round(e[0] * f))); }
+  /* toda ventana se puede plegar a una barra con su título y volver a desplegar */
+  var PLIEGA = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5l3 3 3-3"/></svg>';
+  function pliegue(box, tit) {
+    box.classList.remove('plegada'); var v = box.querySelector(':scope > .pl-v');
+    if (!v) { box.insertAdjacentHTML('afterbegin', '<button type="button" class="pl-v" data-acc="plegar-v" aria-expanded="true" aria-label="Plegar la ventana" title="Plegar">' + PLIEGA + '</button><p class="pl-t"></p>'); v = box.querySelector(':scope > .pl-v'); }
+    v.setAttribute('aria-expanded', 'true'); v.setAttribute('aria-label', 'Plegar la ventana'); box.querySelector(':scope > .pl-t').textContent = tit;
+  }
+  function plegarVentana(b) {
+    var box = b.closest('.panel'); if (!box) return; var pl = box.classList.toggle('plegada');
+    b.setAttribute('aria-expanded', String(!pl)); b.setAttribute('aria-label', pl ? 'Desplegar la ventana' : 'Plegar la ventana'); b.title = pl ? 'Desplegar' : 'Plegar';
+    if (box.id === 'jg-pop') clearTimeout(popT);
+    J.classList.toggle('ventana-plegada', !!J.querySelector('.jg-inicio.plegada:not([hidden]),.jg-informe.plegada:not([hidden])'));
+  }
+  function cerrarPop() { clearTimeout(popT); var b = q('#jg-pop'); if (b) { b.hidden = true; b.innerHTML = ''; } }
+  function popDia() {
+    var p = S.f, c = S.cmp, a = prActiva(p), b = q('#jg-pop'), h = '', bt = ''; if (!b || p === 'final' || !a || !Guia[a.p]) return;
+    if (c && c.eu) {
+      var d = c.euYo - c.eu;
+      if (c.k > 1.5) { h = '«El servidor no da abasto: tu ' + esc(nomCorto(c.p)) + ' hace ' + veces(c.k) + ' las operaciones de la referencia.» ' + esc(mayus(efectoTxt(c.p, c.k))) + '. A este ritmo, la almazara gana <b>' + nf(-d) + ' € menos al día</b>: ahorra costes en lo que no procesa, pero pierde más en ingresos.'; bt = puedeCod() && !A.soloLectura() ? '<button type="button" class="pri" data-acc="codigo" data-pr="' + c.p + '">Mejorar mi código</button>' : ''; }
+      else if (c.k > 1.15) h = '«Vamos bien, pero aún gastas ' + veces(c.k) + ' las operaciones de la referencia.» Te falta poco para el virgen extra' + (d < 0 ? ': son <b>' + nf(-d) + ' € al día</b>' : '') + '.';
+      else h = '«Así sí: el servidor va holgado.» Tu código asume todo el trabajo y la almazara gana <b>' + nf(c.euYo) + ' € al día</b> con este proceso.';
+    } else if (puedeCod() && !A.soloLectura()) { h = '«Esto es el sistema antiguo: así trabajamos hoy.» ' + esc(mayus(efectoTxt(a.p, null))) + '. Con tu código, la almazara podría asumir todo ese trabajo y ganar el doble. Prográmalo y lo verás funcionar aquí mismo.'; bt = '<button type="button" class="pri" data-acc="codigo" data-pr="' + a.p + '">Programar mi código</button>'; }
+    if (!h) return;
+    b.innerHTML = '<button type="button" class="pop-x" data-acc="pop-x" aria-label="Cerrar el aviso">×</button>' + vozHTML(p, h) + (bt ? '<p class="pop-acc">' + bt + '<button type="button" data-acc="pop-x">Seguir mirando</button></p>' : '');
+    pliegue(b, 'Aviso: ' + (PUESTO[p] || PUESTO.A)[0].toLowerCase()); b.hidden = false; clearTimeout(popT); popT = setTimeout(function () { if (!b.matches(':hover') && !b.contains(document.activeElement)) cerrarPop(); }, 14000);
+  }
   function aviso(t, ms) { var a = q('#jg-aviso'); a.textContent = t; a.hidden = false; a.classList.remove('sale'); clearTimeout(avisoT); avisoT = setTimeout(function () { a.classList.add('sale'); avisoT = setTimeout(function () { a.hidden = true; }, 220); }, ms || 2200); }
   /* «En el sector»: la primera frase hace de ancla */
   function sectorDe(p) {
@@ -9368,13 +9496,19 @@ var JuegoHUD = (function () {
   }
 
   /* ---------- la mano de cartas ---------- */
+  /* en las fases con práctica, las estructuras se abren cuando el estudiante ha ejecutado su propio código */
+  function hechaPr(p) { var ps = practicasDe(p).filter(function (x) { return Guia[x]; }), pr = A.JE().pr || {}; return !ps.length || !puedeCod() || A.soloLectura() || A.fijada(p, CARTAS[p].ctl) || ps.some(function (x) { return pr[x]; }); }
+  function prDe(p) { return practicasDe(p).filter(function (x) { return Guia[x]; })[0]; }
   function abierta(p, v, i) {
+    if (!hechaPr(p)) return A.JE().dec[p][CARTAS[p].ctl] === v;
+    if (practicasDe(p).some(function (x) { return Guia[x]; })) return true;
     var lst = Object.keys(CARTAS[p].c), d = A.JE().dec[p];
     return p === 'A' || A.fijada(p, CARTAS[p].ctl) || i < 2 || d[CARTAS[p].ctl] === v || (probadas[p] && probadas[p][lst[i - 1]]) || A.JE().sup[p];
   }
   function probar(p) { probadas[p] = probadas[p] || {}; probadas[p][A.JE().dec[p][CARTAS[p].ctl]] = 1; guardarProbadas(); }
   function pintarBandeja() {
     var p = S.f, b = q('#jg-bandeja'), aj = q('#jg-ajustes');
+    if (p !== 'final') { var hp = hechaPr(p); if (hp && S.cerr === p) setTimeout(function () { aviso('Ya puedes cambiar de estructura en las cartas y ver cómo cambia lo que gana la almazara.', 6000); }, 600); S.cerr = hp ? null : p; }
     if (p === 'final') {
       b.innerHTML = '<div class="mano mano-final" role="list" aria-label="Tus cartas en las ocho fases">' + FASES.map(function (f, i) { var c = CARTAS[f], v = A.JE().dec[f][c.ctl], cat = A.categoria(f); return '<button type="button" role="listitem" class="carta carta-mini" data-ir="' + f + '" style="' + abanico(i, 8) + '">' + cabecera(f, v) + '<span class="c-letra">' + f + '</span>' + figura(f, v) + '<span class="c-tit">' + esc(c.c[v][0]) + '</span><span class="c-cat">' + gota(cat) + (cat ? CAT[cat] : 'Sin jugar') + '</span></button>'; }).join('') + '</div>';
       aj.hidden = true; return;
@@ -9382,7 +9516,7 @@ var JuegoHUD = (function () {
     var C = CARTAS[p], d = A.JE().dec[p], ctl = Juego.DECISIONES[p].filter(function (c) { return c.id === C.ctl; })[0], opt = ctl.op.map(function (o) { return o[0]; }), fj = A.fijada(p, C.ctl);
     b.innerHTML = '<div class="mano' + (fj ? ' mano-fija' : '') + '" role="radiogroup" aria-label="' + esc(ctl.etq) + '">' + opt.map(function (v, i) {
       var k = C.c[v], ab = abierta(p, v, i), sel = d[C.ctl] === v;
-      if (!ab) return '<button type="button" class="carta cerrada" role="radio" aria-checked="false" aria-disabled="true" data-carta="' + v + '" style="' + abanico(i, opt.length) + '"><span class="c-dorso">' + CANDADO + '<span>Se abre al probar «' + esc(C.c[opt[i - 1]][0]) + '»</span></span><span class="sr">' + esc(k[0]) + ', bloqueada</span></button>';
+      if (!ab) return '<button type="button" class="carta cerrada" role="radio" aria-checked="false" aria-disabled="true" data-carta="' + v + '" style="' + abanico(i, opt.length) + '"><span class="c-dorso">' + CANDADO + '<span>' + (hechaPr(p) ? 'Se abre al probar «' + esc(C.c[opt[i - 1]][0]) + '»' : 'Se abre con tu Práctica ' + prDe(p).slice(1)) + '</span></span><span class="sr">' + esc(k[0]) + ', bloqueada</span></button>';
       if (fj && !sel) return '<button type="button" class="carta consulta" role="radio" aria-checked="false" aria-disabled="true" data-consulta="' + v + '" title="' + esc(k[2]) + '" aria-description="Solo para consultar: la estructura la fija el profesorado. ' + esc(k[1] + '. ' + k[2]) + '" style="' + abanico(i, opt.length) + '">' + cabecera(p, v) + figura(p, v) + '<span class="c-tit">' + esc(k[0]) + '</span><span class="c-coste">' + esc(k[1]) + '</span><span class="c-ej">' + esc(k[2]) + '</span></button>';
       return '<button type="button" class="carta' + (sel ? ' elegida' : '') + '" role="radio" aria-checked="' + sel + '" data-carta="' + v + '" title="' + esc(k[2]) + '" aria-description="' + esc(k[1] + '. ' + k[2]) + '" style="' + abanico(i, opt.length) + '">' + (sel ? fj ? '<span class="c-uso c-prof">' + CANDADO + 'Configuración del profesorado</span>' : '<span class="c-uso">En uso</span>' : '') +
         cabecera(p, v) + figura(p, v) + '<span class="c-tit">' + esc(k[0]) + '</span><span class="c-coste">' + esc(k[1]) + '</span><span class="c-ej">' + esc(k[2]) + '</span></button>';
@@ -9487,12 +9621,14 @@ var JuegoHUD = (function () {
     if (!S.cmp) { b.hidden = true; b.innerHTML = ''; return; }
     var c = S.cmp, l = A.ejecuciones(c.p), u = l[l.length - 1];
     c.tz = A.trazaCorta ? A.trazaCorta(c.p) : null; c.esT = -1;
+    c.eu = Math.round(A.gDia() / Semana.PR.length); c.euYo = Math.round(c.eu * Semana.rinde(c.k * Math.max(1, Math.min(2, Math.round((c.vt || 1) * 4) / 4))));
     c.antK = u && Math.abs(u.k - c.k) > 0.005 ? u.k : l.length > 1 && Math.abs(l[l.length - 2].k - c.k) > 0.005 ? l[l.length - 2].k : null;
     function carril(id, n, k) { return '<div class="du-f du-' + id + '"><span class="du-n">' + n + '<small>' + (id === 'ref' ? 'la marca a igualar' : 'operaciones ' + veces(k)) + '</small></span><span class="du-c"><span class="du-b" data-k="' + k + '">' + Estructura.icono(c.p) + '</span></span><b>0 %</b></div>'; }
     b.innerHTML = (c.tz ? '<figure class="es-f es-' + c.p + '"><figcaption><b>' + (A.soloLectura() ? 'Su código' : 'Tu código') + ' por dentro</b></figcaption><div class="es-d"></div><p class="es-p"><span class="es-c"></span><b class="es-n"></b></p></figure>' : '') +
       '<div class="du-d"><p class="cmp-t"><b>' + nomPr(c.p) + '</b> · ' + esc(Guia[c.p] ? Guia[c.p].tit : '') + '</p>' + carril('yo', A.soloLectura() ? 'Su código' : 'Tu código', c.k) + (c.antK ? carril('ant', A.soloLectura() ? 'Su versión anterior' : 'Tu versión anterior', c.antK) : '') + carril('ref', 'Referencia', 1) +
-      '<p class="du-x">' + duFrase(c.k) + '</p></div>';
-    b.classList.toggle('con-es', !!c.tz); b.hidden = false; plegarUno('obj'); plegarUno('mando'); margenes();
+      '<p class="du-e"><span>' + (A.soloLectura() ? 'Con su código' : 'Con tu código') + ', la almazara lleva ganados <b class="du-ey">0 €</b></span><span>con la referencia, <b class="du-er">0 €</b></span></p>' +
+      '<p class="du-x">' + duFrase(c.k) + '</p><p class="du-s"><button type="button" data-acc="saltar">Ir al informe</button></p></div>';
+    pliegue(b, (A.soloLectura() ? 'Su código' : 'Tu código') + ' frente a la referencia'); b.classList.toggle('con-es', !!c.tz); b.hidden = false; plegarUno('obj'); plegarUno('mando'); margenes();
   }
   function nomPr(p) { return 'Práctica ' + p.slice(1) + (Estructura.NOM[p] ? ', ' + Estructura.NOM[p].toLowerCase().replace('avl', 'AVL') : ''); }
   function duFrase(k) {
@@ -9509,6 +9645,7 @@ var JuegoHUD = (function () {
       var ps = Math.floor(p * 24 * (S.reducido || SUAVE.matches ? 1 : 24));
       if (ps !== c.esT) { c.esT = ps; var dd = A.JE().dec, z = Estructura.pinta(c.p, c.tz, SUAVE.matches ? (Math.floor(p * 24) + 0.95) / 24 : p, { pila: dd.C.patio === 'pila', sondeo: dd.E.sondeo }); if (z) { b.querySelector('.es-d').innerHTML = z.d; b.querySelector('.es-c').textContent = z.c; b.querySelector('.es-n').textContent = nf(z.n) + ' ' + z.un; } }
     }
+    var ey = b.querySelector('.du-ey'), er = b.querySelector('.du-er'); if (ey && c.eu) { ey.textContent = nf(c.euYo * p) + ' €'; er.textContent = nf(c.eu * p) + ' €'; ey.parentNode.classList.toggle('peor', c.euYo < c.eu * 0.99); }
     var mn = Math.min(1, c.k, c.antK || 1);
     b.querySelectorAll('.du-b').forEach(function (x) { var v = Math.min(100, 100 * p * mn / +x.getAttribute('data-k')); x.style.width = v.toFixed(1) + '%'; x.parentNode.nextSibling.textContent = Math.round(v) + ' %'; });
   }
@@ -9698,7 +9835,7 @@ var JuegoHUD = (function () {
     S.t0 = ts.length ? ts[0] : 0; S.t1 = ts.length ? ts[ts.length - 1] : 1; if (S.t1 <= S.t0) S.t1 = S.t0 + 1;
     if (!S.esperando) S.pausa = false;
     S.diaAnt = null; J.removeAttribute('data-dia'); S.tramo = null; S.vivoUlt = null; S.cartas = 1; J.classList.remove('apura');
-    S.t = S.t0; S.idx = 0; S.fin = false; S.muestras = []; S.rxT = -1; S.informe = false; S.ultEv = null;
+    S.popHecho = false; cerrarPop(); S.t = S.t0; S.idx = 0; S.fin = false; S.muestras = []; S.rxT = -1; S.informe = false; S.ultEv = null;
     if (p !== 'final') probar(p);
     var est0 = q('#jg-est'); if (est0) est0.textContent = ''; var pt0 = q('#jg-prog-t'); if (pt0) pt0.textContent = S.esperando ? 'Antes de empezar' : 'Día en curso';
     q('#jg-escena').setAttribute('data-fase', p); montada();
@@ -9729,6 +9866,7 @@ var JuegoHUD = (function () {
     while (S.idx < S.ev.length && S.ev[S.idx].t <= S.t) { var e = S.ev[S.idx++]; S.ultEv = e; if (/pesada|registro|consulta|cierre/.test(e.tipo) && S.sonido && performance.now() - ultClic > 90) { ultClic = performance.now(); clic1(); } }
     var p = Math.max(0, Math.min(1, (S.t - S.t0) / (S.t1 - S.t0)));
     reloj(); cuenta(p); vivo(p);
+    if (!S.popHecho && p > 0.22 && !S.esperando && !S.fin && !S.tour) { S.popHecho = true; popDia(); }
     var b = q('#jg-prog-b'); if (b) b.style.width = (100 * p).toFixed(1) + '%';
     var n = q('#jg-prog-n'); if (n) n.textContent = Math.round(100 * p) + ' %';
     q('#jg-pill').textContent = Math.round(100 * p) + ' % del día';
@@ -9791,7 +9929,7 @@ var JuegoHUD = (function () {
 
   /* ---------- fin del día: informe centrado con la categoría y las cifras que ruedan ---------- */
   function finDia() {
-    pararReloj(); S.fin = true; S.t = S.t1; tic(); marcaVivo(); J.classList.remove('apura');
+    cerrarPop(); pararReloj(); S.fin = true; S.t = S.t1; tic(); marcaVivo(); J.classList.remove('apura');
     var p = S.f, cat, txt;
     if (p === 'final') { cat = S.camp.objetivo.ok ? (denominacion() ? 'virgen_extra' : 'virgen') : 'lampante'; txt = S.camp.objetivo.texto; }
     else { cat = A.categoria(p); txt = S.R[p].objetivo.texto; }
@@ -9827,22 +9965,87 @@ var JuegoHUD = (function () {
     var ps = Object.keys(u).filter(function (k) { return u[k].usada; }); if (!ps.length) return '';
     return '<p class="inf-pr"><b>Con tu práctica en C++.</b> ' + esc(ps.map(function (k) { return (S.prTxt && S.prTxt[k]) || Juego.PRACTICA_NOM[k] + ': operaciones de tu estructura ×' + A.nf(u[k].k, 2) + ' frente a la referencia.'; }).join(' ')) + '</p>';
   }
+  /* ---------- cómo crece tu código: tu programa con la octava parte de los datos, la cuarta, la mitad y todos ---------- */
+  var CURVA = { P1: ['personas en el padrón', 'n log n', function (s) { return s * Math.log2(Math.max(2, 2000 * s)) / Math.log2(2000); }], P2: ['operaciones del registro', 'O(1)', function () { return 1; }],
+    P3: ['personas en el índice', 'n log n', function (s) { return s * Math.log2(Math.max(2, 2000 * s)) / Math.log2(2000); }], P4: ['lotes en el patio', 'n', function (s) { return s; }],
+    P5: ['de la tabla ocupada', '', null], P6: ['parcelas en el término', 'n', function (s) { return s; }] };
+  function recorta(p, txt, s) {
+    var L = txt.split('\n'), out = [], sec = null, bloques = {}, orden = [];
+    L.forEach(function (l) { if (l.charAt(0) === '@') { sec = l.slice(1); orden.push(sec); bloques[sec] = []; } else if (sec === null) out.push(l); else if (l !== '') bloques[sec].push(l); });
+    var corta = { P1: ['padron', 'consultas'], P2: ['operaciones'], P3: ['padron', 'operaciones'], P4: ['lotes'], P5: ['codigos'], P6: ['parcelas'] }[p] || [];
+    corta.forEach(function (k) { if (bloques[k]) bloques[k] = bloques[k].slice(0, Math.max(1, Math.round(bloques[k].length * s))); });
+    if (p === 'P5' && bloques.consultas) { var hay = {}; bloques.codigos.forEach(function (l) { hay[l.split(';')[0]] = 1; }); bloques.consultas = bloques.consultas.filter(function (k) { return hay[k]; }); }
+    orden.forEach(function (k) { out.push('@' + k); out = out.concat(bloques[k]); });
+    return { txt: out.join('\n') + '\n', n: p === 'P5' ? Math.round(100 * s * A.JE().dec.E.alfa) : (bloques[corta[0]] || []).length };
+  }
+  function curvaHTML(c) {
+    if (!CURVA[c.p] || !puedeCod() || A.soloLectura()) return '';
+    return '<section class="inf-cur" id="inf-cur"><p><b>¿Cómo crece ' + (c.k > 1.5 ? 'tu código' : 'tu código cuando hay más datos') + '?</b> Ejecuta tu programa con la octava parte de los datos, la cuarta, la mitad y todos, y mira cómo suben sus operaciones.</p><p><button type="button" data-acc="curva" data-pr="' + c.p + '">Ver cómo crece</button></p><div class="cur-g"></div></section>';
+  }
+  function curva(b) {
+    var p = b.getAttribute('data-pr'), sec = q('#inf-cur'), P = A.plataforma(), fs = cod().leerCodigo(P && P.usuario ? P.usuario.usuario : '', p), g = sec && sec.querySelector('.cur-g');
+    if (!g) return; if (!fs) { g.innerHTML = '<p>Abre tu código una vez en el editor para poder medirlo.</p>'; return; }
+    var base = Juego.entradaPractica(A.JE().semilla, A.JE().dec, p), escalas = [0.125, 0.25, 0.5, 1], pts = [], refT = Juego.practica ? null : null;
+    var mRef = /ref_ops=(\d+)/.exec(base), ref = mRef ? +mRef[1] : 0;
+    b.disabled = true;
+    (function sig(i) {
+      if (i >= escalas.length) { b.disabled = false; b.textContent = 'Medir otra vez'; g.innerHTML = curvaSVG(p, pts, ref); return; }
+      var r = recorta(p, base, escalas[i]); g.innerHTML = '<p role="status">Ejecutando con ' + (p === 'P5' ? 'la tabla al ' + r.n + ' %' : nf(r.n) + ' ' + CURVA[p][0]) + ' (' + (i + 1) + ' de 4)…</p>';
+      cod().medir(p, fs, r.txt, function () {}).then(function (x) {
+        var o = null; try { o = JSON.parse(x.json); } catch (e) { o = null; }
+        if (!x.ok || !o) { b.disabled = false; g.innerHTML = '<p>No se ha podido ejecutar con menos datos: ' + esc(x.mensaje || 'el programa no ha escrito su resultado') + '</p>'; return; }
+        var sA = p === 'P2' && o.traza && o.traza.sumas && o.traza.sumas.A, ops = sA && sA.n ? ((+sA.pasos || 0) + (+sA.accesos || 0)) / sA.n : Juego.opsAlumno(p, o.operaciones), nc = p === 'P5' ? Math.max(1, (o.respuestas && o.respuestas.partidas || []).length) : 1;
+        pts.push({ s: escalas[i], n: r.n, ops: p === 'P5' ? ops / nc : ops }); sig(i + 1);
+      });
+    })(0);
+  }
+  function curvaSVG(p, pts, ref) {
+    var C = CURVA[p], W = 320, H = 170, mx = 0, f = C[2], rs = p === 'P2' ? pts.map(function () { return 1; }) : f && ref ? pts.map(function (x) { return ref * f(x.s); }) : null;
+    pts.forEach(function (x, i) { mx = Math.max(mx, x.ops, rs ? rs[i] : 0); }); mx = mx || 1;
+    var X = function (s) { return 36 + (W - 50) * s; }, Y = function (v) { return H - 26 - (H - 40) * v / mx; };
+    var lin = function (vs, cl) { return '<polyline class="' + cl + '" points="' + pts.map(function (x, i) { return X(x.s).toFixed(1) + ',' + Y(vs[i]).toFixed(1); }).join(' ') + '"/>' + pts.map(function (x, i) { return '<circle class="' + cl + '" cx="' + X(x.s).toFixed(1) + '" cy="' + Y(vs[i]).toFixed(1) + '" r="4"/>'; }).join(''); };
+    var yo = pts.map(function (x) { return x.ops; }), u = pts[pts.length - 1], m = pts[pts.length - 2], fx = m && m.ops ? u.ops / m.ops : 0, fr = rs ? rs[rs.length - 1] / rs[rs.length - 2] : 0;
+    var txt = p === 'P2' ? 'Para añadir cada lote, tu lista da ' + nf(u.ops, u.ops < 10 ? 1 : 0) + ' pasos con todos los datos y ' + nf(m.ops, m.ops < 10 ? 1 : 0) + ' con la mitad' + (u.ops > 1.5 * m.ops ? ': cuanto más larga es la lista, más le cuesta. La referencia añade cada lote en 1 paso, tenga los lotes que tenga.' : ': lo mismo con pocos lotes que con muchos, como la referencia.') : p === 'P5' ? 'Con la tabla más llena, ' + (u.ops > 2.5 * pts[0].ops ? 'cada búsqueda mira bastantes más casillas: los códigos se amontonan.' : 'cada búsqueda apenas mira más casillas: los códigos se reparten bien.') + ' Mira ' + nf(u.ops, 1) + ' casillas por búsqueda con la tabla al ' + u.n + ' %.'
+      : 'Al pasar de la mitad de los datos a todos, tus operaciones se multiplican por ' + nf(fx, 1) + (fr ? '; con un algoritmo de ' + C[1] + ', por ' + nf(fr, 1) : '') + '.' + (fr && fx > fr * 1.3 ? ' Tu código crece más deprisa: con más datos, la diferencia será aún mayor.' : fr ? ' Tu código crece al mismo ritmo que la referencia.' : '');
+    return '<svg class="cur-s" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(txt) + '"><path class="cur-ej" d="M36 ' + (H - 26) + 'H' + (W - 10) + 'M36 ' + (H - 26) + 'V8"/>' +
+      (rs ? lin(rs, 'cur-r') : '') + lin(yo, 'cur-y') + pts.map(function (x) { return '<text x="' + X(x.s).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + (p === 'P5' ? x.n + ' %' : nf(x.n)) + '</text>'; }).join('') + '</svg>' +
+      '<p class="cur-l"><span class="cur-ly"></span>Tu código' + (p === 'P2' ? ' (pasos para añadir un lote)' : '') + (rs ? ' <span class="cur-lr"></span>' + (p === 'P2' ? 'La referencia, 1 paso' : 'Lo que crece la referencia (' + C[1] + ')') : '') + '</p><p>' + esc(txt) + '</p>';
+  }
+  /* lo que tu código le hace ganar o perder a la almazara: el mismo modelo que «Mi semana» */
+  function dineroHTML(p, c) {
+    if (!c.eu) return '';
+    var d = c.euYo - c.eu, dias = 7, t = A.soloLectura() ? 'su' : 'tu', T = A.soloLectura() ? 'Su' : 'Tu', ob = S.R[p] && S.R[p].objetivo, sat = ob && !ob.ok && /umbral|límite|tableta/.test(ob.texto) ? ob.texto.replace(/^Objetivo no cumplido: /, '') : '', h;
+    /* cuenta del proceso: ingresos por lo que asume, costes de procesarlo (60 % de los ingresos, supuesto del juego), ganancia */
+    var f = c.euYo / c.eu, MG = 0.4, iR = c.eu / MG, iY = iR * f, asume = function (x) { return x > 1.005 ? 'todos los lotes y un ' + Math.round(100 * (x - 1)) + ' % más' : Math.round(100 * Math.min(1, x)) + ' %'; };
+    var cuenta = '<table class="inf-cta"><thead><tr><th></th><th>' + T + ' código</th><th>Referencia</th></tr></thead><tbody>' +
+      '<tr><th>Trabajo del día que asume</th><td>' + asume(f) + '</td><td>100 %</td></tr>' +
+      '<tr><th>Ingresos</th><td>' + nf(Math.round(iY)) + ' €</td><td>' + nf(Math.round(iR)) + ' €</td></tr>' +
+      '<tr><th>Costes de procesarlo</th><td>−' + nf(Math.round(iY - c.euYo)) + ' €</td><td>−' + nf(Math.round(iR - c.eu)) + ' €</td></tr>' +
+      '<tr class="cta-g"><th>Ganancia al día</th><td>' + nf(c.euYo) + ' €</td><td>' + nf(c.eu) + ' €</td></tr></tbody></table>' + '<p class="cta-n">Supuestos del juego, no datos reales: los costes de procesar son el 60 % de los ingresos, y la parte del trabajo que se asume sale de las operaciones de tu código frente a la referencia. No cuenta para la nota.</p>';
+    if (Math.abs(d) < c.eu * 0.01) h = '<b>Con ' + t + ' código, la almazara asume todo el trabajo del día y gana lo mismo que con la referencia.</b>';
+    else if (d < 0) h = '<b>Con ' + t + ' código, la almazara solo puede asumir el ' + Math.round(100 * f) + ' % del trabajo del día.</b> Se ahorra los costes de lo que no procesa, pero pierde más en ingresos: gana <b>' + nf(-d) + ' € menos al día, ' + nf(-d * dias) + ' € en una semana</b>.';
+    else h = '<b>' + T + ' código asume todo el trabajo del día y aún deja capacidad libre</b> para lotes de otras cooperativas: la almazara gana ' + nf(d) + ' € más al día que con la referencia (' + nf(d * dias) + ' € en una semana).';
+    h += cuenta;
+    return '<div class="inf-din' + (d < -c.eu * 0.01 ? ' peor' : ' mejor') + '"><p>' + h.split('<table')[0] + (efectoTxt(c.p, c.k) ? ' <span class="inf-sat">En la almazara: ' + esc(efectoTxt(c.p, c.k)) + '.</span>' : '') + (sat ? ' <span class="inf-sat">El servidor no da abasto: ' + esc(sat) + '</span>' : '') + '</p>' + (h.indexOf('<table') > 0 ? '<table' + h.split('<table')[1] : '') + '</div>';
+  }
   function informe(p, cat, nombre, txt) {
     var box = q('#jg-informe'), i = PARTES.indexOf(p), sig = PARTES[i + 1], sigAb = sig && A.disponible(sig), cif = p === 'final' ? null : A.cifraClave(p, S.R), c = cuadroFinal();
     var sector = p === 'final' ? null : pagina(p).querySelector('.sector');
+    var mejora = S.cmp && p !== 'final' && cat !== 'virgen_extra' && puedeCod() && !A.soloLectura(), otraE = p !== 'final' && S.cmp && hechaPr(p) && !A.fijada(p, CARTAS[p].ctl) && Object.keys(CARTAS[p].c).length > 1;
     var sd = sectorDe(p), sec = sd ? '<p class="sec-ancla">' + esc(sd.ancla) + '</p>' + (sd.resto ? '<p>' + esc(sd.resto) + '</p>' : '') + (sd.sin ? '<p class="sector-sin">' + sd.sin + '</p>' : '') : '';
     box.innerHTML = '<div class="inf-cat cat-' + cat + '">' + gota(cat, 84) + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre' : 'Fase ' + p + ' · fin del día') + '</p><h2 id="jg-inf-tit">' + nombre + '</h2><p>' + esc(CAT_TXT[cat]) + (S.cartas > 1 ? ' Has usado ' + S.cartas + ' cartas: la categoría es la de la última.' : '') + '</p></div></div>' +
-      (S.cmp && p !== 'final' ? aceitunasHTML(S.cmp) : '') +
+      (S.cmp && p !== 'final' ? dineroHTML(p, S.cmp) + aceitunasHTML(S.cmp) + curvaHTML(S.cmp) + '<details class="gu inf-mas"><summary>Más detalles del día</summary>' : '') +
       (cif ? '<p class="inf-cifra"><b>' + numHTML(cif[0]) + '</b> ' + esc(cif[1]) + '</p>' : '') +
       '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var k = I[0], v = c[k], bv = S.base && S.base[k], m = v != null && bv != null && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null; return '<li' + (m === true ? ' class="t-mejor"' : m === false ? ' class="t-peor"' : '') + '><span>' + I[1] + '</span><b>' + (v == null ? '—' : numHTML(fmt(k, v))) + '</b>' + (bv != null ? '<small>pasada ' + esc(fmt(k, bv)) + (m === true ? ' · <b>mejor</b>' : m === false ? ' · <b>peor</b>' : '') + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (p === 'final' ? momentoCampana(cat) : '') +
       '<p class="inf-obj">' + esc(txt) + '</p>' + (S.cmp && p !== 'final' ? '' : infPractica(p)) +
       (p !== 'final' ? '<p class="inf-ent"><b>Entrega a la ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) + ':</b> ' + esc(cif[0] + ' ' + cif[1]) + '.' + (cat === 'lampante' ? ' La cadena hereda este resultado.' : '') + '</p>' : '') +
-      (S.cmp && p !== 'final' ? '<details class="gu"><summary>Ver todos los números</summary>' + fichaCmp(p, cat) + '</details>' : '') +
+      (S.cmp && p !== 'final' ? fichaCmp(p, cat) : '') +
       (sec ? '<section class="inf-sector" aria-label="En el sector"><p class="ini-k">En el sector</p>' + sec + '</section>' : '') +
-      '<p class="inf-acc">' + (sig ? '<button type="button" class="pri" data-ir="' + sig + '"' + (sigAb ? '' : ' aria-disabled="true"') + '>' + (sigAb ? 'Siguiente: ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) : 'La ' + (sig === 'final' ? 'campaña' : 'fase ' + sig) + ' está cerrada') + '</button>' : '<a class="boton pri" href="#epilogo" data-salir>Ir al epílogo</a>') +
-      (p !== 'final' && prLista(p) && !S.cmp ? '<button type="button"' + (A.fijada(p, CARTAS[p].ctl) ? ' class="pri"' : '') + ' data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>' : '') + '<button type="button" data-acc="repetir">' + (S.cmp ? 'Ejecutar otra vez' : 'Repetir el día') + '</button><button type="button" data-acc="mapa">Volver al mapa</button></p>' +
+      (S.cmp && p !== 'final' ? '</details>' : '') +
+      '<p class="inf-acc">' + (mejora ? '<button type="button" class="pri" data-acc="codigo" data-pr="' + S.cmp.p + '">' + ico(ICO_EJ) + 'Mejorar mi código</button>' : '') + (sig ? '<button type="button"' + (mejora ? '' : ' class="pri"') + ' data-ir="' + sig + '"' + (sigAb ? '' : ' aria-disabled="true"') + '>' + (sigAb ? 'Siguiente: ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) : 'La ' + (sig === 'final' ? 'campaña' : 'fase ' + sig) + ' está cerrada') + '</button>' : '<a class="boton pri" href="#epilogo" data-salir>Ir al epílogo</a>') +
+      (p !== 'final' && prLista(p) && !S.cmp ? '<button type="button"' + (A.fijada(p, CARTAS[p].ctl) ? ' class="pri"' : '') + ' data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>' : '') + (otraE ? '<button type="button" data-acc="otra-carta">Probar otra estructura</button>' : '') + '<button type="button" data-acc="repetir">' + (S.cmp ? 'Ejecutar otra vez' : 'Repetir el día') + '</button><button type="button" data-acc="mapa">Volver al mapa</button></p>' +
       (sig && !sigAb ? '<p class="nota">' + esc(A.cerradaTxt(sig)) + '</p>' : '');
-    box.hidden = false; S.informe = true; J.classList.add('con-informe');
+    pliegue(box, (p === 'final' ? 'Campaña' : 'Fase ' + p) + ' · informe: ' + nombre); box.hidden = false; S.informe = true; J.classList.add('con-informe');
     rodar(box);
     var b = box.querySelector('.inf-acc [data-acc="ejecutar"].pri, .inf-acc .pri, .inf-acc button'); if (b && !enCajon()) b.focus({ preventScroll: true });
   }
@@ -10101,7 +10304,13 @@ var JuegoHUD = (function () {
     switch (b.getAttribute('data-acc')) {
       case 'pausa': pausa(); break;
       case 'empezar': empezar(); break;
+      case 'ini-sig': case 'ini-ant': if (S.ini) { S.ini.i = b.getAttribute('data-acc') === 'ini-sig' ? 1 : 0; pintarIni(); } break;
+      case 'pop-x': cerrarPop(); break;
+      case 'plegar-v': plegarVentana(b); break;
+      case 'otra-carta': var iv = q('#jg-informe > .pl-v'); if (iv && !q('#jg-informe').classList.contains('plegada')) plegarVentana(iv); aviso('Elige otra carta abajo: el día vuelve a empezar y verás cómo cambia la ganancia de la almazara.', 6000); var c1 = q('.mano .carta:not(.elegida):not(.cerrada)'); if (c1) c1.focus({ preventScroll: true }); break;
       case 'ejecutar': ejecutar(); break;
+      case 'saltar': if (!S.fin && !S.esperando) { S.t = S.t1; tic(); finDia(); } break;
+      case 'curva': curva(b); break;
       case 'sonido': S.sonido = !S.sonido; sonidoAmbiente(S.sonido && S.vista === 'fase' && !S.esperando); if (S.sonido) clic1(); marcarBotones(); break;
       case 'rx': S.rx = !S.rx; pintarRx(); marcarBotones(); margenes(); break;
       case 'manual': S.manual ? cerrarManual() : abrirManual(); break;
@@ -10179,6 +10388,7 @@ var JuegoHUD = (function () {
   function init() {
     if (document.body.classList.contains('modo-manual')) { modoManual(); return; }
     montar();
+    if ((!location.hash || location.hash === '#') && !/[?&](ver|demo|ejemplo|evaluar|clase)=/.test(location.search)) { try { history.replaceState(null, '', location.pathname + location.search + '#jugar'); } catch (e) { /* visor sin historial */ } }
     var ps = $('port-seguir');
     if (ps) ps.insertAdjacentHTML('beforebegin', '<p class="port-jugar"><a class="boton pri boton-jugar" href="#jugar">Jugar la campaña</a> <span class="nota">' + (A.modo() === 'curso' ? 'Modo curso: el profesorado abre cada fase.' : 'Modo libre: todas las fases abiertas.') + '</span></p>');
     var cab = document.querySelector('.cab-dcha'); if (cab && A.modo() === 'libre') cab.insertAdjacentHTML('afterbegin', '<span class="cab-modo">Modo libre: todas las fases abiertas · </span>');

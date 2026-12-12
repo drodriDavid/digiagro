@@ -4867,10 +4867,12 @@ function despertar() {
 function cuadro(ahora) {
   S.raf = 0;
   if (!activo()) return;
+  /* como mucho 30 imágenes por segundo: la escena se ve igual y la tarjeta gráfica trabaja la mitad */
+  if (ahora - S.ultimo < 1000 / (S.modo === 'mapa' && !S.play ? 20 : 30) - 3) { S.raf = requestAnimationFrame(cuadro); return; }
   const bruto = ahora - S.ultimo, dt = Math.min(0.1, bruto / 1000);
   S.ultimo = ahora;
   if (S.quieta !== (S.modo !== 'mapa' && !S.play)) { S.ema = 0; S.nAd = 0; S.probando = null; ajustarTamano(); }
-  if (!S.quieta) adaptar(bruto);
+  if (!S.quieta) adaptar(Math.max(0, bruto - 1000 / 60)); /* lo que tarda de más sobre los 30 por segundo */
   let ocupado = S.modo === 'mapa' || (S.D && S.D.humo.length > 0);
   if (S.play && !S.fin && S.modo !== 'mapa') {
     S.simT += dt * S.rate * S.vel;

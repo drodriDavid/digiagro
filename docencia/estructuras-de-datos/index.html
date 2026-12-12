@@ -2376,6 +2376,20 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .juego .jg-acc button{min-width:40px;min-height:40px}
 .juego .ini-acc .nota,.juego .ini-acc p{display:none}
 }
+/* clase: guion de la sesión, proyector y atendidos */
+.cl-guion{padding:12px 16px;border:2px solid var(--borde,#cdb583);border-radius:16px;background:var(--crema,#fff9ec)}
+.cl-guion summary{cursor:pointer;font-weight:700;color:var(--verde2,#1e4424)}
+.cl-guion ol{margin:10px 0 0;padding-left:1.4em;display:grid;gap:6px;max-width:72ch}
+.cl-pj{display:inline-flex;align-items:center;gap:6px}
+.at-c li{position:relative}
+.at-ok{margin-top:6px;font-size:.85em;padding:4px 10px}
+.cl-aten{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cl-anon{font-weight:700}
+.cl-proyecta{font-size:1.12em}
+.cl-proyecta .cl-ej,.cl-proyecta .cl-guion{display:none}
+.dc-barra label.cl-pj{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;align-self:flex-end;min-height:44px;font-weight:700}
+.dc-barra label.cl-pj input{width:20px;height:20px;margin:0;box-shadow:none}
+.dc-barra #cl-act{align-self:flex-end}
 
 
 /* mi semana */
@@ -2527,6 +2541,10 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .cta-n{font-size:12.5px;color:#5a5242;margin:4px 0 0!important;line-height:1.35}
 .inf-acc button svg,.jg-pop button svg{width:16px;height:16px;fill:currentColor;stroke:none;flex:none}.inf-acc button{display:inline-flex;align-items:center;gap:6px}
 .jg-pop .ini-voz{margin-right:62px!important}
+/* preparar el compilador antes de clase */
+.ini-prep{margin-top:12px;padding:10px 12px;border:2px dashed var(--borde,#cdb583);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ini-prep p{margin:0;flex:1 1 260px;font-size:.92em}
+.ini-prep button{flex:0 0 auto}
 
 
 /* ================= manual en el panel lateral del juego: cabecera compacta, el texto a la vista al abrir ================= */
@@ -6289,7 +6307,7 @@ function crearCodigo(win) {
     }).catch(function (e) { estado(e.message, 'mal'); q('[data-cx="va"]').disabled = true; q('.cx-vs').open = true; });
     return { cerrar: cerrar };
   }
-  return { medir: ejecuta, leerCodigo: function (u, p) { try { return JSON.parse(leer('ed-codigo:' + (u || 'local') + ':' + p) || 'null'); } catch (e) { return null; } }, posible: posible, taller: taller, panelEntrega: panelEntrega, ejecutarEntrega: ejecutarEntrega, conAviso: conAviso, estadoTxt: estadoTxt, zip: zip, resultadoHTML: resultadoHTML };
+  return { descargado: descargado, prepara: function (prog) { return compilador().then(function (C) { return C.prepara(function (d) { if (prog) prog(d || {}); }); }).then(function () { poner(LISTO, '1'); }); }, medir: ejecuta, leerCodigo: function (u, p) { try { return JSON.parse(leer('ed-codigo:' + (u || 'local') + ':' + p) || 'null'); } catch (e) { return null; } }, posible: posible, taller: taller, panelEntrega: panelEntrega, ejecutarEntrega: ejecutarEntrega, conAviso: conAviso, estadoTxt: estadoTxt, zip: zip, resultadoHTML: resultadoHTML };
 }
 /* CODIGO-UI-FIN */
 
@@ -9505,7 +9523,12 @@ var JuegoHUD = (function () {
   function nomCorto(p) { return String(Juego.PRACTICA_NOM[p]).split(' · ')[0]; }
   function iniGuia(f) {
     var a = prActiva(f), g = a && Guia[a.p]; if (!g) return '';
-    return '<section class="ini-gu" aria-label="Tu encargo"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><ol class="gu-3"><li><b>Programa</b><span>Completa lo que falta en la ' + esc(nomCorto(a.p)) + '. Está marcado con <code>TODO</code>.</span></li><li><b>Ejecuta</b><span>La cooperativa trabaja un día entero con tu código.</span></li><li><b>Compite</b><span>Iguala a la referencia y consigue las tres aceitunas.</span></li></ol>' + guiaHTML(a.p, false).replace('Qué hay que hacer y cómo', 'Cómo hacerlo, paso a paso') + '</section>';
+    return '<section class="ini-gu" aria-label="Tu encargo"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><ol class="gu-3"><li><b>Programa</b><span>Completa lo que falta en la ' + esc(nomCorto(a.p)) + '. Está marcado con <code>TODO</code>.</span></li><li><b>Ejecuta</b><span>La cooperativa trabaja un día entero con tu código.</span></li><li><b>Compite</b><span>Iguala a la referencia y consigue las tres aceitunas.</span></li></ol>' + guiaHTML(a.p, false).replace('Qué hay que hacer y cómo', 'Cómo hacerlo, paso a paso') + prepHTML() + '</section>';
+  }
+  /* con unas 40 personas en el aula, mejor bajar el compilador antes: una sola vez y con buena conexión */
+  function prepHTML() {
+    var c = cod(); if (!puedeCod() || !c.posible() || !c.descargado || c.descargado()) return '';
+    return '<div class="ini-prep" id="ini-prep"><p><b>Antes de la clase:</b> prepara el compilador con buena conexión. Son unos 29 MB y se descargan una sola vez; en el aula, con todo el grupo descargándolo a la vez, la red va lenta.</p><button type="button" data-acc="prep-comp">Preparar el compilador</button></div>';
   }
   function iniPractica(f) {
     var a = prActiva(f); if (!a) return '';
@@ -10215,6 +10238,11 @@ var JuegoHUD = (function () {
     switch (b.getAttribute('data-acc')) {
       case 'pausa': pausa(); break;
       case 'empezar': empezar(); break;
+      case 'prep-comp': (function () { var el = q('#ini-prep'); b.disabled = true; b.textContent = 'Preparando…';
+        cod().prepara(function (d) { b.textContent = 'Descargando: ' + Math.round((d.hecho || 0) / 1e6) + ' de ' + Math.round((d.total || 29e6) / 1e6) + ' MB'; })
+          .then(function () { if (el) el.innerHTML = '<p role="status"><b>Compilador preparado.</b> En clase ya no hará falta descargarlo en este navegador.</p>'; },
+            function (e) { b.disabled = false; b.textContent = 'Volver a intentarlo'; var p0 = el && el.querySelector('p'); if (p0) p0.textContent = 'No se ha podido descargar: ' + ((e && e.message) || e) + '.'; });
+      })(); break;
       case 'ini-sig': case 'ini-ant': if (S.ini) { S.ini.i = b.getAttribute('data-acc') === 'ini-sig' ? 1 : 0; pintarIni(); } break;
       case 'pop-x': cerrarPop(); break;
       case 'plegar-v': plegarVentana(b); break;

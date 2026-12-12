@@ -1175,6 +1175,20 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .juego .jg-acc button{min-width:40px;min-height:40px}
 .juego .ini-acc .nota,.juego .ini-acc p{display:none}
 }
+/* clase: guion de la sesión, proyector y atendidos */
+.cl-guion{padding:12px 16px;border:2px solid var(--borde,#cdb583);border-radius:16px;background:var(--crema,#fff9ec)}
+.cl-guion summary{cursor:pointer;font-weight:700;color:var(--verde2,#1e4424)}
+.cl-guion ol{margin:10px 0 0;padding-left:1.4em;display:grid;gap:6px;max-width:72ch}
+.cl-pj{display:inline-flex;align-items:center;gap:6px}
+.at-c li{position:relative}
+.at-ok{margin-top:6px;font-size:.85em;padding:4px 10px}
+.cl-aten{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cl-anon{font-weight:700}
+.cl-proyecta{font-size:1.12em}
+.cl-proyecta .cl-ej,.cl-proyecta .cl-guion{display:none}
+.dc-barra label.cl-pj{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;align-self:flex-end;min-height:44px;font-weight:700}
+.dc-barra label.cl-pj input{width:20px;height:20px;margin:0;box-shadow:none}
+.dc-barra #cl-act{align-self:flex-end}
 </style>
 <script>window.CLAUSULA_HTML = "<h2>Información sobre protección de datos</h2><p>Antes de entrar, te contamos qué datos tuyos usa esta plataforma y para qué, según el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018.</p><p><b>Responsable.</b> La Universidad de Jaén.</p><p><b>Finalidad.</b> La docencia de la asignatura Estructuras de Datos: que juegues «O(livo)», que subas tus prácticas y que el profesorado siga tu progreso, revise tu código y <b>evalúe tus prácticas</b>. No se usan para ningún otro fin ni para tomar decisiones automatizadas sobre ti: cada práctica la evalúa una persona del profesorado, con la rúbrica de la asignatura. Los resultados del juego son solo un indicio: ni son una nota ni la determinan.</p><p><b>Tus calificaciones.</b> Aquí ves la evaluación de cada práctica cuando el profesorado la publica. Es información de seguimiento: las calificaciones definitivas son las que constan en los sistemas oficiales de la Universidad de Jaén, a los que se trasladan. Si no estás de acuerdo con una evaluación, habla primero con el profesorado; la revisión y la reclamación siguen la normativa de evaluación de la Universidad.</p><p><b>Base jurídica.</b> El cumplimiento de una misión realizada en interés público, la docencia universitaria (artículo 6.1.e del RGPD).</p><p><b>Qué datos se tratan.</b></p><ul><li>Tu nombre y apellidos, tu usuario de la UJA y tu grupo, tal como figuran en Platea.</li><li>Tu partida guardada en el juego.</li><li>El código de tus prácticas que subas, junto con el resultado de sus pruebas.</li><li>La evaluación de tus prácticas: la puntuación de cada criterio, la nota, si has explicado la autoría de tu código y los comentarios del profesorado.</li><li>Por seguridad, un registro técnico de accesos: usuario, fecha y dirección IP.</li></ul><p>No se guarda tu correo electrónico ni ningún otro dato personal.</p><p><b>Quién accede.</b> Solo el profesorado de la asignatura, que puede ver tu partida y tus evaluaciones publicadas en modo de solo lectura. Cada una de esas consultas, y cada cambio en una evaluación, queda registrado. Ningún otro estudiante puede ver tus evaluaciones. Los datos se guardan en servidores de la Universidad de Jaén y no se ceden a terceros, salvo obligación legal.</p><p><b>Cuánto tiempo.</b> Hasta el cierre de las actas del curso. Después se borran, una vez trasladadas las calificaciones a los sistemas oficiales.</p><p><b>Tus derechos.</b> Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento y oposición ante la Universidad de Jaén, por los cauces que indica en su sede electrónica. Puedes consultar también a la Delegación de Protección de Datos de la Universidad de Jaén. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es\">www.aepd.es</a>).</p>";</script>
 </head>
@@ -3139,7 +3153,7 @@ function crearCodigo(win) {
     }).catch(function (e) { estado(e.message, 'mal'); q('[data-cx="va"]').disabled = true; q('.cx-vs').open = true; });
     return { cerrar: cerrar };
   }
-  return { medir: ejecuta, leerCodigo: function (u, p) { try { return JSON.parse(leer('ed-codigo:' + (u || 'local') + ':' + p) || 'null'); } catch (e) { return null; } }, posible: posible, taller: taller, panelEntrega: panelEntrega, ejecutarEntrega: ejecutarEntrega, conAviso: conAviso, estadoTxt: estadoTxt, zip: zip, resultadoHTML: resultadoHTML };
+  return { descargado: descargado, prepara: function (prog) { return compilador().then(function (C) { return C.prepara(function (d) { if (prog) prog(d || {}); }); }).then(function () { poner(LISTO, '1'); }); }, medir: ejecuta, leerCodigo: function (u, p) { try { return JSON.parse(leer('ed-codigo:' + (u || 'local') + ':' + p) || 'null'); } catch (e) { return null; } }, posible: posible, taller: taller, panelEntrega: panelEntrega, ejecutarEntrega: ejecutarEntrega, conAviso: conAviso, estadoTxt: estadoTxt, zip: zip, resultadoHTML: resultadoHTML };
 }
 /* CODIGO-UI-FIN */
 /* PLATAFORMA-INICIO */
@@ -4028,22 +4042,49 @@ function arrancarPlataforma(win, op, listo) {
   }
   function pintarClase() {
     var v = $('v-clase');
-    if (!v.firstChild) v.innerHTML = '<header class="dc-cab"><h1 id="t-clase">Clase</h1><p class="dc-sub">Todos trabajan con la misma configuración y los mismos datos: lo que cambia entre estudiantes es su implementación.</p></header>' + ejemplosHTML() + '<div class="dc-barra"><label>Grupo <select id="cl-grupo"></select></label><span class="dc-cuenta" id="cl-cuenta" aria-live="polite"></span></div><div class="dc-msg" id="cl-msg" role="alert"></div><div id="cl-cuerpo"></div>';
+    if (!v.firstChild) v.innerHTML = '<header class="dc-cab"><h1 id="t-clase">Clase</h1><p class="dc-sub">Todos trabajan con la misma configuración y los mismos datos: lo que cambia entre estudiantes es su implementación.</p></header>' + guionHTML() + ejemplosHTML() + '<div class="dc-barra"><label>Grupo <select id="cl-grupo"></select></label><label class="cl-pj"><input type="checkbox" id="cl-proy"> Proyectar sin nombres</label><button type="button" class="dc-b" id="cl-act">Actualizar</button><span class="dc-cuenta" id="cl-cuenta" aria-live="polite"></span></div><div class="dc-msg" id="cl-msg" role="alert"></div><div id="cl-cuerpo"></div>';
     $('cl-grupo').innerHTML = opcionesGrupo();
     if (!ST.ix) { $('cl-cuerpo').innerHTML = '<p class="dc-vacio-t">Cargando…</p>'; cargarClase(); return; }
     var lista = ST.est, entran = lista.filter(function (e) { return e.ultimo_acceso; }).length, ob = objetivo();
     $('cl-cuenta').textContent = entran + ' de ' + lista.length + ' han entrado' + (ST.conf && ST.conf.version ? ' · configuración versión ' + ST.conf.version : '') + (ST.viejas ? ' · ' + ST.viejas + ' entregas de una configuración anterior, que aquí no cuentan' : '');
     if (!lista.length) { $('cl-cuerpo').innerHTML = '<p class="dc-vacio-t">Aún no hay estudiantes' + (ST.grupo ? ' en este grupo' : '') + '. Importa el CSV de participantes de Platea en <a href="#cuentas">Cuentas</a>.</p>'; return; }
-    var at = lista.map(function (e) { var m = motivos(e); return m ? { e: e, m: m } : null; }).filter(Boolean);
-    $('cl-cuerpo').innerHTML =
-      '<section class="cl-s" aria-labelledby="cl-a"><h2 id="cl-a">A quién atender</h2>' + (at.length ? '<div class="at-g">' + TIPOS.map(function (t) {
+    v.classList.toggle('cl-proyecta', !!ST.proy); $('cl-proy').checked = !!ST.proy; autoAct();
+    if (ST.actH) $('cl-cuenta').textContent += ' · actualizado a las ' + ST.actH;
+    var at = lista.map(function (e) { var m = motivos(e); return m ? { e: e, m: m } : null; }).filter(Boolean), aten = atendidos(), yaAt = at.filter(function (x) { return aten[x.e.id] != null && nEnt(x.e) <= aten[x.e.id]; });
+    at = at.filter(function (x) { return yaAt.indexOf(x) < 0; });
+    $('cl-cuerpo').innerHTML = (ST.proy ? '' :
+      '<section class="cl-s" aria-labelledby="cl-a"><h2 id="cl-a">A quién atender</h2>' + (yaAt.length ? '<p class="dc-nota cl-aten">' + yaAt.length + (yaAt.length === 1 ? ' persona atendida' : ' personas atendidas') + ' en esta sesión. Vuelven a la lista si entregan de nuevo y siguen necesitando ayuda. <button type="button" class="dc-b" id="cl-aten-0">Mostrarlas otra vez</button></p>' : '') + (at.length ? '<div class="at-g">' + TIPOS.map(function (t) {
         var l = at.filter(function (x) { return x.m.tipo === t[0]; }); if (!l.length) return '';
-        return '<div class="at-c"><h3>' + t[1] + ' <span>' + l.length + '</span></h3><p class="dc-nota">' + t[2] + '</p><ul>' + l.map(function (x) { return '<li><button type="button" class="at-n" data-ficha="' + x.e.id + '">' + esc(nombre(x.e)) + '</button><span class="at-u">' + esc(x.e.grupo || 'sin grupo') + '</span><p>' + x.m.t.map(esc).join(' ') + '</p></li>'; }).join('') + '</ul></div>';
-      }).join('') + '</div>' : '<p>Nadie necesita atención ahora mismo: todos han entrado, entregan y sus entregas son válidas.</p>') + '</section>' +
+        return '<div class="at-c"><h3>' + t[1] + ' <span>' + l.length + '</span></h3><p class="dc-nota">' + t[2] + '</p><ul>' + l.map(function (x) { return '<li><button type="button" class="at-n" data-ficha="' + x.e.id + '">' + esc(nombre(x.e)) + '</button><span class="at-u">' + esc(x.e.grupo || 'sin grupo') + '</span><p>' + x.m.t.map(esc).join(' ') + '</p><button type="button" class="dc-b at-ok" data-atendido="' + x.e.id + '" aria-label="Marcar como atendido: ' + esc(nombre(x.e)) + '">Atendido</button></li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>' : '<p>' + (yaAt.length ? 'Nadie más necesita atención ahora mismo.' : 'Nadie necesita atención ahora mismo: todos han entrado, entregan y sus entregas son válidas.') + '</p>') + '</section>') +
       '<section class="cl-s" aria-labelledby="cl-m"><h2 id="cl-m">Mapa de la clase</h2><p class="dc-nota">Operaciones de la estructura que programa cada estudiante, divididas entre las de la referencia.</p><p class="dc-leyenda cl-ley"><span><span class="k-l k-a"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="ll" cx="8" cy="8" r="6.5"/></svg></i>×1</span> hasta ' + equis(ob.extra) + ', virgen extra</span><span><span class="k-l k-b"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/><path class="ll" d="M8 2.5a5.5 5.5 0 000 11z"/></svg></i>×1,3</span> hasta ' + equis(ob.virgen) + ', virgen</span><span><span class="k-l k-c"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/></svg></i>×2</span> por encima, no llega al objetivo</span><span><span class="k-l k-d"><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg> 2</span> no válidas seguidas</span><span><span class="k-l k-x">·</span> sin entregar o sin jugar</span></p>' +
-      '<div class="dc-matriz-c cl-mapa" tabindex="0" role="region" aria-label="Mapa de la clase"><table class="dc-matriz cl-t"><thead><tr><th scope="col" class="est">Estudiante</th>' + COLS.map(function (c) { return '<th scope="col" title="' + esc(NOMF[c[0]]) + '">' + c[0] + '<small>' + (c[1] || 'juego') + '</small></th>'; }).join('') + '</tr></thead><tbody>' + lista.map(function (e) { return '<tr><th scope="row" class="est"><button type="button" class="at-n" data-ficha="' + e.id + '">' + esc(nombre(e)) + '</button><span>' + esc(e.grupo || 'sin grupo') + '</span></th>' + COLS.map(function (c) { return celdaK(e, c); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>' +
+      '<div class="dc-matriz-c cl-mapa" tabindex="0" role="region" aria-label="Mapa de la clase"><table class="dc-matriz cl-t"><thead><tr><th scope="col" class="est">Estudiante</th>' + COLS.map(function (c) { return '<th scope="col" title="' + esc(NOMF[c[0]]) + '">' + c[0] + '<small>' + (c[1] || 'juego') + '</small></th>'; }).join('') + '</tr></thead><tbody>' + (ST.proy ? mezcla(lista) : lista).map(function (e, i) { return '<tr><th scope="row" class="est">' + (ST.proy ? '<span class="cl-anon">Estudiante ' + (i + 1) + '</span>' : '<button type="button" class="at-n" data-ficha="' + e.id + '">' + esc(nombre(e)) + '</button><span>' + esc(e.grupo || 'sin grupo') + '</span>') + '</th>' + COLS.map(function (c) { return celdaK(e, c); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>' +
       '<section class="cl-s" aria-labelledby="cl-d"><h2 id="cl-d">Operaciones de la estructura frente a la referencia</h2><p class="dc-nota">Cada punto es la última entrega válida de un estudiante. La línea es la referencia (×1); la franja, el objetivo del curso (hasta ' + equis(ob.virgen) + '); el triángulo, la mediana.</p><div class="di">' + CONPR.map(function (p) { return filaDist(p, lista); }).join('') + '<div class="di-f di-e" aria-hidden="true"><b></b><div class="di-x">' + [1, 1.5, 2, 3, 4].map(function (k) { return '<span style="left:' + pos(k).toFixed(1) + '%">×' + nfe(k, k % 1 ? 1 : 0) + (k === 4 ? ' o más' : '') + '</span>'; }).join('') + '</div></div></div></section>' +
       '<section class="cl-s" aria-labelledby="cl-e"><h2 id="cl-e">Cómo mejora la clase</h2><p class="dc-nota">Media de operaciones de la estructura frente a la referencia en cada entrega válida, todas a la misma escala: cuanto más cerca de la línea (×1), mejor. Los casos extremos cuentan como ×10.</p><div class="ev">' + CONPR.map(function (p) { return evolucionClase(p, lista); }).join('') + '</div></section>';
+  }
+  /* proyectar sin nombres: orden mezclado y estable durante la sesión, para que el número no delate el orden alfabético */
+  function mezcla(l) { var sal = ST.sal || (ST.sal = 1 + Math.floor(Math.random() * 1e6)); function h(id) { return ((id * 2654435761 + sal) >>> 0) % 1000003; } return l.slice().sort(function (a, b) { return h(a.id) - h(b.id); }); }
+  /* atendidos en esta sesión: se guardan en la pestaña con el número de entregas que tenían; si entregan de nuevo, vuelven a la lista */
+  function nEnt(e) { var u = ST.ix && ST.ix[e.id], n = 0; if (u) Object.keys(u).forEach(function (p) { n += u[p].l.length; }); return n; }
+  function atendidos() { try { return JSON.parse(W.sessionStorage.getItem('dc-atendidos') || '{}'); } catch (x) { return {}; } }
+  function marcarAtendido(id) { var a = atendidos(), e = ST.est.filter(function (x) { return x.id === id; })[0]; if (id == null) a = {}; else if (e) a[id] = nEnt(e); try { W.sessionStorage.setItem('dc-atendidos', JSON.stringify(a)); } catch (x) { /* sin almacenamiento: solo se pierde la marca */ } }
+  /* durante la sesión, la vista se actualiza sola cada minuto, salvo si el profesorado está trabajando dentro de ella */
+  function autoAct() {
+    if (ST.tAct) return;
+    ST.tAct = W.setInterval(function () {
+      var cu = $('cl-cuerpo');
+      if ($('v-clase').hidden || D.hidden || !$('dc-capa').hidden || (cu && D.activeElement && cu.contains(D.activeElement))) return;
+      actualizarClase();
+    }, 60000);
+  }
+  function actualizarClase() { var r = cargarClase(); ST.actH = new Date().toTimeString().slice(0, 5); return r; }
+  function guionHTML() {
+    return '<details class="cl-s cl-guion"><summary>Cómo usar esta vista en una sesión de prácticas</summary><ol>' +
+      '<li><b>Antes de la sesión.</b> Abre la fase según la temporización y pide que cada estudiante prepare el compilador en casa (botón «Preparar el compilador» en la ventana de su práctica). Así nadie descarga 29 MB en el aula a la vez.</li>' +
+      '<li><b>Al empezar.</b> Proyecta el encargo de la fase y su pregunta de predicción. Cada estudiante anota su respuesta antes de programar.</li>' +
+      '<li><b>Mientras programan.</b> Deja abierta esta vista: se actualiza sola cada minuto. Atiende primero a quien está atascado y pulsa «Atendido» al pasar por su puesto. Vuelve a la lista si entrega de nuevo y sigue sin conseguirlo.</li>' +
+      '<li><b>Al final.</b> Activa «Proyectar sin nombres» y comentad el mapa y la distribución: por qué unas implementaciones hacen más operaciones que otras. No se muestra quién es quién ni hay clasificación.</li>' +
+      '<li><b>Segunda sesión.</b> Ejercicio individual y defensa, con la cooperativa en marcha desde «Evaluar».</li></ol></details>';
   }
   function ejemplosHTML() {
     var l = plat.demo && plat.ejemplos; if (!l) return '';
@@ -4294,6 +4335,9 @@ function arrancarPlataforma(win, op, listo) {
   /* ---------- eventos ---------- */
   function clic(e) {
     var t = e.target.closest ? e.target.closest('button, a') : null; if (!t) return;
+    if (t.hasAttribute('data-atendido')) { marcarAtendido(+t.getAttribute('data-atendido')); pintarClase(); var sig = D.querySelector('.at-ok') || $('cl-a'); if (sig) { if (sig.id === 'cl-a') sig.setAttribute('tabindex', '-1'); sig.focus(); } return; }
+    if (t.id === 'cl-aten-0') { marcarAtendido(null); pintarClase(); return; }
+    if (t.id === 'cl-act') { t.disabled = true; actualizarClase().then(function () { var b2 = $('cl-act'); if (b2) { b2.disabled = false; b2.focus(); } }); return; }
     if (t.hasAttribute('data-ficha')) { abrirFicha(+t.getAttribute('data-ficha'), t.getAttribute('data-pr')); return; }
     if (t.id === 'cf-pub') { pedirPublicar(); return; }
     if (t.id === 'cf-des') { ED.poner(EDBASE); return; }
@@ -4329,6 +4373,7 @@ function arrancarPlataforma(win, op, listo) {
     else if (t.id === 'rt-grupo') { if (RT.corre) { t.value = ST.grupo || ''; return; } ST.grupo = t.value; EVS.datos = null; EVS.id = null; cargarEstudiantes(); }
     else if (t.id === 'ea-grupo') { (EDV ? EDV.guardar() : Promise.resolve()).then(function () { ST.grupo = t.value; EVS.sucio = false; cerrarEditorEv(); EVS.id = null; EVS.datos = null; cargarEstudiantes(); }); }
     else if (t.id === 'ea-pr') { cerrarEditorEv(); EVS.pr = t.value; msg('ea-msg', ''); pintarEvaluar(); }
+    else if (t.id === 'cl-proy') { ST.proy = t.checked; pintarClase(); }
     else if (t.id === 'f-grupo' || t.id === 'cl-grupo') { ST.grupo = t.value; EVS.datos = null; EVS.id = null; cargarEstudiantes(); }
     else if (t.id === 'fz-grupo') { ST.grupoFases = t.value; pintarFases(); }
     else if (t.id === 'vis-pr') { VIS.practica = t.value || null; cargarEntregas(null); }

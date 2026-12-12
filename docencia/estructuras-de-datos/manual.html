@@ -1857,16 +1857,16 @@ body.ep-abierto .ep-abre{display:none}
 .cx,.cx-ent{font:15px/1.4 'Source Sans 3','Segoe UI',Arial,sans-serif;color:#1f2320}
 .cx *,.cx-ent *{box-sizing:border-box}.cx [hidden],.cx-ent [hidden]{display:none!important}
 .cx :focus-visible,.cx-ent :focus-visible{outline:3px solid #1a936f;outline-offset:2px}
-.cx{position:fixed;inset:0;z-index:2147482600;background:rgba(20,24,21,.55);display:grid;place-items:center;padding:16px}
-.cx-caja{width:min(100%,1120px);height:min(100%,800px);background:#fff;border-radius:14px;border-bottom:3px solid #c9cec6;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.cx{position:fixed;inset:0;z-index:2147482600;background:rgba(20,24,21,.55);display:grid;place-items:center;padding:8px}
+.cx-caja{width:min(100%,1680px);height:100%;background:#fff;border-radius:14px;border-bottom:3px solid #c9cec6;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.28)}
 .cx-cab{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:14px 18px 8px}.cx-cab h2{margin:0;font:700 24px/1.2 'Source Serif 4',Georgia,serif}.cx-cab h2:focus{outline:none}.cx-k{margin:0;font-weight:700;color:#00552b}
-.cx-x{width:38px;height:38px;display:grid;place-items:center;background:#fff;border:1.5px solid #c9cec6;border-bottom-width:3px;border-radius:12px;cursor:pointer;padding:0}.cx-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.cx-cu{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px}
+.cx-acc{display:flex;gap:8px;align-items:center}.cx-letra{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:#4c4345}.cx-letra button{min-width:38px;height:38px;font:700 15px/1 'Source Sans 3','Segoe UI',Arial,sans-serif;background:#fff;border:1.5px solid #c9cec6;border-bottom-width:3px;border-radius:12px;cursor:pointer;color:#1f2320}.cx-letra button:disabled{color:#9aa09a;cursor:default}.cx-x{width:38px;height:38px;display:grid;place-items:center;background:#fff;border:1.5px solid #c9cec6;border-bottom-width:3px;border-radius:12px;cursor:pointer;padding:0}.cx-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.cx-cu{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 310px}
 .cx-ed{display:flex;flex-direction:column;min-height:0;min-width:0;padding:0 18px 12px}.cx-la{border-left:1px solid #dfe2dc;padding:4px 18px 14px;overflow:auto}
 .cx-pes{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 6px}.cx-pe{display:inline-flex;border:1.5px solid #c9cec6;border-radius:9px;background:#fff}.cx-pe.si{background:#e6f3eb;border-color:#006d38}.cx-pe button{border:0;background:none;font:600 14px 'JetBrains Mono',Consolas,monospace;padding:5px 10px;cursor:pointer;color:#1f2320;text-decoration:none;min-height:0}
-.cx-edi{flex:1;min-height:180px;display:flex;border:1.5px solid #8b938a;border-radius:10px;overflow:hidden;background:#fbfcfa}.cx-edi:focus-within{border-color:#006d38}
+.cx-edi{flex:1;min-height:260px;display:flex;border:1.5px solid #8b938a;border-radius:10px;overflow:hidden;background:#fbfcfa}.cx-edi:focus-within{border-color:#006d38}
 .cx-num{flex:none;min-width:3.4em;padding:10px 8px;text-align:right;background:#f0f2ee;color:#5c635c;overflow:hidden;white-space:pre}
-.cx-num,.cx .cx-ta{font:14px/20px 'JetBrains Mono',Consolas,monospace;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+.cx-num,.cx .cx-ta{font:var(--cx-l,16px)/var(--cx-lh,24px) 'JetBrains Mono',Consolas,monospace;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 .cx .cx-ta{flex:1;min-width:0;border:0;resize:none;padding:10px;background:transparent;color:#1f2320;white-space:pre;overflow:auto;tab-size:4;outline-offset:-3px}
 .cx-b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.cx-n{margin:8px 0 0;font-size:14px;color:#4c4345}
 .cx-bt{font:700 15px/1.1 'Source Sans 3','Segoe UI',Arial,sans-serif;color:#1f2320;background:#fff;border:1.5px solid #c9cec6;border-bottom-width:3px;border-radius:12px;padding:9px 14px;min-height:38px;cursor:pointer;text-decoration:none}.cx-bt:active{transform:translateY(2px)}
@@ -1879,12 +1879,49 @@ body.ep-abierto .ep-abre{display:none}
 .cx-sal{margin-top:10px}.cx-sal summary,.cx-vs summary{cursor:pointer;font-weight:700;color:#006d38}.cx-sal pre{max-height:14rem;overflow:auto;background:#f4f5f2;border-radius:10px;padding:10px;font:13px/1.45 'JetBrains Mono',Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .cx-vs{margin-top:16px;border-top:1px solid #dfe2dc;padding-top:10px}
 .cx-aviso{background:#fbf5df;border-left:4px solid #b08a14;border-radius:0 10px 10px 0;padding:10px 13px;margin:10px 0 0}.cx-aviso p{margin:0}.cx-aviso .cx-b{margin-top:8px}
+@media (max-width:1100px){.cx-cu{grid-template-columns:minmax(0,1fr) 270px}}
 @media (max-width:800px){.cx{padding:0}.cx-caja{height:100%;border-radius:0}.cx-cu{grid-template-columns:1fr;overflow:auto;display:block}.cx-la{border-left:0;border-top:1px solid #dfe2dc;padding:12px 14px}.cx-ed{padding:0 14px 12px}.cx-edi{height:46vh;flex:none}}
 @media (prefers-reduced-motion:reduce){.cx-bt:active{transform:none}}
 .ep-cajon .cx-ent{padding:8px 16px;border-bottom:1px solid #dfe2dc}.ep-cajon .cx-ent .cx-b{margin:0}
 /* proceso de la almazara de cada práctica */
 .ini-proc{margin:2px 0 4px;font:600 15px/1.35 'Source Sans 3','Segoe UI',Arial,sans-serif;color:#00552b}.ini-proc span{display:inline-block;background:#e6f3eb;border-radius:8px;padding:2px 9px;margin:0 6px 3px 0}
 .aj-pr-vs{flex-basis:100%;font-size:14px}.aj-pr-vs summary{cursor:pointer;font-weight:600;color:#006d38}
+/* ---- editor al estilo de Visual Studio Code (Dark+ / Light+) ---- */
+.cx .cx-pes{margin:0;gap:0;padding:0;background:#181818;border:1px solid #2b2b2b;border-bottom:0;border-radius:10px 10px 0 0;overflow-x:auto;flex-wrap:nowrap}
+.cx .cx-pe{border:0;border-right:1px solid #2b2b2b;border-radius:0;background:#181818;box-shadow:none}
+.cx .cx-pe:first-child{border-top-left-radius:10px}
+.cx .cx-pe.si{background:#1f1f1f;box-shadow:inset 0 2px 0 #0078d4}
+.cx .cx-pe button{color:#9d9d9d;font:400 14px 'Segoe UI',system-ui,sans-serif;padding:9px 14px}.cx .cx-pe.si button{color:#ffffff;font-weight:400}
+.cx .cx-pe svg{stroke:#9d9d9d}
+.cx .cx-edi{background:#1f1f1f;border:1px solid #2b2b2b;border-top:0;border-bottom:0;border-radius:0;min-height:260px}
+.cx .cx-edi:focus-within{border-color:#2b2b2b}
+.cx .cx-num{background:#1f1f1f;color:#6e7681;padding:10px 12px 160px 8px;min-width:3.6em}.cx .cx-num div{height:var(--cx-lh,24px)}.cx .cx-num .act{color:#cccccc}.cx .cx-num .err{color:#f14c4c}
+.cx .cx-zona{position:relative;flex:1;min-width:0}
+.cx .cx-hl{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:hidden;pointer-events:none;color:#cccccc;font:var(--cx-l,16px)/var(--cx-lh,24px) 'JetBrains Mono',Consolas,monospace;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0;tab-size:4;white-space:pre}
+.cx .cx-hl code{display:block;position:relative;min-width:100%;width:max-content;padding:10px 160px 160px 10px;font:inherit;background:none}
+.cx .cx-hl .l{height:var(--cx-lh,24px)}.cx .cx-hl .l.act{background:#2a2d2e;box-shadow:inset 0 0 0 1px #303030}
+.cx .cx-hl .l.err{text-decoration:underline wavy #f14c4c;text-decoration-skip-ink:none;text-underline-offset:3px}
+.cx .cx-hl .k{color:#569cd6}.cx .cx-hl .c{color:#c586c0}.cx .cx-hl .s{color:#ce9178}.cx .cx-hl .m{color:#6a9955}.cx .cx-hl .n{color:#b5cea8}.cx .cx-hl .f{color:#dcdcaa}.cx .cx-hl .t{color:#4ec9b0}.cx .cx-hl .p{color:#c586c0}.cx .cx-hl .v{color:#9cdcfe}
+.cx .cx-hl .cx-br{position:absolute;box-sizing:border-box;border:1px solid #888888;background:rgba(0,100,0,.25)}
+.cx .cx-zona .cx-ta{position:absolute;inset:0;width:100%;height:100%;color:transparent;-webkit-text-fill-color:transparent;caret-color:#aeafad;background:transparent;padding:10px 60px 60px 10px;z-index:1}
+.cx .cx-zona .cx-ta::selection{background:rgba(38,79,120,.7);color:transparent;-webkit-text-fill-color:transparent}
+.cx .cx-zona .cx-ta{scrollbar-color:#4a4a4a #1f1f1f}.cx.cx-claro .cx-zona .cx-ta{scrollbar-color:#c1c1c1 #ffffff}
+.cx .cx-zona .cx-ta:disabled{cursor:progress}
+.cx-barra{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;background:#0078d4;color:#ffffff;font:13px/1 'Segoe UI',system-ui,sans-serif;padding:5px 12px;border-radius:0 0 10px 10px}
+.cx-barra .cx-zoom{margin-left:auto}
+.cx .cx-tema{background:transparent;border:1px solid rgba(255,255,255,.6);color:#ffffff;border-radius:6px;font:13px/1 'Segoe UI',system-ui,sans-serif;padding:4px 8px;cursor:pointer;min-height:0!important;min-width:0!important}
+.cx .cx-tema:hover{background:rgba(255,255,255,.15)}
+.cx #cx-atajos{font-size:13px}
+/* tema claro (Light+) */
+.cx.cx-claro .cx-pes,.cx.cx-claro .cx-pe{background:#f3f3f3;border-color:#e5e5e5}.cx.cx-claro .cx-pe.si{background:#ffffff}
+.cx.cx-claro .cx-pe button{color:#616161}.cx.cx-claro .cx-pe.si button{color:#333333}
+.cx.cx-claro .cx-edi{background:#ffffff;border-color:#e5e5e5}.cx.cx-claro .cx-num{background:#ffffff;color:#6e7781}.cx.cx-claro .cx-num .act{color:#171184}
+.cx.cx-claro .cx-hl{color:#1f1f1f}.cx.cx-claro .cx-hl .l.act{background:#f5f5f5;box-shadow:inset 0 0 0 1px #eeeeee}
+.cx.cx-claro .cx-hl .k{color:#0000ff}.cx.cx-claro .cx-hl .c{color:#af00db}.cx.cx-claro .cx-hl .s{color:#a31515}.cx.cx-claro .cx-hl .m{color:#008000}.cx.cx-claro .cx-hl .n{color:#098658}.cx.cx-claro .cx-hl .f{color:#795e26}.cx.cx-claro .cx-hl .t{color:#267f99}.cx.cx-claro .cx-hl .p{color:#af00db}.cx.cx-claro .cx-hl .v{color:#001080}
+.cx.cx-claro .cx-hl .cx-br{border-color:#b9b9b9;background:rgba(0,100,0,.1)}
+.cx.cx-claro .cx-zona .cx-ta{caret-color:#000000}.cx.cx-claro .cx-zona .cx-ta::selection{background:rgba(173,214,255,.75);color:transparent;-webkit-text-fill-color:transparent}
+@media (forced-colors:active){.cx .cx-zona .cx-ta{color:CanvasText;-webkit-text-fill-color:CanvasText}.cx .cx-hl{display:none}}
+@media (max-width:800px){.cx .cx-edi{height:46vh;flex:none}}
 
 
 /* ==========================================================================
@@ -2266,7 +2303,7 @@ summary.ep-mis-c::before{content:"";display:inline-block;flex:none;width:.85em;h
 /* ---------- taller de código y «Ejecutar esta entrega» ---------- */
 .cx,.cx-ent{font-family:var(--texto);color:var(--tinta)}.cx{background:rgba(31,42,24,.6)}
 .cx :focus-visible,.cx-ent :focus-visible{outline-color:#1f6f9c}.cx .cx-ta:focus-visible{outline:0}
-.cx-caja{background:var(--crema);border:4px solid var(--verde);border-radius:20px;box-shadow:0 7px 0 var(--verde2);height:min(calc(100% - 7px),800px)}
+.cx-caja{background:var(--crema);border:4px solid var(--verde);border-radius:20px;box-shadow:0 7px 0 var(--verde2);height:calc(100% - 7px)}
 .cx-cab h2{font:800 26px/1.15 var(--display);color:var(--verde2)}.cx-k{color:var(--madera2);font-weight:700}
 .cx-bt,.cx-x{font-family:var(--texto);background:var(--crema3);color:var(--tinta);border:2px solid var(--borde);border-radius:13px;box-shadow:0 4px 0 var(--canto)}
 .cx-bt:hover,.cx-x:hover{background:#fff3d6}.cx-bt:active,.cx-x:active{transform:translateY(3px);box-shadow:0 1px 0 var(--canto)}
@@ -6306,32 +6343,204 @@ function crearCodigo(win) {
 
   /* ---------- el taller: un fichero por pestaña, ejecutar, errores que llevan a su línea y entregar ----------
      op = { practica, usuario (para no mezclar códigos), entrada(), alValido(json), validar(json), entregar(zip, json, v, alProgreso) o null, vs(acción), jugar } */
+  /* ---------- editor al estilo de Visual Studio Code sobre un textarea ----------
+     colores de C++ (Dark+ y Light+), línea actual, pareja de llaves, errores subrayados, Ctrl + rueda para el tamaño
+     y los atajos habituales: Tab / Mayús+Tab, Ctrl+/, Alt+↑↓, Mayús+Alt+↑↓, Ctrl+Mayús+K, Ctrl+S, Ctrl+M */
+  var VSC_KW = ' alignas alignof asm auto bool char char16_t char32_t class const constexpr const_cast decltype delete double dynamic_cast enum explicit export extern false float friend inline int long mutable namespace new noexcept nullptr operator private protected public register reinterpret_cast short signed sizeof static static_assert static_cast struct template this thread_local true typedef typeid typename union unsigned using virtual void volatile wchar_t override final size_t ';
+  var VSC_CTL = ' break case catch continue default do else for goto if return switch throw try while co_await co_return co_yield ';
+  var VSC_TY = ' std string vector list map set unordered_map unordered_set pair stack queue priority_queue deque array shared_ptr unique_ptr weak_ptr ostream istream ifstream ofstream fstream ostringstream istringstream stringstream exception runtime_error out_of_range invalid_argument uint64_t int64_t uint32_t int32_t uint8_t ';
+  function vscColorea(v) {
+    var re = /(\/\/[^\n]*)|(\/\*[\s\S]*?(?:\*\/|$))|("(?:[^"\\\n]|\\.)*"?)|('(?:[^'\\\n]|\\.)*'?)|(#[ \t]*[A-Za-z]+)|(<[\w./]+>)|(\b\d[\w.']*)|([A-Za-z_]\w*)|(\n)|([^\S\n]+)|([\s\S])/g, m, out = [], lin = '', pp = false, inc = false;
+    function pon(cl, t) {
+      var partes = t.split('\n');
+      partes.forEach(function (x, i) { if (i) { out.push(lin); lin = ''; } if (x) lin += cl ? '<span class="' + cl + '">' + esc(x) + '</span>' : esc(x); });
+    }
+    while ((m = re.exec(v))) {
+      if (m[1] || m[2]) pon('m', m[0]);
+      else if (m[3] || m[4]) pon('s', m[0]);
+      else if (m[5]) { var esLinea = /(^|\n)[ \t]*$/.test(v.slice(0, m.index)); pon(esLinea ? 'p' : '', m[0]); pp = esLinea; inc = esLinea && /include/.test(m[0]); }
+      else if (m[6]) { if (inc) pon('s', m[0]); else { pon('', '<'); re.lastIndex = m.index + 1; } }
+      else if (m[7]) pon('n', m[0]);
+      else if (m[8]) {
+        var w = m[0], sig = /^\s*\(/.test(v.slice(re.lastIndex, re.lastIndex + 40));
+        if (pp && /^(once|define|ifndef|endif|pragma)$/.test(w)) pon('p', w);
+        else if (VSC_CTL.indexOf(' ' + w + ' ') >= 0) pon('c', w);
+        else if (VSC_KW.indexOf(' ' + w + ' ') >= 0) pon('k', w);
+        else if (sig) pon('f', w);
+        else if (VSC_TY.indexOf(' ' + w + ' ') >= 0 || /^[A-Z]/.test(w) && /[a-z]/.test(w) || w === 'T' || w === 'K' || w === 'V') pon('t', w);
+        else pon('v', w);
+      }
+      else if (m[9]) { pon('', '\n'); pp = false; inc = false; }
+      else pon('', m[0]);
+    }
+    out.push(lin); return out;
+  }
+  function vsc(el, ta, num, op) {
+    var hl = el.querySelector('.cx-hl code'), pre = el.querySelector('.cx-hl'), pos = el.querySelector('.cx-pos'), zoom = el.querySelector('.cx-zoom'), tabm = el.querySelector('.cx-tabm');
+    var errs = {}, fichero = '', tabFoco = false, pend = 0, PARES = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
+    function lineaDe(i) { var n = 0, k = -1; while ((k = ta.value.indexOf('\n', k + 1)) >= 0 && k < i) n++; return n; }
+    function colDe(i) { return i - (ta.value.lastIndexOf('\n', i - 1) + 1); }
+    function pinta() {
+      pend = 0; var v = ta.value, ls = vscColorea(v), a = lineaDe(ta.selectionStart), e = errs[fichero] || {}, h = '', n = '';
+      for (var i = 0; i < ls.length; i++) {
+        h += '<div class="l' + (i === a ? ' act' : '') + (e[i + 1] ? ' err' : '') + '">' + (ls[i] || '') + '</div>';
+        n += '<div' + (i === a ? ' class="act"' : e[i + 1] ? ' class="err"' : '') + '>' + (i + 1) + '</div>';
+      }
+      hl.innerHTML = h + llaves(); num.innerHTML = n; sinc();
+      pos.textContent = 'Ln ' + (a + 1) + ', Col ' + (colDe(ta.selectionStart) + 1) + (ta.selectionEnd > ta.selectionStart ? ' (' + (ta.selectionEnd - ta.selectionStart) + ' seleccionados)' : '');
+    }
+    function luego() { if (!pend) pend = (win.requestAnimationFrame || setTimeout)(pinta); }
+    function sinc() { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; num.scrollTop = ta.scrollTop; }
+    /* pareja de la llave junto al cursor (sin mirar comentarios ni cadenas: suficiente para el esqueleto) */
+    function llaves() {
+      var v = ta.value, i = ta.selectionStart, A = '([{', C = ')]}', k = -1;
+      if (ta.selectionEnd !== i) return '';
+      if (A.indexOf(v[i]) >= 0 || C.indexOf(v[i]) >= 0) k = i; else if (A.indexOf(v[i - 1]) >= 0 || C.indexOf(v[i - 1]) >= 0) k = i - 1;
+      if (k < 0) return '';
+      var c = v[k], ab = A.indexOf(c) >= 0, par = ab ? C[A.indexOf(c)] : A[C.indexOf(c)], d = ab ? 1 : -1, nivel = 0, j;
+      for (j = k; j >= 0 && j < v.length; j += d) { if (v[j] === c) nivel++; else if (v[j] === par && --nivel === 0) break; }
+      if (j < 0 || j >= v.length) return '';
+      return caja(k) + caja(j);
+    }
+    function caja(i) {
+      var cs = win.getComputedStyle(ta), lh = parseFloat(cs.lineHeight), cw = ancho(cs), l = lineaDe(i), ini = ta.value.lastIndexOf('\n', i - 1) + 1, col = 0;
+      for (var x = ini; x < i; x++) col = ta.value[x] === '\t' ? (Math.floor(col / 4) + 1) * 4 : col + 1;
+      return '<span class="cx-br" style="top:' + (10 + l * lh) + 'px;left:' + (10 + col * cw) + 'px;width:' + cw + 'px;height:' + lh + 'px"></span>';
+    }
+    var cwCache = {};
+    function ancho(cs) {
+      var k = cs.fontSize; if (cwCache[k]) return cwCache[k];
+      var c = D.createElement('canvas').getContext('2d'); c.font = cs.fontSize + ' ' + cs.fontFamily; return (cwCache[k] = c.measureText('MMMMMMMMMM').width / 10);
+    }
+    /* sustituye [a, b) por t con el deshacer del navegador y deja la selección en [s0, s1] */
+    function cambia(a, b, t, s0, s1) {
+      ta.focus(); ta.setSelectionRange(a, b);
+      var ok = t ? D.execCommand && D.execCommand('insertText', false, t) : a === b || D.execCommand && D.execCommand('delete');
+      if (!ok) { ta.setRangeText(t, a, b, 'end'); ta.dispatchEvent(new win.Event('input', { bubbles: true })); }
+      ta.setSelectionRange(s0, s1 === undefined ? s0 : s1); luego();
+    }
+    function bloque() {
+      var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd; if (b > a && v[b - 1] === '\n') b--;
+      var ini = v.lastIndexOf('\n', a - 1) + 1, fin = v.indexOf('\n', b); if (fin < 0) fin = v.length;
+      return { ini: ini, fin: fin, txt: v.slice(ini, fin), a: a, b: ta.selectionEnd };
+    }
+    function sangria(s) { return /^[ \t]*/.exec(s)[0]; }
+    function ponTamano(n) { op.letra(n); zoom.textContent = n + ' px'; luego(); }
+    function teclas(e) {
+      if (e.isComposing) return;
+      var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, k = e.key, ctrl = e.ctrlKey || e.metaKey, B, L;
+      function para() { e.preventDefault(); e.stopPropagation(); }
+      if (ctrl && !e.shiftKey && !e.altKey && (k === '+' || k === '=' || k === '-' || k === '0')) { para(); ponTamano(k === '0' ? 16 : op.letraActual() + (k === '-' ? -1 : 1)); return; }
+      if (ctrl && (k === 'm' || k === 'M') && !e.shiftKey) { para(); tabFoco = !tabFoco; tabm.hidden = !tabFoco; return; }
+      if (ctrl && (k === 's' || k === 'S')) { para(); op.guardar(); return; }
+      if (ctrl && (k === '/' || e.code === 'Slash' || k === '7' && e.shiftKey)) {
+        para(); B = bloque(); L = B.txt.split('\n');
+        var llenas = L.filter(function (x) { return x.trim(); }), todas = llenas.length && llenas.every(function (x) { return /^\s*\/\//.test(x); });
+        var min = Math.min.apply(null, llenas.map(function (x) { return sangria(x).length; }).concat([1e9])) % 1e9;
+        var nuevo = L.map(function (x) { if (!x.trim()) return x; return todas ? x.replace(/^(\s*)\/\/ ?/, '$1') : x.slice(0, min) + '// ' + x.slice(min); }).join('\n');
+        cambia(B.ini, B.fin, nuevo, B.ini, B.ini + nuevo.length); return;
+      }
+      if (ctrl && e.shiftKey && (k === 'k' || k === 'K')) { para(); B = bloque(); var f = B.fin < v.length ? B.fin + 1 : B.fin, i0 = B.fin < v.length ? B.ini : Math.max(0, B.ini - 1); cambia(i0, f, '', i0); return; }
+      if (e.altKey && !ctrl && (k === 'ArrowUp' || k === 'ArrowDown')) {
+        para(); B = bloque(); var arriba = k === 'ArrowUp';
+        if (e.shiftKey) { var dup = B.txt + '\n'; cambia(B.ini, B.ini, dup, arriba ? B.ini : B.ini + dup.length, (arriba ? B.ini : B.ini + dup.length) + B.txt.length); return; }
+        if (arriba) { if (!B.ini) return; var p0 = v.lastIndexOf('\n', B.ini - 2) + 1, previa = v.slice(p0, B.ini - 1); cambia(p0, B.fin, B.txt + '\n' + previa, a - (B.ini - p0), b - (B.ini - p0)); }
+        else { if (B.fin >= v.length) return; var f1 = v.indexOf('\n', B.fin + 1); if (f1 < 0) f1 = v.length; var sigue = v.slice(B.fin + 1, f1); cambia(B.ini, f1, sigue + '\n' + B.txt, a + sigue.length + 1, b + sigue.length + 1); }
+        return;
+      }
+      if (k === 'Tab' && !ctrl && !e.altKey && !tabFoco) {
+        para(); B = bloque(); var multi = v.slice(a, b).indexOf('\n') >= 0;
+        if (!e.shiftKey && !multi) { var n = 4 - colDe(a) % 4; cambia(a, b, '    '.slice(0, n), a + n); return; }
+        L = B.txt.split('\n'); var q0 = 0;
+        var nuevo2 = L.map(function (x, i) {
+          if (e.shiftKey) { var q = /^( {1,4}|\t)/.exec(x), n = q ? q[0].length : 0; if (!i) q0 = n; return x.slice(n); }
+          if (!x.trim() && L.length > 1) return x; if (!i) q0 = -4; return '    ' + x;
+        }).join('\n');
+        if (multi) cambia(B.ini, B.fin, nuevo2, B.ini, B.ini + nuevo2.length); else cambia(B.ini, B.fin, nuevo2, Math.max(B.ini, a - q0), Math.max(B.ini, b - q0));
+        return;
+      }
+      if (ctrl || e.altKey) return;
+      if (k === 'Enter') {
+        para(); var linea = v.slice(v.lastIndexOf('\n', a - 1) + 1, a), ind = sangria(linea), antes = v.slice(0, a).replace(/[ \t]+$/, ''), extra = /[{(\[]$/.test(antes) ? '    ' : '';
+        if (extra && /^[ \t]*[}\])]/.test(v.slice(b))) { var t2 = '\n' + ind + extra + '\n' + ind; cambia(a, b, t2, a + 1 + ind.length + extra.length); }
+        else cambia(a, b, '\n' + ind + extra, a + 1 + ind.length + extra.length);
+        return;
+      }
+      if (k === 'Home' && !e.shiftKey) { var ini = v.lastIndexOf('\n', a - 1) + 1, prim = ini + sangria(v.slice(ini)).length; para(); var dest = a === prim ? ini : prim; ta.setSelectionRange(dest, dest); luego(); return; }
+      if (k === 'Backspace' && a === b && a > 0) {
+        if (PARES[v[a - 1]] && v[a] === PARES[v[a - 1]]) { para(); cambia(a - 1, a + 1, '', a - 1); return; }
+        var ini2 = v.lastIndexOf('\n', a - 1) + 1, delante = v.slice(ini2, a);
+        if (delante.length && /^ +$/.test(delante)) { var n2 = delante.length % 4 || 4; para(); cambia(a - n2, a, '', a - n2); return; }
+        return;
+      }
+      if (k.length !== 1) return;
+      var cierra = ')]}"\'';
+      if (cierra.indexOf(k) >= 0 && a === b && v[a] === k && (k !== '"' && k !== "'" || PARES[k])) { para(); ta.setSelectionRange(a + 1, a + 1); luego(); return; }
+      if (k === '}' && a === b) { var ini3 = v.lastIndexOf('\n', a - 1) + 1, del = v.slice(ini3, a); if (/^ {4,}$/.test(del)) { para(); cambia(a - 4, a, '}', a - 3); return; } }
+      if (PARES[k]) {
+        if (a !== b) { para(); var s = v.slice(a, b); cambia(a, b, k + s + PARES[k], a + 1, b + 1); return; }
+        var antes1 = v[a - 1] || '', despues = v[a] || '';
+        if ((k === '"' || k === "'") && (/\w/.test(antes1) || /\w/.test(despues))) return;
+        if (/\w/.test(despues)) return;
+        para(); cambia(a, b, k + PARES[k], a + 1); return;
+      }
+    }
+    ta.addEventListener('keydown', teclas);
+    ta.addEventListener('scroll', sinc);
+    ['keyup', 'click', 'select', 'focus'].forEach(function (n) { ta.addEventListener(n, luego); });
+    function selc() { if (D.activeElement === ta) luego(); }
+    D.addEventListener('selectionchange', selc);
+    el.querySelector('.cx-edi').addEventListener('wheel', function (e) {
+      if (!e.ctrlKey) return; e.preventDefault(); ponTamano(op.letraActual() + (e.deltaY < 0 ? 1 : -1));
+    }, { passive: false });
+    zoom.textContent = op.letraActual() + ' px';
+    return {
+      pinta: pinta, luego: luego, sinc: sinc,
+      fichero: function (f) { fichero = f; },
+      errores: function (l) { errs = {}; (l || []).forEach(function (x) { if (x.fichero && x.linea) { (errs[x.fichero] = errs[x.fichero] || {})[x.linea] = 1; } }); luego(); },
+      quitar: function () { D.removeEventListener('selectionchange', selc); }
+    };
+  }
+
   function taller(op) {
     var p = op.practica, clave = 'ed-codigo:' + (op.usuario || 'local') + ':' + p, fs = null, esq = null, act = null, corre = false, t = 0, hecho = op.hecho || null, previo = D.activeElement, seguro = false;
     var el = D.createElement('div'); el.className = 'cx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'cx-t');
-    el.innerHTML = '<div class="cx-caja"><header class="cx-cab"><div><p class="cx-k">Práctica ' + p.slice(1) + ' → ' + esc(PROCESOS[p]) + '</p><h2 id="cx-t" tabindex="-1">Tu código</h2></div><button type="button" class="cx-x" data-cx="cerrar" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></header>' +
-      '<div class="cx-cu"><section class="cx-ed" aria-label="Editor"><div class="cx-pes" role="group" aria-label="Ficheros"></div><div class="cx-edi"><div class="cx-num" aria-hidden="true"></div><textarea class="cx-ta" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Código"></textarea></div>' +
+    el.innerHTML = '<div class="cx-caja"><header class="cx-cab"><div><p class="cx-k">Práctica ' + p.slice(1) + ' → ' + esc(PROCESOS[p]) + '</p><h2 id="cx-t" tabindex="-1">Tu código</h2></div><div class="cx-acc"><span class="cx-letra" role="group" aria-label="Tamaño de la letra del código">Letra <button type="button" data-cx="menos" aria-label="Letra más pequeña">A−</button><button type="button" data-cx="mas" aria-label="Letra más grande">A+</button></span><button type="button" class="cx-x" data-cx="cerrar" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></div></header>' +
+      '<div class="cx-cu"><section class="cx-ed" aria-label="Editor"><div class="cx-pes" role="group" aria-label="Ficheros"></div><div class="cx-edi"><div class="cx-num" aria-hidden="true"></div><div class="cx-zona"><pre class="cx-hl" aria-hidden="true"><code></code></pre><textarea class="cx-ta" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Código" aria-describedby="cx-atajos"></textarea></div></div><div class="cx-barra"><span class="cx-pos">Ln 1, Col 1</span><span>Espacios: 4</span><span>UTF-8</span><span>C++</span><span class="cx-tabm" hidden>Tab mueve el foco</span><span class="cx-zoom" title="Ctrl + rueda del ratón"></span><button type="button" class="cx-tema" data-cx="tema">Tema claro</button></div><p class="cx-n" id="cx-atajos">Como en Visual Studio Code: Ctrl + rueda cambia el tamaño, Ctrl+/ comenta, Alt+↑↓ mueve la línea, Mayús+Alt+↓ la duplica, Ctrl+Mayús+K la borra y Ctrl+M hace que el tabulador mueva el foco.</p>' +
       '<p class="cx-b"><button type="button" class="cx-bt" data-cx="elegir">Elegir ficheros</button><button type="button" class="cx-bt" data-cx="bajar">Descargar mi código</button><button type="button" class="cx-bt" data-cx="esq">Volver al esqueleto</button></p><p class="cx-n">También puedes arrastrar aquí tus .h y .cpp, o pegar el código. Se guarda en este navegador' + (op.entregar ? '.' : '; para seguir en otro dispositivo, guarda una copia en «Mi semana».') + '</p><input type="file" multiple accept=".h,.hpp,.cpp" hidden></section>' +
       '<section class="cx-la" aria-label="Ejecución">' + (typeof guiaHTML === 'function' ? guiaHTML(p, !op.hecho && window.innerWidth > 700 && window.innerHeight > 520) : '') + '<p class="cx-b cx-go"><button type="button" class="cx-bt cx-pri cx-gr" data-cx="va">Ejecutar mi código</button><button type="button" class="cx-bt cx-gr" data-cx="para" hidden>Detener</button>' + (op.entregar ? '<button type="button" class="cx-bt" data-cx="entregar">Entregar</button>' : '') + '</p>' +
       '<div class="cx-prog" hidden><progress max="100" value="0" aria-label="Descarga del compilador"></progress></div><p class="cx-est" role="status" aria-live="polite"></p><div class="cx-res"></div>' +
       '<p class="cx-n cx-que">Se compila y se ejecuta aquí, en tu navegador, con los datos del día. Si es válido, la cooperativa trabaja con tu código.' + (descargado() ? '' : ' La primera vez se descargan unos ' + MB + ' MB.') + '</p>' +
       '<details class="cx-vs"><summary>Prefiero Visual Studio</summary><p class="cx-n">Descarga los datos, ejecuta tu proyecto y carga el resultado_' + p + '.json que escribe.</p><p class="cx-b"><button type="button" class="cx-bt" data-cx="vs-datos">Datos de entrada</button><button type="button" class="cx-bt" data-cx="vs-cargar">Cargar resultado</button></p></details></section></div></div>';
     D.body.appendChild(el); D.body.classList.add('cx-abierto');
+    var MINL = 10, MAXL = 32, letra = +(win.localStorage && localStorage.getItem('ed-cx-letra')) || 16, VS = null;
+    function ponLetra(n) {
+      letra = Math.max(MINL, Math.min(MAXL, Math.round(n))); el.style.setProperty('--cx-l', letra + 'px'); el.style.setProperty('--cx-lh', Math.round(letra * 1.5) + 'px');
+      el.querySelector('[data-cx=menos]').disabled = letra === MINL; el.querySelector('[data-cx=mas]').disabled = letra === MAXL;
+      var z = el.querySelector('.cx-zoom'); if (z) z.textContent = letra + ' px';
+      try { localStorage.setItem('ed-cx-letra', String(letra)); } catch (e) {}
+      if (VS) VS.luego();
+    }
+    function otraLetra(s) { ponLetra(letra + s); }
+    ponLetra(letra);
+    function ponTema(claro) { el.classList.toggle('cx-claro', claro); el.querySelector('[data-cx=tema]').textContent = claro ? 'Tema oscuro' : 'Tema claro'; try { localStorage.setItem('ed-cx-tema', claro ? 'claro' : 'oscuro'); } catch (e) {} }
+    ponTema(win.localStorage && localStorage.getItem('ed-cx-tema') === 'claro');
     var ta = el.querySelector('textarea'), num = el.querySelector('.cx-num'), est = el.querySelector('.cx-est'), res = el.querySelector('.cx-res'), inp = el.querySelector('input[type=file]');
     if (op.fondo) op.fondo.inert = true;
+    VS = vsc(el, ta, num, { letra: ponLetra, letraActual: function () { return letra; }, guardar: function () { guardarYa(); estado('Guardado en este navegador.', 'bien'); } });
     function q(s) { return el.querySelector(s); }
     function estado(m, tipo) { est.textContent = m || ''; est.className = 'cx-est' + (tipo ? ' ' + tipo : ''); }
-    function numeros() { var n = ta.value.split('\n').length, s = ''; for (var i = 1; i <= n; i++) s += i + '\n'; num.textContent = s; num.scrollTop = ta.scrollTop; }
+    function numeros() { VS.pinta(); }
     function pestanas() {
       q('.cx-pes').innerHTML = Object.keys(fs).map(function (k) { return '<span class="cx-pe' + (k === act ? ' si' : '') + '"><button type="button" data-cx-f="' + esc(k) + '"' + (k === act ? ' aria-current="true"' : '') + '>' + esc(k) + '</button>' + (esq && esq[k] === undefined ? '<button type="button" data-cx-q="' + esc(k) + '" aria-label="Quitar ' + esc(k) + '"><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button>' : '') + '</span>'; }).join('');
     }
-    function ver(k) { act = k; ta.value = fs[k]; ta.setAttribute('aria-label', 'Código de ' + k); ta.scrollTop = 0; numeros(); pestanas(); }
+    function ver(k) { act = k; VS.fichero(k); ta.value = fs[k]; ta.setAttribute('aria-label', 'Código de ' + k); ta.scrollTop = 0; numeros(); pestanas(); }
     function guardar() { clearTimeout(t); t = setTimeout(guardarYa, 500); }
     function guardarYa() { clearTimeout(t); if (!fs) return; if (!poner(clave, JSON.stringify(fs))) estado('Tu código no cabe en la memoria del navegador: usa «Descargar mi código» para no perderlo.', 'mal'); }
     function ir(f, l, c) {
       if (fs[f] === undefined) return; if (act !== f) ver(f);
       var ls = ta.value.split('\n'), i = 0, n; for (n = 0; n < l - 1 && n < ls.length; n++) i += ls[n].length + 1;
-      ta.focus(); ta.setSelectionRange(i, i + (ls[l - 1] || '').length); ta.scrollTop = Math.max(0, (l - 4) * parseFloat(win.getComputedStyle(ta).lineHeight)); ta.scrollLeft = 0; num.scrollTop = ta.scrollTop; void c;
+      ta.focus(); ta.setSelectionRange(i, i + (ls[l - 1] || '').length); ta.scrollTop = Math.max(0, (l - 4) * parseFloat(win.getComputedStyle(ta).lineHeight)); ta.scrollLeft = 0; VS.pinta(); void c;
     }
     function meter(lista) {
       var mal = [], l = [].slice.call(lista).filter(function (f) {
@@ -6350,13 +6559,13 @@ function crearCodigo(win) {
     function marcha(si) { corre = si; q('[data-cx="va"]').hidden = si; q('[data-cx="para"]').hidden = !si; var e = q('[data-cx="entregar"]'); if (e) e.disabled = si; if (!si) q('.cx-prog').hidden = true; }
     /* → { json, v } o null; pinta los errores */
     function correr() {
-      guardarYa(); res.innerHTML = ''; marcha(true); estado('Preparando…'); q('[data-cx="para"]').focus(); var c = copia(), ult = '';
+      guardarYa(); res.innerHTML = ''; VS.errores([]); marcha(true); estado('Preparando…'); q('[data-cx="para"]').focus(); var c = copia(), ult = '';
       return ejecuta(p, c, op.entrada(), function (f, d) {
         if (!D.body.contains(el)) return; var pr = q('.cx-prog'); pr.hidden = f !== 'descarga'; if (f === 'descarga' && d && d.total) pr.firstChild.value = 100 * d.hecho / d.total;
         var m = estadoTxt(f, d); if (f === 'descarga') { var paso = d && d.total ? Math.floor(5 * d.hecho / d.total) : 0; pr.setAttribute('data-n', m); if (String(paso) === ult) return; ult = String(paso); } estado(m); /* se anuncia cada 20 % */
       }).then(function (r) {
         if (!D.body.contains(el)) return null; marcha(false); q('[data-cx="va"]').focus();
-        if (!r.ok) { estado(r.mensaje, 'mal'); res.innerHTML = erroresHTML(r.errores || []) + salidaHTML(r.salida); var b = res.querySelector('[data-cx-err]'); if (b) b.focus(); return null; }
+        if (!r.ok) { VS.errores(r.errores || []); estado(r.mensaje, 'mal'); res.innerHTML = erroresHTML(r.errores || []) + salidaHTML(r.salida); var b = res.querySelector('[data-cx-err]'); if (b) b.focus(); return null; }
         var v = op.validar(r.json); hecho = { clave: JSON.stringify(c), json: r.json, v: v };
         if (!v.ok) { estado('Compila y se ejecuta, pero el resultado no es correcto. ' + v.error, 'mal'); res.innerHTML = salidaHTML(r.salida); }
         return hecho;
@@ -6372,13 +6581,14 @@ function crearCodigo(win) {
       }
       if (hecho && hecho.clave === JSON.stringify(fs)) sube(hecho); else conAviso(res, function () { estado('Primero se ejecuta, para entregar su resultado.'); correr().then(sube); });
     }
-    function cerrar(sinFoco) { guardarYa(); if (corre && win.Compilador) win.Compilador.cancela(); D.body.classList.remove('cx-abierto'); if (op.fondo) op.fondo.inert = false; el.remove(); if (!sinFoco && previo && previo.focus && D.body.contains(previo)) previo.focus(); if (op.alCerrar) op.alCerrar(hecho); }
+    function cerrar(sinFoco) { guardarYa(); VS.quitar(); if (corre && win.Compilador) win.Compilador.cancela(); D.body.classList.remove('cx-abierto'); if (op.fondo) op.fondo.inert = false; el.remove(); if (!sinFoco && previo && previo.focus && D.body.contains(previo)) previo.focus(); if (op.alCerrar) op.alCerrar(hecho); }
     el.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var k;
       if (b.hasAttribute('data-cx-err')) { ir(b.getAttribute('data-cx-err'), +b.getAttribute('data-l'), +b.getAttribute('data-c')); return; }
       if ((k = b.getAttribute('data-cx-f'))) { ver(k); return; }
       if ((k = b.getAttribute('data-cx-q'))) { delete fs[k]; ver(Object.keys(fs)[0]); guardarYa(); return; }
       switch (b.getAttribute('data-cx')) {
+        case 'menos': otraLetra(-1); break; case 'mas': otraLetra(1); break; case 'tema': ponTema(!el.classList.contains('cx-claro')); break;
         case 'cerrar': cerrar(); break; case 'va': va(); break; case 'entregar': entregar(); break; case 'elegir': inp.click(); break;
         case 'para': if (win.Compilador) win.Compilador.cancela(); break;
         case 'bajar': var ks = Object.keys(fs || {}); if (ks.length === 1) bajar(ks[0], new win.Blob([fs[ks[0]]], { type: 'text/plain;charset=utf-8' })); else if (ks.length) bajar('mi-codigo-' + p + '.zip', zip(fs)); break;
@@ -6387,10 +6597,6 @@ function crearCodigo(win) {
       }
     });
     ta.addEventListener('input', function () { fs[act] = ta.value; numeros(); guardar(); });
-    ta.addEventListener('scroll', function () { num.scrollTop = ta.scrollTop; });
-    ta.addEventListener('keydown', function (e) { /* Intro conserva la sangría; el tabulador sigue moviendo el foco */
-      if (e.key !== 'Enter' || e.ctrlKey || e.isComposing) return; var m = /(?:^|\n)([ \t]+)[^\n]*$/.exec(ta.value.slice(0, ta.selectionStart)); if (m && D.execCommand) { e.preventDefault(); D.execCommand('insertText', false, '\n' + m[1]); }
-    });
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (!corre) cerrar(); return; }
       if (e.key === 'Enter' && e.ctrlKey) { e.preventDefault(); va(); return; }

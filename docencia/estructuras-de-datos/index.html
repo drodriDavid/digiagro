@@ -1038,7 +1038,7 @@ body.jg-activo>.cabecera,body.jg-activo>.hoja,body.jg-activo>.pie-pagina{visibil
 .jgc{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;margin:0;border-radius:24px;white-space:nowrap}
 .jg-marca{position:absolute;left:0;top:0;font-size:15px}.jg-marca b{color:var(--uja)}.jg-marca span{color:var(--gris)}
 .jg-centro{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:0 16px 0 18px;gap:12px}
-.jg-fecha{font-size:14px;color:var(--gris)}
+.jg-fecha{font-size:14px;color:var(--gris)}.jg-invitado{background:#fbf5df;border:1px solid #e3cf8f;border-radius:10px;padding:8px 10px}.jg-invitado a{font-weight:700;white-space:nowrap}
 .jg-hora{font:600 22px/1 var(--mono);font-variant-numeric:tabular-nums;min-width:5ch;color:var(--tinta)}
 .jg-hora:empty{display:none}
 .jg-vel{display:flex;gap:2px;background:rgba(31,35,32,.06);border-radius:20px;padding:3px}
@@ -9336,7 +9336,7 @@ var JuegoHUD = (function () {
         '<span class="lugar-n">' + (p === 'final' ? '' : p + ' · ') + esc(NOM[p]) + '</span><span class="lugar-e">' + esc(e.texto) + '</span></button>';
     }).join('');
     var JE = A.JE(), jug = FASES.filter(function (f) { return JE.ult[f]; }).length, ve = FASES.filter(function (f) { return A.categoria(f) === 'virgen_extra'; }).length;
-    q('#jg-fecha').textContent = A.modo() === 'plataforma' ? (A.soloLectura() ? 'Solo lectura' : 'Tu partida en la UJA') : A.modo() === 'curso' ? 'Modo curso' : 'Modo libre: todas las fases abiertas';
+    q('#jg-fecha').textContent = A.modo() === 'plataforma' ? (A.soloLectura() ? 'Solo lectura' : 'Tu partida en la UJA') : A.modo() === 'curso' ? 'Modo curso' : /[?&]invitado=1(&|$)/.test(location.search) ? 'Invitado · todas las fases abiertas' : 'Modo libre: todas las fases abiertas';
     q('#jg-hora').textContent = '';
     q('#jg-eur').innerHTML = JE.campana ? (denominacion() ? gota('virgen_extra') + ' ' : '') + '<span class="eur-k">Campaña</span> ' + A.signo(JE.campana.euros) + ' € <span class="eur-k">· espera ' + nf(JE.campana.espera, 1) + ' min · ' + (A.campanaOk() ? 'mejor' : 'no mejora') + ' que la pasada</span>' : '<span class="eur-k">Campaña de diciembre sin jugar</span>';
     if (A.semana().length) q('#jg-eur').innerHTML = '<button type="button" class="jg-sem-b" data-acc="semana" aria-label="Ver mi semana"><span class="eur-k">' + (A.soloLectura() ? 'Su semana' : 'Mi semana') + '</span> ' + smE(Semana.gana(A.semana(), Semana.lunes(Date.now()), Date.now())) + '</button>';
@@ -9344,7 +9344,7 @@ var JuegoHUD = (function () {
     q('#jg-obj').innerHTML = retrato(A.conf() ? 'Elige un lugar de la cooperativa. Cada uno es una fase: programa su estructura, juega el día con tu código y mira qué entrega a la siguiente.' : 'Elige un lugar de la cooperativa. Cada uno es una fase: decide la estructura, juega el día y mira qué entrega a la siguiente.') +
       '<div class="jg-prog"><p><b>' + jug + ' de 8</b> fases jugadas · ' + ve + ' en virgen extra</p><span class="barra"><span style="width:' + (100 * jug / 8) + '%"></span></span></div>' +
       '<ol class="jg-lista">' + PARTES.map(function (p) { var e = est[p]; return '<li class="li-' + e.estado + '"><button type="button" data-ir="' + p + '"' + (e.estado === 'bloqueado' ? ' aria-disabled="true"' : '') + '><span class="li-m">' + (e.estado === 'bloqueado' ? CANDADO : e.categoria ? gota(e.categoria) : '<span class="lugar-l">' + (p === 'final' ? '★' : p) + '</span>') + '</span><span><b>' + (p === 'final' ? '' : p + '. ') + esc(p === 'final' ? NOM.final : REL_T[p]) + '</b><small>' + (EST_F[p] ? EST_F[p] + ' · ' : '') + esc(e.texto) + '</small></span></button></li>'; }).join('') + '</ol>' +
-      (A.modo() === 'plataforma' ? sesionHTML() : A.modo() === 'curso' ? '<form class="jg-codigo" id="jg-codigo-f"><label for="jg-codigo">Desbloquear con código</label><span class="fila"><input id="jg-codigo" autocomplete="off" spellcheck="false" placeholder="ALMAZARA-…"><button type="submit">Abrir</button></span><span class="nota" id="jg-codigo-msg" aria-live="polite"></span></form>' : '<p class="nota jg-libre">Modo libre: todas las fases abiertas. En el curso, el profesorado las abre por fecha o con el código de cada práctica.</p>');
+      (A.modo() === 'plataforma' ? sesionHTML() : A.modo() === 'curso' ? '<form class="jg-codigo" id="jg-codigo-f"><label for="jg-codigo">Desbloquear con código</label><span class="fila"><input id="jg-codigo" autocomplete="off" spellcheck="false" placeholder="ALMAZARA-…"><button type="submit">Abrir</button></span><span class="nota" id="jg-codigo-msg" aria-live="polite"></span></form>' : /[?&]invitado=1(&|$)/.test(location.search) ? '<p class="nota jg-libre jg-invitado"><b>Entras como invitado.</b> Todas las fases están abiertas y la partida se guarda solo en este navegador, nunca en el servidor. <a href="index.html#jugar">Entrar con tu cuenta</a><br><a href="docente.html?demo=1#clase">Panel del profesorado (ejemplo)</a></p>' : '<p class="nota jg-libre">Modo libre: todas las fases abiertas. En el curso, el profesorado las abre por fecha o con el código de cada práctica.</p>');
     q('#jg-mando').innerHTML = mandoMapa();
     q('#jg-bandeja').innerHTML = ''; q('#jg-ajustes').hidden = true; q('#jg-rx').hidden = true;
     marcarBotones(); margenes();

@@ -1659,6 +1659,7 @@ body.plat-con-capa{overflow:hidden}
 .plat-tarjeta h2{font:700 22px/1.2 'Source Serif 4',Georgia,serif;margin:0;text-wrap:balance}
 .plat-tarjeta h3{font:700 17px/1.3 'Source Sans 3','Segoe UI',Arial,sans-serif;margin:0 0 8px}
 .plat-sub{margin:0 0 18px;font-size:16px;line-height:1.5;color:#3a3f3b;max-width:60ch}
+.plat-invitado{margin:18px 0 0;padding:12px 14px;border-top:1px solid #d9d4c4;font-size:15px;line-height:1.5;color:#3a3f3b;max-width:60ch}.plat-invitado a{font-weight:700}
 .plat-form{display:flex;flex-direction:column;gap:4px}
 .plat-form label{font-weight:700;font-size:15px;margin-top:10px}
 .plat-form input:not([type=file]){font:16px/1.3 'Source Sans 3','Segoe UI',Arial,sans-serif;padding:10px 12px;border:1.5px solid #c9cec6;border-radius:10px;background:#fff;color:#1f2320;min-width:0;width:100%}
@@ -6771,7 +6772,7 @@ function crearPlataformaUI(win) {
         '<label for="plat-c">Contraseña</label><span class="plat-clave"><input id="plat-c" name="contrasena" type="password" autocomplete="current-password" required><button type="button" class="plat-ver" aria-pressed="false">Mostrar</button></span>' +
         '<p class="plat-msg" role="alert"></p>' +
         '<p class="plat-acciones"><button type="submit" class="plat-pri">Entrar</button></p>' +
-      '</form></div>' + clausula() + PIE + '</div>', 'plat-acc-t');
+      '</form>' + (op.sinInvitado ? '' : '<p class="plat-invitado">¿Vienes a conocer el juego sin cuenta? <a href="index.html?invitado=1#jugar">Jugar como invitado</a> o ver el <a href="docente.html?demo=1#clase">panel del profesorado con una clase de ejemplo</a>. Como invitado no se guarda nada en el servidor.</p>') + '</div>' + clausula() + PIE + '</div>', 'plat-acc-t');
     var f = c.querySelector('form'), bt = f.querySelector('[type=submit]');
     c.querySelector('.plat-ver').addEventListener('click', function () { var i = c.querySelector('#plat-c'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; this.textContent = v ? 'Ocultar' : 'Mostrar'; this.setAttribute('aria-pressed', String(v)); });
     f.addEventListener('submit', function (e) {
@@ -9116,7 +9117,7 @@ var JuegoUI = (function () {
   function sinSesion(plat, ui) {
     if (!PLAT || document.querySelector('.plat-capa')) return;
     var antes = PLAT.usuario && PLAT.usuario.usuario;
-    ui.acceso(plat, function (u) { if (!u || u.usuario !== antes) { location.reload(); return; } if (u.debe_cambiar) { location.reload(); return; } Almacen.enviarYa(); }, { texto: 'Tu sesión ha caducado. Vuelve a entrar para seguir: no has perdido la partida.' });
+    ui.acceso(plat, function (u) { if (!u || u.usuario !== antes) { location.reload(); return; } if (u.debe_cambiar) { location.reload(); return; } Almacen.enviarYa(); }, { texto: 'Tu sesión ha caducado. Vuelve a entrar para seguir: no has perdido la partida.', sinInvitado: true });
   }
   function cerrarSesion() {
     if (!PLAT) return;
@@ -10917,7 +10918,7 @@ JuegoHUD.init();
 /* el panel no viaja en el paquete SCORM */
 if (JuegoUI.api.Almacen.tipo !== 'local') [].forEach.call(document.querySelectorAll('a[href="docente.html?demo=1"]'), function (a) { if (a.previousSibling) a.previousSibling.textContent = ''; a.remove(); });
 if (/[?&]demo=\d+(&|$)/.test(location.search) && JuegoUI.api.Almacen.tipo === 'local') window.CLASE_EJEMPLO = true;
-arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || document.body.classList.contains('modo-manual'), alSinSesion: function (plat, ui) { JuegoUI.sinSesion(plat, ui); } }, function (ctx) {
+arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || /[?&]invitado=1(&|$)/.test(location.search) || document.body.classList.contains('modo-manual'), alSinSesion: function (plat, ui) { JuegoUI.sinSesion(plat, ui); } }, function (ctx) {
   if (!ctx) return;
   if (ctx.soloLectura) ctx.ui.banda(((ctx.estudiante.nombre || '') + ' ' + (ctx.estudiante.apellidos || '')).trim() || ctx.estudiante.usuario, ctx.demo ? 'docente.html?demo=1#clase' : 'docente.html', ctx.demo);
   JuegoUI.usarPlataforma(ctx);

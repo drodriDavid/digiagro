@@ -216,6 +216,7 @@ body.plat-con-capa{overflow:hidden}
 .plat-tarjeta h2{font:700 22px/1.2 'Source Serif 4',Georgia,serif;margin:0;text-wrap:balance}
 .plat-tarjeta h3{font:700 17px/1.3 'Source Sans 3','Segoe UI',Arial,sans-serif;margin:0 0 8px}
 .plat-sub{margin:0 0 18px;font-size:16px;line-height:1.5;color:#3a3f3b;max-width:60ch}
+.plat-invitado{margin:18px 0 0;padding:12px 14px;border-top:1px solid #d9d4c4;font-size:15px;line-height:1.5;color:#3a3f3b;max-width:60ch}.plat-invitado a{font-weight:700}
 .plat-form{display:flex;flex-direction:column;gap:4px}
 .plat-form label{font-weight:700;font-size:15px;margin-top:10px}
 .plat-form input:not([type=file]){font:16px/1.3 'Source Sans 3','Segoe UI',Arial,sans-serif;padding:10px 12px;border:1.5px solid #c9cec6;border-radius:10px;background:#fff;color:#1f2320;min-width:0;width:100%}
@@ -3610,7 +3611,7 @@ function crearPlataformaUI(win) {
         '<label for="plat-c">Contraseña</label><span class="plat-clave"><input id="plat-c" name="contrasena" type="password" autocomplete="current-password" required><button type="button" class="plat-ver" aria-pressed="false">Mostrar</button></span>' +
         '<p class="plat-msg" role="alert"></p>' +
         '<p class="plat-acciones"><button type="submit" class="plat-pri">Entrar</button></p>' +
-      '</form></div>' + clausula() + PIE + '</div>', 'plat-acc-t');
+      '</form>' + (op.sinInvitado ? '' : '<p class="plat-invitado">¿Vienes a conocer el juego sin cuenta? <a href="index.html?invitado=1#jugar">Jugar como invitado</a> o ver el <a href="docente.html?demo=1#clase">panel del profesorado con una clase de ejemplo</a>. Como invitado no se guarda nada en el servidor.</p>') + '</div>' + clausula() + PIE + '</div>', 'plat-acc-t');
     var f = c.querySelector('form'), bt = f.querySelector('[type=submit]');
     c.querySelector('.plat-ver').addEventListener('click', function () { var i = c.querySelector('#plat-c'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; this.textContent = v ? 'Ocultar' : 'Mostrar'; this.setAttribute('aria-pressed', String(v)); });
     f.addEventListener('submit', function (e) {

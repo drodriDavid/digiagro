@@ -1923,7 +1923,7 @@ body.ep-abierto .ep-abre{display:none}
 .cx .cx-hl .k{color:#569cd6}.cx .cx-hl .c{color:#c586c0}.cx .cx-hl .s{color:#ce9178}.cx .cx-hl .m{color:#6a9955}.cx .cx-hl .n{color:#b5cea8}.cx .cx-hl .f{color:#dcdcaa}.cx .cx-hl .t{color:#4ec9b0}.cx .cx-hl .p{color:#c586c0}.cx .cx-hl .v{color:#9cdcfe}
 .cx .cx-hl .cx-br{position:absolute;box-sizing:border-box;border:1px solid #888888;background:rgba(0,100,0,.25)}
 .cx .cx-zona .cx-ta{position:absolute;inset:0;width:100%;height:100%;color:transparent;-webkit-text-fill-color:transparent;caret-color:#aeafad;background:transparent;padding:10px 60px 60px 10px;z-index:1}
-.cx .cx-zona .cx-ta::selection{background:rgba(38,79,120,.7);color:transparent;-webkit-text-fill-color:transparent}
+.cx .cx-zona .cx-ta::selection{background:rgba(64,120,178,.42);color:transparent;-webkit-text-fill-color:transparent}
 .cx .cx-zona .cx-ta{scrollbar-color:#4a4a4a #1f1f1f}.cx.cx-claro .cx-zona .cx-ta{scrollbar-color:#c1c1c1 #ffffff}
 .cx .cx-zona .cx-ta:disabled{cursor:progress}
 .cx-barra{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;background:#0078d4;color:#ffffff;font:13px/1 'Segoe UI',system-ui,sans-serif;padding:5px 12px;border-radius:0 0 10px 10px}
@@ -1938,9 +1938,11 @@ body.ep-abierto .ep-abre{display:none}
 .cx.cx-claro .cx-hl{color:#1f1f1f}.cx.cx-claro .cx-hl .l.act{background:#f5f5f5;box-shadow:inset 0 0 0 1px #eeeeee}
 .cx.cx-claro .cx-hl .k{color:#0000ff}.cx.cx-claro .cx-hl .c{color:#af00db}.cx.cx-claro .cx-hl .s{color:#a31515}.cx.cx-claro .cx-hl .m{color:#008000}.cx.cx-claro .cx-hl .n{color:#098658}.cx.cx-claro .cx-hl .f{color:#795e26}.cx.cx-claro .cx-hl .t{color:#267f99}.cx.cx-claro .cx-hl .p{color:#af00db}.cx.cx-claro .cx-hl .v{color:#001080}
 .cx.cx-claro .cx-hl .cx-br{border-color:#b9b9b9;background:rgba(0,100,0,.1)}
-.cx.cx-claro .cx-zona .cx-ta{caret-color:#000000}.cx.cx-claro .cx-zona .cx-ta::selection{background:rgba(173,214,255,.75);color:transparent;-webkit-text-fill-color:transparent}
+.cx.cx-claro .cx-zona .cx-ta{caret-color:#000000}.cx.cx-claro .cx-zona .cx-ta::selection{background:rgba(120,180,245,.42);color:transparent;-webkit-text-fill-color:transparent}
 @media (forced-colors:active){.cx .cx-zona .cx-ta{color:CanvasText;-webkit-text-fill-color:CanvasText}.cx .cx-hl{display:none}}
 @media (max-width:800px){.cx .cx-edi{height:46vh;flex:none}}
+/* los atajos de teclado sobran en una pantalla táctil */
+@media (hover:none) and (pointer:coarse){.cx .cx-tec{display:none}}
 
 
 /* ==========================================================================
@@ -5291,6 +5293,26 @@ var Juego = (function () {
         if (malo) e.length = 5; /* p. ej. fila y columna cambiadas: las celdas solo se dibujan, así que no se enseñan; la respuesta vale igual */
       }
     }
+    /* recuentos imposibles: menos operaciones de las que necesita cualquier código correcto. Falta alguna llamada a Contador */
+    var su = t.sumas, FC = ': llama a Contador::';
+    if (p === 'P1') {
+      var pd = seccionPr(L, 'padron').map(Number), od = pd.slice().sort(function (x, y) { return x - y; }), fs1 = pd.filter(function (x, j) { return x !== od[j]; }).length;
+      if (su.O && +su.O.comparaciones < pd.length - 1) return 'ordenar() cuenta ' + nf(+su.O.comparaciones || 0) + ' comparaciones y para ordenar ' + nf(pd.length) + ' socios hacen falta muchas más' + FC + 'comparacion() en cada comparación entre dos elementos';
+      if (su.O && +su.O.movimientos < fs1 / 2) return 'ordenar() cuenta ' + nf(+su.O.movimientos || 0) + ' movimientos y hay ' + nf(fs1) + ' socios fuera de su sitio' + FC + 'movimiento() cada vez que copias o mueves un elemento al ordenar';
+      if (ev('B').some(function (x) { return x[3] < 1; })) return 'la búsqueda no cuenta ninguna comparación' + FC + 'comparacion() en cada posición que miras';
+    } else if (p === 'P2') {
+      if (su.C && !(+su.C.pasos > 0)) return 'las consultas recorren la lista sin contar ningún paso' + FC + 'paso() en siguiente()';
+      if (su.A && !(+su.A.accesos > 0)) return 'insertaFin() no cuenta ningún acceso' + FC + 'acceso() cada vez que añades un nodo';
+    } else if (p === 'P3') {
+      if (ev('B').some(function (x) { return x[2] < 1; })) return 'busca() no cuenta ninguna comparación' + FC + 'comparacion() en cada nodo que visitas';
+      if (su.A && !(+su.A.comparaciones > 0)) return 'inserta() no cuenta ninguna comparación' + FC + 'comparacion() en cada nodo por el que bajas';
+    } else if (p === 'P4') {
+      if (su.M && +su.M.push < +su.M.n) return 'mete ' + nf(+su.M.n) + ' lotes y cuenta ' + nf(+su.M.push || 0) + FC + 'push() en meter()';
+      if (su.S && +su.S.pop < +su.S.n) return 'saca ' + nf(+su.S.n) + ' lotes y cuenta ' + nf(+su.S.pop || 0) + FC + 'pop() en sacar()';
+    } else if (p === 'P6') {
+      malo = ev('F').filter(function (x) { return x[2] < 1 || x[3] < x[4]; })[0];
+      if (malo) return 'en el foco ' + (malo[1] + 1) + ' cuenta ' + malo[2] + ' celdas y ' + malo[3] + ' comparaciones para encontrar ' + malo[4] + ' parcelas' + FC + 'celda(i, j) en cada celda y a Contador::comparacion() en cada parcela que compruebas';
+    }
     return null;
   }
   function validarPractica(obj, ctx) {
@@ -5316,7 +5338,8 @@ var Juego = (function () {
       if (+a.socios !== b.socios || !a.socio_max || +a.socio_max.socio !== b.socio_max.socio || +a.socio_max.kg !== b.socio_max.kg) return fallo('Tu resumen por socio no cuadra: el juego cuenta ' + nf(b.socios) + ' socios y el que más entrega es el ' + b.socio_max.socio + ' con ' + nf(b.socio_max.kg) + ' kg' + NO);
     } else if (p === 'P1') {
       var ls1 = lotesDia(seed, 'dic', 0), ap = a.posiciones || [];
-      for (i = 0; i < b.posiciones.length; i++) if (+ap[i] !== b.posiciones[i]) return fallo('Tu búsqueda sitúa al socio ' + ls1[i].socio + ' (lote ' + ls1[i].id + ') en la posición ' + (ap[i] == null ? 'ninguna' : ap[i]) + ' y está en la ' + b.posiciones[i] + NO);
+      if (b.posiciones.some(function (x) { return x >= 0; }) && !ap.some(function (x) { return +x >= 0; })) return fallo('Tu búsqueda no encuentra a ningún socio. Revisa, por este orden: que insertar() guarda los datos, que ordenar() los deja de menor a mayor y que la búsqueda devuelve la posición' + NO);
+      for (i = 0; i < b.posiciones.length; i++) if (+ap[i] !== b.posiciones[i]) return fallo(+ap[i] === -1 && b.posiciones[i] >= 0 ? 'Tu búsqueda no encuentra al socio ' + ls1[i].socio + ' (lote ' + ls1[i].id + '), que está en la posición ' + b.posiciones[i] + '. Comprueba que ordenar() deja el vector de menor a mayor y que la búsqueda no descarta la mitad equivocada' + NO : 'Tu búsqueda sitúa al socio ' + ls1[i].socio + ' (lote ' + ls1[i].id + ') en la posición ' + (ap[i] == null ? 'ninguna' : ap[i]) + ' y está en la ' + b.posiciones[i] + NO);
     } else if (p === 'P2') {
       var ac = a.consultas || [];
       for (i = 0; i < b.consultas.length; i++) if (+ac[i] !== b.consultas[i]) return fallo('En la consulta n.º ' + (i + 1) + ' tu lista devuelve el lote ' + (ac[i] == null ? 'ninguno' : ac[i]) + ' y el registro tiene el ' + b.consultas[i] + NO);
@@ -5363,7 +5386,7 @@ var Juego = (function () {
     var oa = opsAlumno(p, obj.operaciones), k = p === 'P0' ? 1 : ref.ops > 0 && oa > 0 ? oa / ref.ops : 1, ms = +obj.tiempo_ms || 0;
     if (p !== 'P0' && !(oa > 0)) return fallo('El resultado no trae operaciones: llama a Contador en los puntos del enunciado.');
     var eT = obj.traza == null ? null : validarTraza(p, obj, ref, seed, decs);
-    if (eT) return fallo('La traza de tu práctica no cuadra: ' + eT + '. El juego no puede usar este resultado' + (/Contador::|tam\(\)/.test(eT) ? '.' : '; vuelve a ejecutar la práctica sin modificar banco/.'));
+    if (eT) return fallo((/Contador::/.test(eT) ? 'Las respuestas están bien, pero falta contar operaciones: ' : 'La traza de tu práctica no cuadra: ') + eT + '. El juego no puede usar este resultado' + (/Contador::|tam\(\)/.test(eT) ? '.' : '; vuelve a ejecutar la práctica sin modificar banco/.'));
     var sin = p === 'P5' ? Math.max(0, (+a.sin_sitio || 0) - b.sin_sitio) : 0;
     var r = { ok: true, practica: p, fase: f, semilla: seed, decisiones: decs, k: Math.round(k * 1000) / 1000, ms: ms, opsAlumno: oa, opsRef: ref.ops, sinSitio: sin };
     if (obj.traza != null) r.traza = obj.traza;
@@ -6198,7 +6221,7 @@ function crearCodigo(win) {
   function compilador() {
     if (!posible()) return Promise.reject(new Error('Para ejecutar tu código aquí, abre el juego desde la web.'));
     return carga || (carga = new Promise(function (bien, mal) {
-      var s = D.createElement('script'); s.src = 'compilador/compilador.js';
+      var s = D.createElement('script'); s.src = 'compilador/compilador.js?v=161226';
       s.onload = function () { if (win.Compilador) bien(win.Compilador); else { carga = null; mal(new Error('No se ha podido cargar el compilador.')); } };
       s.onerror = function () { carga = null; s.remove(); mal(new Error('No se ha podido cargar el compilador. Comprueba la conexión.')); };
       D.head.appendChild(s);
@@ -6207,7 +6230,7 @@ function crearCodigo(win) {
   function descargado() { return leer(LISTO) === '1'; }
   function estadoTxt(f, d) {
     if (f === 'descarga') return 'Descargando el compilador: ' + Math.round((d && d.hecho || 0) / 1e6) + ' de ' + Math.round((d && d.total || MB * 1e6) / 1e6) + ' MB. Solo la primera vez.';
-    return f === 'compila' ? 'Compilando el código, unos 5 segundos…' : f === 'ejecuta' ? 'Ejecutando el programa con los datos del día…' : 'Preparando…';
+    return f === 'compila' ? 'Compilando el código, unos 5 segundos…' : f === 'ejecuta' ? 'Compilado. Ejecutando con los datos del día y midiendo el ritmo: suele tardar entre 5 y 15 segundos…' : 'Preparando…';
   }
   function ejecuta(p, ficheros, entrada, alEstado) {
     return compilador().then(function (C) { return C.ejecuta({ practica: p, ficheros: ficheros, entrada: entrada, alEstado: function (f, d) { if (f !== 'descarga') poner(LISTO, '1'); alEstado(f, d); } }); })
@@ -6449,7 +6472,7 @@ function crearCodigo(win) {
     var p = op.practica, clave = 'ed-codigo:' + (op.usuario || 'local') + ':' + p, fs = null, esq = null, act = null, corre = false, t = 0, hecho = op.hecho || null, previo = D.activeElement, seguro = false;
     var el = D.createElement('div'); el.className = 'cx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'cx-t');
     el.innerHTML = '<div class="cx-caja"><header class="cx-cab"><div><p class="cx-k">Práctica ' + p.slice(1) + ' → ' + esc(PROCESOS[p]) + '</p><h2 id="cx-t" tabindex="-1">Tu código</h2></div><div class="cx-acc"><span class="cx-letra" role="group" aria-label="Tamaño de la letra del código">Letra <button type="button" data-cx="menos" aria-label="Letra más pequeña">A−</button><button type="button" data-cx="mas" aria-label="Letra más grande">A+</button></span><button type="button" class="cx-x" data-cx="cerrar" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></div></header>' +
-      '<div class="cx-cu"><section class="cx-ed" aria-label="Editor"><div class="cx-pes" role="group" aria-label="Ficheros"></div><div class="cx-edi"><div class="cx-num" aria-hidden="true"></div><div class="cx-zona"><pre class="cx-hl" aria-hidden="true"><code></code></pre><textarea class="cx-ta" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Código" aria-describedby="cx-atajos"></textarea></div></div><div class="cx-barra"><span class="cx-pos">Ln 1, Col 1</span><span>Espacios: 4</span><span>UTF-8</span><span>C++</span><span class="cx-tabm" hidden>Tab mueve el foco</span><span class="cx-zoom" title="Ctrl + rueda del ratón"></span><button type="button" class="cx-tema" data-cx="tema">Tema claro</button></div><p class="cx-n" id="cx-atajos">Como en Visual Studio Code: Ctrl + rueda cambia el tamaño, Ctrl+/ comenta, Alt+↑↓ mueve la línea, Mayús+Alt+↓ la duplica, Ctrl+Mayús+K la borra y Ctrl+M hace que el tabulador mueva el foco.</p>' +
+      '<div class="cx-cu"><section class="cx-ed" aria-label="Editor"><div class="cx-pes" role="group" aria-label="Ficheros"></div><div class="cx-edi"><div class="cx-num" aria-hidden="true"></div><div class="cx-zona"><pre class="cx-hl" aria-hidden="true"><code></code></pre><textarea class="cx-ta" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Código" aria-describedby="cx-atajos"></textarea></div></div><div class="cx-barra"><span class="cx-pos">Ln 1, Col 1</span><span>Espacios: 4</span><span>UTF-8</span><span>C++</span><span class="cx-tabm" hidden>Tab mueve el foco</span><span class="cx-zoom" title="Ctrl + rueda del ratón"></span><button type="button" class="cx-tema" data-cx="tema">Tema claro</button></div><p class="cx-n cx-tec" id="cx-atajos">Como en Visual Studio Code: Ctrl + rueda cambia el tamaño, Ctrl+/ comenta, Alt+↑↓ mueve la línea, Mayús+Alt+↓ la duplica, Ctrl+Mayús+K la borra y Ctrl+M hace que el tabulador mueva el foco.</p>' +
       '<p class="cx-b"><button type="button" class="cx-bt" data-cx="elegir">Elegir ficheros</button><button type="button" class="cx-bt" data-cx="bajar">Descargar mi código</button><button type="button" class="cx-bt" data-cx="esq">Volver al esqueleto</button></p><p class="cx-n">También puedes arrastrar aquí tus .h y .cpp, o pegar el código. Se guarda en este navegador' + (op.entregar ? '.' : '; para seguir en otro dispositivo, guarda una copia en «Mi semana».') + '</p><input type="file" multiple accept=".h,.hpp,.cpp" hidden></section>' +
       '<section class="cx-la" aria-label="Ejecución">' + (typeof guiaHTML === 'function' ? guiaHTML(p, !op.hecho && window.innerWidth > 700 && window.innerHeight > 520) : '') + '<p class="cx-b cx-go"><button type="button" class="cx-bt cx-pri cx-gr" data-cx="va">Ejecutar mi código</button><button type="button" class="cx-bt cx-gr" data-cx="para" hidden>Detener</button>' + (op.entregar ? '<button type="button" class="cx-bt" data-cx="entregar">Entregar</button>' : '') + '</p>' +
       '<div class="cx-prog" hidden><progress max="100" value="0" aria-label="Descarga del compilador"></progress></div><p class="cx-est" role="status" aria-live="polite"></p><div class="cx-res"></div>' +
@@ -6485,14 +6508,16 @@ function crearCodigo(win) {
       var ls = ta.value.split('\n'), i = 0, n; for (n = 0; n < l - 1 && n < ls.length; n++) i += ls[n].length + 1;
       ta.focus(); ta.setSelectionRange(i, i + (ls[l - 1] || '').length); ta.scrollTop = Math.max(0, (l - 4) * parseFloat(win.getComputedStyle(ta).lineHeight)); ta.scrollLeft = 0; VS.pinta(); void c;
     }
+    /* «VDinamico (1).h» o «vdinamico.h» son el fichero de la plantilla: se carga con su nombre, no como uno más */
+    function nombreDe(n) { var b = n.replace(/(\s*\(\d+\)|\s*-\s*(copia|copy)(\s*\(\d+\))?)(?=\.\w+$)/i, ''); return Object.keys(esq || {}).filter(function (k) { return k.toLowerCase() === b.toLowerCase(); })[0] || b; }
     function meter(lista) {
-      var mal = [], l = [].slice.call(lista).filter(function (f) {
+      var mal = [], l = [].slice.call(lista).map(function (f) { return { name: nombreDe(f.name), size: f.size, f: f }; }).filter(function (f) {
         if (/\.zip$/i.test(f.name)) { mal.push('Descomprime ' + f.name + ' y elige sus .h y .cpp.'); return false; }
         if (/^main\.cpp$/i.test(f.name) || op.banco && op.banco[f.name]) { mal.push('No hace falta ' + f.name + ': ya está incluido.'); return false; }
         if (!ext(f.name)) { mal.push(f.name + ' no es un .h o .cpp con un nombre sin espacios ni acentos.'); return false; }
         if (f.size > 3e5) { mal.push(f.name + ' es demasiado grande.'); return false; } return true;
       });
-      Promise.all(l.map(function (f) { return new Promise(function (bien) { var r = new win.FileReader(); r.onload = function () { bien(String(r.result || '').replace(/^﻿/, '').replace(/\r\n/g, '\n')); }; r.onerror = function () { bien(null); }; r.readAsText(f); }); })).then(function (ts) {
+      Promise.all(l.map(function (f) { return new Promise(function (bien) { var r = new win.FileReader(); r.onload = function () { bien(String(r.result || '').replace(/^﻿/, '').replace(/\r\n/g, '\n')); }; r.onerror = function () { bien(null); }; r.readAsText(f.f); }); })).then(function (ts) {
         ts.forEach(function (x, i) { if (x != null) fs[l[i].name] = x; else mal.push('No se pudo leer ' + l[i].name + '.'); });
         if (l.length) { ver(l[0].name); guardarYa(); hecho = null; res.innerHTML = ''; }
         estado((l.length ? (l.length === 1 ? 'Cargado ' + l[0].name + '. ' : l.length + ' ficheros cargados. ') : '') + mal.join(' '), mal.length ? 'mal' : '');
@@ -6500,17 +6525,22 @@ function crearCodigo(win) {
     }
     function copia() { var o = {}; Object.keys(fs).forEach(function (k) { o[k] = fs[k]; }); return o; }
     function marcha(si) { corre = si; q('[data-cx="va"]').hidden = si; q('[data-cx="para"]').hidden = !si; var e = q('[data-cx="entregar"]'); if (e) e.disabled = si; if (!si) q('.cx-prog').hidden = true; }
+    /* marcas TODO que siguen en el esqueleto: casi siempre explican por qué falla */
+    function quedan() { var n = 0, k = []; Object.keys(esq || {}).forEach(function (f) { var t = (String(fs[f]).match(/^.*\bTODO\b.*$/gm) || []).filter(function (x) { return !/Implementa lo marcado/.test(x); }).length; if (t) { n += t; k.push(f); } }); return n ? ' En ' + k.join(' y ') + (n === 1 ? ' queda 1 marca TODO' : ' quedan ' + n + ' marcas TODO') + ': si ya la' + (n === 1 ? '' : 's') + ' has hecho, borra el comentario.' : ''; }
+    /* avisos del compilador en su código: no impiden ejecutar, pero suelen señalar el fallo */
+    function avisosHTML(l) { l = (l || []).filter(function (a) { return !/unused|is not used/.test(a.texto); }); return l.length ? '<p class="cx-n"><b>El compilador avisa de algo que puede ser la causa:</b></p>' + erroresHTML(l) : ''; }
     /* → { json, v } o null; pinta los errores */
     function correr() {
+      if (Object.keys(fs).every(function (k) { return esq[k] !== undefined && fs[k].trim() === esq[k].trim(); })) { res.innerHTML = ''; estado('Todavía no has cambiado la plantilla. Busca las marcas TODO: cada una dice qué falta. Cuando completes la primera función, ejecuta otra vez.', 'mal'); var pt = fs[act].split('\n').findIndex(function (x) { return /\bTODO\b/.test(x) && !/Implementa lo marcado/.test(x); }); if (pt >= 0) ir(act, pt + 1, 1); return Promise.resolve(null); }
       guardarYa(); res.innerHTML = ''; VS.errores([]); marcha(true); estado('Preparando…'); q('[data-cx="para"]').focus(); var c = copia(), ult = '';
       return ejecuta(p, c, op.entrada(), function (f, d) {
         if (!D.body.contains(el)) return; var pr = q('.cx-prog'); pr.hidden = f !== 'descarga'; if (f === 'descarga' && d && d.total) pr.firstChild.value = 100 * d.hecho / d.total;
         var m = estadoTxt(f, d); if (f === 'descarga') { var paso = d && d.total ? Math.floor(5 * d.hecho / d.total) : 0; pr.setAttribute('data-n', m); if (String(paso) === ult) return; ult = String(paso); } estado(m); /* se anuncia cada 20 % */
       }).then(function (r) {
         if (!D.body.contains(el)) return null; marcha(false); q('[data-cx="va"]').focus();
-        if (!r.ok) { VS.errores(r.errores || []); estado(r.mensaje, 'mal'); res.innerHTML = erroresHTML(r.errores || []) + salidaHTML(r.salida); var b = res.querySelector('[data-cx-err]'); if (b) b.focus(); return null; }
+        if (!r.ok) { VS.errores(r.errores || []); estado(r.mensaje + (r.donde === 'ejecuta' && !r.cancelado ? quedan() : ''), 'mal'); res.innerHTML = erroresHTML(r.errores || []) + avisosHTML(r.avisos) + salidaHTML(r.salida); var b = res.querySelector('[data-cx-err]'); if (b) b.focus(); return null; }
         var v = op.validar(r.json); hecho = { clave: JSON.stringify(c), json: r.json, v: v };
-        if (!v.ok) { estado('Compila y se ejecuta, pero el resultado no es correcto. ' + v.error, 'mal'); res.innerHTML = salidaHTML(r.salida); }
+        if (!v.ok) { estado('Compila y se ejecuta, pero el resultado no es correcto. ' + v.error + quedan(), 'mal'); res.innerHTML = avisosHTML(r.avisos) + salidaHTML(r.salida); }
         return hecho;
       });
     }
@@ -8397,7 +8427,7 @@ var JuegoUI = (function () {
   function fechaCorta(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? (+m[3]) + ' ' + MESES[+m[2] - 1] : iso; }
   function practicaDe(p) { var l = PRACTICA[p]; return l && l.length ? 'la Práctica ' + l[0][0].slice(1) : p === 'final' ? 'la campaña completa' : 'la fase ' + p; }
   function cerradaTxt(p) {
-    if (PLAT) { var ap = aperturaDe(p), fu = ap.fecha && new Date(ap.fecha.length === 10 ? ap.fecha + 'T00:00' : ap.fecha).getTime() > Date.now(); return fu ? 'Se abre el ' + fechaCorta(ap.fecha).replace(/\.$/, '') + '.' : 'Cerrada: la abre el profesorado de tu grupo.'; }
+    if (PLAT) { var ap = aperturaDe(p), fu = ap.fecha && new Date(ap.fecha.length === 10 ? ap.fecha + 'T00:00' : ap.fecha).getTime() > Date.now(); return fu ? 'Se abre el ' + fechaCorta(ap.fecha).replace(/\.$/, '') + '.' : 'Cerrada. Si no la entregaste, habla con el profesorado de tu grupo.'; }
     var a = Juego.apertura(p, ctxApertura()); return 'Se abre el ' + fechaCorta(a.fecha) + ' o con el código de ' + practicaDe(p) + '.'; }
   /* el código se comprueba con crypto.subtle cuando el navegador lo ofrece; si no, con el SHA-256 del motor (misma huella) */
   function huellaAsync(code, cb) {
@@ -9892,7 +9922,7 @@ var JuegoHUD = (function () {
       entrada: function () { pideEstructura(p); return Juego.entradaPractica(A.JE().semilla, A.JE().dec, p); },
       validar: function (t) { return validarMia(p, t); },
       alValido: function (h) { procesarPractica(h.json); },
-      alCerrar: function (h) { S.prHecho = S.prHecho || {}; S.prHecho[p] = h; if (!S.esperando && !S.fin && !S.pausaCod) pausa(false); pintarBandeja(); },
+      alCerrar: function (h) { S.prHecho = S.prHecho || {}; S.prHecho[p] = h; if (!S.esperando && !S.fin && !S.pausaCod) pausa(false); pintarBandeja(); /* la ficha ya no puede decir «sin tu práctica» */ var bi = q('#jg-inicio'); if (S.ini && bi && !bi.hidden) pintarIni(); },
       entregar: P && P.usuario ? function (zip, json, v) { var o = {}; try { o = JSON.parse(json); } catch (e) { o = {}; } zip.name = p + '_codigo.zip'; return P.plat.subirEntrega(p, zip, new Blob([json], { type: 'application/json' }), P.ui.veredicto(v, o)); } : null,
       vs: function (que) { if (que === 'datos') A.descargarEntrada(p); else { var fi = q('#jg-pr-file'); if (fi) fi.click(); } }
     });
@@ -11100,6 +11130,6 @@ arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || /[?
 }
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="escena3d.js?v=03ff574be6" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
+<script type="module" src="escena3d.js?v=161226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
 </body>
 </html>

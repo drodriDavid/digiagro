@@ -5361,6 +5361,26 @@ var Juego = (function () {
         if (malo) e.length = 5; /* p. ej. fila y columna cambiadas: las celdas solo se dibujan, así que no se enseñan; la respuesta vale igual */
       }
     }
+    /* recuentos imposibles: menos operaciones de las que necesita cualquier código correcto. Falta alguna llamada a Contador */
+    var su = t.sumas, FC = ': llama a Contador::';
+    if (p === 'P1') {
+      var pd = seccionPr(L, 'padron').map(Number), od = pd.slice().sort(function (x, y) { return x - y; }), fs1 = pd.filter(function (x, j) { return x !== od[j]; }).length;
+      if (su.O && +su.O.comparaciones < pd.length - 1) return 'ordenar() cuenta ' + nf(+su.O.comparaciones || 0) + ' comparaciones y para ordenar ' + nf(pd.length) + ' socios hacen falta muchas más' + FC + 'comparacion() en cada comparación entre dos elementos';
+      if (su.O && +su.O.movimientos < fs1 / 2) return 'ordenar() cuenta ' + nf(+su.O.movimientos || 0) + ' movimientos y hay ' + nf(fs1) + ' socios fuera de su sitio' + FC + 'movimiento() cada vez que copias o mueves un elemento al ordenar';
+      if (ev('B').some(function (x) { return x[3] < 1; })) return 'la búsqueda no cuenta ninguna comparación' + FC + 'comparacion() en cada posición que miras';
+    } else if (p === 'P2') {
+      if (su.C && !(+su.C.pasos > 0)) return 'las consultas recorren la lista sin contar ningún paso' + FC + 'paso() en siguiente()';
+      if (su.A && !(+su.A.accesos > 0)) return 'insertaFin() no cuenta ningún acceso' + FC + 'acceso() cada vez que añades un nodo';
+    } else if (p === 'P3') {
+      if (ev('B').some(function (x) { return x[2] < 1; })) return 'busca() no cuenta ninguna comparación' + FC + 'comparacion() en cada nodo que visitas';
+      if (su.A && !(+su.A.comparaciones > 0)) return 'inserta() no cuenta ninguna comparación' + FC + 'comparacion() en cada nodo por el que bajas';
+    } else if (p === 'P4') {
+      if (su.M && +su.M.push < +su.M.n) return 'mete ' + nf(+su.M.n) + ' lotes y cuenta ' + nf(+su.M.push || 0) + FC + 'push() en meter()';
+      if (su.S && +su.S.pop < +su.S.n) return 'saca ' + nf(+su.S.n) + ' lotes y cuenta ' + nf(+su.S.pop || 0) + FC + 'pop() en sacar()';
+    } else if (p === 'P6') {
+      malo = ev('F').filter(function (x) { return x[2] < 1 || x[3] < x[4]; })[0];
+      if (malo) return 'en el foco ' + (malo[1] + 1) + ' cuenta ' + malo[2] + ' celdas y ' + malo[3] + ' comparaciones para encontrar ' + malo[4] + ' parcelas' + FC + 'celda(i, j) en cada celda y a Contador::comparacion() en cada parcela que compruebas';
+    }
     return null;
   }
   function validarPractica(obj, ctx) {
@@ -5386,7 +5406,8 @@ var Juego = (function () {
       if (+a.socios !== b.socios || !a.socio_max || +a.socio_max.socio !== b.socio_max.socio || +a.socio_max.kg !== b.socio_max.kg) return fallo('Tu resumen por socio no cuadra: el juego cuenta ' + nf(b.socios) + ' socios y el que más entrega es el ' + b.socio_max.socio + ' con ' + nf(b.socio_max.kg) + ' kg' + NO);
     } else if (p === 'P1') {
       var ls1 = lotesDia(seed, 'dic', 0), ap = a.posiciones || [];
-      for (i = 0; i < b.posiciones.length; i++) if (+ap[i] !== b.posiciones[i]) return fallo('Tu búsqueda sitúa al socio ' + ls1[i].socio + ' (lote ' + ls1[i].id + ') en la posición ' + (ap[i] == null ? 'ninguna' : ap[i]) + ' y está en la ' + b.posiciones[i] + NO);
+      if (b.posiciones.some(function (x) { return x >= 0; }) && !ap.some(function (x) { return +x >= 0; })) return fallo('Tu búsqueda no encuentra a ningún socio. Revisa, por este orden: que insertar() guarda los datos, que ordenar() los deja de menor a mayor y que la búsqueda devuelve la posición' + NO);
+      for (i = 0; i < b.posiciones.length; i++) if (+ap[i] !== b.posiciones[i]) return fallo(+ap[i] === -1 && b.posiciones[i] >= 0 ? 'Tu búsqueda no encuentra al socio ' + ls1[i].socio + ' (lote ' + ls1[i].id + '), que está en la posición ' + b.posiciones[i] + '. Comprueba que ordenar() deja el vector de menor a mayor y que la búsqueda no descarta la mitad equivocada' + NO : 'Tu búsqueda sitúa al socio ' + ls1[i].socio + ' (lote ' + ls1[i].id + ') en la posición ' + (ap[i] == null ? 'ninguna' : ap[i]) + ' y está en la ' + b.posiciones[i] + NO);
     } else if (p === 'P2') {
       var ac = a.consultas || [];
       for (i = 0; i < b.consultas.length; i++) if (+ac[i] !== b.consultas[i]) return fallo('En la consulta n.º ' + (i + 1) + ' tu lista devuelve el lote ' + (ac[i] == null ? 'ninguno' : ac[i]) + ' y el registro tiene el ' + b.consultas[i] + NO);
@@ -5433,7 +5454,7 @@ var Juego = (function () {
     var oa = opsAlumno(p, obj.operaciones), k = p === 'P0' ? 1 : ref.ops > 0 && oa > 0 ? oa / ref.ops : 1, ms = +obj.tiempo_ms || 0;
     if (p !== 'P0' && !(oa > 0)) return fallo('El resultado no trae operaciones: llama a Contador en los puntos del enunciado.');
     var eT = obj.traza == null ? null : validarTraza(p, obj, ref, seed, decs);
-    if (eT) return fallo('La traza de tu práctica no cuadra: ' + eT + '. El juego no puede usar este resultado' + (/Contador::|tam\(\)/.test(eT) ? '.' : '; vuelve a ejecutar la práctica sin modificar banco/.'));
+    if (eT) return fallo((/Contador::/.test(eT) ? 'Las respuestas están bien, pero falta contar operaciones: ' : 'La traza de tu práctica no cuadra: ') + eT + '. El juego no puede usar este resultado' + (/Contador::|tam\(\)/.test(eT) ? '.' : '; vuelve a ejecutar la práctica sin modificar banco/.'));
     var sin = p === 'P5' ? Math.max(0, (+a.sin_sitio || 0) - b.sin_sitio) : 0;
     var r = { ok: true, practica: p, fase: f, semilla: seed, decisiones: decs, k: Math.round(k * 1000) / 1000, ms: ms, opsAlumno: oa, opsRef: ref.ops, sinSitio: sin };
     if (obj.traza != null) r.traza = obj.traza;
@@ -6255,7 +6276,7 @@ function crearCodigo(win) {
   function compilador() {
     if (!posible()) return Promise.reject(new Error('Para ejecutar tu código aquí, abre el juego desde la web.'));
     return carga || (carga = new Promise(function (bien, mal) {
-      var s = D.createElement('script'); s.src = 'compilador/compilador.js';
+      var s = D.createElement('script'); s.src = 'compilador/compilador.js?v=161226';
       s.onload = function () { if (win.Compilador) bien(win.Compilador); else { carga = null; mal(new Error('No se ha podido cargar el compilador.')); } };
       s.onerror = function () { carga = null; s.remove(); mal(new Error('No se ha podido cargar el compilador. Comprueba la conexión.')); };
       D.head.appendChild(s);

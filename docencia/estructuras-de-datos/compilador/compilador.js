@@ -37,7 +37,11 @@ var Compilador = (function () {
     [/no member named '([^']+)'/, 'No existe el miembro «$1»: el banco o tu código lo usan, pero la clase no lo tiene.'],
     [/no matching (member )?function for call to '([^']+)'/, 'La llamada a «$2» no coincide con sus parámetros.'],
     [/no matching constructor/, 'No hay un constructor con esos parámetros.'],
-    [/expected '}'/, 'Falta cerrar una llave.'], [/expected unqualified-id|extraneous closing brace/, 'Puede sobrar o faltar una llave antes de esta línea.'],
+    [/expected '}'/, 'Falta cerrar una llave.'], [/extraneous closing brace/, 'Sobra una llave }: alguna función se cerró antes de tiempo. Empieza por aquí: los demás errores suelen salir de este.'], [/expected unqualified-id/, 'Puede sobrar o faltar una llave antes de esta línea.'],
+    [/does not name a non-static data member/, 'La clase se ha cerrado antes de llegar a sus atributos: busca una llave } de más.'],
+    [/all paths through this function will call itself/, 'Esta función se llama siempre a sí misma: falta el caso en el que termina.'],
+    [/comparison of integers of different signs/, 'Comparas un entero con signo y otro sin signo: con un valor negativo da lo contrario de lo que esperas.'],
+    [/is uninitialized when used/, 'Usas esa variable antes de darle un valor.'],
     [/(not marked const|discards qualifiers|drops 'const')/, 'Falta «const» en el método o en el parámetro.'],
     [/cannot initialize|no viable conversion|incompatible/, 'Los tipos no coinciden.'],
     [/undefined symbol: (.+)/, 'Has declarado «$1», pero falta su implementación.'],
@@ -52,8 +56,22 @@ var Compilador = (function () {
       if (m && (m[5] === 'warning') === (tipo === 'warning')) v.push({ fichero: m[2], propio: m[1] === 'src', linea: +m[3], col: +m[4], texto: m[6].replace(/ \[-W.*\]$/, ''), ayuda: ayuda(m[6]) });
       else if (u && tipo !== 'warning') v.push({ fichero: '', propio: true, linea: 0, col: 0, texto: l.replace(/^.*?error: /, ''), ayuda: ayuda(l) });
     });
+    /* una llave de más desordena todo lo que sigue: primero el error que la señala */
+    v.sort(function (a, b) { return /extraneous closing brace/.test(b.texto) - /extraneous closing brace/.test(a.texto); });
     return v;
   }
+  /* línea en la que una llave de más cierra la clase antes de tiempo: un bloque class/struct de primer nivel que no acaba en «};». 0 si no hay */
+  function llaveDeMas(t) {
+    t = t.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, function (x) { return x.replace(/[^\n]/g, ' '); });
+    for (var i = 0, n = 0, lin = 1, ini = 0, clase = false; i < t.length; i++) {
+      var c = t[i]; if (c === '\n') lin++;
+      else if (c === '{') { if (!n++) clase = /\b(class|struct)\b[^;{}()]*$/.test(t.slice(ini, i)); }
+      else if (c === '}') { if (!n) return lin; if (!--n) { if (clase && !/^\s*;/.test(t.slice(i + 1))) return lin; ini = i + 1; } }
+    }
+    return 0;
+  }
+  var EXC = [[/Iterador al final/, ' Se ha leído un elemento más allá del último: suele pasar si insertaFin() no enlaza bien el primer nodo, cuando la lista aún está vacía, o si siguiente() avanza de más.'], [/posicion fuera de rango/, ' Se pide una posición que el vector no tiene: revisa que insertar() aumenta el número de elementos.'], [/bad_alloc|bad_array_new_length/, ' Se ha pedido demasiada memoria: revisa cómo crece la capacidad o si un bucle no deja de insertar.']];
+  function porque(m) { for (var i = 0; i < EXC.length; i++) if (EXC[i][0].test(m)) return '.' + EXC[i][1]; return ''; }
   var CAIDA = { pila: 'Se ha llenado la pila: probablemente una recursión que no termina.', memoria: 'El programa ha accedido a memoria que no es suya: revisa índices y punteros.', division: 'El programa ha dividido entre cero.', abortado: 'El programa se ha detenido de golpe: revisa punteros nulos, índices, recursiones sin fin o un return que falta.' };
   function ejecutaWasm(wasm, o, seg) {
     return new Promise(function (bien) {
@@ -65,7 +83,7 @@ var Compilador = (function () {
       w.onmessage = function (e) {
         var d = e.data;
         if (d.error) return fin({ ok: false, donde: 'ejecuta', mensaje: CAIDA[d.error] || 'El programa ha fallado al ejecutarse: ' + d.error, errores: [], salida: d.salida });
-        if (d.codigo !== 0 || !d.json) { var m = d.salida.match(/^Error: (.*)$/m); return fin({ ok: false, donde: 'ejecuta', mensaje: m ? 'El programa ha lanzado una excepción: ' + m[1] : 'El programa ha terminado sin escribir el resultado.', errores: [], salida: d.salida }); }
+        if (d.codigo !== 0 || !d.json) { var m = d.salida.match(/^Error: (.*)$/m); return fin({ ok: false, donde: 'ejecuta', mensaje: m ? 'El programa ha lanzado una excepción: ' + m[1] + porque(m[1]) : 'El programa ha terminado sin escribir el resultado.', errores: [], salida: d.salida }); }
         fin({ ok: true, json: d.json, salida: d.salida });
       };
       w.postMessage({ wasm: wasm, entrada: o.entrada, practica: o.practica }, [wasm.buffer]);
@@ -90,9 +108,9 @@ var Compilador = (function () {
       if (tam > MAX) return no('codigo', 'El código ocupa demasiado (más de 300 KB).');
       return pide({ hacer: 'compila', ficheros: f }, est).then(function (r) {
         r = r.resultado;
-        if (!r.wasm) { var e = errores(r.salida, 'error'); return no('compila', e.length ? 'Tu código no compila: ' + e.length + (e.length === 1 ? ' error.' : ' errores.') : 'Tu código no compila.', e, r.salida.slice(0, 8000)); }
+        if (!r.wasm) { var e = errores(r.salida, 'error'); Object.keys(o.ficheros).forEach(function (k) { var l = llaveDeMas(o.ficheros[k]); if (l && e.length) e.unshift({ fichero: k, propio: true, linea: l, col: 1, texto: 'La clase se cierra aquí, antes de tiempo', ayuda: 'Sobra una llave } en esta línea o justo encima. Los demás errores salen de este.' }); }); return no('compila', e.length ? 'Tu código no compila: ' + e.length + (e.length === 1 ? ' error.' : ' errores.') : 'Tu código no compila.', e, r.salida.slice(0, 8000)); }
         est('ejecuta');
-        return ejecutaWasm(r.wasm, o, o.segundos || 20).then(function (x) { x.avisos = errores(r.salida, 'warning').filter(function (a) { return a.propio; }); return x; });
+        return ejecutaWasm(r.wasm, o, o.segundos || 30).then(function (x) { x.avisos = errores(r.salida, 'warning').filter(function (a) { return a.propio; }); return x; });
       });
     }).catch(function (e) { return no('sistema', e.message || String(e)); }).then(function (r) { ocupado = false; return r; });
   }

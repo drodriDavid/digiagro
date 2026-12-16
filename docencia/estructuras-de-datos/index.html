@@ -1526,7 +1526,7 @@ body.modo-manual [data-page]{display:block!important}
 .juego .sm-falta .lnk{background:none;border:0;box-shadow:none;padding:0;font:inherit;text-decoration:underline;color:#7a2d10;cursor:pointer;min-height:28px}
 .ini-pierde{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fbe9df;color:#5f2410;font-size:15px;line-height:1.4}
 .sm-mapa em{grid-column:1/-1;font-style:normal;color:#8f3d1c;font-size:14px;line-height:1.35}
-@media (max-width:700px){.sm-falta .sm-tp tr>:not(:first-child){width:6.6em}.sm-falta td{font-size:12.5px}}
+@media (max-width:700px){.sm-falta .sm-tp tr>:nth-child(2){display:none}.sm-falta .sm-tp tr>:not(:first-child){width:6.6em}.sm-falta td{font-size:12.5px}}
 #jg-saltar{display:inline-flex;align-items:center;gap:7px;font:600 14px var(--display);white-space:nowrap}#jg-saltar[hidden]{display:none}
 @media (max-width:700px){#jg-saltar span{display:none}#jg-saltar{justify-content:center}}
 .inf-paso{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#eef4da;font-size:15px;line-height:1.4}
@@ -8535,7 +8535,7 @@ var JuegoUI = (function () {
       if (CONF && !ConfigCurso.practicaUtil(CONF, f)) return;
       if (PLAT) { var q = PLAT.fases && PLAT.fases[f]; if (!q) return; d = instante(q.desde); h = instante(q.hasta, true); if (!q.abierta && h == null) return; if (d == null) { if (!q.abierta || PLAT.soloLectura) return; d = primeraVisita(); } }
       else { var w = aperturaDe(f); if (!w.abierta) return; d = w.motivo === 'fecha' ? instante(w.fecha) : primeraVisita(); }
-      if (d != null && d <= ah) o[x] = [d, h == null ? Infinity : h];
+      if (d != null && d <= ah) o[x] = [d, Infinity, h != null && h <= ah]; /* cerrada sin hacer: sigue dejando de ganar */
     });
     return o;
   }
@@ -9397,7 +9397,7 @@ var JuegoHUD = (function () {
     relojMapa();
     q('#jg-eur').innerHTML = JE.campana ? (denominacion() ? gota('virgen_extra') + ' ' : '') + '<span class="eur-k">Campaña</span> ' + A.signo(JE.campana.euros) + ' € <span class="eur-k">· espera ' + nf(JE.campana.espera, 1) + ' min · ' + (A.campanaOk() ? 'mejor' : 'no mejora') + ' que la pasada</span>' : '<span class="eur-k">Campaña de diciembre sin jugar</span>';
     if (A.semana().length) q('#jg-eur').innerHTML = '<button type="button" class="jg-sem-b" data-acc="semana" aria-label="Ver mi semana"><span class="eur-k">' + (A.soloLectura() ? 'Su semana' : 'Mi semana') + '</span> <span data-sem-vivo>' + smE(Semana.gana(A.semana(), Semana.lunes(Date.now()), Date.now())) + '</span></button>';
-    var pend = {}; smPendientes().forEach(function (x) { pend[x.f] = x.dia; });
+    var pend = {}; smPendientes().forEach(function (x) { if (!x.cerrada) pend[x.f] = x.dia; });
     q('#jg-obj-t').textContent = 'Fases'; q('#jg-pill').textContent = jug + ' de 8';
     q('#jg-obj').innerHTML = retrato(A.conf() ? 'Elige un lugar de la cooperativa. Cada uno es una fase: programa su estructura, juega el día con tu código y mira qué entrega a la siguiente.' : 'Elige un lugar de la cooperativa. Cada uno es una fase: decide la estructura, juega el día y mira qué entrega a la siguiente.') +
       '<div class="jg-prog"><p><b>' + jug + ' de 8</b> fases jugadas · ' + ve + ' en virgen extra</p><span class="barra"><span style="width:' + (100 * jug / 8) + '%"></span></span></div>' +
@@ -9453,18 +9453,20 @@ var JuegoHUD = (function () {
   /* prácticas abiertas sin hacer: lo que cuestan cada día real */
   function smPendientes() {
     var l = A.semana(), u = l[l.length - 1], ab = A.aperturasPr(), ah = Date.now(); if (!u) return [];
-    return Semana.PR.filter(function (x) { return ab[x] && ab[x][1] > ah && u.r[x] == null; }).map(function (x) { return { p: x, f: Juego.PRACTICAS[x], t: ab[x][0], dia: u.g / Semana.PR.length * (1 - Semana.SIN), sem: smPerd(Semana.lunes(ah), ah).pr[x] || 0, tot: smPerd(0, ah).pr[x] || 0 }; });
+    return Semana.PR.filter(function (x) { return ab[x] && u.r[x] == null; }).map(function (x) { return { p: x, f: Juego.PRACTICAS[x], t: ab[x][0], cerrada: ab[x][2], cola: (ah - ab[x][0]) / Semana.DIA * (1 - Semana.SIN), dia: u.g / Semana.PR.length * (1 - Semana.SIN), sem: smPerd(Semana.lunes(ah), ah).pr[x] || 0, tot: smPerd(0, ah).pr[x] || 0 }; });
   }
+  /* trabajo acumulado: lo que el sistema antiguo no ha podido atender, en días enteros de trabajo */
+  function smCola(n) { return n < 0.5 ? '' : nf(n, n < 10 ? 1 : 0) + (n < 1.05 && n >= 0.95 ? ' día' : ' días') + ' de trabajo acumulado'; }
   function smSinHacer() {
     var l = smPendientes(), ah = Date.now(), hist = smPerd(0, ah).total, sl = A.soloLectura(); if (!l.length) return hist >= 1 ? '<p class="nota">En total se han dejado de ganar ' + smE(hist) + ' por los días que pasaron antes de terminar cada práctica.</p>' : '';
     var dia = 0; l.forEach(function (x) { dia += x.dia; });
-    return '<section class="sm-falta"><h3>' + (l.length === 1 ? 'Una práctica sin hacer' : l.length + ' prácticas sin hacer') + '</h3><p>Mientras tanto trabaja el sistema antiguo, que solo asume la mitad. Cada día que pasa, la cooperativa deja de ganar <b>' + smE(dia) + '</b>, y ese dinero no se recupera.</p>' +
-      '<table class="sm-tp"><thead><tr><th scope="col">Práctica</th><th scope="col">Esta semana</th><th scope="col">En total</th></tr></thead><tbody>' + l.map(function (x) { return '<tr><th scope="row">' + (sl ? smNom(x.p) : '<button type="button" class="lnk" data-ir="' + x.f + '">' + smNom(x.p) + '</button>') + '<small>' + esc(PROCESOS[x.p]) + ' · abierta ' + smDias(x.t) + '</small></th><td>−' + smE(x.sem) + '</td><td>−' + smE(x.tot) + '</td></tr>'; }).join('') + '</tbody></table></section>';
+    return '<section class="sm-falta"><h3>' + (l.length === 1 ? 'Una práctica sin hacer' : l.length + ' prácticas sin hacer') + '</h3><p>Mientras tanto trabaja el sistema antiguo, que solo asume la mitad: la otra mitad se acumula sin atender. Cada día que pasa, la cooperativa deja de ganar <b>' + smE(dia) + '</b>, y ese dinero no se recupera.</p>' +
+      '<table class="sm-tp"><thead><tr><th scope="col">Práctica</th><th scope="col">Esta semana</th><th scope="col">En total</th></tr></thead><tbody>' + l.map(function (x) { return '<tr><th scope="row">' + (sl || x.cerrada ? smNom(x.p) : '<button type="button" class="lnk" data-ir="' + x.f + '">' + smNom(x.p) + '</button>') + '<small>' + esc(PROCESOS[x.p]) + (x.cerrada ? ' · cerrada sin hacer' : ' · abierta ' + smDias(x.t)) + (smCola(x.cola) ? ' · <b>' + smCola(x.cola) + '</b>' : '') + '</small></th><td>−' + smE(x.sem) + '</td><td>−' + smE(x.tot) + '</td></tr>'; }).join('') + '</tbody></table></section>';
   }
   /* en la fase y en el informe: lo que cuesta no tener hecha su práctica */
   function pierdeHTML(p) {
     var x = smPendientes().filter(function (y) { return y.f === p; })[0]; if (!x || A.soloLectura()) return '';
-    return '<p class="ini-pierde"><b>Los días de la cooperativa son días reales.</b> Cada día sin tu ' + smNom(x.p) + ' deja de ganar ' + smE(x.dia) + (x.tot >= 1 ? '. Está abierta ' + smDias(x.t) + ' y ya ha perdido <b>' + smE(x.tot) + '</b>, que no se recuperan' : '') + '.</p>';
+    return '<p class="ini-pierde"><b>Los días de la cooperativa son días reales.</b> Cada día sin tu ' + smNom(x.p) + ' deja de ganar ' + smE(x.dia) + (x.tot >= 1 ? '. ' + (x.cerrada ? 'Se cerró sin hacerla' : 'Está abierta ' + smDias(x.t)) + (smCola(x.cola) ? ', hay ' + smCola(x.cola) : '') + ' y ya ha perdido <b>' + smE(x.tot) + '</b>, que no se recuperan' : '') + '.</p>';
   }
   function smAbierta() { var b = q('#jg-semana'); return !!b && !b.hidden; }
   /* en el mapa manda el reloj de verdad: fecha, hora y lo que lleva ganado la semana */

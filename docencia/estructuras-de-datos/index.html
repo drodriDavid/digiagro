@@ -1521,7 +1521,7 @@ body.modo-manual [data-page]{display:block!important}
 .cmp-momento.peor{border-color:#e2b8a8;background:#fbf1ed}
 .inf-lastre{margin:10px 0 0}
 .sm-x2{position:absolute;left:0;right:0;border-radius:6px 6px 0 0;background:repeating-linear-gradient(-45deg,#d98c6c 0 4px,#f7d9ca 4px 9px)}.sm-ley .l-x{background:repeating-linear-gradient(-45deg,#d98c6c 0 3px,#f7d9ca 3px 7px)}
-.li-pierde{color:#8f3d1c;font-weight:600;white-space:nowrap}.juego .jg-semana>.pl-v{right:78px}.sm-pe b{color:#8f3d1c}.sm-falta{background:#fbe9df;border:2px solid #e5b9a3;border-radius:14px;padding:12px 14px;margin:12px 0}.sm-falta p{margin:4px 0 8px}
+.e3d-lugar[data-atraso]{border-color:#b5532a!important}.e3d-lugar[data-atraso] small{color:#8f3d1c!important;font-weight:700}.li-pierde{color:#8f3d1c;font-weight:600;white-space:nowrap}.juego .jg-semana>.pl-v{right:78px}.sm-pe b{color:#8f3d1c}.sm-falta{background:#fbe9df;border:2px solid #e5b9a3;border-radius:14px;padding:12px 14px;margin:12px 0}.sm-falta p{margin:4px 0 8px}
 .sm-falta .sm-tp{margin:0}.sm-falta .sm-tp thead th{font-size:13.5px;color:#5a5242}.sm-falta .sm-tp tr>:not(:first-child){text-align:right;width:8.2em;white-space:nowrap}.sm-falta td{font:700 14px 'JetBrains Mono',monospace;color:#8f3d1c}.sm-falta .sm-tp tr+tr>*,.sm-falta tbody tr:first-child>*{border-top:1px solid #e5b9a3}
 .juego .sm-falta .lnk{background:none;border:0;box-shadow:none;padding:0;font:inherit;text-decoration:underline;color:#7a2d10;cursor:pointer;min-height:28px}
 .ini-pierde{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fbe9df;color:#5f2410;font-size:15px;line-height:1.4}
@@ -9360,7 +9360,8 @@ var JuegoHUD = (function () {
   }
   var ORDEN_CAT = { lampante: 0, virgen: 1, virgen_extra: 2 };
   function estadosEscena(est) {
-    var out = {};
+    var out = {}, cola = {};
+    smPendientes().forEach(function (x) { var l = LUGAR[x.f]; cola[l] = Math.max(cola[l] || 0, x.cola); });
     FASES.forEach(function (f) {
       var l = LUGAR[f], e = est[f], o = out[l];
       if (!o) { out[l] = { estado: e.estado, categoria: e.categoria, fases: [f], texto: e.texto }; return; }
@@ -9369,6 +9370,7 @@ var JuegoHUD = (function () {
       if (o.estado === 'superado' && e.estado === 'superado') o.categoria = ORDEN_CAT[e.categoria] < ORDEN_CAT[o.categoria] ? e.categoria : o.categoria;
       if (o.estado !== 'superado') o.categoria = null;
     });
+    Object.keys(cola).forEach(function (l) { if (out[l] && cola[l] >= 0.5) out[l].cola = cola[l]; }); /* trabajo acumulado, en días: montones junto al lugar */
     return out;
   }
   function faseDeLugar(l) {

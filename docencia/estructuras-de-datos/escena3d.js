@@ -4545,11 +4545,33 @@ function animarBasculas() {
   return activo;
 }
 
+/* Trabajo acumulado: cajones de aceituna sin atender apilados delante de cada lugar con una práctica sin hacer. Uno más cada dos días, hasta quince */
+function volcarAtraso(enMapa) {
+  const M = S.M; let A = M.atraso;
+  if (!A) {
+    if (!enMapa) return;
+    const hace = (geo, color) => { const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.9 }), 120); im.castShadow = true; im.frustumCulled = false; im.count = 0; S.escena.add(im); return im; };
+    A = M.atraso = { caja: hace(new THREE.BoxGeometry(2.3, 1.5, 2).translate(0, 0.75, 0), '#d9b06c'), fruto: hace(new THREE.BoxGeometry(1.95, 0.3, 1.65).translate(0, 1.5, 0), '#43283a') };
+  }
+  A.caja.visible = A.fruto.visible = enMapa; if (!enMapa) return;
+  let n = 0;
+  for (const id in M.lugares) {
+    const Lg = M.lugares[id], d = estadoLugar(id).cola || 0; if (!d) continue;
+    const k = Math.min(15, Math.ceil(d / 2)), base = Math.min(5, k);
+    for (let i = 0; i < k && n < 120; i++) {
+      _m.compose(_v.set(Lg.c.x + (i % 5 - (base - 1) / 2) * 2.5, 0.06 + Math.floor(i / 5) * 1.62, Lg.c.z + Lg.r * 0.95), _q.setFromAxisAngle(_up, ((i * 5) % 3 - 1) * 0.05), _s.set(1, 1, 1));
+      A.caja.setMatrixAt(n, _m); A.fruto.setMatrixAt(n, _m); n++;
+    }
+  }
+  for (const im of [A.caja, A.fruto]) { im.count = n; im.instanceMatrix.needsUpdate = true; }
+}
+
 /* Lugares del mapa */
 function volcarLugares() {
   const M = S.M, enMapa = S.modo === 'mapa', t = performance.now() / 1000;
   if (M.olivarMapa) M.olivarMapa.forEach((o) => { o.visible = enMapa && !S.irA; });
   volcarCadena(enMapa && !S.irA, t);
+  volcarAtraso(enMapa && !S.irA);
   for (const id in M.lugares) {
     const Lg = M.lugares[id], st = estadoLugar(id);
     Lg.g.visible = enMapa;
@@ -4591,10 +4613,11 @@ function estadoLugar(id) {
   const v = S.estadosMapa[id];
   if (!v) return { estado: 'disponible' };
   if (typeof v === 'string') return { estado: v === 'superado' || v === 'disponible' || v === 'bloqueado' ? v : 'disponible', categoria: catNorm(v) };
-  return { estado: v.estado || (v.categoria ? 'superado' : 'disponible'), categoria: catNorm(v.categoria) };
+  return { estado: v.estado || (v.categoria ? 'superado' : 'disponible'), categoria: catNorm(v.categoria), cola: v.cola > 0 ? v.cola : 0 };
 }
 function textoEstadoLugar(id) {
   const st = estadoLugar(id);
+  if (st.cola) { const n = Math.max(1, Math.round(st.cola)); return `${n} ${n === 1 ? 'día acumulado' : 'días acumulados'}`; }
   return st.estado === 'bloqueado' ? 'bloqueado' : st.estado === 'superado' ? (st.categoria ? CATEGORIAS[st.categoria].nombre.toLowerCase() : 'superado') : 'disponible';
 }
 
@@ -5042,6 +5065,7 @@ function moverLugares(w, h) {
     const st = textoEstadoLugar(id);
     const html = w < 520 || h < 500 ? `${LUGARES[id].nombre}` : `${LUGARES[id].nombre}<small>${st}</small>`;
     if (b.innerHTML !== html) { b.innerHTML = html; b.setAttribute('aria-label', `${LUGARES[id].nombre}: ${st}`); b.dataset.estado = estadoLugar(id).estado; }
+    const atr = estadoLugar(id).cola ? '1' : ''; if ((b.dataset.atraso || '') !== atr) { if (atr) b.dataset.atraso = atr; else delete b.dataset.atraso; }
     _p.copy(Lg.c).setY(4).project(S.camara);
     b._x = (_p.x * 0.5 + 0.5) * w; b._y = (-_p.y * 0.5 + 0.5) * h;
     b.classList.toggle('vis', S.hover === id || estadoLugar(id).estado !== 'bloqueado');

@@ -1222,6 +1222,8 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .at-ok{margin-top:6px;font-size:.85em;padding:4px 10px}
 .cl-aten{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .cl-anon{font-weight:700}
+.ri-t{width:100%}.ri-t th small{display:block}.ri-l .plat-no{white-space:nowrap}@media (max-width:700px){.ri-b,.ri-t td .dc-nota{display:none}}.ri-t th small{font-weight:400}.ri-b{display:inline-block;vertical-align:middle;width:9rem;max-width:40%;height:10px;margin-right:10px;border-radius:5px;background:#efe4c8;overflow:hidden}.ri-b span{display:block;height:100%;background:#5c7d18}
+.ri-l{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:6px 18px}
 .cl-proyecta{font-size:1.12em}
 .cl-proyecta .cl-ej,.cl-proyecta .cl-guion{display:none}
 .dc-barra label.cl-pj{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;align-self:flex-end;min-height:44px;font-weight:700}
@@ -4196,6 +4198,8 @@ function arrancarPlataforma(win, op, listo) {
       if (!rs[0].ok) { msg('cl-msg', errorDe(rs[0]), 'error'); return; }
       ST.conf = rs[1].ok ? rs[1].datos : ST.conf;
       var todas = (rs[0].datos.entregas || []).slice().sort(function (a, b) { return a.id - b.id; });
+      /* primera entrega válida de cada práctica, también con una configuración anterior */
+      var pri = {}; todas.forEach(function (e) { if ((e.veredicto || {}).valido !== true) return; var u = pri[e.usuario_id] = pri[e.usuario_id] || {}, t = Date.parse(e.fecha); if (u[e.practica] == null || t < u[e.practica]) u[e.practica] = t; }); ST.prim = pri;
       ST.viejas = todas.filter(function (e) { return e.anterior; }).length;
       var ix = {}; todas.forEach(function (e) {
         if (e.anterior) return;
@@ -4214,6 +4218,31 @@ function arrancarPlataforma(win, op, listo) {
     var r = null; (grupo || '').split(',').forEach(function (g) { g = g.trim(); if (g && !r) r = reglaDe(g, f); }); r = r || reglaDe(null, f);
     if (!r || !r.desde || !abiertaAhora(r)) return null;
     return Math.floor((hoy() - new Date(r.desde.length === 10 ? r.desde + 'T00:00' : r.desde).getTime()) / DIA);
+  }
+  /* días reales entre la apertura de la práctica y su primera entrega válida; si no la ha hecho, los que lleva esperando (aunque ya esté cerrada). null si no se ha abierto */
+  function demora(e, p) {
+    if (!ST.fases) return null;
+    var f = FDE[p], r = null; (e.grupo || '').split(',').forEach(function (g) { g = g.trim(); if (g && !r) r = reglaDe(g, f); }); r = r || reglaDe(null, f);
+    if (!r || !r.desde) return null;
+    var t0 = new Date(r.desde.length === 10 ? r.desde + 'T00:00' : r.desde).getTime(), t = ST.prim && ST.prim[e.id] && ST.prim[e.id][p];
+    if (t0 > hoy()) return null;
+    return { hecha: t != null, dias: Math.max(0, ((t != null ? t : hoy()) - t0) / DIA) };
+  }
+  function diasT(n) { n = Math.round(n); return n < 1 ? 'el mismo día' : n === 1 ? '1 día' : nfe(n) + ' días'; }
+  function ritmoHTML(lista) {
+    var max = 1, fs = CONPR.map(function (p) {
+      var h = [], s = []; lista.forEach(function (e) { var d = demora(e, p); if (d) (d.hecha ? h : s).push(d.dias); });
+      max = Math.max.apply(null, [max].concat(h, s)); return { p: p, h: h, s: s };
+    }).filter(function (x) { return x.h.length + x.s.length; });
+    if (!fs.length) return '';
+    return '<section class="cl-s" aria-labelledby="cl-r"><h2 id="cl-r">Cuánto tardan en hacer cada práctica</h2><p class="dc-nota">Días reales desde que se abrió hasta la primera entrega válida. En el juego, cada uno de esos días la cooperativa gana la mitad en ese proceso y lo perdido no se recupera.</p><div class="dc-tabla-c" tabindex="0" role="region" aria-label="Demora por práctica"><table class="dc-tabla ri-t"><thead><tr><th scope="col">Práctica</th><th scope="col">Hecha</th><th scope="col">Tardan (mediana)</th><th scope="col">Sin hacer</th></tr></thead><tbody>' + fs.map(function (x) {
+      var m = mediana(x.h), n = x.h.length + x.s.length;
+      return '<tr><th scope="row">' + x.p + ' <small>fase ' + FDE[x.p] + '</small></th><td>' + x.h.length + ' de ' + n + '</td><td>' + (m == null ? '–' : '<span class="ri-b"><span style="width:' + Math.max(2, 100 * m / max).toFixed(1) + '%"></span></span>' + diasT(m)) + '</td><td>' + (x.s.length ? '<b class="plat-no">' + x.s.length + '</b> <span class="dc-nota">abierta hace ' + diasT(Math.max.apply(null, x.s)) + '</span>' : 'Nadie') + '</td></tr>';
+    }).join('') + '</tbody></table></div></section>';
+  }
+  function demoraFicha(e) {
+    var l = CONPR.slice().sort().map(function (p) { var d = demora(e, p); return d ? '<li><b>' + p + '</b> ' + (d.hecha ? (d.dias < 1 ? 'hecha el mismo día' : 'hecha en ' + diasT(d.dias)) : '<span class="plat-no">sin hacer, ' + (d.dias < 1 ? 'abierta hoy' : diasT(d.dias)) + '</span>') + '</li>' : ''; }).join('');
+    return l ? '<h3>Cuánto ha tardado</h3><p class="dc-nota">Días reales desde que se abrió cada práctica hasta su primera entrega válida.</p><ul class="ri-l">' + l + '</ul>' : '';
   }
   var TIPOS = [['atascado', 'Atascados', 'Dos o más entregas seguidas no válidas.'], ['sinentrar', 'Sin entrar', 'Nunca han entrado o llevan más de dos semanas fuera.'], ['sinentregar', 'Con entregas pendientes', 'Les falta una práctica abierta hace más de una semana.'], ['lento', 'Código lento', 'Entregan bien, pero su estructura hace más del doble de operaciones que la referencia.']];
   /* por qué atender a alguien: grupo (el primero que se cumpla) y motivos escritos */
@@ -4281,6 +4310,7 @@ function arrancarPlataforma(win, op, listo) {
       }).join('') + '</div>' : '<p>' + (yaAt.length ? 'Nadie más necesita atención ahora mismo.' : 'Nadie necesita atención ahora mismo: todos han entrado, entregan y sus entregas son válidas.') + '</p>') + '</section>') +
       '<section class="cl-s" aria-labelledby="cl-m"><h2 id="cl-m">Mapa de la clase</h2><p class="dc-nota">Operaciones de la estructura que programa cada estudiante, divididas entre las de la referencia.</p><p class="dc-leyenda cl-ley"><span><span class="k-l k-a"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="ll" cx="8" cy="8" r="6.5"/></svg></i>×1</span> hasta ' + equis(ob.extra) + ', virgen extra</span><span><span class="k-l k-b"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/><path class="ll" d="M8 2.5a5.5 5.5 0 000 11z"/></svg></i>×1,3</span> hasta ' + equis(ob.virgen) + ', virgen</span><span><span class="k-l k-c"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/></svg></i>×2</span> por encima, no llega al objetivo</span><span><span class="k-l k-d"><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg> 2</span> no válidas seguidas</span><span><span class="k-l k-x">·</span> sin entregar o sin jugar</span></p>' +
       '<div class="dc-matriz-c cl-mapa" tabindex="0" role="region" aria-label="Mapa de la clase"><table class="dc-matriz cl-t"><thead><tr><th scope="col" class="est">Estudiante</th>' + COLS.map(function (c) { return '<th scope="col" title="' + esc(NOMF[c[0]]) + '">' + c[0] + '<small>' + (c[1] || 'juego') + '</small></th>'; }).join('') + '</tr></thead><tbody>' + (ST.proy ? mezcla(lista) : lista).map(function (e, i) { return '<tr><th scope="row" class="est">' + (ST.proy ? '<span class="cl-anon">Estudiante ' + (i + 1) + '</span>' : '<button type="button" class="at-n" data-ficha="' + e.id + '">' + esc(nombre(e)) + '</button><span>' + esc(e.grupo || 'sin grupo') + '</span>') + '</th>' + COLS.map(function (c) { return celdaK(e, c); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>' +
+      ritmoHTML(lista) +
       '<section class="cl-s" aria-labelledby="cl-d"><h2 id="cl-d">Operaciones de la estructura frente a la referencia</h2><p class="dc-nota">Cada punto es la última entrega válida de un estudiante. La línea es la referencia (×1); la franja, el objetivo del curso (hasta ' + equis(ob.virgen) + '); el triángulo, la mediana.</p><div class="di">' + CONPR.map(function (p) { return filaDist(p, lista); }).join('') + '<div class="di-f di-e" aria-hidden="true"><b></b><div class="di-x">' + [1, 1.5, 2, 3, 4].map(function (k) { return '<span style="left:' + pos(k).toFixed(1) + '%">×' + nfe(k, k % 1 ? 1 : 0) + (k === 4 ? ' o más' : '') + '</span>'; }).join('') + '</div></div></div></section>' +
       '<section class="cl-s" aria-labelledby="cl-e"><h2 id="cl-e">Cómo mejora la clase</h2><p class="dc-nota">Media de operaciones de la estructura frente a la referencia en cada entrega válida, todas a la misma escala: cuanto más cerca de la línea (×1), mejor. Los casos extremos cuentan como ×10.</p><div class="ev">' + CONPR.map(function (p) { return evolucionClase(p, lista); }).join('') + '</div></section>';
   }
@@ -4380,6 +4410,7 @@ function arrancarPlataforma(win, op, listo) {
       '<p class="dc-fila fi-acc">' + (e.ultimo_acceso ? '<a class="dc-b dc-pri" href="' + enlaceVer(e.id) + '">Ver como</a>' : '') + (ents.length ? '<button type="button" class="dc-b" data-codigo="' + e.id + '">Ver su código</button>' : '') + '<span class="dc-nota">Último acceso: ' + (e.ultimo_acceso ? fechaHora(e.ultimo_acceso) : 'nunca') + '</span></p>' +
       (m ? '<div class="dc-msg aviso"><p><b>' + TIPOS.filter(function (t) { return t[0] === m.tipo; })[0][1] + '.</b> ' + m.t.map(esc).join(' ') + '</p></div>' : '') +
       '<h3>Recorrido por las fases</h3><ol class="fi-f">' + FASES.map(function (f) { var c = CAT[e.fases && e.fases[f]]; return '<li><b>' + (f === 'final' ? 'Dic.' : f) + '</b>' + (c ? '<span class="cat cat-' + e.fases[f] + '" aria-hidden="true">' + c[0] + '</span><small>' + (e.fases[f] === 'jugada' ? 'sin código' : c[1]) + '</small>' : '<span class="cat fi-v" aria-hidden="true">·</span><small>sin jugar</small>') + '</li>'; }).join('') + '</ol>' +
+      demoraFicha(e) +
       (graf ? '<h3>Entrega a entrega</h3><p class="dc-nota">Operaciones de su estructura frente a la referencia. La franja es el objetivo del curso; las aspas, entregas no válidas.</p><div class="ev">' + graf + '</div>' : '') +
       (ents.length ? '<h3>Entregas</h3><div class="dc-tabla-c" tabindex="0" role="region" aria-label="Entregas"><table class="dc-tabla fi-t"><thead><tr><th scope="col">Práctica</th><th scope="col">Fecha</th><th scope="col">Resultado</th><th scope="col">Tiempo</th></tr></thead><tbody>' + ents.map(function (x) { var v = x.veredicto || {}, k = kDe(x), de1 = function (q) { return nfe(q, q < 100 && q % 1 ? 2 : 0); }; return '<tr><td><button type="button" class="dc-b dc-mini" data-entrega="' + x.id + '" data-est="' + e.id + '" data-pr="' + x.practica + '" title="Ver el código">' + x.practica + '</button></td><td>' + fechaHora(x.fecha) + '</td><td>' + (v.valido === true ? '<b class="plat-si">Válida</b>' + (k != null && x.practica !== 'P0' ? ' · ' + equis(k) + (v.referencia ? ' <span class="dc-nota">' + de1(v.operaciones) + ' frente a ' + de1(v.referencia) + '</span>' : '') : '') : v.valido === false ? '<b class="plat-no">No válida</b> <span class="dc-nota">' + esc(v.mensaje || '') + '</span>' : 'Sin veredicto') + '</td><td>' + (typeof v.tiempo_ms === 'number' ? nfe(v.tiempo_ms, 1) + ' ms' : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p>Aún no ha entregado ninguna práctica' + (ST.viejas ? ' con la configuración vigente' : '') + '.</p>') + '</div>', 'dc-fi-t');
   }

@@ -1941,6 +1941,13 @@ body.ep-abierto .ep-abre{display:none}
 .cx.cx-claro .cx-zona .cx-ta{caret-color:#000000}.cx.cx-claro .cx-zona .cx-ta::selection{background:rgba(120,180,245,.42);color:transparent;-webkit-text-fill-color:transparent}
 @media (forced-colors:active){.cx .cx-zona .cx-ta{color:CanvasText;-webkit-text-fill-color:CanvasText}.cx .cx-hl{display:none}}
 @media (max-width:800px){.cx .cx-edi{height:46vh;flex:none}}
+/* comprobación por partes */
+.cx-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cx-go [hidden]{display:none}
+.cx-par{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.cx-par li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font:15px/1.4 var(--texto)}
+.cx-par li>span{height:20px;width:20px;margin-top:1px;border-radius:50%;border:2px solid var(--borde);display:grid;place-items:center}.cx-par li>span svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cx-par .bien>span{background:#00612f;border-color:#00612f}.cx-par .mal>span{background:#a33a20;border-color:#a33a20}.cx-par b{display:block;font-weight:600}
+.cx-par .mal>div{background:#f9e7d3;border:2px solid #c58a5f;border-radius:12px;padding:7px 10px}.cx-pm{display:block;overflow-wrap:anywhere;margin-top:2px}.cx-par .sin,.cx-par .sin b{color:var(--gris)}.cx-par .sin b{font-weight:400}.cx-par .sin .cx-so{display:block;font-size:13px}
+.cx-par .bien .cx-so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cx-par li{position:relative}
 /* los atajos de teclado sobran en una pantalla táctil */
 @media (hover:none) and (pointer:coarse){.cx .cx-tec{display:none}}
 
@@ -3642,6 +3649,7 @@ body.jg-manual>.hoja .hereda:not(:has(table,p:not(:empty))){display:none}
       <li><b>Prueba la estructura en el taller.</b> La figura interactiva ejecuta la estructura paso a paso con datos de la cooperativa.</li>
       <li><b>Decide y simula el día.</b> El motor implementa de verdad cada estructura con una semilla fija y cuenta sus operaciones: dos personas con las mismas decisiones obtienen el mismo cuadro.</li>
       <li><b>Lee el cuadro de mando</b> frente a tu intento anterior y frente a la campaña pasada, mejora y repite. Según cumplas el objetivo, la fase queda en lampante, virgen o virgen extra; la siguiente hereda tu resultado.</li>
+      <li><b>Comprueba por partes</b>: en «Tu código», el botón «Comprobar por partes» prueba cada función por separado, con casos pequeños, y te dice cuál falla y con qué datos. También avisa si dejas memoria sin liberar. No cuenta para la entrega.</li>
       <li><b>Mira tu semana</b>: los días de la cooperativa son días reales y sigue trabajando con tu código cuando cierras el juego. Desde que se abre una práctica, cada día que pasa sin hacerla gana menos, y lo perdido no se recupera. En «Mi semana» (el calendario) ves cuánto ha ganado cada día, cuánto vale tu último cambio y el historial de lo que has ido cambiando. Son euros del juego: no cuentan para la nota.</li>
     </ol>
     <p>En clase: se proyecta una fase, cada estudiante predice qué decisión cumple el objetivo, se discute en pareja y solo entonces se simula. Después, en las prácticas, se implementa la misma estructura en C++ y se comprueba que reproduce el cuadro.</p>
@@ -6221,7 +6229,7 @@ function crearCodigo(win) {
   function compilador() {
     if (!posible()) return Promise.reject(new Error('Para ejecutar tu código aquí, abre el juego desde la web.'));
     return carga || (carga = new Promise(function (bien, mal) {
-      var s = D.createElement('script'); s.src = 'compilador/compilador.js?v=161226';
+      var s = D.createElement('script'); s.src = 'compilador/compilador.js?v=171226';
       s.onload = function () { if (win.Compilador) bien(win.Compilador); else { carga = null; mal(new Error('No se ha podido cargar el compilador.')); } };
       s.onerror = function () { carga = null; s.remove(); mal(new Error('No se ha podido cargar el compilador. Comprueba la conexión.')); };
       D.head.appendChild(s);
@@ -6230,10 +6238,10 @@ function crearCodigo(win) {
   function descargado() { return leer(LISTO) === '1'; }
   function estadoTxt(f, d) {
     if (f === 'descarga') return 'Descargando el compilador: ' + Math.round((d && d.hecho || 0) / 1e6) + ' de ' + Math.round((d && d.total || MB * 1e6) / 1e6) + ' MB. Solo la primera vez.';
-    return f === 'compila' ? 'Compilando el código, unos 5 segundos…' : f === 'ejecuta' ? 'Compilado. Ejecutando con los datos del día y midiendo el ritmo: suele tardar entre 5 y 15 segundos…' : 'Preparando…';
+    return f === 'compila' ? 'Compilando el código, unos 5 segundos…' : f === 'ejecuta' ? 'Compilado. Ejecutando con los datos del día y midiendo el ritmo: suele tardar entre 5 y 15 segundos…' : f === 'partes' ? 'Probando cada función' + (d ? ': ' + d : '') + '…' : 'Preparando…';
   }
-  function ejecuta(p, ficheros, entrada, alEstado) {
-    return compilador().then(function (C) { return C.ejecuta({ practica: p, ficheros: ficheros, entrada: entrada, alEstado: function (f, d) { if (f !== 'descarga') poner(LISTO, '1'); alEstado(f, d); } }); })
+  function ejecuta(p, ficheros, entrada, alEstado, partes) {
+    return compilador().then(function (C) { return C[partes ? 'pruebas' : 'ejecuta']({ practica: p, ficheros: ficheros, entrada: entrada, alEstado: function (f, d) { if (f !== 'descarga') poner(LISTO, '1'); alEstado(f, d); } }); })
       .catch(function (e) { return { ok: false, donde: 'sistema', mensaje: e.message || String(e), errores: [], salida: '' }; });
   }
   function erroresHTML(l) {
@@ -6241,6 +6249,13 @@ function crearCodigo(win) {
       var sitio = (e.fichero ? (e.propio ? '' : 'banco/') + e.fichero + (e.linea ? ':' + e.linea : '') : 'Al enlazar'), h = '<b>' + esc(sitio) + '</b><span>' + esc(e.texto) + '</span>' + (e.ayuda ? '<em>' + esc(e.ayuda) + '</em>' : '');
       return '<li>' + (e.propio && e.linea ? '<button type="button" data-cx-err="' + esc(e.fichero) + '" data-l="' + (+e.linea) + '" data-c="' + (+e.col || 1) + '">' + h + '</button>' : '<div>' + h + '</div>') + '</li>';
     }).join('') + '</ol>' + (l.length > 40 ? '<p class="cx-n">Y ' + (l.length - 40) + ' más. Corrige primero los de arriba.</p>' : '') : '';
+  }
+  var TICK = '<svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8.5l3.7 3.7 7.3-8"/></svg>', CRUZ = '<svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg>';
+  function partesHTML(l) {
+    return '<ul class="cx-par">' + l.map(function (x) {
+      var m = x.estado === 'mal';
+      return '<li class="' + x.estado + '"><span aria-hidden="true">' + (x.estado === 'bien' ? TICK : m ? CRUZ : '') + '</span><div><b>' + esc(x.nombre) + '</b><span class="' + (m ? 'cx-pm' : 'cx-so') + '">' + (m ? esc((x.texto || 'no funciona').replace(/^./, function (c) { return c.toUpperCase(); }).replace(/([^.?!])$/, '$1.')) : x.estado === 'bien' ? 'Funciona' : 'Sin probar: depende de algo que falla más arriba') + '</span></div></li>';
+    }).join('') + '</ul>';
   }
   function salidaHTML(t) { t = String(t || '').trim(); return t ? '<details class="cx-sal"><summary>Salida del programa</summary><pre tabindex="0">' + esc(t.slice(0, 8000)) + '</pre></details>' : ''; }
   /* ---------- zip sin comprimir, para entregar por la misma vía que el proyecto de Visual Studio ---------- */
@@ -6262,16 +6277,25 @@ function crearCodigo(win) {
 
   /* ---------- «Ejecutar esta entrega»: el profesorado repite la entrega en su equipo y la compara con lo que se entregó ---------- */
   function canon(o) { if (Array.isArray(o)) return '[' + o.map(canon).join(',') + ']'; if (o && typeof o === 'object') return '{' + Object.keys(o).sort().map(function (k) { return k + ':' + canon(o[k]); }).join(',') + '}'; return JSON.stringify(o); }
+  function esFuente(a) { var b = a.ruta.split('/').pop(); return ext(b) && !/^main\.cpp$/i.test(b) && !/(^|\/)banco\//i.test(a.ruta); }
+  function codigoDe(plat, id, archivos) {
+    var l = (archivos || []).filter(esFuente); l.sort(function (a, b) { return (/(^|\/)src\//.test(b.ruta) ? 1 : 0) - (/(^|\/)src\//.test(a.ruta) ? 1 : 0); });
+    return Promise.all(l.map(function (a) { return plat.archivo(id, a.ruta); })).then(function (ts) { var fs = {}; ts.forEach(function (t, i) { var b = l[i].ruta.split('/').pop(); if (t.ok && fs[b] === undefined) fs[b] = String(t.datos); }); return fs; });
+  }
+  /* prueba cada función de lo entregado por separado */
+  function partesEntrega(plat, id, alEstado) {
+    return Promise.all([plat.entrega(id), plat.archivos(id)]).then(function (rs) {
+      if (!rs[0].ok || !rs[1].ok) return { ok: false, mensaje: 'No se pudo leer el código de la entrega.', errores: [], salida: '' };
+      return codigoDe(plat, id, rs[1].datos.archivos).then(function (fs) { return ejecuta(rs[0].datos.practica, fs, '', alEstado, true); });
+    }).catch(function (e) { return { ok: false, mensaje: e && e.message ? e.message : 'No se pudo conectar con el servidor.', errores: [], salida: '' }; });
+  }
   function ejecutarEntrega(plat, id, alEstado) {
     function mal(m, r) { return { ok: false, mensaje: m, errores: (r && r.errores) || [], salida: (r && r.salida) || '' }; }
     return Promise.all([plat.entrega(id), plat.archivos(id)]).then(function (rs) {
       var o = rs[0].ok && rs[0].datos.resultado, p = rs[0].ok && rs[0].datos.practica; if (!rs[1].ok) return mal('No se pudo leer el código de la entrega.');
       if (!o) return mal(plat.demo ? 'La clase de ejemplo no guarda código resuelto, así que aquí no hay nada que ejecutar.' : 'La entrega no conserva el resultado con el que comparar.');
-      var l = (rs[1].datos.archivos || []).filter(function (a) { var b = a.ruta.split('/').pop(); return ext(b) && !/^main\.cpp$/i.test(b) && !/(^|\/)banco\//i.test(a.ruta); });
-      l.sort(function (a, b) { return (/(^|\/)src\//.test(b.ruta) ? 1 : 0) - (/(^|\/)src\//.test(a.ruta) ? 1 : 0); });
       var ent; try { ent = Juego.entradaPractica(+o.semilla, Juego.strADecs(String(o.decisiones)), p); } catch (e) { return mal('El resultado entregado no dice con qué datos se ejecutó.'); }
-      return Promise.all(l.map(function (a) { return plat.archivo(id, a.ruta); })).then(function (ts) {
-        var fs = {}; ts.forEach(function (t, i) { var b = l[i].ruta.split('/').pop(); if (t.ok && fs[b] === undefined) fs[b] = String(t.datos); });
+      return codigoDe(plat, id, rs[1].datos.archivos).then(function (fs) {
         return ejecuta(p, fs, ent, alEstado);
       }).then(function (r) {
         if (!r.ok) return mal(r.mensaje, r);
@@ -6295,15 +6319,24 @@ function crearCodigo(win) {
     return '<p class="' + (r.coincide ? 'cx-bien' : 'cx-mal') + '"><b>' + (r.coincide ? '<svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8.5l3.7 3.7 7.3-8"/></svg> Coincide con lo que entregó.' : '<svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg> No coincide: revisa la entrega.') + '</b> ' + (r.coincide ? 'Mismas operaciones y mismas respuestas.' : 'Cambian ' + r.dif.join(' y ') + '.') + '</p><p class="cx-n">' + (r.v.ok ? 'Válida' + (r.v.practica === 'P0' ? '' : ', operaciones ×' + nf(r.v.k, 2)) + ' y ' + nf(r.ms, 1) + ' ms en este equipo.' : 'No válida: ' + esc(r.v.error)) + '</p>';
   }
   function panelEntrega(cont, plat, id, alHecho) {
-    cont.innerHTML = '<div class="cx-ent"><p class="cx-b"><button type="button" class="cx-bt" data-cx-ej>Ejecutar esta entrega</button><button type="button" class="cx-bt" data-cx-para hidden>Detener</button></p><div data-cx-res aria-live="polite"></div></div>';
-    var b = cont.querySelector('[data-cx-ej]'), para = cont.querySelector('[data-cx-para]'), res = cont.querySelector('[data-cx-res]');
-    if (!posible()) { b.disabled = true; res.innerHTML = '<p class="cx-n">Para ejecutarla, abre el panel desde la web.</p>'; return; }
-    function va() {
-      b.hidden = true; para.hidden = false; var ult = '';
-      ejecutarEntrega(plat, id, function (f, d) { var t = estadoTxt(f, d); if (t !== ult && cont.contains(res)) { ult = t; res.innerHTML = '<p class="cx-n">' + t + '</p>'; } }).then(function (r) { if (!cont.contains(res)) return; b.hidden = false; para.hidden = true; res.innerHTML = resultadoHTML(r); if (alHecho) alHecho(r); });
+    cont.innerHTML = '<div class="cx-ent"><p class="cx-b"><button type="button" class="cx-bt" data-cx-ej>Ejecutar esta entrega</button><button type="button" class="cx-bt" data-cx-pt>Comprobar por partes</button><button type="button" class="cx-bt" data-cx-para hidden>Detener</button></p><div data-cx-res aria-live="polite"></div></div>';
+    var b = cont.querySelector('[data-cx-ej]'), bp = cont.querySelector('[data-cx-pt]'), para = cont.querySelector('[data-cx-para]'), res = cont.querySelector('[data-cx-res]');
+    if (!posible()) { b.disabled = bp.disabled = true; res.innerHTML = '<p class="cx-n">Para ejecutarla, abre el panel desde la web.</p>'; return; }
+    function haz(f, pinta) {
+      b.hidden = bp.hidden = true; para.hidden = false; var ult = '';
+      f(plat, id, function (f, d) { var t = estadoTxt(f, d); if (t !== ult && cont.contains(res)) { ult = t; res.innerHTML = '<p class="cx-n">' + esc(t) + '</p>'; } }).then(function (r) { if (!cont.contains(res)) return; b.hidden = bp.hidden = false; para.hidden = true; pinta(r); });
       res.innerHTML = '<p class="cx-n">Leyendo la entrega…</p>';
     }
+    function va() { haz(ejecutarEntrega, function (r) { res.innerHTML = resultadoHTML(r); if (alHecho) alHecho(r); }); }
+    function vaPt() {
+      haz(partesEntrega, function (r) {
+        if (!r.ok) { res.innerHTML = resultadoHTML(r); return; }
+        var n = r.partes.length, k = r.partes.filter(function (x) { return x.estado === 'bien'; }).length;
+        res.innerHTML = '<p class="' + (k === n ? 'cx-bien' : 'cx-mal') + '"><b>' + (k === n ? 'Las ' + n + ' partes funcionan.' : (k === 1 ? 'Funciona 1' : 'Funcionan ' + k) + ' de ' + n + '.') + '</b></p><p class="cx-n">Casos pequeños de cada función, también las que el día de la cooperativa no usa. Es orientativo: la nota la pones tú.</p>' + partesHTML(r.partes) + salidaHTML(r.salida);
+      });
+    }
     b.addEventListener('click', function () { if (plat.demo) va(); else conAviso(res, va); });
+    bp.addEventListener('click', function () { if (plat.demo) va(); else conAviso(res, vaPt); });
     para.addEventListener('click', function () { if (win.Compilador) win.Compilador.cancela(); });
   }
 
@@ -6474,9 +6507,9 @@ function crearCodigo(win) {
     el.innerHTML = '<div class="cx-caja"><header class="cx-cab"><div><p class="cx-k">Práctica ' + p.slice(1) + ' → ' + esc(PROCESOS[p]) + '</p><h2 id="cx-t" tabindex="-1">Tu código</h2></div><div class="cx-acc"><span class="cx-letra" role="group" aria-label="Tamaño de la letra del código">Letra <button type="button" data-cx="menos" aria-label="Letra más pequeña">A−</button><button type="button" data-cx="mas" aria-label="Letra más grande">A+</button></span><button type="button" class="cx-x" data-cx="cerrar" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></div></header>' +
       '<div class="cx-cu"><section class="cx-ed" aria-label="Editor"><div class="cx-pes" role="group" aria-label="Ficheros"></div><div class="cx-edi"><div class="cx-num" aria-hidden="true"></div><div class="cx-zona"><pre class="cx-hl" aria-hidden="true"><code></code></pre><textarea class="cx-ta" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Código" aria-describedby="cx-atajos"></textarea></div></div><div class="cx-barra"><span class="cx-pos">Ln 1, Col 1</span><span>Espacios: 4</span><span>UTF-8</span><span>C++</span><span class="cx-tabm" hidden>Tab mueve el foco</span><span class="cx-zoom" title="Ctrl + rueda del ratón"></span><button type="button" class="cx-tema" data-cx="tema">Tema claro</button></div><p class="cx-n cx-tec" id="cx-atajos">Como en Visual Studio Code: Ctrl + rueda cambia el tamaño, Ctrl+/ comenta, Alt+↑↓ mueve la línea, Mayús+Alt+↓ la duplica, Ctrl+Mayús+K la borra y Ctrl+M hace que el tabulador mueva el foco.</p>' +
       '<p class="cx-b"><button type="button" class="cx-bt" data-cx="elegir">Elegir ficheros</button><button type="button" class="cx-bt" data-cx="bajar">Descargar mi código</button><button type="button" class="cx-bt" data-cx="esq">Volver al esqueleto</button></p><p class="cx-n">También puedes arrastrar aquí tus .h y .cpp, o pegar el código. Se guarda en este navegador' + (op.entregar ? '.' : '; para seguir en otro dispositivo, guarda una copia en «Mi semana».') + '</p><input type="file" multiple accept=".h,.hpp,.cpp" hidden></section>' +
-      '<section class="cx-la" aria-label="Ejecución">' + (typeof guiaHTML === 'function' ? guiaHTML(p, !op.hecho && window.innerWidth > 700 && window.innerHeight > 520) : '') + '<p class="cx-b cx-go"><button type="button" class="cx-bt cx-pri cx-gr" data-cx="va">Ejecutar mi código</button><button type="button" class="cx-bt cx-gr" data-cx="para" hidden>Detener</button>' + (op.entregar ? '<button type="button" class="cx-bt" data-cx="entregar">Entregar</button>' : '') + '</p>' +
+      '<section class="cx-la" aria-label="Ejecución">' + (typeof guiaHTML === 'function' ? guiaHTML(p, !op.hecho && window.innerWidth > 700 && window.innerHeight > 520) : '') + '<p class="cx-b cx-go"><button type="button" class="cx-bt cx-pri cx-gr" data-cx="va">Ejecutar mi código</button><button type="button" class="cx-bt" data-cx="partes">Comprobar por partes</button><button type="button" class="cx-bt cx-gr" data-cx="para" hidden>Detener</button>' + (op.entregar ? '<button type="button" class="cx-bt" data-cx="entregar">Entregar</button>' : '') + '</p>' +
       '<div class="cx-prog" hidden><progress max="100" value="0" aria-label="Descarga del compilador"></progress></div><p class="cx-est" role="status" aria-live="polite"></p><div class="cx-res"></div>' +
-      '<p class="cx-n cx-que">Se compila y se ejecuta aquí, en tu navegador, con los datos del día. Si es válido, la cooperativa trabaja con tu código.' + (descargado() ? '' : ' La primera vez se descargan unos ' + MB + ' MB.') + '</p>' +
+      '<p class="cx-n cx-que">Se compila y se ejecuta aquí, en tu navegador, con los datos del día. Si es válido, la cooperativa trabaja con tu código. «Comprobar por partes» prueba cada función por separado, con casos pequeños, y no cuenta para la entrega.' + (descargado() ? '' : ' La primera vez se descargan unos ' + MB + ' MB.') + '</p>' +
       '<details class="cx-vs"><summary>Prefiero Visual Studio</summary><p class="cx-n">Descarga los datos, ejecuta tu proyecto y carga el resultado_' + p + '.json que escribe.</p><p class="cx-b"><button type="button" class="cx-bt" data-cx="vs-datos">Datos de entrada</button><button type="button" class="cx-bt" data-cx="vs-cargar">Cargar resultado</button></p></details></section></div></div>';
     D.body.appendChild(el); D.body.classList.add('cx-abierto');
     var MINL = 10, MAXL = 32, letra = +(win.localStorage && localStorage.getItem('ed-cx-letra')) || 16, VS = null;
@@ -6524,26 +6557,37 @@ function crearCodigo(win) {
       });
     }
     function copia() { var o = {}; Object.keys(fs).forEach(function (k) { o[k] = fs[k]; }); return o; }
-    function marcha(si) { corre = si; q('[data-cx="va"]').hidden = si; q('[data-cx="para"]').hidden = !si; var e = q('[data-cx="entregar"]'); if (e) e.disabled = si; if (!si) q('.cx-prog').hidden = true; }
+    function marcha(si) { corre = si; q('[data-cx="va"]').hidden = si; q('[data-cx="partes"]').hidden = si; q('[data-cx="para"]').hidden = !si; var e = q('[data-cx="entregar"]'); if (e) e.disabled = si; if (!si) q('.cx-prog').hidden = true; }
     /* marcas TODO que siguen en el esqueleto: casi siempre explican por qué falla */
     function quedan() { var n = 0, k = []; Object.keys(esq || {}).forEach(function (f) { var t = (String(fs[f]).match(/^.*\bTODO\b.*$/gm) || []).filter(function (x) { return !/Implementa lo marcado/.test(x); }).length; if (t) { n += t; k.push(f); } }); return n ? ' En ' + k.join(' y ') + (n === 1 ? ' queda 1 marca TODO' : ' quedan ' + n + ' marcas TODO') + ': si ya la' + (n === 1 ? '' : 's') + ' has hecho, borra el comentario.' : ''; }
     /* avisos del compilador en su código: no impiden ejecutar, pero suelen señalar el fallo */
     function avisosHTML(l) { l = (l || []).filter(function (a) { return !/unused|is not used/.test(a.texto); }); return l.length ? '<p class="cx-n"><b>El compilador avisa de algo que puede ser la causa:</b></p>' + erroresHTML(l) : ''; }
     /* → { json, v } o null; pinta los errores */
-    function correr() {
-      if (Object.keys(fs).every(function (k) { return esq[k] !== undefined && fs[k].trim() === esq[k].trim(); })) { res.innerHTML = ''; estado('Todavía no has cambiado la plantilla. Busca las marcas TODO: cada una dice qué falta. Cuando completes la primera función, ejecuta otra vez.', 'mal'); var pt = fs[act].split('\n').findIndex(function (x) { return /\bTODO\b/.test(x) && !/Implementa lo marcado/.test(x); }); if (pt >= 0) ir(act, pt + 1, 1); return Promise.resolve(null); }
+    function sinTocar() {
+      if (!Object.keys(fs).every(function (k) { return esq[k] !== undefined && fs[k].trim() === esq[k].trim(); })) return false;
+      res.innerHTML = ''; estado('Todavía no has cambiado la plantilla. Busca las marcas TODO: cada una dice qué falta. Cuando completes la primera función, ejecuta otra vez.', 'mal'); var pt = fs[act].split('\n').findIndex(function (x) { return /\bTODO\b/.test(x) && !/Implementa lo marcado/.test(x); }); if (pt >= 0) ir(act, pt + 1, 1); return true;
+    }
+    function correr(partes) {
+      if (sinTocar()) return Promise.resolve(null);
       guardarYa(); res.innerHTML = ''; VS.errores([]); marcha(true); estado('Preparando…'); q('[data-cx="para"]').focus(); var c = copia(), ult = '';
-      return ejecuta(p, c, op.entrada(), function (f, d) {
+      return ejecuta(p, c, partes ? '' : op.entrada(), function (f, d) {
         if (!D.body.contains(el)) return; var pr = q('.cx-prog'); pr.hidden = f !== 'descarga'; if (f === 'descarga' && d && d.total) pr.firstChild.value = 100 * d.hecho / d.total;
-        var m = estadoTxt(f, d); if (f === 'descarga') { var paso = d && d.total ? Math.floor(5 * d.hecho / d.total) : 0; pr.setAttribute('data-n', m); if (String(paso) === ult) return; ult = String(paso); } estado(m); /* se anuncia cada 20 % */
-      }).then(function (r) {
-        if (!D.body.contains(el)) return null; marcha(false); q('[data-cx="va"]').focus();
-        if (!r.ok) { VS.errores(r.errores || []); estado(r.mensaje + (r.donde === 'ejecuta' && !r.cancelado ? quedan() : ''), 'mal'); res.innerHTML = erroresHTML(r.errores || []) + avisosHTML(r.avisos) + salidaHTML(r.salida); var b = res.querySelector('[data-cx-err]'); if (b) b.focus(); return null; }
+        var m = estadoTxt(f, d); if (f === 'descarga') { var paso = d && d.total ? Math.floor(5 * d.hecho / d.total) : 0; pr.setAttribute('data-n', m); if (String(paso) === ult) return; ult = String(paso); } if (f === 'partes') { est.textContent = m; return; } estado(m); /* se anuncia cada 20 % */
+      }, partes).then(function (r) {
+        if (!D.body.contains(el)) return null; marcha(false); q(partes ? '[data-cx="partes"]' : '[data-cx="va"]').focus();
+        if (!r.ok) { VS.errores(r.errores || []); estado(r.mensaje + (r.donde === 'ejecuta' && !r.cancelado ? quedan() : ''), 'mal'); res.innerHTML = erroresHTML(r.errores || []) + (r.donde === 'ejecuta' && !r.cancelado && !partes ? PISTA : '') + avisosHTML(r.avisos) + salidaHTML(r.salida); var b = res.querySelector('[data-cx-err]'); if (b) b.focus(); return null; }
+        if (partes) {
+          var bien = r.partes.filter(function (x) { return x.estado === 'bien'; }).length, n = r.partes.length;
+          estado(bien === n ? 'Las ' + n + ' partes funcionan. Ahora ejecuta tu código con los datos del día.' : (bien === 1 ? 'Funciona 1' : 'Funcionan ' + bien) + ' de ' + n + '. Empieza por la primera que falla.' + quedan(), bien === n ? 'bien' : 'mal');
+          res.innerHTML = partesHTML(r.partes) + (bien === n ? '' : avisosHTML(r.avisos)) + salidaHTML(r.salida); var pf = res.querySelector('.cx-par .mal'); if (pf && pf.scrollIntoView) pf.scrollIntoView({ block: 'nearest' }); return null;
+        }
         var v = op.validar(r.json); hecho = { clave: JSON.stringify(c), json: r.json, v: v };
-        if (!v.ok) { estado('Compila y se ejecuta, pero el resultado no es correcto. ' + v.error + quedan(), 'mal'); res.innerHTML = avisosHTML(r.avisos) + salidaHTML(r.salida); }
+        if (!v.ok) { estado('Compila y se ejecuta, pero el resultado no es correcto. ' + v.error + quedan(), 'mal'); res.innerHTML = (v.otraConfig ? '' : PISTA) + avisosHTML(r.avisos) + salidaHTML(r.salida); }
         return hecho;
       });
     }
+    var PISTA = '<p class="cx-n cx-pis">«Comprobar por partes» te dice qué función falla.</p>';
+    function vaPartes() { if (corre || !fs) return; conAviso(res, function () { correr(true); }); }
     function va() { if (corre || !fs) return; conAviso(res, function () { correr().then(function (h) { if (h && h.v.ok) { cerrar(true); op.alValido(h); } }); }); }
     function entregar() {
       if (corre || !fs) return;
@@ -6562,7 +6606,7 @@ function crearCodigo(win) {
       if ((k = b.getAttribute('data-cx-q'))) { delete fs[k]; ver(Object.keys(fs)[0]); guardarYa(); return; }
       switch (b.getAttribute('data-cx')) {
         case 'menos': otraLetra(-1); break; case 'mas': otraLetra(1); break; case 'tema': ponTema(!el.classList.contains('cx-claro')); break;
-        case 'cerrar': cerrar(); break; case 'va': va(); break; case 'entregar': entregar(); break; case 'elegir': inp.click(); break;
+        case 'cerrar': cerrar(); break; case 'va': va(); break; case 'partes': vaPartes(); break; case 'entregar': entregar(); break; case 'elegir': inp.click(); break;
         case 'para': if (win.Compilador) win.Compilador.cancela(); break;
         case 'bajar': var ks = Object.keys(fs || {}); if (ks.length === 1) bajar(ks[0], new win.Blob([fs[ks[0]]], { type: 'text/plain;charset=utf-8' })); else if (ks.length) bajar('mi-codigo-' + p + '.zip', zip(fs)); break;
         case 'esq': if (!esq) break; if (!seguro) { seguro = true; b.textContent = 'Sí, borrar lo escrito'; setTimeout(function () { seguro = false; b.textContent = 'Volver al esqueleto'; }, 4000); } else { fs = {}; Object.keys(esq).forEach(function (x) { fs[x] = esq[x]; }); seguro = false; b.textContent = 'Volver al esqueleto'; poner(clave, null); ver(Object.keys(fs)[0]); estado('Has vuelto al esqueleto.'); } break;

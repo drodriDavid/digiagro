@@ -5,11 +5,14 @@
    Compilador.ejecuta({ practica, ficheros:{'TablaHash.h':'...'}, entrada, alEstado, segundos }) -> Promise<
        { ok:true, json, salida, avisos } |
        { ok:false, donde:'codigo'|'compila'|'ejecuta'|'sistema', mensaje, errores:[{fichero,linea,col,texto,ayuda}], salida } >
+   Compilador.pruebas({ practica, ficheros, alEstado }) -> Promise<{ ok:true, partes:[{nombre, estado:'bien'|'mal'|'sin', texto}], avisos, salida } | lo mismo que ejecuta si falla>
+       prueba cada función por separado (pruebas.json); si una deja el programa a medias, sigue con la siguiente.
    alEstado(fase, dato): 'descarga' {hecho,total} | 'compila' | 'ejecuta'. Compilador.cancela() detiene lo que haya en marcha.
    El json que devuelve es texto NO fiable: pásalo por Juego.validarPractica y escapa todo lo que muestres. */
 var Compilador = (function () {
   'use strict';
   var base = (function () { var s = document.currentScript; return s ? new URL('./', s.src).href : new URL('compilador/', location.href).href; })();
+  var VER = (function () { var s = document.currentScript; return s ? new URL(s.src).search : ''; })();
   var obrero = null, n = 0, espera = {}, plant = null, enMarcha = null, MAX = 300000;
   function disponible() {
     if (!/^https?:$/.test(location.protocol)) return { ok: false, motivo: 'Para compilar aquí, abre el juego desde la web. Desde un archivo puedes cargar el resultado que genera Visual Studio.' };
@@ -75,7 +78,7 @@ var Compilador = (function () {
   var CAIDA = { pila: 'Se ha llenado la pila: probablemente una recursión que no termina.', memoria: 'El programa ha accedido a memoria que no es suya: revisa índices y punteros.', division: 'El programa ha dividido entre cero.', abortado: 'El programa se ha detenido de golpe: revisa punteros nulos, índices, recursiones sin fin o un return que falta.' };
   function ejecutaWasm(wasm, o, seg) {
     return new Promise(function (bien) {
-      var w = new Worker(base + 'obrero-ejecuta.js', { type: 'module' });
+      var w = new Worker(base + 'obrero-ejecuta.js' + VER, { type: 'module' });
       function fin(r) { clearTimeout(t); w.terminate(); enMarcha = null; bien(r); }
       var t = setTimeout(function () { fin({ ok: false, donde: 'ejecuta', tiempo: true, mensaje: 'Tu programa lleva más de ' + seg + ' segundos y lo he detenido. Suele ser un bucle que no termina.', errores: [], salida: '' }); }, seg * 1000);
       enMarcha = function () { fin({ ok: false, donde: 'ejecuta', cancelado: true, mensaje: 'Has detenido la ejecución.', errores: [], salida: '' }); };
@@ -89,6 +92,50 @@ var Compilador = (function () {
       w.postMessage({ wasm: wasm, entrada: o.entrada, practica: o.practica }, [wasm.buffer]);
     });
   }
+  /* una tanda de pruebas desde la n.º «desde»; alLinea recibe cada línea al momento. Se corta si pasa «seg» sin decir nada */
+  function tanda(wasm, desde, rota, seg, alLinea) {
+    return new Promise(function (bien) {
+      var w = new Worker(base + 'obrero-ejecuta.js' + VER, { type: 'module' }), t = 0;
+      function fin(r) { clearTimeout(t); w.terminate(); enMarcha = null; bien(r); }
+      function reloj() { clearTimeout(t); t = setTimeout(function () { fin({ error: 'no termina: lleva más de ' + seg + ' segundos. Suele ser un bucle o una recursión que no acaba.', salida: '' }); }, seg * 1000); }
+      enMarcha = function () { fin({ cancelado: true }); };
+      w.onerror = function () { fin({ sistema: true }); };
+      w.onmessage = function (e) {
+        var d = e.data; if (d.linea) { reloj(); alLinea(d.linea); return; }
+        fin({ error: d.error ? (CAIDA[d.error] || 'El programa ha fallado: ' + d.error) : d.codigo ? 'El programa se ha cerrado antes de acabar la prueba.' : '', salida: d.salida });
+      };
+      reloj(); w.postMessage({ wasm: wasm, entrada: desde + ' ' + rota, practica: 'P', pruebas: true });
+    });
+  }
+  function pruebaPartes(wasm, est) {
+    var v = [], rota = 0, sal = '';
+    function sigue(desde) {
+      var ult = -1, base1 = false, abierta = false;
+      return tanda(wasm, desde, rota, 8, function (l) {
+        var c = l.split('|'), i = +c[1], x = c.slice(2).join('|'); if (!(i >= 0 && i < 60)) return;
+        if (c[0] === 'B' || c[0] === 'P') { v[i] = { nombre: x, estado: 'mal', texto: '' }; ult = i; base1 = c[0] === 'B'; abierta = true; est('partes', x); }
+        else if (c[0] === 'S') v[i] = { nombre: x, estado: 'sin', texto: '' };
+        else if (v[i] && c[0] === 'OK') { v[i].estado = 'bien'; abierta = false; }
+        else if (v[i] && c[0] === 'MAL') { v[i].texto = x; abierta = false; if (base1) rota = 1; }
+      }).then(function (r) {
+        sal += r.salida || ''; if (r.cancelado || r.sistema) return r;
+        if (!r.error) return {};
+        if (!abierta || ult < desde) return { sistema: true };
+        v[ult].texto = r.error.charAt(0).toLowerCase() + r.error.slice(1); if (base1) rota = 1; return sigue(ult + 1);
+      });
+    }
+    return sigue(0).then(function (r) {
+      if (r.cancelado) return { ok: false, donde: 'ejecuta', cancelado: true, mensaje: 'Has detenido las pruebas.', errores: [], salida: '' };
+      v = v.filter(Boolean); if (r.sistema || !v.length) return { ok: false, donde: 'sistema', mensaje: 'No se han podido hacer las pruebas. Vuelve a intentarlo.', errores: [], salida: sal };
+      return { ok: true, partes: v, salida: sal };
+    });
+  }
+  var pruebasJson = null;
+  function bancoPruebas(p) {
+    return (pruebasJson || (pruebasJson = fetch(base + 'pruebas.json' + VER).then(function (r) { if (!r.ok) throw new Error('No se han podido cargar las pruebas.'); return r.json(); }).catch(function (e) { pruebasJson = null; throw e; })))
+      .then(function (x) { return { 'Pruebas.h': x.comun, 'main.cpp': x[p] }; });
+  }
+  function pruebas(o) { o.pruebas = true; return ejecuta(o); }
   var ocupado = false;
   function ejecuta(o) {
     var est = o.alEstado || function () {}, d = disponible();
@@ -96,9 +143,9 @@ var Compilador = (function () {
     if (!d.ok) return Promise.resolve(no('sistema', d.motivo));
     if (ocupado) return Promise.resolve(no('sistema', 'Ya hay una ejecución en marcha.'));
     ocupado = true;
-    return plantilla(o.practica).then(function (pl) {
-      var f = {}, tam = 0, k, falta = [];
-      for (k in pl.banco) f['banco/' + k] = pl.banco[k];
+    return Promise.all([plantilla(o.practica), o.pruebas ? bancoPruebas(o.practica) : null]).then(function (ps) {
+      var pl = ps[0], f = {}, tam = 0, k, falta = [];
+      if (ps[1]) { f['banco/Contador.h'] = pl.banco['Contador.h']; for (k in ps[1]) f['banco/' + k] = ps[1][k]; } else for (k in pl.banco) f['banco/' + k] = pl.banco[k];
       for (k in pl.src) if (typeof o.ficheros[k] !== 'string') falta.push(k);
       if (falta.length) return no('codigo', 'Falta ' + falta.join(' y ') + '. Sube el fichero con ese mismo nombre.');
       for (k in o.ficheros) {
@@ -109,11 +156,11 @@ var Compilador = (function () {
       return pide({ hacer: 'compila', ficheros: f }, est).then(function (r) {
         r = r.resultado;
         if (!r.wasm) { var e = errores(r.salida, 'error'); Object.keys(o.ficheros).forEach(function (k) { var l = llaveDeMas(o.ficheros[k]); if (l && e.length) e.unshift({ fichero: k, propio: true, linea: l, col: 1, texto: 'La clase se cierra aquí, antes de tiempo', ayuda: 'Sobra una llave } en esta línea o justo encima. Los demás errores salen de este.' }); }); return no('compila', e.length ? 'Tu código no compila: ' + e.length + (e.length === 1 ? ' error.' : ' errores.') : 'Tu código no compila.', e, r.salida.slice(0, 8000)); }
-        est('ejecuta');
-        return ejecutaWasm(r.wasm, o, o.segundos || 30).then(function (x) { x.avisos = errores(r.salida, 'warning').filter(function (a) { return a.propio; }); return x; });
+        est(o.pruebas ? 'partes' : 'ejecuta');
+        return (o.pruebas ? pruebaPartes(r.wasm, est) : ejecutaWasm(r.wasm, o, o.segundos || 30)).then(function (x) { x.avisos = errores(r.salida, 'warning').filter(function (a) { return a.propio; }); return x; });
       });
     }).catch(function (e) { return no('sistema', e.message || String(e)); }).then(function (r) { ocupado = false; return r; });
   }
   function cancela() { if (enMarcha) enMarcha(); else if (ocupado) tira(new Error('Has cancelado.')); }
-  return { disponible: disponible, plantilla: plantilla, prepara: prepara, ejecuta: ejecuta, cancela: cancela };
+  return { disponible: disponible, plantilla: plantilla, prepara: prepara, ejecuta: ejecuta, pruebas: pruebas, cancela: cancela };
 })();

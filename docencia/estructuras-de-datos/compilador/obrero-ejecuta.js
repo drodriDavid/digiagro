@@ -3,8 +3,8 @@
 const MAX_SALIDA = 40000, MAX_FICHERO = 2e6;
 class Fin extends Error { constructor(c) { super('fin'); this.codigo = c; } }
 class Limite extends Error {}
-function wasi(fs) {
-  const fds = [, , , { dir: 1 }], te = new TextEncoder(), td = new TextDecoder(); let salida = '', mem;
+function wasi(fs, alMomento) {
+  const fds = [, , , { dir: 1 }], te = new TextEncoder(), td = new TextDecoder(); let salida = '', mem, resto = '';
   const dv = () => new DataView(mem.buffer), u8 = () => new Uint8Array(mem.buffer);
   const w = {
     args_sizes_get(c, s) { dv().setUint32(c, 1, true); dv().setUint32(s, 2, true); return 0; }, args_get(a, b) { dv().setUint32(a, b, true); u8().set([112, 0], b); return 0; },
@@ -20,14 +20,15 @@ function wasi(fs) {
     fd_write(fd, iv, n, o) {
       let t = 0; for (let i = 0; i < n; i++) {
         const p = dv().getUint32(iv + 8 * i, true), l = dv().getUint32(iv + 8 * i + 4, true), x = u8().slice(p, p + l); t += l;
-        if (fd < 3) { if (salida.length < MAX_SALIDA) salida += td.decode(x); }
+        if (alMomento && fd === 1) { const ls = (resto + td.decode(x)).split('\n'); resto = ls.pop().slice(-4000); for (const s of ls) if (s.startsWith('@@')) postMessage({ linea: s.slice(2, 1200) }); else if (salida.length < MAX_SALIDA) salida += s + '\n'; }
+        else if (fd < 3) { if (salida.length < MAX_SALIDA) salida += td.decode(x); }
         else { const f = fds[fd]; if (!f?.n) return 8; if (f.pos + l > MAX_FICHERO) throw new Limite('El programa escribe un fichero demasiado grande.'); const a = fs[f.n], b = new Uint8Array(Math.max(a.length, f.pos + l)); b.set(a); b.set(x, f.pos); fs[f.n] = b; f.pos += l; }
       } dv().setUint32(o, t, true); return 0;
     } };
   return { w, pon(m) { mem = m; }, salida: () => salida };
 }
-onmessage = async ({ data: { wasm, entrada, practica } }) => {
-  const fs = { ['datos/entrada_' + practica + '.txt']: new TextEncoder().encode(entrada) }, W = wasi(fs);
+onmessage = async ({ data: { wasm, entrada, practica, pruebas } }) => {
+  const fs = { ['datos/entrada_' + practica + '.txt']: new TextEncoder().encode(entrada) }, W = wasi(fs, pruebas);
   let codigo = 0, error = null;
   try {
     const m = await WebAssembly.compile(wasm), im = {};

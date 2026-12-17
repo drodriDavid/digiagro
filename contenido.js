@@ -7,7 +7,7 @@ const LINEAS = [
   { t: "Espacios de datos federados e interoperabilidad", d: "Arquitecturas para el intercambio soberano de datos agroambientales, basadas en estándares abiertos, principios FAIR y agentes de IA para la consulta y el análisis de información distribuida.", img: "assets/lineas/datos-capas-real.jpg" },
   { t: "Sistemas aéreos no tripulados y computación ubicua", d: "Planificación de vuelos, integración de sensores y procesamiento embarcado en plataformas UAV y redes de sensores IoT para la monitorización agronómica a escala de finca y territorio.", img: "assets/lineas/uav-territorio.jpg" },
   { t: "Salud del suelo, erosión y balance de carbono", d: "Cartografía de indicadores de calidad del suelo, modelización de la erosión hídrica y estimación del secuestro de carbono para la evaluación de la sostenibilidad del olivar.", img: "assets/lineas/suelo-carcava-real.jpg" },
-  { t: "Inteligencia artificial agéntica", d: "Sistemas de varios agentes de IA que consultan datos distribuidos, razonan sobre ellos y se coordinan para apoyar las decisiones en toda la cadena del aceite, de la finca al mercado. Cada propuesta se puede rastrear hasta sus datos y la decisión final es siempre de una persona.", img: "assets/lineas/agentes-red.jpg" },
+  { t: "Inteligencia artificial agéntica", d: "Agentes de IA que trabajan sobre espacios de datos en los que productores, cooperativas y comercializadoras comparten información sin perder el control sobre ella. Los agentes consultan los datos allí donde están, respetan las condiciones de uso que fija cada propietario y combinan los resultados para responder a preguntas comunes.", img: "assets/lineas/agentes-red.jpg" },
 ];
 
 const PROYECTOS = [

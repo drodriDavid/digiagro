@@ -1371,7 +1371,7 @@ body.modo-manual [data-page]{display:block!important}
 .inf-4{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
 @media (max-width:700px){.carta .c-fig{height:84px}.c-tit{margin-top:2px}}
 @media (max-height:820px) and (min-width:701px){.ini-her li:nth-child(n+3){display:none}.ini-her{margin-top:8px}.ini-sec{-webkit-line-clamp:1;margin-top:6px}.jg-inicio{padding:14px 18px}.ini-foto{width:76px;height:76px}}
-.c-coste{max-width:calc(100% - 12px);white-space:nowrap}
+.c-coste{max-width:calc(100% - 6px);white-space:nowrap}.ini-acc:has(.ini-mov){flex-wrap:wrap}.juego .ini-acc .ini-mov{display:block}.ini-mov{flex:0 0 100%;max-width:none!important;margin:0 0 2px;font-size:14px;line-height:1.35;color:#5a5242;order:-1}.juego .ini-mov .lnk{background:none;border:0;box-shadow:none;padding:4px 2px;min-height:0;font:inherit;font-weight:600;text-decoration:underline;color:var(--uja-osc);cursor:pointer}.jg-mano .c-coste{letter-spacing:-.5px;padding:2px 5px;right:4px}
 /* ===== iteración 4: sintonía con el mundo Kenney (plano, low-poly, cozy) ===== */
 .juego{--blanco:rgba(255,255,255,.95);--relieve:rgba(31,35,32,.2)}
 .panel,.jgc,.jg-acc{background:var(--blanco)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 4px 0 rgba(31,35,32,.12),0 8px 18px rgba(31,35,32,.12)}
@@ -3650,6 +3650,7 @@ body.jg-manual>.hoja .hereda:not(:has(table,p:not(:empty))){display:none}
       <li><b>Decide y simula el día.</b> El motor implementa de verdad cada estructura con una semilla fija y cuenta sus operaciones: dos personas con las mismas decisiones obtienen el mismo cuadro.</li>
       <li><b>Lee el cuadro de mando</b> frente a tu intento anterior y frente a la campaña pasada, mejora y repite. Según cumplas el objetivo, la fase queda en lampante, virgen o virgen extra; la siguiente hereda tu resultado.</li>
       <li><b>Comprueba por partes</b>: en «Tu código», el botón «Comprobar por partes» prueba cada función por separado, con casos pequeños, y te dice cuál falla y con qué datos. También avisa si dejas memoria sin liberar. No cuenta para la entrega.</li>
+      <li><b>Toca la escena</b>: durante el día puedes pulsar un tractor, un montón, un depósito, una botella o una parcela para ver qué papel tiene en la estructura, y pasar a la pieza siguiente con las flechas de la ficha. Arrastra para girar, usa la rueda o dos dedos para acercarte y pulsa dos veces para ir a un punto. Con teclado: flechas para moverte, + y − para el tamaño y 0 para recentrar.</li>
       <li><b>Mira tu semana</b>: los días de la cooperativa son días reales y sigue trabajando con tu código cuando cierras el juego. Desde que se abre una práctica, cada día que pasa sin hacerla gana menos, y lo perdido no se recupera. En «Mi semana» (el calendario) ves cuánto ha ganado cada día, cuánto vale tu último cambio y el historial de lo que has ido cambiando. Son euros del juego: no cuentan para la nota.</li>
     </ol>
     <p>En clase: se proyecta una fase, cada estudiante predice qué decisión cumple el objetivo, se discute en pareja y solo entonces se simula. Después, en las prácticas, se implementa la misma estructura en C++ y se comprueba que reproduce el cuadro.</p>
@@ -8622,7 +8623,10 @@ var JuegoUI = (function () {
   function notaSemana(t, txt) { var p = listaSem().filter(function (x) { return x.t === t; })[0]; if (!p) return; txt = String(txt).trim().slice(0, 140); if (txt) p.n = txt; else delete p.n; guardaSem(); guardar(); }
 
   /* ---------- esquema de la cadena: cada eslabón con su cifra clave; se enciende al superarse ---------- */
-  var REDUCIDO = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  /* el sistema puede pedir menos movimiento; en el juego se puede activar (Escena3D.movimiento) */
+  var SIS_RED = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function movActivo() { try { return localStorage.getItem('olivo-movimiento') === '1'; } catch (e) { return false; } }
+  var REDUCIDO = { get matches() { return SIS_RED.matches && !movActivo(); } };
   /* la cifra que resume cada fase, la misma en la portada, en la entrega y en el momento de cumplir el objetivo */
   function cifraClave(f, R) {
     var r = R[f];
@@ -9292,7 +9296,7 @@ var JuegoHUD = (function () {
   var CLAVE_CARTAS = 'ed-juego-2627-cartas';
   var probadas = {}; try { if (window.CLASE_EJEMPLO) throw 0; probadas = JSON.parse(localStorage.getItem(CLAVE_CARTAS) || '{}') || {}; } catch (e) { probadas = {}; }
   function guardarProbadas() { if (window.CLASE_EJEMPLO) return; try { localStorage.setItem(CLAVE_CARTAS, JSON.stringify(probadas)); } catch (e) { /* sin almacenamiento */ } }
-  var RED = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var RED = { get matches() { var m = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (!m) return false; try { return localStorage.getItem('olivo-movimiento') !== '1'; } catch (e) { return true; } } };
   var MOVIL = window.matchMedia ? window.matchMedia('(max-width: 700px), (max-height: 520px) and (orientation: landscape)') : { matches: false };
   function E3() { return window.Escena3D || null; }
   function tiene(fn) { var e = E3(); return !!(e && typeof e[fn] === 'function'); }
@@ -9760,6 +9764,7 @@ var JuegoHUD = (function () {
     S.ini = { p: p, i: p !== 'final' && (prLista(p) || A.JE().ult[p]) ? 1 : 0 };
     pintarIni();
   }
+  function hay3Dmov() { var e = E3(); return !!(e && e.movimiento); }
   function pintarIni() {
     var p = S.ini.p, i = S.ini.i, pg = pagina(p), img = pg && pg.querySelector('.ap-lamina img'), her = [];
     if (p !== 'final') { var d = document.createElement('div'); d.innerHTML = A.heredaHTML(p); d.querySelectorAll('tbody tr').forEach(function (tr) { var c = tr.children; if (c.length === 3 && c[2].textContent.trim()) her.push([c[0].textContent, c[1].textContent, c[2].textContent]); }); }
@@ -9771,6 +9776,7 @@ var JuegoHUD = (function () {
     else box.innerHTML = cab + (p === 'final' ? iniCampana() : iniGuia(p) + iniPractica(p)) + (gp && i ? enJuegoHTML(p) : '') +
       '<p class="ini-acc">' + accInicio(p) + '</p><p class="ini-vuelve"><button type="button" class="lnk" data-acc="ini-ant">Volver al encargo</button></p>';
     if (i && p !== 'final') { var acI = box.querySelector('.ini-cab'); if (acI) acI.insertAdjacentHTML('afterend', pierdeHTML(p)); }
+    if (i && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches && hay3Dmov()) { var acM = box.querySelector('.ini-acc'); if (acM) acM.insertAdjacentHTML('afterbegin', '<p class="ini-mov">' + (RED.matches ? 'Este equipo pide menos movimiento: verás el día ya terminado. <button type="button" class="lnk" data-acc="mov-si">Ver el día en movimiento</button>' : 'Verás el día en movimiento. <button type="button" class="lnk" data-acc="mov-no">Verlo ya terminado</button>') + '</p>'); }
     pliegue(box, (p === 'final' ? 'Campaña' : 'Fase ' + p) + ' · ' + (i ? INVITADO ? 'cómo se juega' : 'tu práctica' : 'el encargo')); box.hidden = false; J.classList.add('con-inicio');
     var b = box.querySelector('.ini-acc .pri'); if (b && !enCajon()) b.focus({ preventScroll: true });
   }
@@ -10047,7 +10053,7 @@ var JuegoHUD = (function () {
     return 'Por cada operación de la referencia, ' + t + ' código hace ' + nf(k, k >= 10 ? 0 : 1) + '. Por eso va más despacio.';
   }
   /* cada carril avanza según las operaciones que gasta: con k = 2 se llega a la mitad */
-  var SUAVE = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var SUAVE = { get matches() { var m = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (!m) return false; try { return localStorage.getItem('olivo-movimiento') !== '1'; } catch (e) { return true; } } };
   function vivoCmp(p) {
     var c = S.cmp, b = q('#jg-cmp'); if (!c || !b) return;
     if (c.tz) {
@@ -10792,6 +10798,7 @@ var JuegoHUD = (function () {
     switch (b.getAttribute('data-acc')) {
       case 'pausa': pausa(); break;
       case 'empezar': empezar(); break;
+      case 'mov-si': case 'mov-no': llama('movimiento', b.getAttribute('data-acc') === 'mov-si'); if (S.ini) { arrancarDia(true); pintarIni(); var bm = q('.ini-mov button'); if (bm) bm.focus({ preventScroll: true }); } break;
       case 'prep-comp': (function () { var el = q('#ini-prep'); b.disabled = true; b.textContent = 'Preparando…';
         cod().prepara(function (d) { b.textContent = 'Descargando: ' + Math.round((d.hecho || 0) / 1e6) + ' de ' + Math.round((d.total || 29e6) / 1e6) + ' MB'; })
           .then(function () { if (el) el.innerHTML = '<p role="status"><b>Compilador preparado.</b> En clase ya no hará falta descargarlo en este navegador.</p>'; },
@@ -10861,11 +10868,13 @@ var JuegoHUD = (function () {
     }
     if (k === '?' && !/INPUT|SELECT|TEXTAREA/.test(t.tagName)) { e.preventDefault(); tourAbrir(); return; }
     if (k === 'Escape' && !S.manual && !J.classList.contains('aj-plegado') && MOVIL.matches) { e.preventDefault(); e.stopPropagation(); J.classList.add('aj-plegado'); return; }
+    if (k === 'Escape' && !S.manual && !S.informe && llama('cerrarFicha')) { e.preventDefault(); e.stopPropagation(); return; }
     if (k === 'Escape') { e.stopPropagation(); e.preventDefault(); if (S.manual) cerrarManual(); else if (S.informe) cerrarInforme(); else if (S.vista === 'fase') irA(null); else cerrarJuego(); return; }
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || t.isContentEditable) return;
     if (S.manual && $('hoja').contains(t)) return;
-    var hecho = true;
-    if ((k === ' ' || k === 'Spacebar') && tag !== 'BUTTON' && tag !== 'A' && tag !== 'SUMMARY') { if (S.vista === 'fase') pausa(); }
+    var hecho = true, camara = S.vista === 'fase' && !S.manual && !J.classList.contains('con-inicio') && !S.informe && !(t.closest && t.closest('.mano, .panel')) && { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], '+': 0.8, '-': 1.25, '0': 1 }[k];
+    if (camara) { if (camara.length) llama('mover', camara[0], camara[1]); else if (k === '0') llama('recentrar'); else llama('acercar', camara); }
+    else if ((k === ' ' || k === 'Spacebar') && tag !== 'BUTTON' && tag !== 'A' && tag !== 'SUMMARY') { if (S.vista === 'fase') pausa(); }
     else if (k === 'd' || k === 'D') { if (S.vista === 'fase') { S.rx = !S.rx; pintarRx(); marcarBotones(); } }
     else if (k === 'm' || k === 'M') { S.manual ? cerrarManual() : abrirManual(); }
     else hecho = false;
@@ -11174,6 +11183,6 @@ arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || /[?
 }
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="escena3d.js?v=161226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
+<script type="module" src="escena3d.js?v=171226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
 </body>
 </html>

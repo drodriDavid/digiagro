@@ -1221,6 +1221,13 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .juego .ini-acc .nota,.juego .ini-acc p{display:none}
 }
 /* clase: guion de la sesión, proyector y atendidos */
+.te{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.te li{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;padding:12px 16px;border:2px solid var(--borde,#cdb583);border-radius:14px;background:var(--crema,#fff9ec)}
+.te-n{margin:0;text-align:center;font-size:13px;line-height:1.25}.te-n b{display:block;font-size:30px;line-height:1.1;color:var(--verde2,#1e4424);font-variant-numeric:tabular-nums}
+.te h3{margin:0 0 2px;font-size:17px}.te h3 small{font-weight:600;color:#5a5242}.te p{margin:0;max-width:78ch}.te .dc-nota{margin-top:6px}
+.cl-proyecta .te h3{font-size:21px}.cl-proyecta .te p{font-size:18px}
+.fi-men{margin:10px 0}.fi-men label{display:block;font-size:14px;margin-bottom:6px}.fi-men textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.45;padding:10px 12px;border:2px solid var(--borde,#cdb583);border-radius:10px;background:#fff}
+@media (max-width:600px){.te li{grid-template-columns:1fr;gap:4px}.te-n{text-align:left}.te-n b{display:inline;font-size:22px}}
 .cl-guion{padding:12px 16px;border:2px solid var(--borde,#cdb583);border-radius:16px;background:var(--crema,#fff9ec)}
 .cl-guion summary{cursor:pointer;font-weight:700;color:var(--verde2,#1e4424)}
 .cl-guion ol{margin:10px 0 0;padding-left:1.4em;display:grid;gap:6px;max-width:72ch}
@@ -3037,7 +3044,7 @@ function crearCodigo(win) {
   function compilador() {
     if (!posible()) return Promise.reject(new Error('Para ejecutar tu código aquí, abre el juego desde la web.'));
     return carga || (carga = new Promise(function (bien, mal) {
-      var s = D.createElement('script'); s.src = 'compilador/compilador.js?v=171226';
+      var s = D.createElement('script'); s.src = 'compilador/compilador.js?v=171226b';
       s.onload = function () { if (win.Compilador) bien(win.Compilador); else { carga = null; mal(new Error('No se ha podido cargar el compilador.')); } };
       s.onerror = function () { carga = null; s.remove(); mal(new Error('No se ha podido cargar el compilador. Comprueba la conexión.')); };
       D.head.appendChild(s);
@@ -3046,7 +3053,7 @@ function crearCodigo(win) {
   function descargado() { return leer(LISTO) === '1'; }
   function estadoTxt(f, d) {
     if (f === 'descarga') return 'Descargando el compilador: ' + Math.round((d && d.hecho || 0) / 1e6) + ' de ' + Math.round((d && d.total || MB * 1e6) / 1e6) + ' MB. Solo la primera vez.';
-    return f === 'compila' ? 'Compilando el código, unos 5 segundos…' : f === 'ejecuta' ? 'Compilado. Ejecutando con los datos del día y midiendo el ritmo: suele tardar entre 5 y 15 segundos…' : f === 'partes' ? 'Probando cada función' + (d ? ': ' + d : '') + '…' : 'Preparando…';
+    return f === 'compila' ? 'Compilando el código, unos 5 segundos…' : f === 'ejecuta' ? 'Compilado. Ejecutando con los datos del día y midiendo el ritmo: suele tardar entre 5 y 15 segundos…' : f === 'busca' ? 'Tu programa ha fallado. Buscando la línea…' : f === 'partes' ? 'Probando cada función' + (d ? ': ' + d : '') + '…' : 'Preparando…';
   }
   function ejecuta(p, ficheros, entrada, alEstado, partes) {
     return compilador().then(function (C) { return C[partes ? 'pruebas' : 'ejecuta']({ practica: p, ficheros: ficheros, entrada: entrada, alEstado: function (f, d) { if (f !== 'descarga') poner(LISTO, '1'); alEstado(f, d); } }); })
@@ -3062,7 +3069,7 @@ function crearCodigo(win) {
   function partesHTML(l) {
     return '<ul class="cx-par">' + l.map(function (x) {
       var m = x.estado === 'mal';
-      return '<li class="' + x.estado + '"><span aria-hidden="true">' + (x.estado === 'bien' ? TICK : m ? CRUZ : '') + '</span><div><b>' + esc(x.nombre) + '</b><span class="' + (m ? 'cx-pm' : 'cx-so') + '">' + (m ? esc((x.texto || 'no funciona').replace(/^./, function (c) { return c.toUpperCase(); }).replace(/([^.?!])$/, '$1.')) : x.estado === 'bien' ? 'Funciona' : 'Sin probar: depende de algo que falla más arriba') + '</span></div></li>';
+      return '<li class="' + x.estado + '"><span aria-hidden="true">' + (x.estado === 'bien' ? TICK : m ? CRUZ : '') + '</span><div><b>' + esc(x.nombre) + '</b><span class="' + (m ? 'cx-pm' : 'cx-so') + '">' + (m ? esc((x.texto || 'no funciona').replace(/^./, function (c) { return c.toUpperCase(); }).replace(/([^.?!])$/, '$1.')) : x.estado === 'bien' ? 'Funciona' : 'Sin probar: depende de algo que falla más arriba') + '</span>' + (x.sitio ? erroresHTML([x.sitio]) : '') + '</div></li>';
     }).join('') + '</ul>';
   }
   function salidaHTML(t) { t = String(t || '').trim(); return t ? '<details class="cx-sal"><summary>Salida del programa</summary><pre tabindex="0">' + esc(t.slice(0, 8000)) + '</pre></details>' : ''; }
@@ -3387,7 +3394,7 @@ function crearCodigo(win) {
         if (partes) {
           var bien = r.partes.filter(function (x) { return x.estado === 'bien'; }).length, n = r.partes.length;
           estado(bien === n ? 'Las ' + n + ' partes funcionan. Ahora ejecuta tu código con los datos del día.' : (bien === 1 ? 'Funciona 1' : 'Funcionan ' + bien) + ' de ' + n + '. Empieza por la primera que falla.' + quedan(), bien === n ? 'bien' : 'mal');
-          res.innerHTML = partesHTML(r.partes) + (bien === n ? '' : avisosHTML(r.avisos)) + salidaHTML(r.salida); var pf = res.querySelector('.cx-par .mal'); if (pf && pf.scrollIntoView) pf.scrollIntoView({ block: 'nearest' }); return null;
+          VS.errores(r.partes.map(function (x) { return x.sitio; }).filter(Boolean)); res.innerHTML = partesHTML(r.partes) + (bien === n ? '' : avisosHTML(r.avisos)) + salidaHTML(r.salida); var pf = res.querySelector('.cx-par .mal'); if (pf && pf.scrollIntoView) pf.scrollIntoView({ block: 'nearest' }); return null;
         }
         var v = op.validar(r.json); hecho = { clave: JSON.stringify(c), json: r.json, v: v };
         if (!v.ok) { estado('Compila y se ejecuta, pero el resultado no es correcto. ' + v.error + quedan(), 'mal'); res.innerHTML = (v.otraConfig ? '' : PISTA) + avisosHTML(r.avisos) + salidaHTML(r.salida); }
@@ -4329,6 +4336,81 @@ function arrancarPlataforma(win, op, listo) {
     if (lentas.length) { tipo = tipo || 'lento'; m.push('Código válido pero lento: ' + lentas.map(function (p) { return p + ' (' + equis(ultK(de(e, p))) + ')'; }).join(', ') + '.'); }
     return tipo ? { tipo: tipo, t: m } : null;
   }
+  /* qué explicar a todo el grupo: cada fallo de las entregas se reduce a un tema, con la idea que suele faltar. El orden importa: el primero que encaja */
+  var TEMAS = [
+    ['P0', /líneas válidas|no detecta el error|marca como erróneas/, 'Leer el fichero sin fiarse de él', 'Qué campos se validan y qué se hace con una línea mal escrita: se descarta y se sigue leyendo.'],
+    ['P0', /suma .* kg|resumen por socio/, 'Acumular por socio', 'Buscar si el socio ya está antes de añadirlo y sumar solo las líneas válidas.'],
+    ['P1', /no encuentra a ningún socio/, 'El vector no llega ordenado a la búsqueda', 'Dibujad insertar(), ordenar() y busquedaBinaria() con cinco datos: si falla uno, fallan los siguientes.'],
+    ['P1', /búsqueda|posición/, 'Límites de la búsqueda binaria', 'Seguid en la pizarra izquierda, derecha y centro con el primero, el último y un dato que no está.'],
+    ['P2', /consulta n\.º/, 'Recorrer la lista con el iterador', 'Dónde empieza el iterador, cuándo acaba y qué pasa en la posición 0.'],
+    ['P2', /Al final del día|anulación/, 'Borrar un nodo sin romper la lista', 'Los tres casos en la pizarra: borrar el primero, uno del medio y el último (hay que mover la cola).'],
+    ['P3', /altura .*imposible/, 'Qué es la altura de un árbol', 'Una hoja tiene altura 0. Cuándo se actualiza: al volver de la recursión y tras cada rotación.'],
+    ['P3', /personas socias|encuentra .* búsquedas/, 'Las rotaciones pierden nodos', 'Dibujad una rotación simple y otra doble paso a paso: qué subárbol cambia de padre y qué puntero se devuelve.'],
+    ['P4', /muele el lote|puesto/, 'Pila o cola: quién sale primero', 'Con tres lotes en la pizarra, qué saca una pila (LIFO) y qué saca una cola (FIFO).'],
+    ['P5', /no encuentra sitio/, 'El sondeo no recorre toda la tabla', 'Repetid la secuencia de posiciones con m pequeña: cuándo se deja de probar y por qué m conviene que sea primo.'],
+    ['P5', /no encuentra (una de las|la) botella|no existe|es de la partida/, 'Buscar igual que se inserta', 'La búsqueda sigue la misma secuencia que la inserción y solo para al encontrar la clave o una celda libre.'],
+    ['P6', /no encuentra la parcela/, 'Qué celdas hay que mirar', 'El círculo toca también celdas vecinas: calculad con un foco en la esquina de una celda.'],
+    ['P6', /más de 500 m/, 'Comprobar la distancia en cada punto', 'La celda solo descarta de lejos: dentro de ella hay que medir la distancia de cada parcela.'],
+    [null, /Contador|operaciones|contar/, 'Contar las operaciones', 'Dónde va cada llamada a Contador y por qué sin ellas no se puede comparar.'],
+    [null, /semilla|otras decisiones|configuración|no es JSON|otra versión|La traza/, 'Entregan un resultado que no es de su código actual', 'Hay que volver a ejecutar la práctica antes de entregar: desde «Tu código» se hace solo.']
+  ];
+  var LENTO = { /* título y explicación para el grupo; consejo para una persona */
+    P1: ['Ordenan o buscan con más operaciones de las necesarias', 'Comparad inserción (n²) y mezcla (n log n), y la búsqueda que se queda en lineal.', 'Compara lo que cuesta tu ordenación con la de mezcla y mira si tu búsqueda descarta la mitad en cada paso.'],
+    P2: ['La lista da más pasos de los necesarios', 'Contad en la pizarra los pasos de insertar al final con y sin puntero a la cola.', 'Mira si insertar al final recorre toda la lista.'],
+    P3: ['El árbol hace más comparaciones de las necesarias', 'Insertad 1, 2, 3, 4, 5 y comprobad la altura: sin rotaciones el árbol es una lista y buscar cuesta O(n).', 'Inserta 1, 2, 3, 4 y 5 y dibuja el árbol que queda: comprueba si se equilibra.'],
+    P4: ['El patio hace operaciones de más', 'Meter y sacar son O(1): no hace falta recorrer ni copiar el contenedor.', 'Meter y sacar son O(1): mira si recorres o copias el contenedor.'],
+    P5: ['Demasiadas colisiones en la tabla', 'Mirad la secuencia de posiciones: función de dispersión, tamaño primo y sondeo sin agrupamientos.', 'Escribe las posiciones que prueba una clave y mira si muchas claves acaban en la misma zona.'],
+    P6: ['Miran más parcelas de las que tocan', 'Solo hay que recorrer las celdas que toca el círculo, no toda la malla.', 'Mira cuántas celdas recorres en cada búsqueda y cuántas toca de verdad el círculo.']
+  };
+  function temaDe(p, txt) { for (var i = 0; i < TEMAS.length; i++) if ((!TEMAS[i][0] || TEMAS[i][0] === p) && TEMAS[i][1].test(txt)) return i; return -1; }
+  function temasClase(lista) {
+    var t = {}, ob = objetivo();
+    lista.forEach(function (e) { PRACTICAS.forEach(function (p) {
+      var o = de(e, p); if (!o) return; var suyos = {};
+      function suma(k, tit, idea, ahora) { var x = t[k] = t[k] || { k: k, p: p, tit: tit, idea: idea, ahora: [], antes: [] }; suyos[k] = suyos[k] || ahora; if (!x.vistos) x.vistos = {}; x.vistos[e.id] = x.vistos[e.id] || ahora; x.quien = x.quien || {}; x.quien[e.id] = e; }
+      o.l.forEach(function (x) { var v = x.veredicto || {}; if (v.valido !== false) return; var i = temaDe(p, v.mensaje || ''); if (i >= 0) suma(p + i, TEMAS[i][2], TEMAS[i][3], x === o.ult); });
+      var k = p === 'P0' ? null : ultK(o); if (k != null && k > ob.virgen) suma(p + 'L', LENTO[p][0], LENTO[p][1], true);
+    }); });
+    return Object.keys(t).map(function (k) { var x = t[k]; Object.keys(x.vistos).forEach(function (id) { (x.vistos[id] ? x.ahora : x.antes).push(x.quien[id]); }); return x; })
+      .filter(function (x) { return x.ahora.length + x.antes.length; }).sort(function (a, b) { return b.ahora.length - a.ahora.length || b.antes.length - a.antes.length; });
+  }
+  function temasHTML(lista) {
+    var l = temasClase(lista), v = l.filter(function (x) { return x.ahora.length; }).slice(0, 4), q = function (n) { return n + (n === 1 ? ' estudiante' : ' estudiantes'); };
+    if (!l.length) return '';
+    return '<section class="cl-s" aria-labelledby="cl-x"><h2 id="cl-x">Qué explicar a todo el grupo</h2><p class="dc-nota">Lo que más se repite en las entregas que aún no funcionan o no llegan al objetivo, con la idea que suele faltar. Se calcula a partir de los motivos de rechazo y de las operaciones.</p>' +
+      (v.length ? '<ol class="te">' + v.map(function (x) {
+        return '<li><p class="te-n"><b>' + x.ahora.length + '</b> <span>' + (x.ahora.length === 1 ? 'estudiante' : 'estudiantes') + '</span></p><div><h3>' + esc(x.tit) + ' <small>' + x.p + '</small></h3><p>' + esc(x.idea) + '</p><p class="dc-nota">' + (x.antes.length ? q(x.antes.length) + ' ya lo ' + (x.antes.length === 1 ? 'ha' : 'han') + ' resuelto. ' : '') + (ST.proy ? '' : 'Ahora: ' + x.ahora.slice(0, 8).map(function (e) { return '<button type="button" class="at-n" data-ficha="' + e.id + '">' + esc(nombre(e)) + '</button>'; }).join(', ') + (x.ahora.length > 8 ? ' y ' + (x.ahora.length - 8) + ' más' : '') + '.') + '</p></div></li>';
+      }).join('') + '</ol>' : '<p>Nadie tiene ahora un fallo pendiente.</p>') + (ST.proy ? '' : '<p class="dc-fila"><button type="button" class="dc-b" id="cl-resumen">Copiar el resumen de la sesión</button><span class="dc-nota" id="cl-resumen-m" role="status"></span></p>') + '</section>';
+  }
+  /* texto para el cuaderno del profesorado: sin nombres */
+  function resumenSesion() {
+    var lista = ST.est, l = temasClase(lista).filter(function (x) { return x.ahora.length; }), n = {}, s = ['O(livo), ' + (ST.grupo || 'todos los grupos') + ', ' + new Date(hoy()).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }), ''];
+    s.push('Han entrado ' + lista.filter(function (e) { return e.ultimo_acceso; }).length + ' de ' + lista.length + '.'); lista.forEach(function (e) { var m = motivos(e); if (m) n[m.tipo] = (n[m.tipo] || 0) + 1; });
+    TIPOS.forEach(function (t) { if (n[t[0]]) s.push(t[1] + ': ' + n[t[0]] + '.'); });
+    s.push('', 'Entregas válidas por práctica:'); PRACTICAS.forEach(function (p) { var a = 0, b = 0; lista.forEach(function (e) { var o = de(e, p); if (o) { b++; if (ultValida(o)) a++; } }); if (b) s.push('- ' + p + ': ' + a + ' de ' + lista.length + (b > a ? ' (' + (b - a) + ' con la última no válida)' : '')); });
+    if (l.length) { s.push('', 'Qué explicar:'); l.forEach(function (x) { s.push('- ' + x.tit + ' (' + x.p + ', ' + x.ahora.length + '). ' + x.idea); }); }
+    return s.join('\n');
+  }
+  /* mensaje para una persona: lo que le falta y el siguiente paso. Se copia; nunca se envía solo */
+  function mensajePara(e) {
+    var m = motivos(e), s = ['Hola, ' + (e.nombre || nombre(e).split(',').pop()).trim() + ':', ''], ob = objetivo(), pasos = [], sin = [];
+    if (!m) { s.push('Vas al día en O(livo): tus entregas funcionan. Si quieres mejorar, mira en qué práctica haces más operaciones que la referencia.'); return s.concat('', 'Un saludo').join('\n'); }
+    if (!e.ultimo_acceso) pasos.push('Todavía no has entrado en O(livo). Entra y empieza por la primera práctica: la guía te lleva paso a paso.');
+    PRACTICAS.forEach(function (p) {
+      var o = de(e, p), k = ultK(o), d = diasAbierta(FDE[p], e.grupo);
+      if (o && !ultValida(o) && o.racha) { var i = temaDe(p, o.ult.veredicto.mensaje || ''); pasos.push(p + ': tu última entrega no es válida. ' + (o.ult.veredicto.mensaje ? 'El juego dice: «' + o.ult.veredicto.mensaje.replace(/: el juego no puede usar esta implementación\.?$/, '.') + '» ' : '') + 'En «Tu código», «Comprobar por partes» te dice qué función falla.'); }
+      else if (!o && d != null && d >= CORTE && e.ultimo_acceso) sin.push(p);
+      else if (p !== 'P0' && k != null && k > ob.virgen) pasos.push(p + ': funciona, pero hace ' + nfe(k, k < 10 ? 1 : 0) + ' veces las operaciones de la referencia. ' + LENTO[p][2]);
+    });
+    if (sin.length) pasos.push('Sin entregar: ' + sin.join(', ') + '. Empieza por la ' + sin[0] + '. Cada día que pasa, tu cooperativa gana menos.');
+    if (!pasos.length) pasos.push('Hace días que no entras en O(livo). Cuando vuelvas, mira en «Mi semana» cómo va tu cooperativa.');
+    return s.concat('Esto es lo que te falta en O(livo):', pasos.map(function (x) { return '- ' + x; }), '', 'Si te atascas, pregúntame en la próxima sesión o en tutoría.', '', 'Un saludo').join('\n');
+  }
+  function copiarTxt(t, donde) {
+    function dice(x) { var n = $(donde); if (n) n.textContent = x; }
+    function viejo() { var a = D.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; (D.querySelector('#dc-capa:not([hidden])') || D.body).appendChild(a); a.select(); var ok = false; try { ok = D.execCommand('copy'); } catch (x) { ok = false; } a.remove(); dice(ok ? 'Copiado.' : 'No se ha podido copiar.'); }
+    if (navigator.clipboard && W.isSecureContext) navigator.clipboard.writeText(t).then(function () { dice('Copiado.'); }, viejo); else viejo();
+  }
   function celdaK(e, col) {
     var f = col[0], p = col[1], ob = objetivo(), c, t, sr;
     if (!p) { var v = e.fases && e.fases[f], C = CAT[v]; return '<td class="k k-' + (v === 'virgen_extra' ? 'a' : v === 'virgen' ? 'b' : v === 'lampante' ? 'c' : 'x') + '">' + (C ? C[0] : '<span aria-hidden="true">·</span>') + '<span class="sr">' + (C ? ' (' + C[1] + ')' : 'sin jugar') + '</span></td>'; }
@@ -4379,7 +4461,7 @@ function arrancarPlataforma(win, op, listo) {
         var l = at.filter(function (x) { return x.m.tipo === t[0]; }); if (!l.length) return '';
         return '<div class="at-c"><h3>' + t[1] + ' <span>' + l.length + '</span></h3><p class="dc-nota">' + t[2] + '</p><ul>' + l.map(function (x) { return '<li><button type="button" class="at-n" data-ficha="' + x.e.id + '">' + esc(nombre(x.e)) + '</button><span class="at-u">' + esc(x.e.grupo || 'sin grupo') + '</span><p>' + x.m.t.map(esc).join(' ') + '</p><button type="button" class="dc-b at-ok" data-atendido="' + x.e.id + '" aria-label="Marcar como atendido: ' + esc(nombre(x.e)) + '">Atendido</button></li>'; }).join('') + '</ul></div>';
       }).join('') + '</div>' : '<p>' + (yaAt.length ? 'Nadie más necesita atención ahora mismo.' : 'Nadie necesita atención ahora mismo: todos han entrado, entregan y sus entregas son válidas.') + '</p>') + '</section>') +
-      '<section class="cl-s" aria-labelledby="cl-m"><h2 id="cl-m">Mapa de la clase</h2><p class="dc-nota">Operaciones de la estructura que programa cada estudiante, divididas entre las de la referencia.</p><p class="dc-leyenda cl-ley"><span><span class="k-l k-a"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="ll" cx="8" cy="8" r="6.5"/></svg></i>×1</span> hasta ' + equis(ob.extra) + ', virgen extra</span><span><span class="k-l k-b"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/><path class="ll" d="M8 2.5a5.5 5.5 0 000 11z"/></svg></i>×1,3</span> hasta ' + equis(ob.virgen) + ', virgen</span><span><span class="k-l k-c"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/></svg></i>×2</span> por encima, no llega al objetivo</span><span><span class="k-l k-d"><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg> 2</span> no válidas seguidas</span><span><span class="k-l k-x">·</span> sin entregar o sin jugar</span></p>' +
+      temasHTML(lista) + '<section class="cl-s" aria-labelledby="cl-m"><h2 id="cl-m">Mapa de la clase</h2><p class="dc-nota">Operaciones de la estructura que programa cada estudiante, divididas entre las de la referencia.</p><p class="dc-leyenda cl-ley"><span><span class="k-l k-a"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="ll" cx="8" cy="8" r="6.5"/></svg></i>×1</span> hasta ' + equis(ob.extra) + ', virgen extra</span><span><span class="k-l k-b"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/><path class="ll" d="M8 2.5a5.5 5.5 0 000 11z"/></svg></i>×1,3</span> hasta ' + equis(ob.virgen) + ', virgen</span><span><span class="k-l k-c"><i><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/></svg></i>×2</span> por encima, no llega al objetivo</span><span><span class="k-l k-d"><svg class="ik" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg> 2</span> no válidas seguidas</span><span><span class="k-l k-x">·</span> sin entregar o sin jugar</span></p>' +
       '<div class="dc-matriz-c cl-mapa" tabindex="0" role="region" aria-label="Mapa de la clase"><table class="dc-matriz cl-t"><thead><tr><th scope="col" class="est">Estudiante</th>' + COLS.map(function (c) { return '<th scope="col" title="' + esc(NOMF[c[0]]) + '">' + c[0] + '<small>' + (c[1] || 'juego') + '</small></th>'; }).join('') + '</tr></thead><tbody>' + (ST.proy ? mezcla(lista) : lista).map(function (e, i) { return '<tr><th scope="row" class="est">' + (ST.proy ? '<span class="cl-anon">Estudiante ' + (i + 1) + '</span>' : '<button type="button" class="at-n" data-ficha="' + e.id + '">' + esc(nombre(e)) + '</button><span>' + esc(e.grupo || 'sin grupo') + '</span>') + '</th>' + COLS.map(function (c) { return celdaK(e, c); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>' +
       ritmoHTML(lista) +
       '<section class="cl-s" aria-labelledby="cl-d"><h2 id="cl-d">Operaciones de la estructura frente a la referencia</h2><p class="dc-nota">Cada punto es la última entrega válida de un estudiante. La línea es la referencia (×1); la franja, el objetivo del curso (hasta ' + equis(ob.virgen) + '); el triángulo, la mediana.</p><div class="di">' + CONPR.map(function (p) { return filaDist(p, lista); }).join('') + '<div class="di-f di-e" aria-hidden="true"><b></b><div class="di-x">' + [1, 1.5, 2, 3, 4].map(function (k) { return '<span style="left:' + pos(k).toFixed(1) + '%">×' + nfe(k, k % 1 ? 1 : 0) + (k === 4 ? ' o más' : '') + '</span>'; }).join('') + '</div></div></div></section>' +
@@ -4451,7 +4533,7 @@ function arrancarPlataforma(win, op, listo) {
     return '<details class="cl-s cl-guion"><summary>Cómo usar esta vista en una sesión de prácticas</summary><ol>' +
       '<li><b>Antes de la sesión.</b> Abre la fase según la temporización y pide que cada estudiante prepare el compilador en casa (botón «Preparar el compilador» en la ventana de su práctica). Así nadie descarga 29 MB en el aula a la vez.</li>' +
       '<li><b>Al empezar.</b> Proyecta el encargo de la fase y su pregunta de predicción. Cada estudiante anota su respuesta antes de programar.</li>' +
-      '<li><b>Mientras programan.</b> Deja abierta esta vista: se actualiza sola cada minuto. Atiende primero a quien está atascado y pulsa «Atendido» al pasar por su puesto. Vuelve a la lista si entrega de nuevo y sigue sin conseguirlo.</li>' +
+      '<li><b>Mientras programan.</b> Deja abierta esta vista: se actualiza sola cada minuto. Atiende primero a quien está atascado y pulsa «Atendido» al pasar por su puesto. Si varios tienen el mismo fallo, para un momento y explícalo a todos: está en «Qué explicar a todo el grupo». Vuelve a la lista si entrega de nuevo y sigue sin conseguirlo.</li>' +
       '<li><b>Al final.</b> Activa «Proyectar sin nombres» y comentad el mapa y la distribución: por qué unas implementaciones hacen más operaciones que otras. No se muestra quién es quién ni hay clasificación.</li>' +
       '<li><b>Segunda sesión.</b> Ejercicio individual y defensa, con la cooperativa en marcha desde «Evaluar».</li></ol></details>';
   }
@@ -4478,7 +4560,7 @@ function arrancarPlataforma(win, op, listo) {
     }).join('');
     var ents = []; PRACTICAS.forEach(function (pr) { var o = de(e, pr); if (o) ents = ents.concat(o.l); }); ents.sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; }); if (p) ents = ents.filter(function (x) { return x.practica === p; }).concat(ents.filter(function (x) { return x.practica !== p; }));
     abrirCapa('<header class="dc-dcab"><div><p class="dc-kicker">' + esc(e.usuario) + ' · ' + esc(e.grupo || 'sin grupo') + '</p><h2 id="dc-fi-t">' + esc(nombre(e)) + '</h2>' + (e.perfil ? '<p class="dc-nota fi-p">En este ejemplo: ' + esc(e.perfil.charAt(0).toLowerCase() + e.perfil.slice(1)) + '</p>' : '') + '</div><button type="button" class="dc-x" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></header><div class="fi">' +
-      '<p class="dc-fila fi-acc">' + (e.ultimo_acceso ? '<a class="dc-b dc-pri" href="' + enlaceVer(e.id) + '">Ver como</a>' : '') + (ents.length ? '<button type="button" class="dc-b" data-codigo="' + e.id + '">Ver su código</button>' : '') + '<span class="dc-nota">Último acceso: ' + (e.ultimo_acceso ? fechaHora(e.ultimo_acceso) : 'nunca') + '</span></p>' +
+      '<p class="dc-fila fi-acc">' + (e.ultimo_acceso ? '<a class="dc-b dc-pri" href="' + enlaceVer(e.id) + '">Ver como</a>' : '') + (ents.length ? '<button type="button" class="dc-b" data-codigo="' + e.id + '">Ver su código</button>' : '') + '<button type="button" class="dc-b" data-mensaje="' + e.id + '">Preparar un mensaje</button><span class="dc-nota">Último acceso: ' + (e.ultimo_acceso ? fechaHora(e.ultimo_acceso) : 'nunca') + '</span></p><div class="fi-men" id="fi-men" hidden></div>' +
       (m ? '<div class="dc-msg aviso"><p><b>' + TIPOS.filter(function (t) { return t[0] === m.tipo; })[0][1] + '.</b> ' + m.t.map(esc).join(' ') + '</p></div>' : '') +
       '<h3>Recorrido por las fases</h3><ol class="fi-f">' + FASES.map(function (f) { var c = CAT[e.fases && e.fases[f]]; return '<li><b>' + (f === 'final' ? 'Dic.' : f) + '</b>' + (c ? '<span class="cat cat-' + e.fases[f] + '" aria-hidden="true">' + c[0] + '</span><small>' + (e.fases[f] === 'jugada' ? 'sin código' : c[1]) + '</small>' : '<span class="cat fi-v" aria-hidden="true">·</span><small>sin jugar</small>') + '</li>'; }).join('') + '</ol>' +
       demoraFicha(e) +
@@ -4706,6 +4788,14 @@ function arrancarPlataforma(win, op, listo) {
   function clic(e) {
     var t = e.target.closest ? e.target.closest('button, a') : null; if (!t) return;
     if (t.hasAttribute('data-atendido')) { marcarAtendido(+t.getAttribute('data-atendido')); pintarClase(); var sig = D.querySelector('.at-ok') || $('cl-a'); if (sig) { if (sig.id === 'cl-a') sig.setAttribute('tabindex', '-1'); sig.focus(); } return; }
+    if (t.id === 'cl-resumen') { copiarTxt(resumenSesion(), 'cl-resumen-m'); return; }
+    if (t.id === 'fi-men-c') { copiarTxt($('fi-men-t').value, 'fi-men-m'); return; }
+    if (t.getAttribute('data-mensaje')) {
+      var pm = ST.est.filter(function (x) { return x.id === +t.getAttribute('data-mensaje'); })[0], cm = $('fi-men'); if (!pm || !cm) return;
+      if (!cm.hidden) { cm.hidden = true; return; }
+      cm.innerHTML = '<label for="fi-men-t">Mensaje con lo que le falta y el siguiente paso. Cámbialo a tu gusto: no se envía desde aquí.</label><textarea id="fi-men-t" rows="10"></textarea><p class="dc-fila"><button type="button" class="dc-b dc-pri" id="fi-men-c">Copiar</button><span class="dc-nota" id="fi-men-m" role="status"></span></p>';
+      cm.hidden = false; $('fi-men-t').value = mensajePara(pm); $('fi-men-t').focus(); $('fi-men-t').setSelectionRange(0, 0); return;
+    }
     if (t.id === 'cl-aten-0') { marcarAtendido(null); pintarClase(); return; }
     if (t.id === 'cd-ap' || t.id === 'cd-norm') { aplicarCond(t.id === 'cd-norm'); return; }
     if (t.id === 'cl-act') { t.disabled = true; actualizarClase().then(function () { var b2 = $('cl-act'); if (b2) { b2.disabled = false; b2.focus(); } }); return; }

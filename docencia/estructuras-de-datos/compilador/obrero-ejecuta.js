@@ -3,6 +3,8 @@
 const MAX_SALIDA = 40000, MAX_FICHERO = 2e6;
 class Fin extends Error { constructor(c) { super('fin'); this.codigo = c; } }
 class Limite extends Error {}
+class Hallado extends Error {}
+Error.stackTraceLimit = 60;
 function wasi(fs, alMomento) {
   const fds = [, , , { dir: 1 }], te = new TextEncoder(), td = new TextDecoder(); let salida = '', mem, resto = '';
   const dv = () => new DataView(mem.buffer), u8 = () => new Uint8Array(mem.buffer);
@@ -27,18 +29,33 @@ function wasi(fs, alMomento) {
     } };
   return { w, pon(m) { mem = m; }, salida: () => salida };
 }
-onmessage = async ({ data: { wasm, entrada, practica, pruebas } }) => {
+/* con diagnóstico: el programa avisa al usar un puntero malo y, si no acaba, se mira por dónde iba */
+function vigila(diag, memoria) {
+  const t0 = performance.now(), marcos = () => String(new Error().stack).split('\n').filter(l => /wasm/.test(l)).slice(0, 40); let dicho = false;
+  const di = d => { dicho = true; postMessage({ hallazgo: d }); throw new Hallado('diagnóstico'); };
+  return {
+    fallo(que, f, l, c, dir) {
+      if (dicho) return; const m = new Uint8Array(memoria().buffer); let n = ''; for (let i = f; f && m[i] && n.length < 200; i++) n += String.fromCharCode(m[i]);
+      const pila = marcos(), src = /(^|\/)src\//.test(n);
+      if (!src && !diag.funciones.some(x => pila.some(p => p.includes(x)))) return;
+      di({ que, fichero: src ? n.replace(/^.*src\//, '') : '', linea: src ? l : 0, col: src ? c : 0, dir: dir >>> 0, pila });
+    },
+    tic() { if (!dicho && performance.now() - t0 > diag.seg * 1000) di({ que: 8, fichero: '', linea: 0, col: 0, dir: 0, pila: marcos() }); },
+  };
+}
+onmessage = async ({ data: { wasm, entrada, practica, pruebas, diag } }) => {
   const fs = { ['datos/entrada_' + practica + '.txt']: new TextEncoder().encode(entrada) }, W = wasi(fs, pruebas);
-  let codigo = 0, error = null;
+  let codigo = 0, error = null, pila = null, inst = null; const V = diag && vigila(diag, () => inst.exports.memory);
   try {
     const m = await WebAssembly.compile(wasm), im = {};
-    for (const i of WebAssembly.Module.imports(m)) (im[i.module] ??= {})[i.name] = W.w[i.name] || (() => 52);
-    const inst = await WebAssembly.instantiate(m, im); W.pon(inst.exports.memory);
+    for (const i of WebAssembly.Module.imports(m)) (im[i.module] ??= {})[i.name] = (i.module === 'olivo' && V ? V[i.name] : W.w[i.name]) || (() => 52);
+    inst = await WebAssembly.instantiate(m, im); W.pon(inst.exports.memory);
     inst.exports._start();
   } catch (e) {
+    pila = diag ? String(e.stack).split('\n').filter(l => /wasm/.test(l)).slice(0, 40) : null;
     if (e instanceof Fin) codigo = e.codigo;
     else error = e instanceof RangeError || /stack|call stack/i.test(e.message) ? 'pila' : /out of bounds/i.test(e.message) ? 'memoria' : /divide/i.test(e.message) ? 'division' : /unreachable/i.test(e.message) ? 'abortado' : String(e.message || e);
   }
   const k = 'resultado_' + practica + '.json', j = fs[k] && new TextDecoder().decode(fs[k]);
-  postMessage({ codigo, error, salida: W.salida(), json: j || null });
+  postMessage({ codigo, error, salida: W.salida(), json: j || null, pila });
 };

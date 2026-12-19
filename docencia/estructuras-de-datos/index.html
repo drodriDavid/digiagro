@@ -2243,7 +2243,7 @@ table.mat th,table.mat td{border-color:#d9c79b}table.mat td.one{background:#dfea
 .juego .ini-pr-no,.juego .cmp-momento.peor{background:#f9e7d3;border-color:#c58a5f}
 .juego .aj-pr-m.error,.juego .inf-pr,.juego .cmp-donde.peor,.juego .cmp-leccion{border:2px solid var(--borde);border-radius:12px}
 .juego .jg-obj,.juego .jg-mando{top:calc(var(--m) + 64px)}
-.e3d-lugar{border:2px solid var(--borde)!important;border-radius:10px!important;background:#fffaf0!important;box-shadow:0 3px 0 var(--canto)}.e3d-lugar[data-estado="superado"]{border-color:var(--copa3)!important;box-shadow:0 3px 0 var(--copa4)}.e3d-etq{border-radius:7px;background:rgba(255,250,240,.95)}
+@media (max-width:700px){.juego .jg-obj-c{padding-bottom:34px}}.e3d-lf{display:inline-block;font:700 12px/1 var(--mono,monospace);color:#fff;background:var(--copa3,#3f6b1e);border-radius:5px;padding:3px 5px;margin-right:6px;vertical-align:1px;letter-spacing:.5px}.e3d-lugar{border:2px solid var(--borde)!important;border-radius:10px!important;background:#fffaf0!important;box-shadow:0 3px 0 var(--canto)}.e3d-lugar[data-estado="superado"]{border-color:var(--copa3)!important;box-shadow:0 3px 0 var(--copa4)}.e3d-etq{border-radius:7px;background:rgba(255,250,240,.95)}
 @media (min-width:701px){.juego .jg-mando{right:92px}.juego .jg-obj{left:var(--m)}}@media (min-width:1101px){.juego .jg-cmp{right:92px}}
 .juego .c-coste,.juego .carta.elegida .c-coste{top:-18px;right:8px;font-size:13px}
 .juego .ini-foto{border-radius:14px;border:3px solid var(--borde)}
@@ -11429,6 +11429,6 @@ arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || /[?
 }
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="escena3d.js?v=171226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
+<script type="module" src="escena3d.js?v=191226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
 </body>
 </html>

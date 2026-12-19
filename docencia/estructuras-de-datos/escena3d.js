@@ -164,6 +164,8 @@ const LUGARES = {
   mercado: { nombre: 'Mercado', rect: [86, -18, 106, 18], vista: 'H', fase: 'H' }
 };
 const LUGAR_FASE = { A: 'bascula', B: 'bascula', C: 'patio', D: 'almazara', E: 'bodega', F: 'depositos', G: 'campo', H: 'mercado' };
+/* letras de las fases de cada lugar, como en la lista A–H del panel */
+const FASES_LUGAR = Object.keys(LUGAR_FASE).reduce((o, f) => { (o[LUGAR_FASE[f]] = o[LUGAR_FASE[f]] || []).push(f); return o; }, {});
 function centroLugar(l) { const r = LUGARES[l].rect; return [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2, Math.max(r[2] - r[0], r[3] - r[1]) / 2]; }
 const TITULO = {
   A: 'Recepción: cuadre de socios', B: 'Recepción: registro de lotes', C: 'Báscula y patio',
@@ -5275,8 +5277,8 @@ function moverLugares(w, h) {
     if (!enMapa) { if (!b.hidden) b.hidden = true; continue; }
     b.hidden = false;
     const st = textoEstadoLugar(id);
-    const html = w < 520 || h < 500 ? `${LUGARES[id].nombre}` : `${LUGARES[id].nombre}<small>${st}</small>`;
-    if (b.innerHTML !== html) { b.innerHTML = html; b.setAttribute('aria-label', `${LUGARES[id].nombre}: ${st}`); b.dataset.estado = estadoLugar(id).estado; }
+    const fl = (FASES_LUGAR[id] || []).join(' '), html = `<span class="e3d-lf" aria-hidden="true">${fl}</span>` + (w < 520 || h < 500 ? `${LUGARES[id].nombre}` : `${LUGARES[id].nombre}<small>${st}</small>`);
+    if (b.innerHTML !== html) { b.innerHTML = html; b.setAttribute('aria-label', `${LUGARES[id].nombre} (fase ${fl.replace(' ', ' y ')}): ${st}`); b.dataset.estado = estadoLugar(id).estado; }
     const atr = estadoLugar(id).cola ? '1' : ''; if ((b.dataset.atraso || '') !== atr) { if (atr) b.dataset.atraso = atr; else delete b.dataset.atraso; }
     _p.copy(Lg.c).setY(4).project(S.camara);
     b._x = (_p.x * 0.5 + 0.5) * w; b._y = (-_p.y * 0.5 + 0.5) * h;

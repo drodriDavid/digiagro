@@ -4619,7 +4619,7 @@ function arrancarPlataforma(win, op, listo) {
       var a = D.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2) + '\n'], { type: 'application/json' })); a.download = 'curso.json'; D.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
       msg('cf-msg', 'Descargado curso.json. Colócalo junto a index.html, o dentro del paquete SCORM, para que el modo curso use esta configuración.', 'ok');
     }
-    function sin() { msg('cf-msg', 'No se pudo leer el curso.json actual, que lleva los códigos de apertura. Genera uno completo en <a href="profesor.html">profesor.html</a>.', 'error'); }
+    function sin() { msg('cf-msg', 'No se pudo leer el curso.json actual, que lleva los códigos de apertura. Recarga la página; si sigue fallando, comprueba que curso.json está publicado junto a este panel.', 'error'); }
     if (!W.fetch || !/^https?:$/.test(location.protocol)) { sin(); return; }
     fetch('curso.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('curso.json'); return r.json(); }).then(baja).then(null, sin);
   }

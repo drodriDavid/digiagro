@@ -1198,6 +1198,9 @@ body.jg-activo>.cabecera,body.jg-activo>.hoja,body.jg-activo>.pie-pagina{visibil
 .inf-4 li{background:rgba(31,35,32,.04);border-radius:8px;padding:8px 10px}.inf-4 span{display:block;font-size:13px;color:var(--gris)}.inf-4 b{font:600 16px var(--mono);font-variant-numeric:tabular-nums}
 .inf-obj,.inf-ent{font-size:14px;margin:10px 0 0}
 .inf-obj.inf-no{font-size:15px;font-weight:600;color:#7a2e1c;border-left:4px solid #a4492c;padding:4px 0 4px 10px}
+.inf-conds{margin:12px 0 0}.inf-conds.inf-no{font-weight:400;color:inherit}.inf-conds-t{font-weight:700;margin:0 0 6px}.inf-conds.inf-no .inf-conds-t{color:#7a2e1c}
+.inf-conds ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.inf-conds li{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;padding:6px 10px;border-radius:8px;background:#eef5e8}.inf-conds li.no{background:#f8e7e1}
+.inf-conds li b{font:600 18px var(--mono);white-space:nowrap}.inf-conds li small{grid-column:1/-1;font-size:13px;color:#4f5b3a}.inf-conds li.no small{color:#7a2e1c;font-weight:600}
 .inf-sector{margin:12px 0 0;font-size:14px;border-top:1px solid rgba(31,35,32,.1);padding-top:8px}.inf-sector summary{font-weight:600;cursor:pointer}
 .con-informe .jg-ajustes{display:none}
 /* leyenda de rayos X */
@@ -1338,6 +1341,8 @@ body.modo-manual [data-page]{display:block!important}
 /* en el sector: desplegado, con ancla */
 .inf-sector{border-top:2px solid var(--uja);padding-top:10px;margin-top:14px}
 .inf-sector p{margin:4px 0 0;font-size:14px}
+.inf-sector summary{cursor:pointer;margin:0}
+.inf-mas4{margin:10px 0 0;font-size:14px}.inf-mas4 summary{cursor:pointer;color:var(--uja-osc);font-weight:600}
 .inf-sector .sec-ancla{font:600 17px/1.35 var(--serif);color:var(--tinta);margin-top:4px}
 .inf-sector .sector-sin{color:var(--gris);font-size:13px}
 .ini-sec{margin:8px 0 0;font-size:14px;padding-top:6px;border-top:2px solid var(--uja);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -2621,7 +2626,8 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
   .jg-mano .carta .c-tit{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
   .jg-mano .carta [class*="c-cab"],.jg-mano .carta .c-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
-@media (max-width:700px){.jg-mano .mano::after{content:'';flex:0 0 62px}}
+@media (max-width:700px){.jg-mano .mano::after{content:'';flex:0 0 62px}.juego:not(.con-vivo){--ch:200px}.juego:not(.con-vivo) .jg-mano .carta .c-fig{height:40px}.juego:not(.con-vivo) .jg-mano .carta .c-ej{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.25}}
+.ic-nc{color:#7a2e1c;font-weight:600}
 @media (max-width:700px){.jg-mano .carta .c-coste{max-width:calc(100% - 4px);overflow:hidden;white-space:normal;line-height:1.1;text-align:right;font-size:11px;letter-spacing:-.04em;padding-left:5px;padding-right:5px;right:2px}.jg-mano .carta .c-uso{white-space:nowrap}}
 .ventana-plegada.con-informe .jg-mano{display:block!important;transform:none!important;opacity:1!important;pointer-events:auto!important}
 .cta-n{font-size:12.5px;color:#5a5242;margin:4px 0 0!important;line-height:1.35}
@@ -4434,7 +4440,7 @@ var Juego = (function () {
     return {
       fase: 'A', vol: v, eventos: muestra(evA), ops: c.total, opsOrden: c.orden, opsBusqueda: c.busqueda, opsPorLote: c.busqueda / ls.length, opsDic: dic.total,
       padron: po.a, ordenado: po.ordenado, metodo: dec.metodo,
-      objetivo: { ok: ok, texto: ok ? 'Objetivo cumplido: el pico de diciembre cuesta ' + nf(dic.total) + ' operaciones, por debajo del umbral de ' + nf(SUPUESTOS.umbralOpsDia) + '.' : 'Objetivo no cumplido: el pico de diciembre costaría ' + nf(dic.total) + ' operaciones y el umbral es ' + nf(SUPUESTOS.umbralOpsDia) + '.' },
+      objetivo: { ok: ok, conds: [{n:'Operaciones al día en el pico de diciembre', v:nf(dic.total), u:'≤ ' + nf(SUPUESTOS.umbralOpsDia), ok:ok}], texto: ok ? 'Objetivo cumplido: el pico de diciembre cuesta ' + nf(dic.total) + ' operaciones, por debajo del umbral de ' + nf(SUPUESTOS.umbralOpsDia) + '.' : 'Objetivo no cumplido: el pico de diciembre costaría ' + nf(dic.total) + ' operaciones y el umbral es ' + nf(SUPUESTOS.umbralOpsDia) + '.' },
       detalle: [['Lotes del día simulado', nf(ls.length), 'lotes'], ['Operaciones de ordenación del padrón', nf(c.orden), 'op.'], ['Operaciones de búsqueda', nf(c.busqueda), 'op.'], ['Búsqueda media por lote', nf(c.busqueda / ls.length, 1), 'op.'], ['Pico de diciembre con este método', nf(dic.total), 'op.']]
     };
   }
@@ -4482,7 +4488,7 @@ var Juego = (function () {
       : 'Objetivo no cumplido: ' + (R.perdidos.length ? nf(R.perdidos.length) + ' lotes perdidos por desbordamiento' : 'ningún lote perdido') + ' y ' + nf(R.ops) + ' operaciones' + (R.ops > SUPUESTOS.umbralOpsDia ? ' (el umbral es ' + nf(SUPUESTOS.umbralOpsDia) + ')' : '') + '.';
     return {
       fase: 'B', vol: v, eventos: muestra(evB), ops: R.ops, opsPorLote: R.ops / R.n, perdidos: perd, nPerdidos: np, nPerdidosDia: R.perdidos.length, memoria: R.memoria,
-      objetivo: { ok: ok, texto: txt },
+      objetivo: { ok: ok, texto: txt, conds: [{n:'Lotes perdidos', v:nf(R.perdidos.length), u:'0', ok:R.perdidos.length === 0}, {n:'Operaciones del registro', v:nf(R.ops), u:'≤ ' + nf(SUPUESTOS.umbralOpsDia), ok:R.ops <= SUPUESTOS.umbralOpsDia}] },
       detalle: [['Lotes del día', nf(R.n), 'lotes'], ['Lotes perdidos por desbordamiento', nf(R.perdidos.length), 'lotes'], ['Operaciones del registro', nf(R.ops), 'op.'], ['Operaciones por lote', nf(R.ops / R.n, 1), 'op.'], ['Memoria reservada al final del día', nf(R.memoria / 1024), 'KB']]
     };
   }
@@ -4565,7 +4571,7 @@ var Juego = (function () {
     return {
       fase: 'C', vol: v, eventos: muestra(evC), ops: ops + M.ops, items: items, separada: sep, patio: dec.patio, esperaMin: esperaMin, esperaMax: esperaMax * 60, esperaHoras: esperaTot, molienda: M,
       costeBasculas: cosB, costeEspera: cosE, servicioSeg: SUPUESTOS.segPesada + over,
-      objetivo: { ok: ok, texto: txt },
+      objetivo: { ok: ok, texto: txt, conds: [{n:'Espera media', v:nf(esperaMin, 1) + ' min', u:'< ' + SUPUESTOS.objEsperaMin + ' min', ok:esperaMin < SUPUESTOS.objEsperaMin}, {n:'Aceite virgen extra', v:nf(M.ve, 1) + ' %', u:'≥ ' + SUPUESTOS.objVeC + ' %', ok:M.ve >= SUPUESTOS.objVeC}] },
       detalle: [['Tractores en los tres días', nf(ls.length), ''], ['Tiempo de servicio por pesada', nf(SUPUESTOS.segPesada + over, 1), 's'], ['Lotes que se vuelven a pesar', nf(B.nPerdidos), ''], ['Espera máxima en la cola', nf(esperaMax * 60), 'min'], ['Aceite virgen extra / virgen / lampante', nf(M.litros.VE / 1000) + ' / ' + nf(M.litros.V / 1000) + ' / ' + nf(M.litros.L / 1000), 'miles de L'], ['Coste de básculas y de espera', nf(cosB + cosE), '€']]
     };
   }
@@ -4638,7 +4644,7 @@ var Juego = (function () {
     M.partidas.forEach(function (pt) { evD.push(ev(pt.lotes[0].tInicio, 'molienda', 'P-' + pt.id, 'patio-' + pt.linea, 'almazara', { lotes: pt.lotes.length }), ev(pt.t, 'llenado', 'P-' + pt.id, 'almazara', 'bodega', { cat: pt.cat, litros: Math.round(pt.litros) })); });
     return {
       fase: 'D', vol: v, eventos: muestra(evD), ops: opsIdx + opsHeap, opsIndice: opsIdx, opsMolienda: opsHeap, indice: idx, molienda: M, partidas: M.partidas, items: items,
-      objetivo: { ok: ok, texto: txt },
+      objetivo: { ok: ok, texto: txt, conds: [{n:'Aceite virgen extra', v:nf(M.ve, 1) + ' %', u:'≥ ' + SUPUESTOS.objVeD + ' %', ok:M.ve >= SUPUESTOS.objVeD}, {n:'Operaciones del índice de socios', v:nf(opsIdx), u:'≤ ' + nf(SUPUESTOS.umbralOpsDia), ok:opsIdx <= SUPUESTOS.umbralOpsDia}] },
       detalle: [['Operaciones del índice (altas y búsquedas)', nf(opsIdx), 'op.'], ['Altura del índice', h == null ? (A.ordenado ? 'vector ordenado' : 'vector sin ordenar') : nf(h), h == null ? '' : 'niveles'], ['Operaciones del orden de molienda', nf(opsHeap), 'op.'], ['Partidas molidas', nf(M.partidas.length), ''], ['Aceite virgen extra / virgen / lampante', nf(M.litros.VE / 1000) + ' / ' + nf(M.litros.V / 1000) + ' / ' + nf(M.litros.L / 1000), 'miles de L']]
     };
   }
@@ -4677,7 +4683,7 @@ var Juego = (function () {
     var txt = (ok ? 'Objetivo cumplido: ' : 'Objetivo no cumplido: ') + 'sondeo medio ' + nf(sm, 2) + (sm <= SUPUESTOS.umbralSondeo ? ' ≤ ' : ' > ') + nf(SUPUESTOS.umbralSondeo, 1) + ', alerta respondida en ' + nf(opsAl) + ' operaciones' + (opsAl <= SUPUESTOS.umbralOpsAlerta ? ' ≤ ' : ' > ') + nf(SUPUESTOS.umbralOpsAlerta) + (fallos ? ' y ' + nf(fallos) + ' códigos sin sitio en la tabla' : '') + '.';
     return {
       fase: 'E', vol: D.vol, eventos: muestra(evE), ops: opsAl, _tabla: { T: T, ocupada: ocupada, m: m, R: R, pos: pos, codes: codes, deP: deP, consultas: qs, sinTraza: sinTraza, sondeos: sond, opsIdx: opsIdx }, opsCarga: opsCarga, sondeoMedio: sm, m: m, n: n, fallos: fallos, perdidaSinTraza: perdidaSin,
-      objetivo: { ok: ok, texto: txt },
+      objetivo: { ok: ok, texto: txt, conds: [{n:'Sondeos por consulta', v:nf(sm, 2), u:'≤ ' + nf(SUPUESTOS.umbralSondeo, 1), ok:sm <= SUPUESTOS.umbralSondeo}, {n:'Operaciones de la alerta', v:nf(opsAl), u:'≤ ' + nf(SUPUESTOS.umbralOpsAlerta), ok:opsAl <= SUPUESTOS.umbralOpsAlerta}, {n:'Códigos sin sitio en la tabla', v:nf(fallos), u:'0', ok:fallos === 0}] },
       detalle: [['Códigos de envase en la tabla', nf(n), ''], ['Tamaño de la tabla m', nf(m), 'celdas'], ['Factor de carga real', nf(n / m, 2), ''], ['Sondeos al cargar la tabla', nf(opsCarga), ''], ['Consultas de la alerta', nf(Q), ''], ['Sondeo medio en la alerta', nf(sm, 2), ''], ['Operaciones del índice de socios (fase D)', nf(opsIdx), 'op.'], ['Códigos sin sitio (sin trazabilidad)', nf(fallos), '']]
     };
   }
@@ -4737,7 +4743,7 @@ var Juego = (function () {
     var txt = (ok ? 'Objetivo cumplido: ' : 'Objetivo no cumplido: ') + nf(escap) + ' L contaminados salen a la venta y se bloquean ' + nf(sanos) + ' L sanos de más (' + nf(100 * sanos / Math.max(1, tot), 1) + ' %, tolerancia ' + nf(100 * SUPUESTOS.toleranciaSanos) + ' %).';
     return {
       fase: 'F', vol: D.vol, eventos: muestra(evF), ops: ops, _orden: orden, _contaminado: contaminado, orden: orden.map(function (x) { return N[x].nom; }), litrosTot: tot, bloqueados: bloq, sanosBloqueados: sanos, escapados: escap, liberados: tot - bloq, ajuste: ajuste, nodos: N.length, aristas: E.length, origen: N[G.s].nom,
-      objetivo: { ok: ok, texto: txt },
+      objetivo: { ok: ok, texto: txt, conds: [{n:'Litros contaminados a la venta', v:nf(escap) + ' L', u:'0 L', ok:escap < 0.5}, {n:'Litros sanos bloqueados de más', v:nf(100 * sanos / Math.max(1, tot), 1) + ' %', u:'≤ ' + nf(100 * SUPUESTOS.toleranciaSanos, 1) + ' %', ok:sanos <= SUPUESTOS.toleranciaSanos * tot}] },
       detalle: [['Depósito contaminado', N[G.s].nom, ''], ['Grafo de la bodega', N.length + ' vértices y ' + E.length + ' aristas', ''], ['Orden de cierre (primeros)', orden.slice(0, 6).map(function (x) { return N[x].nom; }).join(', ') + (orden.length > 6 ? '…' : ''), ''], ['Litros contaminados contenidos', nf(contenidos), 'L'], ['Litros contaminados que salen', nf(escap), 'L'], ['Litros sanos bloqueados', nf(sanos), 'L'], ['Litros liberados para la venta', nf(tot - bloq), 'L']]
     };
   }
@@ -4792,7 +4798,7 @@ var Juego = (function () {
     var txt = (ok ? 'Objetivo cumplido: ' : 'Objetivo no cumplido: ') + nf(aTiempo) + ' de ' + nf(P.focos.length) + ' consultas de foco respondidas dentro del límite de la tableta (' + nf(100 * frac) + ' %, mínimo ' + nf(100 * SUPUESTOS.aTiempoMin) + ' %).';
     return {
       fase: 'G', eventos: muestra(evG), ops: Math.round(ops), opsMedia: ops / P.focos.length, aTiempo: aTiempo, focos: P.focos.length, afectada: af, apartada: apartada, nAfectadas: nAf, nApartadas: nAp,
-      objetivo: { ok: ok, texto: txt },
+      objetivo: { ok: ok, texto: txt, conds: [{n:'Consultas de foco a tiempo', v:nf(100 * frac) + ' %', u:'≥ ' + nf(100 * SUPUESTOS.aTiempoMin) + ' %', ok:ok}] },
       detalle: [['Parcelas georreferenciadas', nf(P.parcelas.length), ''], ['Focos de repilo consultados', nf(P.focos.length), ''], ['Operaciones medias por consulta', nf(ops / P.focos.length, 1), 'op.'], ['Operaciones de la consulta más cara', nf(maxOps), 'op.'], ['Parcelas a menos de 500 m de un foco', nf(nAf), ''], ['Parcelas apartadas en el plan de recogida', nf(nAp), '']]
     };
   }
@@ -4846,7 +4852,7 @@ var Juego = (function () {
     var txt = (ok ? 'Objetivo cumplido: ' : 'Objetivo no cumplido: ') + nf(media, 1) + ' accesos a disco por consulta' + (ok ? ' ≤ ' : ' > ') + SUPUESTOS.umbralAccesos + '.';
     return {
       fase: 'H', eventos: muestra(evH), ops: tot, _arbol: arbol, accesosMedios: media, accesosConsultas: acc, accesosInsercion: accIns, coste: coste, altura: arbol ? arbol.altura() : null,
-      objetivo: { ok: ok, texto: txt },
+      objetivo: { ok: ok, texto: txt, conds: [{n:'Accesos a disco por consulta', v:nf(media, 1), u:'≤ ' + SUPUESTOS.umbralAccesos, ok:ok}] },
       detalle: [['Registros del histórico', nf(keys.length), ''], ['Partidas nuevas que se archivan', nf(uniq.length), ''], ['Consultas de compradores', nf(Hh.qs.length), ''], ['Accesos a disco por consulta', nf(media, 1), ''], ['Accesos al archivar la campaña', nf(accIns), '']].concat(arbol ? [['Altura del árbol B', nf(arbol.altura()), 'niveles'], ['Bloques por nodo', nf(arbol.bpn), '']] : [])
     };
   }
@@ -5068,10 +5074,11 @@ var Juego = (function () {
   function campana(seed, decs, pr) {
     var t0 = Date.now(), R = cadena(seed, normaliza(decs), 'H', 'dic', pr), fin = finalDe(R), ms = Date.now() - t0, b = campanaBase(seed);
     var mejor = { ops: fin.ops < b.ops, espera: fin.espera < b.espera, calidad: fin.calidad > b.calidad, euros: fin.euros > b.euros }, ok = mejor.ops && mejor.espera && mejor.calidad && mejor.euros;
+    var conds = [{ n: 'Operaciones del día', v: nf(fin.ops), u: 'menos de ' + nf(b.ops) + ', las de la campaña pasada', ok: mejor.ops }, { n: 'Espera media', v: nf(fin.espera, 1) + ' min', u: 'menos de ' + nf(b.espera, 1) + ' min', ok: mejor.espera }, { n: 'Aceite virgen extra', v: nf(fin.calidad, 1) + ' %', u: 'más del ' + nf(b.calidad, 1) + ' %', ok: mejor.calidad }, { n: 'Balance del día', v: nf(fin.euros) + ' €', u: 'más de ' + nf(b.euros) + ' €', ok: mejor.euros }];
     var txt = (ok ? 'Objetivo cumplido: ' : 'Objetivo no cumplido: ') + 'frente a la campaña pasada, ' + [
-      nf(fin.ops) + ' operaciones (' + nf(b.ops) + ')', 'espera media ' + nf(fin.espera) + ' min (' + nf(b.espera) + ')', 'virgen extra ' + nf(fin.calidad) + ' % (' + nf(b.calidad) + ' %)', nf(fin.euros) + ' € (' + nf(b.euros) + ' €)'].join(', ') + '.';
+      nf(fin.ops) + ' operaciones (' + nf(b.ops) + ')', 'espera media ' + nf(fin.espera, 1) + ' min (' + nf(b.espera, 1) + ')', 'virgen extra ' + nf(fin.calidad, 1) + ' % (' + nf(b.calidad, 1) + ' %)', nf(fin.euros) + ' € (' + nf(b.euros) + ' €)'].join(', ') + '.';
     var evs = []; FASES.forEach(function (f) { (R[f].eventos || []).forEach(function (e) { if (evs.length < 4000) evs.push(e); }); });
-    return { R: R, cuadro: fin, base: b, mejor: mejor, ms: ms, objetivo: { ok: ok, texto: txt }, eventos: muestra(R.C.eventos.concat(R.D.eventos), 300) };
+    return { R: R, cuadro: fin, base: b, mejor: mejor, ms: ms, objetivo: { ok: ok, texto: txt, conds: conds }, eventos: muestra(R.C.eventos.concat(R.D.eventos), 300) };
   }
 
   /* ---------- estado de la partida: serializado compacto (cabe en cmi.suspend_data de SCORM 1.2, < 4.000 caracteres) ---------- */
@@ -8709,7 +8716,7 @@ var JuegoUI = (function () {
       case 'A': return [nf(r.opsDic), 'op. al día en el pico'];
       case 'B': return [nf(r.nPerdidos), r.nPerdidos === 1 ? 'lote perdido' : 'lotes perdidos'];
       case 'C': return [nf(r.esperaMin, 1) + ' min', 'de espera media'];
-      case 'D': return [nf(r.molienda.ve, 0) + ' %', 'de virgen extra'];
+      case 'D': return [nf(r.molienda.ve, 1) + ' %', 'de virgen extra'];
       case 'E': return [nf(r.sondeoMedio, 2), 'sondeos por consulta'];
       case 'F': return [nf(r.escapados) + ' L', 'contaminados a la venta'];
       case 'G': return [nf(r.aTiempo) + ' de ' + nf(r.focos), 'focos a tiempo'];
@@ -9356,7 +9363,7 @@ var JuegoHUD = (function () {
   var POS = { G: [11, 30], A: [25, 64], B: [35, 40], C: [47, 66], D: [58, 38], E: [70, 66], F: [80, 36], H: [90, 66], final: [52, 13] };
   var CAT = { lampante: 'Lampante', virgen: 'Virgen', virgen_extra: 'Virgen extra', jugada: 'Con la referencia' };
   var CAMP_TXT = { lampante: 'No mejora a la campaña pasada en todo. Cambia alguna fase y vuelve a jugarla.', virgen: 'Mejora a la campaña pasada en operaciones, espera, calidad y resultado. Con las ocho fases en virgen extra, además, gana la denominación de origen.', virgen_extra: 'Las ocho fases en virgen extra y la campaña mejor que la pasada.' };
-  var CAT_TXT = { lampante: 'No cumple el objetivo de la fase. Prueba otra carta, o sigue y vuelve más tarde.', virgen: 'Cumple el objetivo de la fase.', virgen_extra: 'Cumple el objetivo con holgura.', jugada: 'Has visto el día con la implementación de referencia. Carga tu práctica y ejecútalo con tu código.' };
+  var CAT_TXT = { lampante: 'No cumple el objetivo de la fase. Debajo ves qué condición falla.', virgen: 'Cumple el objetivo de la fase.', virgen_extra: 'Cumple el objetivo con holgura.', jugada: 'Has visto el día con la implementación de referencia. Carga tu práctica y ejecútalo con tu código.' };
   /* cartas: la decisión principal de cada fase, con su coste y un ejemplo; el resto de controles va en la ficha de ajustes */
   var CARTAS = {
     A: { ctl: 'metodo', c: { lineal: ['Búsqueda lineal', 'O(m·n)', 'Cada uno de los m lotes del día recorre el padrón de n = 2.000 socios.'], insercion: ['Inserción + binaria', 'O(n²+​m log n)', 'Ordena el padrón una vez, despacio; después cada lote, unas 11 comparaciones.'], mezcla: ['Mezcla + binaria', 'O(n log n+​m log n)', 'Ordena el padrón una vez en unos 22.000 pasos; después cada lote, unas 11 comparaciones.'] } },
@@ -9862,7 +9869,7 @@ var JuegoHUD = (function () {
   function accInicio(p) {
     var cod = '<button type="button" class="pri ini-ejecutar" data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>', a = prActiva(p), fj = p !== 'final' && A.fijada(p, CARTAS[p].ctl);
     if (INVITADO && p === 'final' && !prLista(p)) return '<button type="button" class="pri" data-acc="empezar">Empezar la campaña</button><span>La campaña junta las cartas que elegiste en las ocho fases.</span>';
-    if (INVITADO && !fj && !prLista(p)) { var uso = CARTAS[p].c[A.JE().dec[p][CARTAS[p].ctl]]; return '<button type="button" class="pri" data-acc="elegir">Elegir la carta</button><button type="button" data-acc="empezar">Simular con «' + esc(uso ? uso[0] : 'la carta en uso') + '»</button>' + (a && Guia[a.p] && a.estado !== 'otra' && puedeCod() ? '<button type="button" data-acc="codigo" data-pr="' + a.p + '">Programar mi código</button>' : '') + '<span>Mira las cartas, piensa cuál cumplirá mejor el objetivo del panel izquierdo y púlsala: el día empieza solo. Después compara con otra.</span>'; }
+    if (INVITADO && !fj && !prLista(p)) { var uso = CARTAS[p].c[A.JE().dec[p][CARTAS[p].ctl]]; return '<button type="button" class="pri" data-acc="elegir">Elegir la carta</button><button type="button" data-acc="empezar">Simular con «' + esc(uso ? uso[0] : 'la carta en uso') + '»</button>' + (a && Guia[a.p] && a.estado !== 'otra' && puedeCod() ? '<button type="button" data-acc="codigo" data-pr="' + a.p + '">Programar mi código</button>' : '') + '<span>' + (p === 'D' ? 'Estas cartas deciden qué se muele primero; el índice de socios es tu Práctica 3 en C++ («Programar mi código»). ' : '') + 'Mira las cartas, piensa cuál cumplirá mejor el objetivo del panel izquierdo y púlsala: el día empieza solo. Después compara con otra.</span>'; }
     if (!fj && a && Guia[a.p] && !prLista(p) && a.estado !== 'otra' && puedeCod() && !A.soloLectura()) return '<button type="button" class="pri ini-ejecutar" data-acc="codigo" data-pr="' + a.p + '">' + ico(ICO_EJ) + 'Programar mi código</button><button type="button" data-acc="empezar">Explorar sin código</button>';
     if (!fj) return (prLista(p) ? cod + '<button type="button" data-acc="empezar">Empezar sin comparar</button>' : '<button type="button" class="pri" data-acc="empezar">Empezar la simulación</button>') + '<span>Las cartas son las estructuras posibles. Puedes cambiar durante la simulación.</span>';
     var ayuda = '<span>La estructura de esta fase la fija el profesorado: es la misma para todo el curso.</span>';
@@ -10534,17 +10541,18 @@ var JuegoHUD = (function () {
     if (p === 'final' || S.cmp || A.soloLectura() || !hechaPr(p) || A.fijada(p, CARTAS[p].ctl)) return null;
     var C = CARTAS[p], JE = A.JE(), uso = JE.dec[p][C.ctl], l = Object.keys(C.c).map(function (v, i) {
       var o = { v: v, nom: C.c[v][0], coste: C.c[v][1], uso: v === uso, ab: abierta(p, v, i), hecha: v === uso || !!(probadas[p] && probadas[p][v]) };
-      if (o.hecha) { var d = Juego.copia(JE.dec); d[p][C.ctl] = v; var R = A.cadenaDe(d); o.cat = A.cat(p, R); o.cif = A.cifraClave(p, R); o.ops = p === 'A' ? null : R[p].cuadro.ops; }
+      if (o.hecha) { var d = Juego.copia(JE.dec); d[p][C.ctl] = v; var R = A.cadenaDe(d); o.cat = A.cat(p, R); o.cif = A.cifraClave(p, R); o.ops = p === 'A' ? null : R[p].cuadro.ops; o.conds = R[p].objetivo && R[p].objetivo.conds; }
       return o;
     });
     return l.length > 1 ? l : null;
   }
+  function faltaTxt(p) { var o = p === 'final' ? S.camp && S.camp.objetivo : S.R && S.R[p] && S.R[p].objetivo, fa = o && o.conds ? o.conds.filter(function (c) { return !c.ok; }).map(function (c) { return c.n.toLowerCase() + ' (' + c.u + ')'; }) : []; return fa.length ? 'Falta: ' + fa.join(' y ') + '.' : ''; }
   function cartasHTML(p, l) {
     if (!l) return '';
     var n = l.filter(function (o) { return o.hecha; }).length;
     return '<section class="inf-cartas" aria-label="Estructuras de esta fase"><p class="ini-k">Estructuras que has probado: ' + n + ' de ' + l.length + '</p><ul>' + l.map(function (o) {
       return '<li' + (o.uso ? ' class="uso"' : '') + '><span class="ic-n"><b>' + esc(o.nom) + '</b><small>' + esc(o.coste) + '</small></span>' +
-        (o.hecha ? '<span class="ic-r">' + gota(o.cat, 15) + '<span><b>' + CAT[o.cat] + '</b><small>' + esc(o.cif[0] + ' ' + o.cif[1] + (o.ops != null ? ' · ' + nf(Math.round(o.ops)) + ' op.' : '')) + '</small></span></span>' : '<span class="ic-r ic-no">Sin probar</span>') +
+        (o.hecha ? '<span class="ic-r">' + gota(o.cat, 15) + '<span><b>' + CAT[o.cat] + '</b><small>' + (o.conds ? o.conds.map(function (c) { return '<span class="' + (c.ok ? 'ic-si' : 'ic-nc') + '">' + esc(c.n + ': ' + c.v) + '</span>'; }).join(' · ') : esc(o.cif[0] + ' ' + o.cif[1] + (o.ops != null ? ' · ' + nf(Math.round(o.ops)) + ' op.' : ''))) + '</small></span></span>' : '<span class="ic-r ic-no">Sin probar</span>') +
         (o.uso ? '<span class="ic-u">En uso</span>' : o.ab ? '<button type="button" data-carta="' + o.v + '" aria-label="Jugar con ' + esc(o.nom) + '">Jugar</button>' : '<span class="ic-u">Cerrada</span>') + '</li>';
     }).join('') + '</ul></section>';
   }
@@ -10558,7 +10566,7 @@ var JuegoHUD = (function () {
     if (mej && mej.cat === 'virgen_extra') return { t: '«' + mej.nom + '» ya te dio virgen extra en esta fase.', b: bot(mej).replace('Probar', 'Volver a') };
     if (sin) return { t: 'Con otra estructura, el mismo día puede salir muy distinto.', b: bot(sin) };
     if (mej) return { t: '«' + mej.nom + '» te dio mejor resultado.', b: bot(mej).replace('Probar', 'Volver a') };
-    return Juego.DECISIONES[p].length > 1 ? { t: 'Ya has probado todas las estructuras. Para subir de categoría, cambia los ajustes de la carta.', b: '<button type="button" class="pri" data-acc="ver-ajustes">Cambiar los ajustes</button>' } : null;
+    return Juego.DECISIONES[p].length > 1 ? { t: (function () { var ft = faltaTxt(p); return (ft ? ft + ' ' : '') + 'Ya has probado todas las estructuras: para subir de categoría, cambia los ajustes de la carta.'; })(), b: '<button type="button" class="pri" data-acc="ver-ajustes">Cambiar los ajustes</button>' } : null;
   }
   /* pista: busca la combinación con menos cambios que sube de categoría y nombra qué hay que tocar, sin dar el valor */
   function pista() {
@@ -10600,9 +10608,13 @@ var JuegoHUD = (function () {
       setTimeout(sigue, 0);
     })();
   }
+  /* el objetivo, condición a condición: qué se mide, cuánto ha salido, el límite y si se cumple */
+  function condsHTML(cs, cat) {
+    return '<div class="inf-obj inf-conds' + (cat === 'lampante' ? ' inf-no' : '') + '"><p class="inf-conds-t">' + (cs.every(function (c) { return c.ok; }) ? 'Objetivo cumplido' : 'Objetivo no cumplido') + '</p><ul>' + cs.map(function (c) { return '<li class="' + (c.ok ? 'si' : 'no') + '"><span>' + esc(c.n) + '</span><b>' + numHTML(c.v) + '</b><small>' + (c.ok ? 'cumple' : 'no cumple') + ' · objetivo ' + esc(c.u) + '</small></li>'; }).join('') + '</ul></div>';
+  }
   function informe(p, cat, nombre, txt) {
     var ord = { nada: 0, lampante: 0, virgen: 1 }, peor = p === 'final' && !A.soloLectura() ? FASES.filter(function (f) { return A.categoria(f) !== 'virgen_extra' && A.disponible(f); }).sort(function (a, b) { return (ord[A.categoria(a)] || 0) - (ord[A.categoria(b)] || 0); })[0] : null;
-    var lc = cartasDia(p), paso = pasoInforme(p, cat, lc);
+    var lc = cartasDia(p), paso = pasoInforme(p, cat, lc), cnd = p === 'final' ? S.camp && S.camp.objetivo && S.camp.objetivo.conds : S.R && S.R[p] && S.R[p].objetivo && S.R[p].objetivo.conds;
     var box = q('#jg-informe'), i = PARTES.indexOf(p), sig = PARTES[i + 1], sigAb = sig && A.disponible(sig), cif = p === 'final' ? null : A.cifraClave(p, S.R), c = cuadroFinal();
     /* si todo sale igual que la campaña pasada, se dice una vez y no en cada indicador */
     var igualP = p !== 'final' && S.base && IND.every(function (I) { var v = c[I[0]], bv = S.base[I[0]]; return v == null || bv == null || fmt(I[0], v) === fmt(I[0], bv); });
@@ -10611,12 +10623,12 @@ var JuegoHUD = (function () {
     var sd = sectorDe(p), sec = sd ? '<p class="sec-ancla">' + esc(sd.ancla) + '</p>' + (sd.resto ? '<p>' + esc(sd.resto) + '</p>' : '') + (sd.sin ? '<p class="sector-sin">' + sd.sin + '</p>' : '') : '';
     box.innerHTML = '<div class="inf-cat cat-' + cat + '">' + gota(cat, 84) + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre' : 'Fase ' + p + ' · resultado de la simulación') + '</p><h2 id="jg-inf-tit">' + nombre + '</h2><p>' + esc(p === 'final' ? CAMP_TXT[cat] || CAT_TXT[cat] : CAT_TXT[cat]) + (S.cartas > 1 ? ' Has usado ' + S.cartas + ' cartas: la categoría es la de la última.' : '') + '</p></div></div>' + (paso ? '<p class="inf-paso">' + esc(paso.t) + (lc && Juego.DECISIONES[p].length > 1 ? ' <button type="button" class="lnk" data-acc="pista">Pedir una pista</button>' : '') + '</p><p class="inf-paso inf-pista" role="status" hidden></p>' : '') +
       (S.cmp && p !== 'final' ? dineroHTML(p, S.cmp) + (A.soloLectura() ? '' : '<p class="nota">Desde ahora la cooperativa trabaja con este código, un día real detrás de otro. Si lo mejoras, ganará más desde ese momento.</p>') + aceitunasHTML(S.cmp) + curvaHTML(S.cmp) + '<details class="gu inf-mas"><summary>Más detalles de la simulación</summary>' : '') +
-      (cif ? '<p class="inf-cifra"><b>' + numHTML(cif[0]) + '</b> ' + esc(cif[1]) + '</p>' : '') + '<p class="inf-obj' + (cat === 'lampante' ? ' inf-no' : '') + '">' + esc(txt) + '</p>' +
-      '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var k = I[0], v = c[k], bv = S.base && S.base[k], m = v != null && bv != null && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null; return '<li' + (m === true ? ' class="t-mejor"' : m === false ? ' class="t-peor"' : '') + '><span>' + (k === 'ops' && p !== 'final' ? 'Operaciones del día simulado' : I[1]) + '</span><b>' + (v == null ? '—' : numHTML(fmt(k, v))) + '</b>' + (bv != null && !igualP ? '<small>' + (m === null && fmt(k, v) === fmt(k, bv) ? 'igual que la campaña pasada' : 'campaña pasada: ' + esc(fmt(k, bv)) + (m === true ? ' · <b>mejor</b>' : m === false ? ' · <b>peor</b>' : '')) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (igualP ? '<p class="inf-igual">Igual que la campaña pasada en todos los indicadores. Para mejorarla, prueba otra estructura.</p>' : '') + 
+      (cnd ? condsHTML(cnd, cat) : (cif ? '<p class="inf-cifra"><b>' + numHTML(cif[0]) + '</b> ' + esc(cif[1]) + '</p>' : '') + '<p class="inf-obj' + (cat === 'lampante' ? ' inf-no' : '') + '">' + esc(txt) + '</p>') +
+      (cnd ? '<details class="inf-mas4"><summary>Todos los indicadores del día, frente a la campaña pasada</summary>' : '') + '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var k = I[0], v = c[k], bv = S.base && S.base[k], m = v != null && bv != null && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null; return '<li' + (m === true ? ' class="t-mejor"' : m === false ? ' class="t-peor"' : '') + '><span>' + (k === 'ops' && p !== 'final' ? 'Operaciones del día simulado' : I[1]) + '</span><b>' + (v == null ? '—' : numHTML(fmt(k, v))) + '</b>' + (bv != null && !igualP ? '<small>' + (m === null && fmt(k, v) === fmt(k, bv) ? 'igual que la campaña pasada' : 'campaña pasada: ' + esc(fmt(k, bv)) + (m === true ? ' · <b>mejor</b>' : m === false ? ' · <b>peor</b>' : '')) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (igualP ? '<p class="inf-igual">Igual que la campaña pasada en todos los indicadores. Para mejorarla, prueba otra estructura.</p>' : '') + (cnd ? '</details>' : '') + 
       (p !== 'final' ? pierdeHTML(p) : '') + (p === 'final' ? momentoCampana(cat) : '') + cartasHTML(p, lc) + (S.cmp && p !== 'final' ? '' : infPractica(p)) +
       (p !== 'final' ? '<p class="inf-ent"><b>Entrega a la ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) + ':</b> ' + esc(cif[0] + ' ' + cif[1]) + '.' + (cat === 'lampante' ? ' La fase siguiente parte de este resultado; si vuelves aquí y lo mejoras, mejora también lo que viene después.' : '') + '</p>' : '') +
       (S.cmp && p !== 'final' ? fichaCmp(p, cat) : '') +
-      (sec ? '<section class="inf-sector" aria-label="En el sector"><p class="ini-k">En el sector</p>' + sec + '</section>' : '') +
+      (sec ? '<details class="inf-sector"><summary class="ini-k">En el sector: qué pasa en las almazaras de verdad</summary>' + sec + '</details>' : '') +
       (S.cmp && p !== 'final' ? '</details>' : '') +
       '<p class="inf-acc">' + (mejora ? '<button type="button" class="pri" data-acc="codigo" data-pr="' + S.cmp.p + '">' + ico(ICO_EJ) + 'Mejorar mi código</button>' : '') + (paso ? paso.b : '') + (sig ? '<button type="button"' + (mejora || paso ? '' : ' class="pri"') + ' data-ir="' + sig + '"' + (sigAb ? '' : ' aria-disabled="true"') + '>' + (sigAb ? 'Siguiente: ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) : 'La ' + (sig === 'final' ? 'campaña' : 'fase ' + sig) + ' está cerrada') + '</button>' : (peor ? '<button type="button" class="pri" data-ir="' + peor + '">Mejorar la fase ' + peor + '</button>' : '') + '<a class="boton' + (peor ? '' : ' pri') + '" href="#epilogo" data-salir>Ir al epílogo</a>') +
       (p !== 'final' && prLista(p) && !S.cmp ? '<button type="button"' + (A.fijada(p, CARTAS[p].ctl) ? ' class="pri"' : '') + ' data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>' : '') + (otraE ? '<button type="button" data-acc="otra-carta">Probar otra estructura</button>' : '') + (paso ? '' : '<button type="button" data-acc="repetir">' + (S.cmp ? 'Ejecutar otra vez' : 'Repetir la simulación') + '</button>') + '<button type="button" data-acc="mapa">Volver al mapa</button></p>' +
@@ -10880,7 +10892,7 @@ var JuegoHUD = (function () {
     switch (b.getAttribute('data-acc')) {
       case 'pausa': pausa(); break;
       case 'empezar': empezar(); break;
-      case 'elegir': S.elegir = true; cerrarInicio(); (function () { var c1 = J.querySelector('#jg-bandeja .carta[data-carta]:not([aria-disabled="true"])'); if (c1) c1.focus({ preventScroll: true }); })(); aviso('Pulsa la carta que quieras probar: el día empieza al elegirla.', 7000); break;
+      case 'elegir': S.elegir = true; cerrarInicio(); (function () { var c1 = J.querySelector('#jg-bandeja .carta[data-carta]:not([aria-disabled="true"])'); if (c1) c1.focus({ preventScroll: true }); })(); aviso('Objetivo: ' + objetivoTxt(S.f) + ' Pulsa la carta que quieras probar: el día empieza al elegirla.', 9000); break;
       case 'mov-si': case 'mov-no': llama('movimiento', b.getAttribute('data-acc') === 'mov-si'); if (S.ini) { arrancarDia(true); pintarIni(); var bm = q('.ini-mov button'); if (bm) bm.focus({ preventScroll: true }); } break;
       case 'prep-comp': (function () { var el = q('#ini-prep'); b.disabled = true; b.textContent = 'Preparando…';
         cod().prepara(function (d) { b.textContent = 'Descargando: ' + Math.round((d.hecho || 0) / 1e6) + ' de ' + Math.round((d.total || 29e6) / 1e6) + ' MB'; })
@@ -10892,7 +10904,7 @@ var JuegoHUD = (function () {
       case 'plegar-v': plegarVentana(b); break;
       case 'otra-carta': var iv = q('#jg-informe > .pl-v'); if (iv && !q('#jg-informe').classList.contains('plegada')) plegarVentana(iv); aviso('Elige otra carta abajo: la simulación vuelve a empezar y verás cómo cambia la ganancia de la almazara.', 6000); var c1 = q('.mano .carta:not(.elegida):not(.cerrada)'); if (c1) c1.focus({ preventScroll: true }); break;
       case 'pista': pista(); break;
-      case 'ver-ajustes': cerrarInforme(); if (J.classList.contains('aj-plegado')) { var ba = q('#jg-ajustes [data-acc="ajustes"]'); if (ba) ba.click(); } else { var fa = q('#jg-aj-c input, #jg-aj-c select'); if (fa) fa.focus(); } break;
+      case 'ver-ajustes': cerrarInforme(); if (J.classList.contains('aj-plegado')) { var ba = q('#jg-ajustes [data-acc="ajustes"]'); if (ba) ba.click(); } setTimeout(function () { var fa = q('#jg-aj-c .c-param input, #jg-aj-c .c-param select') || q('#jg-aj-c input, #jg-aj-c select'); if (fa) { fa.focus(); if (fa.scrollIntoView) fa.scrollIntoView({ block: 'nearest' }); } }, 60); (function () { var ft = faltaTxt(S.f); if (ft) aviso(ft + ' Cambia un ajuste y el día se vuelve a simular.', 9000); })(); break;
       case 'ejecutar': ejecutar(); break;
       case 'saltar': if (!S.fin && !S.esperando) { S.t = S.t1; tic(); finDia(); } break;
       case 'curva': curva(b); break;

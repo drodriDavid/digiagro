@@ -9312,7 +9312,7 @@ var JuegoHUD = (function () {
   var NOM = { A: 'Recepción', B: 'Registro de lotes', C: 'Báscula y patio', D: 'Almazara', E: 'Envasadora', F: 'Depósitos', G: 'Campo', H: 'Archivo', final: 'Campaña de diciembre' };
   var POS = { G: [11, 30], A: [25, 64], B: [35, 40], C: [47, 66], D: [58, 38], E: [70, 66], F: [80, 36], H: [90, 66], final: [52, 13] };
   var CAT = { lampante: 'Lampante', virgen: 'Virgen', virgen_extra: 'Virgen extra', jugada: 'Con la referencia' };
-  var CAT_TXT = { lampante: 'No cumple el objetivo de la fase. Prueba otra carta, o sigue y vuelve más tarde.', virgen: 'Cumple el objetivo de la fase.', virgen_extra: 'Cumple el objetivo con holgura.', jugada: 'Has visto el día con la implementación de referencia. Carga tu práctica y ejecútalo con tu código.' };
+  var CAT_TXT = { lampante: 'No cumple el objetivo de la fase. Debajo ves qué condición falla.', virgen: 'Cumple el objetivo de la fase.', virgen_extra: 'Cumple el objetivo con holgura.', jugada: 'Has visto el día con la implementación de referencia. Carga tu práctica y ejecútalo con tu código.' };
   /* cartas: la decisión principal de cada fase, con su coste y un ejemplo; el resto de controles va en la ficha de ajustes */
   var CARTAS = {
     A: { ctl: 'metodo', c: { lineal: ['Búsqueda lineal', 'O(m·n)', 'Cada uno de los m lotes del día recorre el padrón de n = 2.000 socios.'], insercion: ['Inserción + binaria', 'O(n²+​m log n)', 'Ordena el padrón una vez, despacio; después cada lote, unas 11 comparaciones.'], mezcla: ['Mezcla + binaria', 'O(n log n+​m log n)', 'Ordena el padrón una vez en unos 22.000 pasos; después cada lote, unas 11 comparaciones.'] } },

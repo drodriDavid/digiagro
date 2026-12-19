@@ -1514,7 +1514,7 @@ body.modo-manual [data-page]{display:block!important}
 .cmp-leccion{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fbf6e9;border-left:4px solid #b8892a}
 .cmp-leccion p{margin:0 0 6px;font-size:14px;line-height:1.45}.cmp-leccion p:last-child{margin:0}
 /* ================= ronda 2: decisión, diciembre e informe ================= */
-.inf-4 small{display:block;font-size:12.5px;color:var(--gris);margin-top:2px}
+.inf-4 small{display:block;font-size:12.5px;color:var(--gris);margin-top:2px}.inf-igual{font-size:14px;color:var(--gris);margin:-4px 0 8px}
 .inf-4 small b{font:700 12.5px var(--display);display:inline}
 .inf-4 li.t-mejor{box-shadow:inset 0 -3px 0 var(--uja)}.inf-4 li.t-mejor small b{color:var(--uja-osc)}
 .inf-4 li.t-peor{box-shadow:inset 0 -3px 0 #b5532f}.inf-4 li.t-peor small b{color:#8a2d1b}
@@ -1949,7 +1949,7 @@ body.ep-abierto .ep-abre{display:none}
 .cx-par .mal>div{background:#f9e7d3;border:2px solid #c58a5f;border-radius:12px;padding:7px 10px}.cx-pm{display:block;overflow-wrap:anywhere;margin-top:2px}.cx-par .sin,.cx-par .sin b{color:var(--gris)}.cx-par .sin b{font-weight:400}.cx-par .sin .cx-so{display:block;font-size:13px}
 .cx-par .bien .cx-so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cx-par li{position:relative}
 /* los atajos de teclado sobran en una pantalla táctil */
-@media (hover:none) and (pointer:coarse){.cx .cx-tec{display:none}}
+@media (hover:none) and (pointer:coarse){.cx .cx-tec,.rp-tec{display:none}}
 
 
 /* ==========================================================================
@@ -3681,7 +3681,7 @@ body.jg-manual>.hoja .hereda:not(:has(table,p:not(:empty))){display:none}
     <h1 id="rp-tit" tabindex="-1">Repaso para el examen</h1>
     <p class="pag-meta"><span id="rp-total">46</span> preguntas de los 20 temas, con la respuesta explicada · lo que contestas se guarda solo en este navegador y no cuenta para la nota</p>
   </header>
-  <p class="presenta">Preguntas cortas sobre lo que has programado en la campaña: cuánto cuesta cada operación, qué estructura conviene y qué pasa por dentro. Primero salen las que fallaste la última vez y las que no has visto. Puedes contestar con las teclas 1 a 4.</p>
+  <p class="presenta">Preguntas cortas sobre lo que has programado en la campaña: cuánto cuesta cada operación, qué estructura conviene y qué pasa por dentro. Primero salen las que fallaste la última vez y las que no has visto. <span class="rp-tec">Puedes contestar con las teclas 1 a 4.</span></p>
   <div class="rp" id="rp-app">
     <div class="rp-ctl">
       <label class="rp-c">Preguntas de <select id="rp-tema"></select></label>
@@ -10584,13 +10584,15 @@ var JuegoHUD = (function () {
     var ord = { nada: 0, lampante: 0, virgen: 1 }, peor = p === 'final' && !A.soloLectura() ? FASES.filter(function (f) { return A.categoria(f) !== 'virgen_extra' && A.disponible(f); }).sort(function (a, b) { return (ord[A.categoria(a)] || 0) - (ord[A.categoria(b)] || 0); })[0] : null;
     var lc = cartasDia(p), paso = pasoInforme(p, cat, lc);
     var box = q('#jg-informe'), i = PARTES.indexOf(p), sig = PARTES[i + 1], sigAb = sig && A.disponible(sig), cif = p === 'final' ? null : A.cifraClave(p, S.R), c = cuadroFinal();
+    /* si todo sale igual que la campaña pasada, se dice una vez y no en cada indicador */
+    var igualP = S.base && IND.every(function (I) { var v = c[I[0]], bv = S.base[I[0]]; return v == null || bv == null || fmt(I[0], v) === fmt(I[0], bv); });
     var sector = p === 'final' ? null : pagina(p).querySelector('.sector');
     var mejora = S.cmp && p !== 'final' && cat !== 'virgen_extra' && puedeCod() && !A.soloLectura(), otraE = p !== 'final' && S.cmp && hechaPr(p) && !A.fijada(p, CARTAS[p].ctl) && Object.keys(CARTAS[p].c).length > 1;
     var sd = sectorDe(p), sec = sd ? '<p class="sec-ancla">' + esc(sd.ancla) + '</p>' + (sd.resto ? '<p>' + esc(sd.resto) + '</p>' : '') + (sd.sin ? '<p class="sector-sin">' + sd.sin + '</p>' : '') : '';
     box.innerHTML = '<div class="inf-cat cat-' + cat + '">' + gota(cat, 84) + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre' : 'Fase ' + p + ' · resultado de la simulación') + '</p><h2 id="jg-inf-tit">' + nombre + '</h2><p>' + esc(p === 'final' ? CAMP_TXT[cat] || CAT_TXT[cat] : CAT_TXT[cat]) + (S.cartas > 1 ? ' Has usado ' + S.cartas + ' cartas: la categoría es la de la última.' : '') + '</p></div></div>' + (paso ? '<p class="inf-paso">' + esc(paso.t) + (lc && Juego.DECISIONES[p].length > 1 ? ' <button type="button" class="lnk" data-acc="pista">Pedir una pista</button>' : '') + '</p><p class="inf-paso inf-pista" role="status" hidden></p>' : '') +
       (p !== 'final' ? pierdeHTML(p) : '') + (S.cmp && p !== 'final' ? dineroHTML(p, S.cmp) + (A.soloLectura() ? '' : '<p class="nota">Desde ahora la cooperativa trabaja con este código, un día real detrás de otro. Si lo mejoras, ganará más desde ese momento.</p>') + aceitunasHTML(S.cmp) + curvaHTML(S.cmp) + '<details class="gu inf-mas"><summary>Más detalles de la simulación</summary>' : '') +
       (cif ? '<p class="inf-cifra"><b>' + numHTML(cif[0]) + '</b> ' + esc(cif[1]) + '</p>' : '') +
-      '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var k = I[0], v = c[k], bv = S.base && S.base[k], m = v != null && bv != null && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null; return '<li' + (m === true ? ' class="t-mejor"' : m === false ? ' class="t-peor"' : '') + '><span>' + I[1] + '</span><b>' + (v == null ? '—' : numHTML(fmt(k, v))) + '</b>' + (bv != null ? '<small>pasada ' + esc(fmt(k, bv)) + (m === true ? ' · <b>mejor</b>' : m === false ? ' · <b>peor</b>' : '') + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (p === 'final' ? momentoCampana(cat) : '') +
+      '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var k = I[0], v = c[k], bv = S.base && S.base[k], m = v != null && bv != null && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null; return '<li' + (m === true ? ' class="t-mejor"' : m === false ? ' class="t-peor"' : '') + '><span>' + I[1] + '</span><b>' + (v == null ? '—' : numHTML(fmt(k, v))) + '</b>' + (bv != null && !igualP ? '<small>' + (m === null && fmt(k, v) === fmt(k, bv) ? 'igual que la campaña pasada' : 'campaña pasada: ' + esc(fmt(k, bv)) + (m === true ? ' · <b>mejor</b>' : m === false ? ' · <b>peor</b>' : '')) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (igualP ? '<p class="inf-igual">Igual que la campaña pasada en todos los indicadores. Para mejorarla, prueba otra estructura.</p>' : '') + (p === 'final' ? momentoCampana(cat) : '') +
       '<p class="inf-obj">' + esc(txt) + '</p>' + cartasHTML(p, lc) + (S.cmp && p !== 'final' ? '' : infPractica(p)) +
       (p !== 'final' ? '<p class="inf-ent"><b>Entrega a la ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) + ':</b> ' + esc(cif[0] + ' ' + cif[1]) + '.' + (cat === 'lampante' ? ' La cadena hereda este resultado.' : '') + '</p>' : '') +
       (S.cmp && p !== 'final' ? fichaCmp(p, cat) : '') +

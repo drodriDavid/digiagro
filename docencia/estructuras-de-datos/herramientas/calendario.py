@@ -4,6 +4,9 @@ Uso (desde cualquier carpeta):
     python herramientas/calendario.py            # comprueba y aplica
     python herramientas/calendario.py --probar   # solo dice qué cambiaría
 
+Si curso.json lleva "estimado" (fechas que aún no son las oficiales), el guion no lo aplica:
+hay que poner las fechas oficiales y quitar "estimado" y "aviso" de calendario.
+
 Para un curso nuevo se editan SOLO estos campos de curso.json:
     "curso"        nombre del curso, p. ej. "2027-28"
     "fechas"       día de apertura de cada fase (A a H) y de la campaña final
@@ -68,6 +71,9 @@ def rango_largo(a, b):
 def leer():
     c = json.loads((AQUI / 'curso.json').read_text(encoding='utf-8'))
     cal = c.get('calendario') or sys.exit('curso.json: falta el bloque "calendario"')
+    if cal.get('estimado'):
+        sys.exit('curso.json: las fechas están marcadas como ESTIMADAS ("estimado" en calendario). '
+                 'Cámbialas por las del calendario oficial de la UJA y quita "estimado" y "aviso" antes de aplicarlas.')
     if not re.fullmatch(r'\d{4}-\d{2}', c.get('curso', '')):
         sys.exit('curso.json: "curso" debe ser como 2027-28')
     a1, a2 = c['curso'].split('-')

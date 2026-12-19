@@ -10079,6 +10079,7 @@ var JuegoHUD = (function () {
   function nomCorto(p) { return String(Juego.PRACTICA_NOM[p]).split(' · ')[0]; }
   function iniGuia(f) {
     var a = prActiva(f), g = a && Guia[a.p]; if (!g) return '';
+    if (INVITADO && !prLista(f) && FASES.some(function (x) { return A.JE().ult[x]; })) return '<section class="ini-gu" aria-label="Cómo se juega"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><p class="nota">Como en las fases anteriores: elige una carta, juega el día y compara con otra.</p></section>';
     if (INVITADO && !prLista(f)) return '<section class="ini-gu" aria-label="Cómo se juega"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><ol class="gu-3"><li><b>Elige</b><span>Cada carta es una estructura de datos o un algoritmo.</span></li><li><b>Juega</b><span>La simulación resume un día entero en menos de un minuto.</span></li><li><b>Compara</b><span>Cambia de carta y mira cuál da mejor resultado.</span></li></ol><p class="nota">En clase, cada estudiante abre estas cartas con su propio código en C++. Como invitado ya las tienes abiertas, y también puedes programar.</p></section>';
     return '<section class="ini-gu" aria-label="Tu encargo"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><ol class="gu-3">' + (a.estado === 'lista' ? '<li class="gu-ok"><b>Programa: hecho</b><span>Tu ' + esc(nomCorto(a.p)) + ' ya funciona. Si la mejoras, gasta menos operaciones.</span></li>' : '<li><b>Programa</b><span>Completa lo que falta en la ' + esc(nomCorto(a.p)) + '. Está marcado con <code>TODO</code>.</span></li>') + '<li><b>Ejecuta</b><span>La simulación resume un día entero con tu código.</span></li><li><b>Compite</b><span>Iguala a la referencia y consigue las tres aceitunas.</span></li></ol>' + guiaHTML(a.p, false).replace('Qué hay que hacer y cómo', 'Cómo hacerlo, paso a paso') + prepHTML() + '</section>';
   }
@@ -10399,12 +10400,12 @@ var JuegoHUD = (function () {
     var p = S.f; S.base = p === 'final' ? Juego.campanaBase(A.JE().semilla) : A.base()[p].cuadro;
     q('#jg-mando').innerHTML = '<div id="jg-filas"></div><p class="nota">Frente a la campaña pasada. <a href="#como-usar" data-manual-ir="supuestos">Supuestos del juego, no datos reales</a>.</p>';
   }
-  var IND = [['ops', 'Operaciones'], ['espera', 'Espera media'], ['calidad', 'Virgen extra'], ['euros', 'Resultado']];
+  var IND = [['ops', 'Operaciones', 'Operaciones elementales que hace el programa en el día simulado'], ['espera', 'Espera media', 'Minutos que espera de media cada tractor en el patio'], ['calidad', 'Aceite virgen extra', 'Parte del aceite del día que sale virgen extra'], ['euros', 'Balance del día', 'Ingresos menos costes del día simulado, contando las fases de la cadena hasta esta. En las primeras fases solo cuenta el coste del servidor']];
   function fmt(k, v) { return v == null ? '—' : k === 'euros' ? A.signo(Math.round(v)) + ' €' : k === 'ops' ? nf(Math.round(v)) : k === 'espera' ? nf(v, 1) + ' min' : nf(v, 1) + ' %'; }
   function filasMando(c, b, p, sinSpark) {
     return '<ul class="filas">' + IND.map(function (I) {
       var k = I[0], v = c[k], bv = b[k], fin = p >= 1, mejor = v != null && bv != null && fin && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null;
-      return '<li class="fila-m' + (mejor === true ? ' t-mejor' : mejor === false ? ' t-peor' : '') + '"><span class="t-n">' + I[1] + '</span><span class="t-v">' + fmt(k, v) + '</span>' + (sinSpark ? '' : spark(k)) +
+      return '<li class="fila-m' + (mejor === true ? ' t-mejor' : mejor === false ? ' t-peor' : '') + '"><span class="t-n" title="' + I[2] + '">' + I[1] + '</span><span class="t-v">' + fmt(k, v) + '</span>' + (sinSpark ? '' : spark(k)) +
         '<span class="t-b">pasada ' + fmt(k, bv) + (mejor === true ? ' · <b>mejor</b>' : mejor === false ? ' · <b>peor</b>' : '') + '</span></li>';
     }).join('') + '</ul>';
   }

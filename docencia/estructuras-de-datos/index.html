@@ -1197,6 +1197,7 @@ body.jg-activo>.cabecera,body.jg-activo>.hoja,body.jg-activo>.pie-pagina{visibil
 .inf-4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .inf-4 li{background:rgba(31,35,32,.04);border-radius:8px;padding:8px 10px}.inf-4 span{display:block;font-size:13px;color:var(--gris)}.inf-4 b{font:600 16px var(--mono);font-variant-numeric:tabular-nums}
 .inf-obj,.inf-ent{font-size:14px;margin:10px 0 0}
+.inf-obj.inf-no{font-size:15px;font-weight:600;color:#7a2e1c;border-left:4px solid #a4492c;padding:4px 0 4px 10px}
 .inf-sector{margin:12px 0 0;font-size:14px;border-top:1px solid rgba(31,35,32,.1);padding-top:8px}.inf-sector summary{font-weight:600;cursor:pointer}
 .con-informe .jg-ajustes{display:none}
 /* leyenda de rayos X */
@@ -2620,7 +2621,8 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
   .jg-mano .carta .c-tit{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
   .jg-mano .carta [class*="c-cab"],.jg-mano .carta .c-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
-@media (max-width:700px){.jg-mano .carta .c-coste{max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}}
+@media (max-width:700px){.jg-mano .mano::after{content:'';flex:0 0 62px}}
+@media (max-width:700px){.jg-mano .carta .c-coste{max-width:calc(100% - 4px);overflow:hidden;white-space:normal;line-height:1.1;text-align:right;font-size:11px;letter-spacing:-.04em;padding-left:5px;padding-right:5px;right:2px}.jg-mano .carta .c-uso{white-space:nowrap}}
 .ventana-plegada.con-informe .jg-mano{display:block!important;transform:none!important;opacity:1!important;pointer-events:auto!important}
 .cta-n{font-size:12.5px;color:#5a5242;margin:4px 0 0!important;line-height:1.35}
 .inf-acc button svg,.jg-pop button svg{width:16px;height:16px;fill:currentColor;stroke:none;flex:none}.inf-acc button{display:inline-flex;align-items:center;gap:6px}
@@ -9354,10 +9356,10 @@ var JuegoHUD = (function () {
   var POS = { G: [11, 30], A: [25, 64], B: [35, 40], C: [47, 66], D: [58, 38], E: [70, 66], F: [80, 36], H: [90, 66], final: [52, 13] };
   var CAT = { lampante: 'Lampante', virgen: 'Virgen', virgen_extra: 'Virgen extra', jugada: 'Con la referencia' };
   var CAMP_TXT = { lampante: 'No mejora a la campaña pasada en todo. Cambia alguna fase y vuelve a jugarla.', virgen: 'Mejora a la campaña pasada en operaciones, espera, calidad y resultado. Con las ocho fases en virgen extra, además, gana la denominación de origen.', virgen_extra: 'Las ocho fases en virgen extra y la campaña mejor que la pasada.' };
-  var CAT_TXT = { lampante: 'No cumple el objetivo de la fase. Puedes seguir: la cadena hereda este resultado.', virgen: 'Cumple el objetivo de la fase.', virgen_extra: 'Cumple el objetivo con holgura.', jugada: 'Has visto el día con la implementación de referencia. Carga tu práctica y ejecútalo con tu código.' };
+  var CAT_TXT = { lampante: 'No cumple el objetivo de la fase. Prueba otra carta, o sigue y vuelve más tarde.', virgen: 'Cumple el objetivo de la fase.', virgen_extra: 'Cumple el objetivo con holgura.', jugada: 'Has visto el día con la implementación de referencia. Carga tu práctica y ejecútalo con tu código.' };
   /* cartas: la decisión principal de cada fase, con su coste y un ejemplo; el resto de controles va en la ficha de ajustes */
   var CARTAS = {
-    A: { ctl: 'metodo', c: { lineal: ['Búsqueda lineal', 'O(n)', 'Recorre el padrón: hasta 2.000 comparaciones por lote.'], insercion: ['Inserción + binaria', 'O(n²)+O(log n)', 'Ordena una vez despacio; después, unas 11 comparaciones.'], mezcla: ['Mezcla + binaria', 'O(n log n)', 'Ordena en unos 22.000 pasos; después, unas 11 comparaciones.'] } },
+    A: { ctl: 'metodo', c: { lineal: ['Búsqueda lineal', 'O(m·n)', 'Cada uno de los m lotes del día recorre el padrón de n = 2.000 socios.'], insercion: ['Inserción + binaria', 'O(n²+​m log n)', 'Ordena el padrón una vez, despacio; después cada lote, unas 11 comparaciones.'], mezcla: ['Mezcla + binaria', 'O(n log n+​m log n)', 'Ordena el padrón una vez en unos 22.000 pasos; después cada lote, unas 11 comparaciones.'] } },
     B: { ctl: 'estructura', c: { estatico: ['Vector estático', 'O(1) · fijo', 'Si llegan más lotes que huecos, se pierden.'], k: ['Vector +k', 'O(n/k) por alta', 'Con k = 1 copia el registro entero en cada alta.'], doble: ['Vector ×2', 'O(1) amortizado', 'Menos de 2n copias en toda la campaña.'], lista: ['Lista enlazada', 'O(1) · O(n)', 'Insertar es inmediato; consultar la posición i recorre i nodos.'] } },
     C: { ctl: 'patio', c: { pila: ['Patio en pila', 'LIFO · O(1)', 'La aceituna nueva tapa a la vieja.'], cola: ['Patio en cola', 'FIFO · O(1)', 'Se muele primero la que más espera.'] } },
     D: { ctl: 'orden', c: { heredado: ['Orden del patio', 'Sin prioridad', 'Se muele en el orden en que sale del patio.'], vuelo: ['Montículo: vuelo', 'O(log n)', 'La aceituna de vuelo antes que la de suelo.'], antigua: ['Montículo: antigüedad', 'O(log n)', 'Arriba, siempre la que lleva más horas.'], combinada: ['Montículo: fórmula', 'O(log n)', 'Pesos para la hora de llegada y el plazo.'] } },
@@ -9473,7 +9475,7 @@ var JuegoHUD = (function () {
     J.addEventListener('click', clic);
     J.addEventListener('contextmenu', pulsacionLarga); J.addEventListener('pointerdown', lzBaja); J.addEventListener('pointermove', lzMueve); ['pointerup', 'pointercancel'].forEach(function (t) { J.addEventListener(t, lzSuelta); });
     document.addEventListener('pointerdown', fueraAjustes, true);
-    if (MOVIL.matches) J.classList.add('aj-plegado');
+    if (MOVIL.matches || INVITADO) J.classList.add('aj-plegado');
     window.addEventListener('resize', function () { if (S.tour) requestAnimationFrame(pintarTour); });
     J.addEventListener('input', cambio); J.addEventListener('change', cambio);
     J.addEventListener('change', function (e) { var nt = e.target.getAttribute('data-sem-nota'); if (nt) { A.notaSemana(+nt, e.target.value); aviso('Nota guardada'); } });
@@ -9557,7 +9559,7 @@ var JuegoHUD = (function () {
     q('#jg-obj-t').textContent = 'Fases'; q('#jg-pill').textContent = jug + ' de 8';
     q('#jg-obj').innerHTML = retrato(A.conf() ? 'Elige un lugar de la cooperativa. Cada uno es una fase: programa su estructura, juega el día con tu código y mira qué entrega a la siguiente.' : 'Elige un lugar de la cooperativa. Cada uno es una fase: decide la estructura, juega el día y mira qué entrega a la siguiente.') +
       '<div class="jg-prog"><p><b>' + jug + ' de 8</b> fases jugadas · ' + ve + ' en virgen extra</p><span class="barra"><span style="width:' + (100 * jug / 8) + '%"></span></span></div>' +
-      '<ol class="jg-lista">' + PARTES.map(function (p) { var e = est[p]; return '<li class="li-' + e.estado + (p === sigF ? ' li-sig' : '') + '"><button type="button" data-ir="' + p + '"' + (e.estado === 'bloqueado' ? ' aria-disabled="true"' : '') + (p === sigF ? ' aria-current="step"' : '') + '><span class="li-m">' + (e.estado === 'bloqueado' ? CANDADO : e.categoria ? gota(e.categoria) : '<span class="lugar-l">' + (p === 'final' ? '★' : p) + '</span>') + '</span><span><b>' + (p === 'final' ? '' : p + '. ') + esc(p === 'final' ? NOM.final : REL_T[p]) + '</b><small>' + (p === sigF ? '<span class="li-sig-t">' + sigK + '</span>' : '') + (EST_F[p] ? EST_F[p] + ' · ' : '') + (pend[p] ? '<span class="li-pierde">−' + smE(pend[p]) + ' al día</span>' : esc(e.texto)) + '</small></span></button></li>'; }).join('') + '</ol>' +
+      '<ol class="jg-lista">' + PARTES.map(function (p) { var e = est[p]; return '<li class="li-' + e.estado + (p === sigF ? ' li-sig' : '') + '"><button type="button" data-ir="' + p + '"' + (e.estado === 'bloqueado' ? ' aria-disabled="true"' : '') + (p === sigF ? ' aria-current="step"' : '') + '><span class="li-m">' + (e.estado === 'bloqueado' ? CANDADO : e.categoria ? gota(e.categoria) : '<span class="lugar-l">' + (p === 'final' ? '★' : p) + '</span>') + '</span><span><b>' + (p === 'final' ? '' : p + '. ') + esc(p === 'final' ? NOM.final : REL_T[p]) + '</b><small>' + (p === sigF ? '<span class="li-sig-t">' + sigK + '</span>' : '') + (EST_F[p] ? EST_F[p] + ' · ' : '') + (pend[p] && !INVITADO ? '<span class="li-pierde">−' + smE(pend[p]) + ' al día</span>' : esc(e.texto)) + '</small></span></button></li>'; }).join('') + '</ol>' +
       (A.modo() === 'plataforma' ? sesionHTML() : A.modo() === 'curso' ? '<form class="jg-codigo" id="jg-codigo-f"><label for="jg-codigo">Desbloquear con código</label><span class="fila"><input id="jg-codigo" autocomplete="off" spellcheck="false" placeholder="ALMAZARA-…"><button type="submit">Abrir</button></span><span class="nota" id="jg-codigo-msg" aria-live="polite"></span></form>' : /[?&]invitado=1(&|$)/.test(location.search) ? '<p class="nota jg-libre jg-invitado"><b>Entras como invitado.</b> Todas las fases están abiertas y la partida se guarda solo en este navegador, nunca en el servidor. <a href="index.html#jugar">Entrar con tu cuenta</a><br><a href="docente.html?demo=1#clase">Panel del profesorado (ejemplo)</a></p>' : '<p class="nota jg-libre">Modo libre: todas las fases abiertas. En el curso, el profesorado las abre por fecha o con el código de cada práctica.</p>');
     q('#jg-mando').innerHTML = mandoMapa();
     q('#jg-bandeja').innerHTML = ''; q('#jg-ajustes').hidden = true; q('#jg-rx').hidden = true;
@@ -9621,7 +9623,7 @@ var JuegoHUD = (function () {
   }
   /* en la fase y en el informe: lo que cuesta no tener hecha su práctica */
   function pierdeHTML(p) {
-    var x = smPendientes().filter(function (y) { return y.f === p; })[0]; if (!x || A.soloLectura()) return '';
+    var x = smPendientes().filter(function (y) { return y.f === p; })[0]; if (!x || A.soloLectura() || INVITADO) return '';
     return '<p class="ini-pierde"><b>Cada día real sin tu ' + smNom(x.p) + ', la cooperativa deja de ganar ' + smE(x.dia) + '.</b>' + (x.tot >= 1 ? ' ' + (x.cerrada ? 'Se cerró sin hacerla' : 'Abierta ' + smDias(x.t)) + (smCola(x.cola) ? ', con ' + smCola(x.cola) : '') + ': lleva perdidos <b>' + smE(x.tot) + '</b>, que no se recuperan.' : '') + '</p>';
   }
   function smAbierta() { var b = q('#jg-semana'); return !!b && !b.hidden; }
@@ -9849,7 +9851,7 @@ var JuegoHUD = (function () {
     var cab = '<div class="ini-cab">' + (img && !i ? '<img src="' + img.getAttribute('src') + '" alt="" class="ini-foto">' : '') + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre · ' : 'Fase ' + p + ' · ') + esc(A.fechaCorta(Juego.ESCENA[p])) + ' · ' + (i + 1) + ' de 2</p><h2 id="jg-ini-tit">' + esc(i ? (p === 'final' ? 'Qué tienes que hacer' : gp ? INVITADO && !prLista(p) ? 'Cómo se juega' : 'Tu práctica' : 'Qué tienes que hacer') : (p === 'final' ? 'El pico de diciembre' : REL_T[p])) + '</h2>' + (p !== 'final' && practicasDe(p).length ? '<p class="ini-proc">' + procesoHTML(p) + '</p>' : '') + '</div></div>';
     if (!i) box.innerHTML = cab + vozHTML(p, esc((p !== 'final' && A.encargoCurso(p)) || PEDIDO[p] || historia(p))) + enJuegoHTML(p) +
       '<p class="ini-acc"><button type="button" class="pri" data-acc="ini-sig">Siguiente</button></p>';
-    else box.innerHTML = cab + (p === 'final' ? iniCampana() : iniGuia(p) + iniPractica(p)) + (gp && i && S.ini.d ? enJuegoHTML(p) : '') +
+    else box.innerHTML = cab + (p === 'final' ? iniCampana() : (iniGuia(p) + iniPractica(p)) || '<section class="ini-gu" aria-label="Qué tienes que hacer"><p class="gu-q"><b>' + esc(encargo(p)) + '</b> ' + esc('Para virgen: ' + objetivoTxt(p)) + '</p><p class="nota">Elige una carta, juega el día y compara con otra. El panel izquierdo muestra el objetivo mientras juegas.</p></section>') + (gp && i && S.ini.d ? enJuegoHTML(p) : '') +
       '<p class="ini-acc">' + accInicio(p) + '</p><p class="ini-vuelve"><button type="button" class="lnk" data-acc="ini-ant">Volver al encargo</button></p>';
     if (i && p !== 'final') { var acI = box.querySelector('.ini-acc'); if (acI) acI.insertAdjacentHTML('beforebegin', pierdeHTML(p)); }
     if (i && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches && hay3Dmov()) { var acM = box.querySelector('.ini-acc'); if (acM) acM.insertAdjacentHTML('afterbegin', '<p class="ini-mov">' + (RED.matches ? 'Este equipo pide menos movimiento: verás el día ya terminado. <button type="button" class="lnk" data-acc="mov-si">Ver el día en movimiento</button>' : 'Verás el día en movimiento. <button type="button" class="lnk" data-acc="mov-no">Verlo ya terminado</button>') + '</p>'); }
@@ -9859,7 +9861,8 @@ var JuegoHUD = (function () {
   /* qué se puede hacer al empezar: si la estructura la fija el profesorado, lo principal es el código propio */
   function accInicio(p) {
     var cod = '<button type="button" class="pri ini-ejecutar" data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>', a = prActiva(p), fj = p !== 'final' && A.fijada(p, CARTAS[p].ctl);
-    if (INVITADO && !fj && !prLista(p)) return '<button type="button" class="pri" data-acc="empezar">Empezar la simulación</button>' + (a && Guia[a.p] && a.estado !== 'otra' && puedeCod() ? '<button type="button" data-acc="codigo" data-pr="' + a.p + '">Programar mi código</button>' : '') + '<span>Empiezas con la carta marcada «En uso», abajo. Al terminar, el informe te dice cuál probar después.</span>';
+    if (INVITADO && p === 'final' && !prLista(p)) return '<button type="button" class="pri" data-acc="empezar">Empezar la campaña</button><span>La campaña junta las cartas que elegiste en las ocho fases.</span>';
+    if (INVITADO && !fj && !prLista(p)) { var uso = CARTAS[p].c[A.JE().dec[p][CARTAS[p].ctl]]; return '<button type="button" class="pri" data-acc="elegir">Elegir la carta</button><button type="button" data-acc="empezar">Simular con «' + esc(uso ? uso[0] : 'la carta en uso') + '»</button>' + (a && Guia[a.p] && a.estado !== 'otra' && puedeCod() ? '<button type="button" data-acc="codigo" data-pr="' + a.p + '">Programar mi código</button>' : '') + '<span>Mira las cartas, piensa cuál cumplirá mejor el objetivo del panel izquierdo y púlsala: el día empieza solo. Después compara con otra.</span>'; }
     if (!fj && a && Guia[a.p] && !prLista(p) && a.estado !== 'otra' && puedeCod() && !A.soloLectura()) return '<button type="button" class="pri ini-ejecutar" data-acc="codigo" data-pr="' + a.p + '">' + ico(ICO_EJ) + 'Programar mi código</button><button type="button" data-acc="empezar">Explorar sin código</button>';
     if (!fj) return (prLista(p) ? cod + '<button type="button" data-acc="empezar">Empezar sin comparar</button>' : '<button type="button" class="pri" data-acc="empezar">Empezar la simulación</button>') + '<span>Las cartas son las estructuras posibles. Puedes cambiar durante la simulación.</span>';
     var ayuda = '<span>La estructura de esta fase la fija el profesorado: es la misma para todo el curso.</span>';
@@ -9876,7 +9879,7 @@ var JuegoHUD = (function () {
       '<p class="ini-fases">Llegas con ' + [[n.virgen_extra, 'en virgen extra'], [n.virgen, 'en virgen'], [n.lampante, 'en lampante'], [n.nada, 'sin jugar']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + (x[0] === 1 ? 'fase' : 'fases') + ' ' + x[1]; }).join(', ') + '. Cada fase entrega su estructura a diciembre.</p></div>';
   }
   function cerrarInicio() { var b = q('#jg-inicio'); if (b) { b.hidden = true; b.innerHTML = ''; } J.classList.remove('con-inicio'); }
-  function empezar(conCodigo) { if (!conCodigo) S.cmp = null; S.esperando = false; cerrarInicio(); arrancarDia(false); }
+  function empezar(conCodigo) { S.elegir = false; if (!conCodigo) S.cmp = null; S.esperando = false; cerrarInicio(); arrancarDia(false); }
 
   /* ---------- aviso breve sobre el mundo ---------- */
   var avisoT = 0;
@@ -10608,10 +10611,10 @@ var JuegoHUD = (function () {
     var sd = sectorDe(p), sec = sd ? '<p class="sec-ancla">' + esc(sd.ancla) + '</p>' + (sd.resto ? '<p>' + esc(sd.resto) + '</p>' : '') + (sd.sin ? '<p class="sector-sin">' + sd.sin + '</p>' : '') : '';
     box.innerHTML = '<div class="inf-cat cat-' + cat + '">' + gota(cat, 84) + '<div><p class="ini-k">' + (p === 'final' ? 'Campaña de diciembre' : 'Fase ' + p + ' · resultado de la simulación') + '</p><h2 id="jg-inf-tit">' + nombre + '</h2><p>' + esc(p === 'final' ? CAMP_TXT[cat] || CAT_TXT[cat] : CAT_TXT[cat]) + (S.cartas > 1 ? ' Has usado ' + S.cartas + ' cartas: la categoría es la de la última.' : '') + '</p></div></div>' + (paso ? '<p class="inf-paso">' + esc(paso.t) + (lc && Juego.DECISIONES[p].length > 1 ? ' <button type="button" class="lnk" data-acc="pista">Pedir una pista</button>' : '') + '</p><p class="inf-paso inf-pista" role="status" hidden></p>' : '') +
       (S.cmp && p !== 'final' ? dineroHTML(p, S.cmp) + (A.soloLectura() ? '' : '<p class="nota">Desde ahora la cooperativa trabaja con este código, un día real detrás de otro. Si lo mejoras, ganará más desde ese momento.</p>') + aceitunasHTML(S.cmp) + curvaHTML(S.cmp) + '<details class="gu inf-mas"><summary>Más detalles de la simulación</summary>' : '') +
-      (cif ? '<p class="inf-cifra"><b>' + numHTML(cif[0]) + '</b> ' + esc(cif[1]) + '</p>' : '') +
+      (cif ? '<p class="inf-cifra"><b>' + numHTML(cif[0]) + '</b> ' + esc(cif[1]) + '</p>' : '') + '<p class="inf-obj' + (cat === 'lampante' ? ' inf-no' : '') + '">' + esc(txt) + '</p>' +
       '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var k = I[0], v = c[k], bv = S.base && S.base[k], m = v != null && bv != null && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null; return '<li' + (m === true ? ' class="t-mejor"' : m === false ? ' class="t-peor"' : '') + '><span>' + (k === 'ops' && p !== 'final' ? 'Operaciones del día simulado' : I[1]) + '</span><b>' + (v == null ? '—' : numHTML(fmt(k, v))) + '</b>' + (bv != null && !igualP ? '<small>' + (m === null && fmt(k, v) === fmt(k, bv) ? 'igual que la campaña pasada' : 'campaña pasada: ' + esc(fmt(k, bv)) + (m === true ? ' · <b>mejor</b>' : m === false ? ' · <b>peor</b>' : '')) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (igualP ? '<p class="inf-igual">Igual que la campaña pasada en todos los indicadores. Para mejorarla, prueba otra estructura.</p>' : '') + 
-      '<p class="inf-obj">' + esc(txt) + '</p>' + (p !== 'final' ? pierdeHTML(p) : '') + (p === 'final' ? momentoCampana(cat) : '') + cartasHTML(p, lc) + (S.cmp && p !== 'final' ? '' : infPractica(p)) +
-      (p !== 'final' ? '<p class="inf-ent"><b>Entrega a la ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) + ':</b> ' + esc(cif[0] + ' ' + cif[1]) + '.' + (cat === 'lampante' ? ' La cadena hereda este resultado.' : '') + '</p>' : '') +
+      (p !== 'final' ? pierdeHTML(p) : '') + (p === 'final' ? momentoCampana(cat) : '') + cartasHTML(p, lc) + (S.cmp && p !== 'final' ? '' : infPractica(p)) +
+      (p !== 'final' ? '<p class="inf-ent"><b>Entrega a la ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) + ':</b> ' + esc(cif[0] + ' ' + cif[1]) + '.' + (cat === 'lampante' ? ' La fase siguiente parte de este resultado; si vuelves aquí y lo mejoras, mejora también lo que viene después.' : '') + '</p>' : '') +
       (S.cmp && p !== 'final' ? fichaCmp(p, cat) : '') +
       (sec ? '<section class="inf-sector" aria-label="En el sector"><p class="ini-k">En el sector</p>' + sec + '</section>' : '') +
       (S.cmp && p !== 'final' ? '</details>' : '') +
@@ -10873,10 +10876,11 @@ var JuegoHUD = (function () {
     var pl = b.getAttribute('data-plegar'); if (pl) { var o = J.classList.toggle(pl + '-plegado'); b.setAttribute('aria-expanded', String(!o)); if (!o && MOVIL.matches) plegarUno(pl === 'obj' ? 'mando' : 'obj'); margenes(); return; }
     var ir = b.getAttribute('data-ir'); if (ir) { ir === S.f ? arrancarDia(true) : irA(ir); return; }
     var c = b.getAttribute('data-carta');
-    if (c) { if (performance.now() - (S.lzT || 0) > 350) jugarCarta(c); return; }
+    if (c) { if (performance.now() - (S.lzT || 0) > 350) { jugarCarta(c); if (S.elegir && S.esperando) { S.elegir = false; empezar(); } } return; }
     switch (b.getAttribute('data-acc')) {
       case 'pausa': pausa(); break;
       case 'empezar': empezar(); break;
+      case 'elegir': S.elegir = true; cerrarInicio(); (function () { var c1 = J.querySelector('#jg-bandeja .carta[data-carta]:not([aria-disabled="true"])'); if (c1) c1.focus({ preventScroll: true }); })(); aviso('Pulsa la carta que quieras probar: el día empieza al elegirla.', 7000); break;
       case 'mov-si': case 'mov-no': llama('movimiento', b.getAttribute('data-acc') === 'mov-si'); if (S.ini) { arrancarDia(true); pintarIni(); var bm = q('.ini-mov button'); if (bm) bm.focus({ preventScroll: true }); } break;
       case 'prep-comp': (function () { var el = q('#ini-prep'); b.disabled = true; b.textContent = 'Preparando…';
         cod().prepara(function (d) { b.textContent = 'Descargando: ' + Math.round((d.hecho || 0) / 1e6) + ' de ' + Math.round((d.total || 29e6) / 1e6) + ' MB'; })

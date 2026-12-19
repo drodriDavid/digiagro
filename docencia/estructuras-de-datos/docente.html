@@ -669,7 +669,7 @@ select, input[type=search], input[type=date], input:not([type]), input[type=file
 .dc-demo:not([hidden]) ~ main .ea-lista, .dc-demo:not([hidden]) ~ main .ea-rub { top: 118px; max-height: calc(100vh - 134px); }
 .dc-demo:not([hidden]) ~ main .ea { scroll-margin-top: 118px; }
 @media (max-width: 1240px) { .ea { grid-template-columns: 13rem minmax(0, 1fr); } .ea-ficha { grid-template-columns: 1fr; } .ea-rub { position: static; max-height: none; } .ea-vis { height: 24rem; } #ea-rub .ep-pie { position: sticky; bottom: 0; padding-bottom: 10px; } }
-@media (max-width: 860px) { .ea { grid-template-columns: 1fr; } .ea-lista { position: static; max-height: 15rem; } .ea-ficha { scroll-margin-top: 62px; } .ea-vis { grid-template-columns: 1fr; height: auto; } .ea-vis .dc-arbol { max-height: 8rem; } .ea-vis .dc-codigo { height: 22rem; } }
+@media (max-width: 860px) { .ea { grid-template-columns: 1fr; } .ea-lista { position: static; max-height: 15rem; } .ea-ficha { scroll-margin-top: 62px; } .ea-ficha:has(> .dc-vacio-t) { order: -1; } .ea-vis { grid-template-columns: 1fr; height: auto; } .ea-vis .dc-arbol { max-height: 8rem; } .ea-vis .dc-codigo { height: 22rem; } }
 .nt-c { max-height: none; margin-bottom: 10px; } .dc-matriz.nt thead th small { display: block; font: 400 13px var(--sans); } .dc-matriz.nt td { padding: 2px; font: 500 14.5px var(--mono); min-width: 92px; } .nt td button { width: 100%; min-height: 42px; border: 0; background: none; font: inherit; color: inherit; border-radius: 8px; cursor: pointer; padding: 3px; } .nt td button:hover { background: #e6f3eb; } .nt td small { display: block; font: 400 13px/1.2 var(--sans); color: var(--gris); } .nt td.nt-s4 { background: #f3f6f2; } .nt td.nt-borrador { color: #6b4b06; }
 .nt-pl { margin-top: 18px; } .nt-pls { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 4px 14px; } .nt-pls label { font-family: var(--mono); } .nt-pls input { display: block; width: 100%; font: 15px var(--sans); padding: 7px 10px; border: 1.5px solid var(--marco); border-radius: 10px; }
 /* reto de la campaña */
@@ -713,7 +713,7 @@ select, input[type=search], input[type=date], input:not([type]), input[type=file
 .fi-t td { vertical-align: top; }
 .cf-estado { margin: 0 0 12px; } .cf-estado p { margin: 0 0 8px; } .cf-dif { font-weight: 700; color: #6b4b06; background: #f3e0bf; border-radius: 9px; padding: 1px 8px; }
 @media (max-width: 700px) {
-  .dc-nav { width: 100%; overflow-x: auto; } .dc-nav a { white-space: nowrap; } .dc-top { position: static; } .dc-demo { font-size: 14px; }
+  .dc-nav { width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); } .dc-nav::-webkit-scrollbar { display: none; } .dc-nav.fin { -webkit-mask-image: none; mask-image: none; } .dc-nav a { white-space: nowrap; } .dc-top { position: static; } .dc-demo { font-size: 14px; }
   .di-f { grid-template-columns: 1fr; gap: 2px; padding: 8px 0; } .di-f.di-e > b { display: none; } .di-f > b small { display: inline; margin-left: 6px; }
   .dc-matriz.cl-t th.est { min-width: 8.5rem; max-width: 8.5rem; padding: 5px 8px; } .dc-matriz.cl-t td.k { min-width: 66px; }
   .ev { grid-template-columns: 1fr 1fr; } #dc-capa { padding: 6px; } .dc-dialogo { padding: 14px; }
@@ -3954,6 +3954,7 @@ function arrancarPlataforma(win, op, listo) {
     $('dc-quien').innerHTML = '<span>' + esc(nombre(yo)) + '</span><a class="dc-b" href="index.html' + (plat.demo ? '?invitado=1' : '') + '#jugar">Ir al juego</a>' + (plat.demo ? '<a class="dc-b" href="docente.html">Salir del ejemplo</a>' : '<button type="button" class="dc-b" id="dc-salir">Cerrar sesión</button>');
     if ($('dc-salir')) $('dc-salir').addEventListener('click', function () { plat.salir().then(function () { location.reload(); }, function () { location.reload(); }); });
     $('dc-nav').innerHTML = VISTAS.map(function (v) { return '<a href="#' + v[0] + '" data-vista="' + v[0] + '">' + v[1] + '</a>'; }).join('');
+    (function (nv) { var f = function () { nv.classList.toggle('fin', nv.scrollLeft + nv.clientWidth >= nv.scrollWidth - 4); }; nv.addEventListener('scroll', f, { passive: true }); W.addEventListener('resize', f); setTimeout(f, 0); })($('dc-nav'));
     $('dc-app').innerHTML = VISTAS.map(function (v) { return '<section class="dc-vista" id="v-' + v[0] + '" aria-labelledby="t-' + v[0] + '" hidden></section>'; }).join('');
     W.addEventListener('hashchange', vista);
     D.addEventListener('click', clic); D.addEventListener('change', cambio); D.addEventListener('input', entrada); D.addEventListener('submit', enviar);
@@ -3975,6 +3976,8 @@ function arrancarPlataforma(win, op, listo) {
     if (!VISTAS.some(function (x) { return x[0] === v; })) v = plat.demo ? 'clase' : 'estudiantes';
     VISTAS.forEach(function (x) { $('v-' + x[0]).hidden = x[0] !== v; });
     [].forEach.call($('dc-nav').querySelectorAll('a'), function (a) { if (a.getAttribute('data-vista') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    /* en pantallas estrechas la barra se desplaza: que la pestaña activa quede a la vista */
+    var nv = $('dc-nav'), ac = nv.querySelector('[aria-current]'); if (ac && nv.scrollWidth > nv.clientWidth + 2) { var x = ac.offsetLeft - nv.offsetLeft - (nv.clientWidth - ac.offsetWidth) / 2; nv.scrollLeft = Math.max(0, x); nv.classList.toggle('fin', nv.scrollLeft + nv.clientWidth >= nv.scrollWidth - 4); }
     ({ clase: pintarClase, evaluar: pintarEvaluar, reto: pintarReto, configuracion: pintarConfiguracion, estudiantes: pintarEstudiantes, fases: pintarFases, cuentas: pintarCuentas, auditoria: pintarAuditoria, curso: pintarCurso })[v]();
   }
 
@@ -4645,8 +4648,13 @@ function arrancarPlataforma(win, op, listo) {
     if (!ST.est.length) { cerrarEditorEv(); $('ea-cuerpo').innerHTML = '<p class="dc-vacio-t">Aún no hay estudiantes' + (ST.grupo ? ' en este grupo' : '') + '. Importa el CSV de participantes de Platea en <a href="#cuentas">Cuentas</a>.</p>'; return; }
     if (EVS.modo === 'notas') { cerrarEditorEv().then(pintarNotas); return; }
     if (!estEv()) EVS.id = null;
-    $('ea-cuerpo').innerHTML = '<div class="ea"><nav class="ea-lista" aria-label="Estudiantes"><ol id="ea-lista"></ol></nav><div class="ea-ficha" id="ea-ficha"><p class="dc-vacio-t">Elige a alguien de la lista para ver sus indicios, su código y su rúbrica.</p></div></div>';
+    $('ea-cuerpo').innerHTML = '<div class="ea"><nav class="ea-lista" aria-label="Estudiantes"><ol id="ea-lista"></ol></nav><div class="ea-ficha" id="ea-ficha"><p class="dc-vacio-t">Elige a alguien de la lista para ver sus indicios, su código y su rúbrica.</p>' + primeraEv() + '</div></div>';
     pintarListaEv(); if (EVS.id) abrirEv(EVS.id);
+  }
+  /* en la ficha vacía, un atajo a la primera persona con algo pendiente */
+  function primeraEv() {
+    var e = ST.est.filter(function (z) { return /pendiente|borrador|cambios/.test(sitEv(z).estado); })[0];
+    return e ? '<p><button type="button" class="dc-b dc-pri" data-ea="' + e.id + '">Empezar por ' + esc(nombre(e)) + '</button></p><p class="dc-nota">Es la primera persona con algo por evaluar o sin publicar. Desde su ficha, «Siguiente estudiante» te lleva a la próxima.</p>' : '<p class="dc-nota">No queda nada por evaluar en la ' + EVS.pr + '.</p>';
   }
   function cuentaEv() {
     if (!$('ea-cuenta') || !EVS.datos) return;

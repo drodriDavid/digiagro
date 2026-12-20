@@ -431,7 +431,7 @@ table.datos .fila-clave td b{color:var(--tierra)}
 .ctl-grupo{display:contents}
 fieldset.pred{border-top:1px solid var(--filete)}
 fieldset.pred legend{float:left;margin-right:.6rem;color:var(--gris);padding:0}
-.fld{display:inline-flex;align-items:center;gap:.4rem;min-width:0}
+.fld{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.4rem;min-width:0;max-width:100%}.fld select{max-width:100%;min-width:0}
 .fld label{color:var(--gris)}
 .nota-ctl{color:var(--gris);font-size:15px}
 button{font:500 16px/1.2 var(--narrow);color:var(--tinta);background:none;border:0;border-radius:0;padding:.3rem 0;min-height:2.1rem;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:var(--gris)}
@@ -2231,6 +2231,7 @@ table.mat th,table.mat td{border-color:#d9c79b}table.mat td.one{background:#dfea
 .juego .jg-tit,.juego .jg-centrado h2,.juego .jg-tour h2{font-family:var(--display);font-weight:800;color:var(--verde2)}
 .juego .jg-retrato .ini,.juego .lugar-m{border-radius:13px}.juego .jg-retrato .ini{box-shadow:0 4px 0 var(--verde2)}
 .juego .lugar-m{border-width:3px;background:var(--crema);box-shadow:0 5px 0 var(--verde2)}.juego .lugar-n,.juego .lugar-e{border-radius:8px}
+@media (max-width:420px){.jg-mapa2d .lugar{max-width:20vw;padding:4px 0}.jg-mapa2d .lugar-n{font-size:12px;padding:2px 4px;line-height:1.2}}
 .juego .barra,.juego .barra>span{border-radius:8px}.juego .barra{height:14px;padding:0;background:#eadbb2;border:2px solid var(--borde)}.juego .barra>span{background:var(--copa3);box-shadow:inset 0 -3px 0 var(--copa4)}
 .juego .jg-lista button{border-radius:12px;border:2px solid transparent}.juego .jg-lista button:hover{background:#f4ead0;border-color:var(--borde)}
 .juego .jg-lista .lugar-l{width:30px;height:30px;display:grid;place-items:center;background:var(--crema3);border:2px solid var(--borde);border-radius:9px;box-shadow:0 3px 0 var(--canto)}.juego .jg-lista .li-m{width:32px}
@@ -2361,6 +2362,8 @@ summary.ep-mis-c::before{content:"";display:inline-block;flex:none;width:.85em;h
 .dc-arch{border:2px solid transparent;border-radius:10px}.dc-arch[aria-current="true"]{background:#e3edbf;color:var(--verde2);border-color:var(--copa3);box-shadow:0 3px 0 var(--copa4);font-weight:700;margin-bottom:4px}.dc-arch[aria-current="true"] small{color:var(--gris)}
 .dc-pre{background:#fffdf6;border:2px solid var(--borde);border-radius:12px}.dc-num{background:var(--papel2);color:var(--gris);border-color:var(--filete)}
 @media (max-width:800px){.cx-caja{border-radius:0;border-width:0;height:100%;box-shadow:none}.cx-la{border-color:var(--filete)}}
+/* pantallas bajas (móvil en horizontal): el taller se desplaza entero, como en móvil, para que no quede nada fuera */
+@media (max-height:560px){.cx-cu{display:block;overflow:auto}.cx-la{border-left:0;border-top:1px solid var(--filete);overflow:visible}.cx .cx-edi{height:max(200px,62vh);flex:none;min-height:0}}
 
 @media print{
   html,body{background:#fff!important}
@@ -8168,12 +8171,16 @@ makeTreeLab('d', [301, 302, 303, 304, 305, 306, 307], false);
       (s.act || []).forEach(function (nd) { S('rect', { x: ox + nd.x0 * k, y: oy + nd.y0 * k, width: nd.size * k, height: nd.size * k, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3 }, svg); });
     }
     if (f.q) { S('circle', { cx: ox + f.q.x * k, cy: oy + f.q.y * k, r: Math.max(0.5, f.q.r * k), 'class': 'circ' }, svg); S('circle', { cx: ox + f.q.x * k, cy: oy + f.q.y * k, r: 3, fill: 'var(--accent)' }, svg); }
+    var gRot = [];
     f.pts.forEach(function (p) {
       var c = s.chk && s.chk[p.id], x = ox + p.x * k, y = oy + p.y * k;
       if (c === 'in') { S('circle', { cx: x, cy: y, r: 6, 'class': 'pt in' }, svg); }
       else if (c === 'chk') { S('circle', { cx: x, cy: y, r: 5.5, 'class': 'pt chk' }, svg); S('path', { d: 'M' + (x - 3) + ',' + (y - 3) + 'l6,6m0,-6l-6,6', stroke: 'var(--ink)', 'stroke-width': 1.4 }, svg); }
       else S('circle', { cx: x, cy: y, r: 4, 'class': 'pt' }, svg);
-      if (GNOM[p.x + ',' + p.y]) S('text', { x: x + 7, y: y - 7, 'class': 't13 tm' }, svg, GNOM[p.x + ',' + p.y]);
+      if (GNOM[p.x + ',' + p.y]) { /* el rótulo va arriba a la derecha; si pisa otro, prueba abajo y a la izquierda */
+        var lx = x + 7, ly = y - 7; [[7, -7], [7, 17], [-34, -7], [-34, 17]].some(function (d) { var bx = x + d[0], by = y + d[1]; if (gRot.some(function (q) { return Math.abs(q[0] - bx) < 30 && Math.abs(q[1] - by) < 15; })) return false; lx = bx; ly = by; return true; });
+        gRot.push([lx, ly]); S('text', { x: lx, y: ly, 'class': 't13 tm' }, svg, GNOM[p.x + ',' + p.y]);
+      }
       if (f.hiPt === p.id) { S('circle', { cx: x, cy: y, r: 10, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5 }, svg); S('circle', { cx: x, cy: y, r: 10, 'class': 'pulse' }, svg); }
     });
     var st = $('g-stats');
@@ -9580,9 +9587,9 @@ var JuegoHUD = (function () {
     clearTimeout(margT); margT = setTimeout(function () {
       if (!J || J.hidden || !tiene('margenes')) return;
       var W = J.clientWidth, H = J.clientHeight, m = { arriba: 0, derecha: 0, abajo: 0, izquierda: 0 };
-      J.querySelectorAll('.jg-barra .jgc, .jg-obj, .jg-mando, .jg-acc, .jg-mano .mano, .jg-rx').forEach(function (x) {
+      J.querySelectorAll('.jg-barra .jgc, .jg-obj, .jg-mando, .jg-acc, .jg-mano .mano, .jg-rx, .jg-sig').forEach(function (x) {
         if (x.hidden || x.closest('[hidden]')) return; var r = x.getBoundingClientRect(); if (!r.width || !r.height) return;
-        if (x.classList.contains('mano') || x.classList.contains('jg-rx')) m.abajo = Math.max(m.abajo, H - r.top);
+        if (x.classList.contains('mano') || x.classList.contains('jg-rx') || x.classList.contains('jg-sig')) m.abajo = Math.max(m.abajo, H - r.top);
         else if (x.classList.contains('jg-obj') && r.width < W / 2) m.izquierda = Math.max(m.izquierda, r.right);
         else if ((x.classList.contains('jg-mando') || x.classList.contains('jg-acc')) && r.width < W / 2) m.derecha = Math.max(m.derecha, W - r.left);
         else m.arriba = Math.max(m.arriba, r.bottom);
@@ -11462,6 +11469,6 @@ arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || /[?
 }
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="escena3d.js?v=191226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
+<script type="module" src="escena3d.js?v=201226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
 </body>
 </html>

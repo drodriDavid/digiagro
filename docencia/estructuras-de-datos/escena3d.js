@@ -214,6 +214,7 @@ const CSS = `
 .e3d-lugares{position:absolute;inset:0;pointer-events:none}
 .e3d-lugar{position:absolute;left:0;top:0;pointer-events:auto;font:inherit;font-size:14px;font-weight:600;background:rgba(255,255,255,.92);border:1px solid ${P.marco};color:${P.tinta};padding:3px 9px;border-radius:2px;cursor:pointer;white-space:nowrap;transform:translate(-50%,-50%);opacity:.0;transition:opacity .2s}
 .e3d-lugar.vis,.e3d-lugar:focus-visible,.e3d-lugar:hover{opacity:1}
+.e3d-lugar.e3d-min{font-size:0!important;padding:3px!important;min-width:0!important}.e3d-lugar.e3d-min .e3d-lf{margin:0;font-size:12px}
 .e3d-lugar small{font-weight:400;color:${P.gris};margin-left:.35em}
 .e3d-lugar[data-estado="superado"]{border-color:${P.uja}}
 .e3d-aviso{position:absolute;inset:0;display:grid;place-items:center;padding:1.2rem;text-align:center;background:${P.papel2};font-size:16px;line-height:1.45}
@@ -5289,7 +5290,7 @@ function moverLugares(w, h) {
   const ahora = performance.now();
   if (!S.obst || ahora - S.obstT > 400) {
     S.obstT = ahora; const r0 = ui.escenario.getBoundingClientRect(); S.obst = [];
-    document.querySelectorAll('.jg-barra .jgc, .jg-obj, .jg-mando, .jg-acc, .jg-mano .mano').forEach((x) => { const r = x.getBoundingClientRect(); if (r.width && r.height && r.top < r0.bottom) S.obst.push({ x: r.left - r0.left, y: r.top - r0.top, w: r.width, h: r.height }); });
+    document.querySelectorAll('.jg-barra .jgc, .jg-obj, .jg-mando, .jg-acc, .jg-mano .mano, .jg-sig').forEach((x) => { const r = x.getBoundingClientRect(); if (r.width && r.height && r.top < r0.bottom) S.obst.push({ x: r.left - r0.left, y: r.top - r0.top, w: r.width, h: r.height }); });
   }
   const Z = zonaLibre(w, h), puestos = [], lista = Object.values(ui.botonesLugar), fin = document.querySelector('.sobre-3d .lugar-final');
   if (fin && fin.offsetParent) {
@@ -5298,12 +5299,18 @@ function moverLugares(w, h) {
   }
   const libre = (r) => !puestos.some((q) => solapa(r, q, 4)) && !S.obst.some((q) => solapa(r, q, 4));
   lista.sort((p1, p2) => (p2 === fin) - (p1 === fin) || p1._x - p2._x).forEach((b) => {
-    const bw = b.offsetWidth || 120, bh = b.offsetHeight || 26;
-    const sx = (x) => clamp(x, 6 + bw / 2, Math.max(6 + bw / 2, w - 6 - bw / 2)), sy = (v) => clamp(v, Z.y0 - 10 + bh / 2, Math.max(Z.y0 + bh / 2, Z.y1 + 10 - bh / 2));
-    let x = sx(b._x), y = sy(b._y), r = { x: x - bw / 2, y: y - bh / 2, w: bw, h: bh }, hecho = libre(r);
-    for (let ra = 0; !hecho && ra < 16; ra++) for (let k = 0; k < 12 && !hecho; k++) {
-      const an = -Math.PI / 2 + k * Math.PI / 6 * (k % 2 ? 1 : -1), cx = sx(b._x + Math.cos(an) * (ra + 1) * 16), cy = sy(b._y + Math.sin(an) * (ra + 1) * 14), q = { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
-      if (libre(q)) { x = cx; y = cy; r = q; hecho = true; }
+    // si no cabe con su nombre, se queda solo con las letras de la fase (el nombre sigue en aria-label y al pasar por encima)
+    let x, y, r, hecho = false;
+    for (const corto of b === fin ? [false] : [false, true]) {
+      b.classList.toggle('e3d-min', corto);
+      const bw = b.offsetWidth || 120, bh = b.offsetHeight || 26;
+      const sx = (v) => clamp(v, 6 + bw / 2, Math.max(6 + bw / 2, w - 6 - bw / 2)), sy = (v) => clamp(v, Z.y0 - 10 + bh / 2, Math.max(Z.y0 + bh / 2, Z.y1 + 10 - bh / 2));
+      x = sx(b._x); y = sy(b._y); r = { x: x - bw / 2, y: y - bh / 2, w: bw, h: bh }; hecho = libre(r);
+      for (let ra = 0; !hecho && ra < 16; ra++) for (let k = 0; k < 12 && !hecho; k++) {
+        const an = -Math.PI / 2 + k * Math.PI / 6 * (k % 2 ? 1 : -1), cx = sx(b._x + Math.cos(an) * (ra + 1) * 16), cy = sy(b._y + Math.sin(an) * (ra + 1) * 14), q = { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
+        if (libre(q)) { x = cx; y = cy; r = q; hecho = true; }
+      }
+      if (hecho) break;
     }
     puestos.push(r);
     if (b === fin) { b.style.setProperty('left', x.toFixed(1) + 'px', 'important'); b.style.setProperty('top', y.toFixed(1) + 'px', 'important'); }

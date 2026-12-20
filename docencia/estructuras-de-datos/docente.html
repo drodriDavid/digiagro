@@ -1127,6 +1127,8 @@ summary.ep-mis-c::before{content:"";display:inline-block;flex:none;width:.85em;h
 .dc-arch{border:2px solid transparent;border-radius:10px}.dc-arch[aria-current="true"]{background:#e3edbf;color:var(--verde2);border-color:var(--copa3);box-shadow:0 3px 0 var(--copa4);font-weight:700;margin-bottom:4px}.dc-arch[aria-current="true"] small{color:var(--gris)}
 .dc-pre{background:#fffdf6;border:2px solid var(--borde);border-radius:12px}.dc-num{background:var(--papel2);color:var(--gris);border-color:var(--filete)}
 @media (max-width:800px){.cx-caja{border-radius:0;border-width:0;height:100%;box-shadow:none}.cx-la{border-color:var(--filete)}}
+/* pantallas bajas (móvil en horizontal): el taller se desplaza entero, como en móvil, para que no quede nada fuera */
+@media (max-height:560px){.cx-cu{display:block;overflow:auto}.cx-la{border-left:0;border-top:1px solid var(--filete);overflow:visible}.cx .cx-edi{height:max(200px,62vh);flex:none;min-height:0}}
 
 @media print{
   html,body{background:#fff!important}

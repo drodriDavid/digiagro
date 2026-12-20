@@ -5111,7 +5111,7 @@ function cuadro(ahora) {
   if (!S.quieta) adaptar(Math.max(1, 1000 / 60 + bruto - Math.ceil(tope / per) * per)); /* 16,7 = va al ritmo previsto; lo que pase de ahí es retraso */
   let ocupado = S.modo === 'mapa' || (S.D && S.D.humo.length > 0);
   if (S.play && !S.fin && S.modo !== 'mapa') {
-    S.simT += dt * S.rate * S.vel;
+    S.simT = S.vivoReal ? Math.max(S.simT, minutoReal()) : S.simT + Math.min(1, bruto / 1000) * S.rate * S.vel;   // el día sigue al reloj de verdad aunque haya pocos cuadros por segundo
     avanzarEventos(S.simT, false);
     if (S.simT >= S.t1) finDia();
     ocupado = true;
@@ -5163,6 +5163,20 @@ function pintarMedidor(ahora) {
   m.t = ahora; m.n = 0;
   m.el.textContent = `${fps} fps · ${S.ema ? S.ema.toFixed(1) : '–'} ms · ${Math.round((S.anchoEsc || 0) * S.renderer.getPixelRatio())}×${Math.round((S.altoEsc || 0) * S.renderer.getPixelRatio())} · ${S.renderer.info.render.calls} llamadas`;
   if (m.el.parentNode !== S.ui.escenario) S.ui.escenario.appendChild(m.el);
+}
+/* minuto del día de verdad, en la escala de los eventos (minutos desde la medianoche del primer día de la fase) */
+function minutoReal() {
+  const d = new Date();
+  return Math.floor(S.t0 / 1440) * 1440 + d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+}
+/* coloca la maqueta en el minuto tt sin reproducir lo anterior */
+function saltarA(tt) {
+  tt = clamp(tt, S.t0, S.t1);
+  limpiarEtiquetas(); HOLO.nodos.clear();
+  S.D = nuevoEstado(); configurarMaqueta(true); iniciarHeap();
+  S.idx = 0; S.simT = tt; S.trIdx = {};
+  avanzarEventos(tt, true); asentar();
+  S.fin = tt >= S.t1; S.M.pantalla.sucia = true; S.sucio = true;
 }
 function finDia() {
   S.simT = S.t1; S.fin = true; S.play = false;
@@ -5603,7 +5617,7 @@ const Escena3D = {
     let cont = S.montado;
     if (!cont) { cont = document.querySelector(`.escena3d[data-fase="${f}"]`); if (!cont) return; }
     const ok = activarContenedor(cont, !!S.montado);
-    S.fase = f;
+    S.fase = f; S.vivoReal = false;
     cargarEventos(eventos, decisiones);
     if (!ok) { if (S.ui.reloj) S.ui.reloj.textContent = hhmm(S.t1); return; }
     if (o.velocidad) S.vel = clamp(Number(o.velocidad) || 1, 0.25, 64);
@@ -5623,6 +5637,19 @@ const Escena3D = {
     ajustarTamano();
     actualizarAria(false);
     if (S.reducido) { pintar(0); tick(true); } else despertar();
+  },
+  /* después de simular, la cooperativa sigue en tiempo real: la maqueta muestra lo que pasa a esta hora y avanza minuto a minuto.
+     Antes de abrir espera a la hora de apertura; después del cierre se queda como acabó el día */
+  enVivo(activar) {
+    S.vivoReal = !!activar;
+    if (!S.vivoReal || !S.listo || !S.fase || !S.ui || S.modo === 'mapa') return false;
+    const t = minutoReal();
+    saltarA(t);
+    S.play = !S.reducido && t < S.t1;
+    pintarLeyenda(); actualizarControles(); actualizarAria(false);
+    if (S.reducido) pintar(0); else despertar();
+    tick(true);
+    return { estado: t < S.t0 ? 'antes' : t >= S.t1 ? 'cerrada' : 'abierta', abre: hhmm(S.t0), cierra: hhmm(S.t1) };
   },
   actualizar(eventos, decisiones) {
     if (!S.listo || !S.fase || !S.ui || S.modo === 'mapa') return;

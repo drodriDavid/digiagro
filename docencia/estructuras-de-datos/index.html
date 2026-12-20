@@ -1125,6 +1125,7 @@ body.jg-activo>.cabecera,body.jg-activo>.hoja,body.jg-activo>.pie-pagina{visibil
 .jg-lista .li-m{flex:none;width:26px;display:grid;place-items:center}.jg-lista .lugar-l{font-size:16px}
 .jg-lista b{font-size:15px;font-weight:600}.jg-lista small{display:block;color:var(--gris);font-size:13px;line-height:1.3}
 .li-bloqueado b{color:var(--gris)}
+.jg-pronto{margin:4px 0 10px;padding:8px 10px;border:1px dashed var(--marco);border-radius:10px;font-size:13px;line-height:1.4;color:var(--gris)}.jg-pronto p{margin:0 0 4px}.jg-pronto b{color:var(--tinta,#1f2320);font-weight:600}.jg-pronto .lnk{font-size:13px;padding:0}
 .jg-codigo{margin-top:8px;padding:12px;border-radius:8px;background:rgba(31,35,32,.05)}
 .jg-codigo label{font-weight:600;display:block;margin-bottom:6px;font-size:14px}
 .jg-codigo .fila{display:flex;gap:6px}.jg-codigo input{flex:1;min-width:0;font:15px var(--mono);padding:7px 9px;border:1px solid var(--marco);border-radius:6px;text-transform:uppercase;background:#fff}
@@ -1580,6 +1581,7 @@ body.modo-manual [data-page]{display:block!important}
 .gota-jugada .g1{fill:#fff;stroke:#8a918b;stroke-width:1.4;stroke-dasharray:3 2}.gota-jugada .g2{fill:none}
 /* con el día en marcha la mano se recoge: asoma el borde y sube con el ratón o el foco */
 .jg-mano .mano{transition:transform .22s ease-out}
+.jg-mano .mano-aviso{pointer-events:auto;align-self:flex-end;max-width:min(300px,56vw);margin:0 0 10px 12px;padding:10px 12px;background:#fffaf0;border:2px solid var(--borde);border-radius:12px;box-shadow:0 3px 0 var(--canto);font-size:14px;line-height:1.35}.jg-mano .mano-aviso p{margin:0}.jg-mano .mano-aviso button{margin-top:8px}.jg-mano .mano-aviso .pri{color:#fff}.jg-mano:has(.mano-aviso){align-items:flex-end;gap:14px}.jg-mano:has(.mano-aviso) .mano{width:auto;flex:none}.jg-mano:has(.mano-aviso) .carta{flex:none}.jg-mano .mano-aviso{flex:0 1 auto;min-width:0}@media (max-width:700px){.jg-mano:has(.mano-aviso){flex-direction:column-reverse;align-items:center;gap:0;padding:0 8px}.jg-mano .mano-aviso{margin:0 0 4px;font-size:13px;max-width:none;width:100%;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 10px}.jg-mano .mano-aviso button{margin:0;flex:none}.jg-mano:has(.mano-aviso) .mano{width:100%}}
 .dia-en-marcha .jg-mano .mano:not(:hover):not(:focus-within){transform:translateY(calc(var(--ch) - 26px))}
 .dia-en-marcha .jg-ajustes{bottom:calc(var(--m) + 62px)}
 .dia-en-marcha:has(.jg-mano .mano:hover) .jg-ajustes,.dia-en-marcha:has(.jg-mano .mano:focus-within) .jg-ajustes{bottom:calc(var(--ch) + var(--m) + 28px)}
@@ -1941,7 +1943,7 @@ body.ep-abierto .ep-abre{display:none}
 .cx .cx-zona .cx-ta:disabled{cursor:progress}
 .cx-barra{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;background:#0078d4;color:#ffffff;font:13px/1 'Segoe UI',system-ui,sans-serif;padding:5px 12px;border-radius:0 0 10px 10px}
 .cx-barra .cx-zoom{margin-left:auto}
-.cx .cx-tema{background:transparent;border:1px solid rgba(255,255,255,.6);color:#ffffff;border-radius:6px;font:13px/1 'Segoe UI',system-ui,sans-serif;padding:4px 8px;cursor:pointer;min-height:0!important;min-width:0!important}
+.cx .cx-tema{background:transparent;border:1px solid rgba(255,255,255,.6);color:#ffffff;border-radius:6px;font:13px/1 'Segoe UI',system-ui,sans-serif;padding:6px 8px;cursor:pointer;min-height:0!important;min-width:0!important}
 .cx .cx-tema:hover{background:rgba(255,255,255,.15)}
 .cx #cx-atajos{font-size:13px}
 /* tema claro (Light+) */
@@ -2595,7 +2597,9 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .ini-vuelve{margin:6px 0 0;text-align:center}.ini-vuelve .lnk{background:none;border:0;box-shadow:none;color:#5a5242;text-decoration:underline;font-size:14px;padding:4px}
 .jg-pop{position:absolute;z-index:47;right:84px;top:90px;width:min(380px,calc(100% - 24px));padding:12px 14px 12px!important;animation:ini-pop .25s ease-out}.jg-pop[hidden]{display:none}
 .jg-pop .ini-voz{margin:0 18px 0 0}.jg-pop .ini-voz p{font-size:15px}.pop-acc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 56px}.pop-acc button{font-size:14px;padding:6px 12px}
-.pop-x{position:absolute;top:6px;right:8px;background:none!important;border:0!important;box-shadow:none!important;font-size:22px;line-height:1;padding:2px 6px;color:#5a5242}
+.pop-x{position:absolute;top:6px;right:8px;width:28px;height:28px;min-width:28px!important;min-height:28px!important;border-radius:50%;display:grid;place-items:center;background:#f4ead0!important;border:1px solid #d8c79a!important;box-shadow:none!important;font-size:18px;line-height:1;padding:0!important;color:#3d3424}
+/* en pantallas anchas el aviso va al centro: no tapa el cuadro de mando mientras las cifras cambian */
+@media (min-width:1200px) and (min-height:521px){.jg-pop{right:auto;left:calc(50% - 190px)}}
 .con-informe .jg-pop,.con-tour .jg-pop,.con-inicio .jg-pop{display:none}
 @media (max-width:700px){.jg-pop{left:8px;right:8px;top:auto;bottom:calc(100% - 100% + 8px);width:auto;bottom:auto;top:116px}.pop-acc{margin-left:0}.juego .jg-inicio{width:calc(100% - 16px)!important;max-height:calc(100% - 16px)!important}.ini-voz p{font-size:15px}}
 @media (max-height:520px) and (orientation:landscape){.jg-pop{top:8px;right:70px;width:340px}.juego .jg-inicio{max-height:calc(100% - 12px)!important}.ini-foto{display:none}}
@@ -2604,6 +2608,8 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 /* plegar y desplegar cualquier ventana */
 .pl-v{position:absolute;top:8px;right:10px;z-index:2;width:32px;height:32px;padding:0!important;border-radius:50%;display:grid;place-items:center;background:#f4ead0!important;border:1px solid #d8c79a!important;box-shadow:none!important}
 .pl-v svg{width:14px;height:14px;fill:none;stroke:#3d3424;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+/* cerrar «Mi semana»: mismo botón redondo que el de plegar, a su lado */
+.juego .jg-semana .sm-x{position:absolute;top:8px;right:10px;z-index:2;width:32px;height:32px;min-width:32px!important;min-height:32px!important;border-radius:50%;background:#f4ead0!important;border:1px solid #d8c79a!important;box-shadow:none!important;color:#3d3424}.juego .jg-semana .sm-x svg{width:14px;height:14px}.juego .jg-semana>.pl-v{right:50px!important}.juego .jg-semana .sm-cab{padding-right:84px}
 .jg-pop .pl-v{right:40px;top:6px;width:28px;height:28px}
 .pl-t{display:none;margin:0!important;padding-right:44px;font:700 15px 'Source Sans 3',sans-serif;color:#2d2618}
 .panel.plegada>*:not(.pl-v):not(.pl-t){display:none!important}.panel.plegada .pl-t{display:block}.panel.plegada .pl-v svg{transform:rotate(180deg)}
@@ -9368,6 +9374,17 @@ function refreshIndex() { JuegoUI.refreshIndex(); }
 /* ================= capa de juego: mundo a sangre, HUD flotante, cartas, rayos X, sonido y manual ================= */
 var JuegoHUD = (function () {
   var A = JuegoUI.api, FASES = Juego.FASES, PARTES = Juego.PARTES, nf = A.nf;
+  /* revelado progresivo: al empezar solo está a la vista la fase A, para entender primero la dinámica (elegir, jugar el día, leer
+     el informe). Cada fase se descubre al jugar una vez la anterior; nunca se esconde una ya jugada. No sustituye a la apertura
+     oficial (fechas, códigos, profesorado): solo la acota. El profesorado, la clase de ejemplo y quien pulse «Ver todas» lo ven todo */
+  var CLAVE_TODAS = 'ed-juego-2627-todas';
+  function todasVisibles() { if (A.soloLectura() || window.CLASE_EJEMPLO) return true; try { return localStorage.getItem(CLAVE_TODAS) === '1'; } catch (e) { return true; } }
+  function ultimaJugada() { var u = A.JE().ult, k = -1; Juego.FASES.forEach(function (f, i) { if (u[f]) k = i; }); return k; }
+  function descubierta(p) { if (todasVisibles()) return true; var i = Juego.PARTES.indexOf(p); return i <= 0 || i <= ultimaJugada() + 1; }
+  function faseAbierta(p) { return A.disponible(p) && descubierta(p); }
+  function porDescubrir(p) { return A.disponible(p) && !descubierta(p); }
+  function cerradaTxt(p) { if (!porDescubrir(p)) return A.cerradaTxt(p); var ant = Juego.PARTES[Juego.PARTES.indexOf(p) - 1]; return 'Se abre al jugar la fase ' + ant + '.'; }
+  function verTodas() { try { localStorage.setItem(CLAVE_TODAS, '1'); } catch (e) { /* */ } }
   var LUGAR = { A: 'bascula', B: 'bascula', C: 'patio', D: 'almazara', E: 'bodega', F: 'depositos', G: 'campo', H: 'mercado', final: 'cooperativa' };
   var NOM = { A: 'Recepción', B: 'Registro de lotes', C: 'Báscula y patio', D: 'Almazara', E: 'Envasadora', F: 'Depósitos', G: 'Campo', H: 'Archivo', final: 'Campaña de diciembre' };
   var POS = { G: [11, 30], A: [25, 64], B: [35, 40], C: [47, 66], D: [58, 38], E: [70, 66], F: [80, 36], H: [90, 66], final: [52, 13] };
@@ -9468,7 +9485,7 @@ var JuegoHUD = (function () {
       '<div class="jg-escenario"><div class="escena3d jg-escena" id="jg-escena" data-fase=""></div><div class="jg-mapa2d" id="jg-mapa2d" hidden></div></div>' +
       '<header class="jg-barra">' +
         '<p class="jgc jg-marca"><b><img class="olivo-logo" width="360" height="144" alt="O(livo), el juego de Estructuras de Datos" src="data:image/webp;base64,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"></b><span> · campaña 2026/27</span></p>' +
-        '<div class="jgc jg-centro"><span class="jg-fecha" id="jg-fecha"></span><span class="jg-hora" id="jg-hora"></span><span class="jg-cuenta" id="jg-cuenta" hidden><span>Simulación</span><b>0:48</b></span>' +
+        '<div class="jgc jg-centro"><span class="jg-fecha" id="jg-fecha"></span><span class="jg-hora" id="jg-hora"></span><span class="jg-cuenta" id="jg-cuenta" hidden><span>Queda</span><b>0:48</b></span>' +
           '<span class="jg-vel" role="group" aria-label="Marcha de la simulación"><button type="button" data-acc="pausa" aria-label="Reproducir la simulación" data-tip="Reproducir (espacio)" class="parado"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pausa" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-seguir" d="M5 3l8 5-8 5z"/></svg></button><button type="button" id="jg-saltar" data-acc="saltar" data-tip="Saltar al final" aria-label="Ir al informe" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l6 4.5-6 4.5zM12.5 3.5v9"/></svg><span>Ir al informe</span></button>' +
           '</span></div>' +
         '<p class="jgc jg-eur"><span class="sr">Resultado en vivo: </span><b id="jg-eur">0 €</b></p>' +
@@ -9510,7 +9527,7 @@ var JuegoHUD = (function () {
     if (!m) { if (S.vista) cerrarJuego(); return; }
     abrirJuego();
     var p = m[1] ? (m[1] === 'final' ? 'final' : m[1].toUpperCase()) : null;
-    if (p && A.disponible(p)) fase(p); else mapa();
+    if (p && faseAbierta(p)) fase(p); else mapa();
     if (S.recien) smVuelta();
     if (S.recien) { S.recien = false; if (!tourVisto() && !A.soloLectura()) setTimeout(function () { if (!J.hidden && !S.tour && !window.CLASE_EJEMPLO && !A.soloLectura() && !document.body.classList.contains('plat-con-capa')) tourAbrir(); }, 350); }
   }
@@ -9524,9 +9541,9 @@ var JuegoHUD = (function () {
 
   /* ---------- estados para la escena ---------- */
   function estadoParte(p) {
-    var ab = A.disponible(p), cat = p === 'final' ? (A.JE().campana ? (A.campanaOk() ? 'virgen' : 'lampante') : null) : A.categoria(p);
+    var ab = faseAbierta(p), cat = p === 'final' ? (A.JE().campana ? (A.campanaOk() ? 'virgen' : 'lampante') : null) : A.categoria(p);
     if (p === 'final' && cat === 'virgen' && denominacion()) cat = 'virgen_extra';
-    return { fase: p, lugar: LUGAR[p], estado: !ab ? 'bloqueado' : cat ? 'superado' : 'disponible', categoria: cat, texto: !ab ? A.cerradaTxt(p) : cat ? CAT[cat] : 'Por jugar' };
+    return { fase: p, lugar: LUGAR[p], estado: !ab ? 'bloqueado' : cat ? 'superado' : 'disponible', pronto: porDescubrir(p), categoria: cat, texto: !ab ? cerradaTxt(p) : cat ? CAT[cat] : 'Por jugar' };
   }
   var ORDEN_CAT = { lampante: 0, virgen: 1, virgen_extra: 2 };
   function estadosEscena(est) {
@@ -9544,13 +9561,18 @@ var JuegoHUD = (function () {
     return out;
   }
   function faseDeLugar(l) {
-    var fs = FASES.filter(function (f) { return LUGAR[f] === l; }), ab = fs.filter(function (f) { return A.disponible(f); });
+    var fs = FASES.filter(function (f) { return LUGAR[f] === l; }), ab = fs.filter(function (f) { return faseAbierta(f); });
     return ab.filter(function (f) { return !A.JE().ult[f]; })[0] || ab[0] || fs[0] || null;
   }
   var montadaOk = false;
   function montada() { if (!montadaOk && tiene('montar')) { try { montadaOk = E3().montar(q('#jg-escena')) !== false; } catch (e) { montadaOk = false; } } return montadaOk; }
   function denominacion() { var c = {}; FASES.forEach(function (f) { c[f] = A.categoria(f); }); return Juego.denominacion(c, A.campanaOk()); }
 
+  /* las fases aún por descubrir, en una sola línea: lo que viene sin distraer de lo que toca ahora */
+  function prontoHTML(est) {
+    var ps = PARTES.filter(function (p) { return est[p].pronto; }); if (!ps.length) return '';
+    return '<div class="jg-pronto"><p><b>Se abren al jugar la anterior:</b> ' + ps.map(function (p) { return p === 'final' ? 'la campaña' : p + ' ' + esc(NOM[p]); }).join(', ') + '.</p><button type="button" class="lnk" data-acc="ver-todas">Ver todas las fases ahora</button></div>';
+  }
   /* ---------- el mapa de la cooperativa: mundo entero, fases en un panel flotante ---------- */
   function mapa() {
     pararReloj(); S.vista = 'mapa'; S.f = null; S.esperando = false; ponerClase('en-mapa'); cerrarInforme(); cerrarInicio();
@@ -9574,10 +9596,11 @@ var JuegoHUD = (function () {
     if (A.semana().length) q('#jg-eur').innerHTML = '<button type="button" class="jg-sem-b" data-acc="semana" aria-label="Ver mi semana"><span class="eur-k">' + (A.soloLectura() ? 'Su semana' : 'Mi semana') + '</span> <span data-sem-vivo>' + smE(Semana.gana(A.semana(), Semana.lunes(Date.now()), Date.now())) + '</span></button>';
     var pend = {}; smPendientes().forEach(function (x) { if (!x.cerrada) pend[x.f] = x.dia; });
     q('#jg-obj-t').textContent = 'Fases'; q('#jg-pill').textContent = jug + ' de 8';
-    q('#jg-obj').innerHTML = retrato(A.conf() ? 'Elige un lugar de la cooperativa. Cada uno es una fase: programa su estructura, juega el día con tu código y mira qué entrega a la siguiente.' : 'Elige un lugar de la cooperativa. Cada uno es una fase: decide la estructura, juega el día y mira qué entrega a la siguiente.') +
+    var empieza = !jug && PARTES.some(function (p) { return est[p].pronto; });
+    q('#jg-obj').innerHTML = retrato(empieza ? 'Empieza por la fase A: elige su estructura, juega el día y lee el informe. Al jugarla se abre el siguiente lugar de la cooperativa.' : A.conf() ? 'Elige un lugar de la cooperativa. Cada uno es una fase: programa su estructura, juega el día con tu código y mira qué entrega a la siguiente.' : 'Elige un lugar de la cooperativa. Cada uno es una fase: decide la estructura, juega el día y mira qué entrega a la siguiente.') +
       '<div class="jg-prog"><p><b>' + jug + ' de 8</b> fases jugadas · ' + ve + ' en virgen extra</p><span class="barra"><span style="width:' + (100 * jug / 8) + '%"></span></span></div>' +
-      '<ol class="jg-lista">' + PARTES.map(function (p) { var e = est[p]; return '<li class="li-' + e.estado + (p === sigF ? ' li-sig' : '') + '"><button type="button" data-ir="' + p + '"' + (e.estado === 'bloqueado' ? ' aria-disabled="true"' : '') + (p === sigF ? ' aria-current="step"' : '') + '><span class="li-m">' + (e.estado === 'bloqueado' ? CANDADO : e.categoria ? gota(e.categoria) : '<span class="lugar-l">' + (p === 'final' ? '★' : p) + '</span>') + '</span><span><b>' + (p === 'final' ? '' : p + '. ') + esc(p === 'final' ? NOM.final : REL_T[p]) + '</b><small>' + (p === sigF ? '<span class="li-sig-t">' + sigK + '</span>' : '') + (EST_F[p] ? EST_F[p] + ' · ' : '') + (pend[p] && !INVITADO ? '<span class="li-pierde">−' + smE(pend[p]) + ' al día</span>' : esc(e.texto)) + '</small></span></button></li>'; }).join('') + '</ol>' +
-      (A.modo() === 'plataforma' ? sesionHTML() : A.modo() === 'curso' ? '<form class="jg-codigo" id="jg-codigo-f"><label for="jg-codigo">Desbloquear con código</label><span class="fila"><input id="jg-codigo" autocomplete="off" spellcheck="false" placeholder="ALMAZARA-…"><button type="submit">Abrir</button></span><span class="nota" id="jg-codigo-msg" aria-live="polite"></span></form>' : /[?&]invitado=1(&|$)/.test(location.search) ? '<p class="nota jg-libre jg-invitado"><b>Entras como invitado.</b> Todas las fases están abiertas y la partida se guarda solo en este navegador, nunca en el servidor. <a href="index.html#jugar">Entrar con tu cuenta</a><br><a href="docente.html?demo=1#clase">Panel del profesorado (ejemplo)</a></p>' : '<p class="nota jg-libre">Modo libre: todas las fases abiertas. En el curso, el profesorado las abre por fecha o con el código de cada práctica.</p>');
+      '<ol class="jg-lista">' + PARTES.filter(function (p) { return !est[p].pronto; }).map(function (p) { var e = est[p]; return '<li class="li-' + e.estado + (p === sigF ? ' li-sig' : '') + '"><button type="button" data-ir="' + p + '"' + (e.estado === 'bloqueado' ? ' aria-disabled="true"' : '') + (p === sigF ? ' aria-current="step"' : '') + '><span class="li-m">' + (e.estado === 'bloqueado' ? CANDADO : e.categoria ? gota(e.categoria) : '<span class="lugar-l">' + (p === 'final' ? '★' : p) + '</span>') + '</span><span><b>' + (p === 'final' ? '' : p + '. ') + esc(p === 'final' ? NOM.final : REL_T[p]) + '</b><small>' + (p === sigF ? '<span class="li-sig-t">' + sigK + '</span>' : '') + (EST_F[p] ? EST_F[p] + ' · ' : '') + (pend[p] && !INVITADO ? '<span class="li-pierde">−' + smE(pend[p]) + ' al día</span>' : esc(e.texto)) + '</small></span></button></li>'; }).join('') + '</ol>' + prontoHTML(est) +
+      (A.modo() === 'plataforma' ? sesionHTML() : A.modo() === 'curso' ? '<form class="jg-codigo" id="jg-codigo-f"><label for="jg-codigo">Desbloquear con código</label><span class="fila"><input id="jg-codigo" autocomplete="off" spellcheck="false" placeholder="ALMAZARA-…"><button type="submit">Abrir</button></span><span class="nota" id="jg-codigo-msg" aria-live="polite"></span></form>' : /[?&]invitado=1(&|$)/.test(location.search) ? '<p class="nota jg-libre jg-invitado"><b>Entras como invitado.</b> No hay fechas de apertura y la partida se guarda solo en este navegador, nunca en el servidor. <a href="index.html#jugar">Entrar con tu cuenta</a><br><a href="docente.html?demo=1#clase">Panel del profesorado (ejemplo)</a></p>' : '<p class="nota jg-libre">Modo libre: sin fechas de apertura. En el curso, el profesorado las abre por fecha o con el código de cada práctica.</p>');
     q('#jg-mando').innerHTML = mandoMapa();
     q('#jg-bandeja').innerHTML = ''; q('#jg-ajustes').hidden = true; q('#jg-rx').hidden = true;
     marcarBotones(); margenes();
@@ -9618,7 +9641,7 @@ var JuegoHUD = (function () {
   var SM = { ini: 0, reloj: 0, anim: 0 }, DIAS_S = ['L', 'M', 'X', 'J', 'V', 'S', 'D'], DIAS_L = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], MES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   function smE(v) { return (v < 0 ? '−' : '') + nf(Math.abs(Math.round(v))) + ' €'; }
   function smMas(v) { return (v < 0 ? '−' : '+') + nf(Math.abs(Math.round(v))) + ' €'; }
-  function smK(v) { return nf(v >= 999500 ? v / 1e6 : v / 1000, v >= 999500 ? 1 : 0) + (v >= 999500 ? ' M' : ' k'); }
+  function smK(v) { var x = Math.abs(v); return x < 999.5 ? nf(v) + ' €' : nf(x >= 999500 ? v / 1e6 : v / 1000, x >= 999500 ? 1 : 0) + (x >= 999500 ? ' M' : ' k'); }
   function smDia(t) { var d = new Date(t); return DIAS_L[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' de ' + MES_L[d.getMonth()]; }
   function smHora(t) { var d = new Date(t), m = d.getMinutes(); return d.getHours() + ':' + (m < 10 ? '0' : '') + m; }
   function smPc(v) { return nf(100 * v) + ' %'; }
@@ -9647,7 +9670,10 @@ var JuegoHUD = (function () {
   /* en el mapa manda el reloj de verdad: fecha, hora y lo que lleva ganado la semana */
   var RELOJ = 0;
   function relojMapa() {
-    if (!J || J.hidden || S.vista !== 'mapa') return;
+    if (!J || J.hidden) return;
+    /* simulado el día, la fase sigue en tiempo real: la hora de verdad, no la del día resumido */
+    if (S.vista === 'fase' && S.fin) { var d0 = new Date(), m0 = d0.getMinutes(); q('#jg-fecha').textContent = 'Ahora · en tiempo real'; q('#jg-hora').textContent = (d0.getHours() < 10 ? '0' : '') + d0.getHours() + ':' + (m0 < 10 ? '0' : '') + m0; if (!RELOJ) RELOJ = setInterval(relojMapa, 1000); return; }
+    if (S.vista !== 'mapa') return;
     var d = new Date(), l = A.semana(), m = d.getMinutes(), est = A.soloLectura() ? ' · solo lectura' : INVITADO ? ' · invitado' : '';
     q('#jg-fecha').textContent = DIAS_L[(d.getDay() + 6) % 7].slice(0, 3) + '. ' + d.getDate() + ' ' + MES_L[d.getMonth()].slice(0, 3) + '.' + est;
     q('#jg-hora').textContent = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (m < 10 ? '0' : '') + m;
@@ -9660,7 +9686,9 @@ var JuegoHUD = (function () {
     var h = q('#jg-sem-tit'); if (h) h.focus({ preventScroll: true });
     clearInterval(SM.reloj); SM.reloj = setInterval(smTic, 1000);
   }
-  function smCerrar() { if (!smAbierta()) return; clearInterval(SM.reloj); clearTimeout(SM.anim); q('#jg-semana').hidden = true; J.classList.remove('con-semana'); marcarBotones(); var b = q('.jg-acc [data-acc="semana"]'); if (b) b.focus(); }
+  function smCerrar() { if (!smAbierta()) return; clearInterval(SM.reloj); clearTimeout(SM.anim); q('#jg-semana').hidden = true; J.classList.remove('con-semana'); marcarBotones(); focoA(['.jg-acc [data-acc="semana"]', '.jg-sem-b', '.jg-mas', '.jg-sig']); }
+  /* al cerrar una ventana, el foco vuelve a lo primero visible de la lista (nunca se queda en el fondo de la página) */
+  function focoA(l) { for (var i = 0; i < l.length; i++) { var x = [].filter.call(J.querySelectorAll(l[i]), function (e) { return e.getClientRects().length && !e.closest('[hidden]'); })[0]; if (x) { x.focus({ preventScroll: true }); return x; } } return null; }
   function smTic() { var y = q('#sm-perd'); if (y && smAbierta() && SM.ini === Semana.lunes(Date.now())) y.textContent = smE(smPerd(SM.ini, Date.now()).total); var x = q('#sm-total'); if (!x || !smAbierta()) return; var l = A.semana(); if (l.length && SM.ini === Semana.lunes(Date.now())) x.textContent = smE(Semana.gana(l, SM.ini, Date.now())); }
   /* barras de los siete días; la marca fina es lo que habrías ganado sin tocar el código */
   function smBarras(r) {
@@ -9879,6 +9907,7 @@ var JuegoHUD = (function () {
   function accInicio(p) {
     var cod = '<button type="button" class="pri ini-ejecutar" data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>', a = prActiva(p), fj = p !== 'final' && A.fijada(p, CARTAS[p].ctl);
     if (INVITADO && p === 'final' && !prLista(p)) return '<button type="button" class="pri" data-acc="empezar">Empezar la campaña</button><span>La campaña junta las cartas que elegiste en las ocho fases.</span>';
+    if (INVITADO && !fj && !prLista(p) && !manoVisible(p)) { var uso0 = CARTAS[p].c[A.JE().dec[p][CARTAS[p].ctl]]; return '<button type="button" class="pri" data-acc="empezar">Simular con «' + esc(uso0 ? uso0[0] : 'la carta de partida') + '»</button><span>Primero mira cómo trabaja la carta de partida durante un día. Después podrás elegir otras y comparar.</span>'; }
     if (INVITADO && !fj && !prLista(p)) { var uso = CARTAS[p].c[A.JE().dec[p][CARTAS[p].ctl]]; return '<button type="button" class="pri" data-acc="elegir">Elegir la carta</button><button type="button" data-acc="empezar">Simular con «' + esc(uso ? uso[0] : 'la carta en uso') + '»</button>' + (a && Guia[a.p] && a.estado !== 'otra' && puedeCod() ? '<button type="button" data-acc="codigo" data-pr="' + a.p + '">Programar mi código</button>' : '') + '<span>' + (p === 'D' ? 'Estas cartas deciden qué se muele primero; el índice de socios es tu Práctica 3 en C++ («Programar mi código»). ' : '') + 'Mira las cartas, piensa cuál cumplirá mejor el objetivo del panel izquierdo y púlsala: el día empieza solo. Después compara con otra.</span>'; }
     if (!fj && a && Guia[a.p] && !prLista(p) && a.estado !== 'otra' && puedeCod() && !A.soloLectura()) return '<button type="button" class="pri ini-ejecutar" data-acc="codigo" data-pr="' + a.p + '">' + ico(ICO_EJ) + 'Programar mi código</button><button type="button" data-acc="empezar">Explorar sin código</button>';
     if (!fj) return (prLista(p) ? cod + '<button type="button" data-acc="empezar">Empezar sin comparar</button>' : '<button type="button" class="pri" data-acc="empezar">Empezar la simulación</button>') + '<span>Las cartas son las estructuras posibles. Puedes cambiar durante la simulación.</span>';
@@ -9956,7 +9985,7 @@ var JuegoHUD = (function () {
   /* ---------- primera vez: recorrido guiado en cuatro pasos, sobre la propia interfaz ---------- */
   var CLAVE_TOUR = 'ed-juego-2627-recorrido';
   var TOUR = [
-    { vista: 'mapa', sel: '.jg-obj', t: 'Cada lugar es una fase', x: 'La cooperativa tiene ocho fases. En seis programas una estructura de las prácticas; en las otras dos eliges la mejor. Pulsa una en la escena o en esta lista.' },
+    { vista: 'mapa', sel: '.jg-obj', t: 'Cada lugar es una fase', x: 'La cooperativa tiene ocho fases, pero empiezas solo con la A. Cuando la juegas, se abre el siguiente lugar: así entiendes la dinámica antes de ver el resto.' },
     { vista: 'mapa', sel: '.jg-acc [data-acc="semana"]', t: 'Tu código trabaja toda la semana', x: 'Los días de la cooperativa son días reales: gana dinero también cuando cierras el juego. Cada día con una práctica sin hacer gana menos, y lo perdido no se recupera.' },
     { vista: 'mapa', sel: '.jg-acc [data-acc="ayuda"]', t: 'Empieza por la Práctica 1', x: 'En cada fase se explica qué hay que hacer y cómo. Escribe tu código en el móvil o en el ordenador, ejecútalo y mejóralo las veces que quieras. Con este botón repites la ayuda.' }
   ];
@@ -10011,9 +10040,21 @@ var JuegoHUD = (function () {
     return p === 'A' || A.fijada(p, CARTAS[p].ctl) || i < 2 || d[CARTAS[p].ctl] === v || (probadas[p] && probadas[p][lst[i - 1]]) || A.JE().sup[p];
   }
   function probar(p) { probadas[p] = probadas[p] || {}; probadas[p][A.JE().dec[p][CARTAS[p].ctl]] = 1; guardarProbadas(); }
+  /* las cartas se eligen cuando ya hay una implementada: antes solo se ve la carta en uso y el camino para programarla.
+     Como invitado no hay código: la mano aparece después de jugar la fase una vez con la carta de partida */
+  function manoVisible(p) {
+    if (p === 'final' || A.soloLectura() || A.fijada(p, CARTAS[p].ctl)) return true;
+    if (!INVITADO && !hechaPr(p)) return false;
+    var conPr = !INVITADO && puedeCod() && practicasDe(p).some(function (x) { return Guia[x]; });
+    return conPr || !!A.JE().ult[p];
+  }
+  function manoAviso(p) {
+    if (!INVITADO && !hechaPr(p)) { var pr = prDe(p); return '<div class="mano-aviso"><p><b>Primero, tu código.</b> Las otras cartas se abren cuando programes tu Práctica ' + pr.slice(1) + '. Mientras, juega el día con la carta de partida.</p>' + (puedeCod() ? '<button type="button" class="pri" data-acc="codigo" data-pr="' + pr + '">Programar mi código</button>' : '') + '</div>'; }
+    return '<div class="mano-aviso"><p><b>Primero, mira cómo trabaja.</b> Juega el día con la carta de partida; después podrás elegir otras y comparar.</p></div>';
+  }
   function pintarBandeja() {
     var p = S.f, b = q('#jg-bandeja'), aj = q('#jg-ajustes');
-    if (p !== 'final') { var hp = hechaPr(p); if (hp && S.cerr === p) setTimeout(function () { aviso('Ya puedes cambiar de estructura en las cartas y ver cómo cambia lo que gana la almazara.', 6000); }, 600); S.cerr = hp ? null : p; }
+    if (p !== 'final') { var mv = manoVisible(p); if (mv && S.manoOculta === p) setTimeout(function () { aviso('Ya puedes elegir otras cartas y comparar cuánto gana la almazara con cada una.', 6000); }, 600); S.manoOculta = mv ? null : p; }
     if (p === 'final') {
       b.innerHTML = '<div class="mano mano-final" role="list" aria-label="Tus cartas en las ocho fases">' + FASES.map(function (f, i) { var c = CARTAS[f], v = A.JE().dec[f][c.ctl], cat = A.categoria(f); return '<button type="button" role="listitem" class="carta carta-mini" data-ir="' + f + '" style="' + abanico(i, 8) + '">' + cabecera(f, v) + '<span class="c-letra">' + f + '</span>' + figura(f, v) + '<span class="c-tit">' + esc(c.c[v][0]) + '</span><span class="c-cat">' + gota(cat) + (cat ? CAT[cat] : 'Sin jugar') + '</span></button>'; }).join('') + '</div>';
       aj.hidden = true; return;
@@ -10021,11 +10062,12 @@ var JuegoHUD = (function () {
     var C = CARTAS[p], d = A.JE().dec[p], ctl = Juego.DECISIONES[p].filter(function (c) { return c.id === C.ctl; })[0], opt = ctl.op.map(function (o) { return o[0]; }), fj = A.fijada(p, C.ctl);
     b.innerHTML = '<div class="mano' + (fj ? ' mano-fija' : '') + '" role="radiogroup" aria-label="' + esc(ctl.etq) + '">' + opt.map(function (v, i) {
       var k = C.c[v], ab = abierta(p, v, i), sel = d[C.ctl] === v;
+      if (!sel && !manoVisible(p)) return '';
       if (!ab) return '<button type="button" class="carta cerrada" role="radio" aria-checked="false" aria-disabled="true" data-carta="' + v + '" style="' + abanico(i, opt.length) + '"><span class="c-dorso">' + CANDADO + '<span>' + (hechaPr(p) ? 'Se abre al probar «' + esc(C.c[opt[i - 1]][0]) + '»' : 'Se abre con tu Práctica ' + prDe(p).slice(1)) + '</span></span><span class="sr">' + esc(k[0]) + ', bloqueada</span></button>';
       if (fj && !sel) return '<button type="button" class="carta consulta" role="radio" aria-checked="false" aria-disabled="true" data-consulta="' + v + '" title="' + esc(k[2]) + '" aria-description="Solo para consultar: la estructura la fija el profesorado. ' + esc(k[1] + '. ' + k[2]) + '" style="' + abanico(i, opt.length) + '">' + cabecera(p, v) + figura(p, v) + '<span class="c-tit">' + esc(k[0]) + '</span><span class="c-coste">' + esc(k[1]) + '</span><span class="c-ej">' + esc(k[2]) + '</span></button>';
       return '<button type="button" class="carta' + (sel ? ' elegida' : '') + '" role="radio" aria-checked="' + sel + '" data-carta="' + v + '" title="' + esc(k[2]) + '" aria-description="' + esc(k[1] + '. ' + k[2]) + '" style="' + abanico(i, opt.length) + '">' + (sel ? fj ? '<span class="c-uso c-prof">' + CANDADO + 'Configuración del profesorado</span>' : '<span class="c-uso">En uso</span>' : '') +
         cabecera(p, v) + figura(p, v) + '<span class="c-tit">' + esc(k[0]) + '</span><span class="c-coste">' + esc(k[1]) + '</span><span class="c-ej">' + esc(k[2]) + '</span></button>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' + (manoVisible(p) ? '' : manoAviso(p));
     margenes();
     var pa = parametros(p, d), pr = practicaHTML(p); aj.hidden = !pa && !pr; aj.innerHTML = pa || pr ? '<button type="button" class="aj-t" data-acc="ajustes" aria-expanded="' + !J.classList.contains('aj-plegado') + '" aria-controls="jg-aj-c">' + 'Ajustes<span class="aj-n"> · Carta: ' + esc(C.c[d[C.ctl]][0]) + '</span><svg class="pl-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5l3-3 3 3"/></svg></button><div class="aj-c" id="jg-aj-c">' + pa + pr + '</div>' : '';
   }
@@ -10041,7 +10083,7 @@ var JuegoHUD = (function () {
     evMontar();
     var cm = document.querySelector('.cab-modo'); if (cm) cm.remove();
     var pn = document.querySelector('.port-jugar .nota'); if (pn) pn.textContent = A.soloLectura() ? 'Partida en solo lectura.' : 'Tu partida se guarda en la UJA; el profesorado abre cada fase.';
-    if (J && !J.hidden) { if (S.vista === 'fase' && S.f && A.disponible(S.f)) { pintarBandeja(); arrancarDia(true); } else ruta(); }
+    if (J && !J.hidden) { if (S.vista === 'fase' && S.f && faseAbierta(S.f)) { pintarBandeja(); arrancarDia(true); } else ruta(); }
   }
   function validarMia(p, texto) {
     var r = A.cargarPractica(texto);
@@ -10099,8 +10141,8 @@ var JuegoHUD = (function () {
   function nomCorto(p) { return String(Juego.PRACTICA_NOM[p]).split(' · ')[0]; }
   function iniGuia(f) {
     var a = prActiva(f), g = a && Guia[a.p]; if (!g) return '';
-    if (INVITADO && !prLista(f) && FASES.some(function (x) { return A.JE().ult[x]; })) return '<section class="ini-gu" aria-label="Cómo se juega"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><p class="nota">Como en las fases anteriores: elige una carta, juega el día y compara con otra.</p></section>';
-    if (INVITADO && !prLista(f)) return '<section class="ini-gu" aria-label="Cómo se juega"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><ol class="gu-3"><li><b>Elige</b><span>Cada carta es una estructura de datos o un algoritmo.</span></li><li><b>Juega</b><span>La simulación resume un día entero en menos de un minuto.</span></li><li><b>Compara</b><span>Cambia de carta y mira cuál da mejor resultado.</span></li></ol><p class="nota">En clase, cada estudiante abre estas cartas con su propio código en C++. Como invitado ya las tienes abiertas, y también puedes programar.</p></section>';
+    if (INVITADO && !prLista(f) && FASES.some(function (x) { return A.JE().ult[x]; })) return '<section class="ini-gu" aria-label="Cómo se juega"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><p class="nota">Como en las fases anteriores: juega el día, lee el informe y compara con otra carta.</p></section>';
+    if (INVITADO && !prLista(f)) return '<section class="ini-gu" aria-label="Cómo se juega"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><ol class="gu-3"><li><b>Juega</b><span>La simulación resume un día entero en menos de un minuto.</span></li><li><b>Lee el informe</b><span>Te dice qué condición del objetivo se cumple y cuál falla.</span></li><li><b>Compara</b><span>Después se abren las demás cartas: cada una es otra estructura de datos.</span></li></ol><p class="nota">En clase, cada estudiante abre las cartas con su propio código en C++. Como invitado se abren al jugar la fase una vez.</p></section>';
     return '<section class="ini-gu" aria-label="Tu encargo"><p class="gu-q"><b>' + g.tit + '.</b> ' + g.que + '</p><ol class="gu-3">' + (a.estado === 'lista' ? '<li class="gu-ok"><b>Programa: hecho</b><span>Tu ' + esc(nomCorto(a.p)) + ' ya funciona. Si la mejoras, gasta menos operaciones.</span></li>' : '<li><b>Programa</b><span>Completa lo que falta en la ' + esc(nomCorto(a.p)) + '. Está marcado con <code>TODO</code>.</span></li>') + '<li><b>Ejecuta</b><span>La simulación resume un día entero con tu código.</span></li><li><b>Compite</b><span>Iguala a la referencia y consigue las tres aceitunas.</span></li></ol>' + guiaHTML(a.p, false).replace('Qué hay que hacer y cómo', 'Cómo hacerlo, paso a paso') + prepHTML() + '</section>';
   }
   /* con unas 40 personas en el aula, mejor bajar el compilador antes: una sola vez y con buena conexión */
@@ -10367,7 +10409,7 @@ var JuegoHUD = (function () {
   function desdeMin(tm) { var f = S.f, x = tm; if (f === 'E') return (x - 540) / 60; if (f === 'F') return (x - 480) / 60; if (f === 'G') return (x - 540) / 12; if (f === 'H') return (x - 540) / 1.5; return x / 60; }
   function pararReloj() { if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; }
   function bucle(ahora) {
-    var dt = Math.min(0.1, (ahora - S.last) / 1000); S.last = ahora;
+    var dt = Math.min(1, (ahora - S.last) / 1000); S.last = ahora; /* la cuenta atrás es de tiempo real aunque el equipo vaya lento */
     if (!S.pausa && !S.fin && performance.now() - S.extT > 400) S.t = Math.min(S.t1, S.t + (S.t1 - S.t0) * dt * S.vel / DUR);
     marcaVivo(); tic();
     if (S.t >= S.t1 && !S.fin) { finDia(); return; }
@@ -10386,15 +10428,18 @@ var JuegoHUD = (function () {
   }
   /* cuenta atrás de la partida */
   function cuenta(p) {
-    var c = q('#jg-cuenta'); if (!c) return; var on = !S.esperando && !S.fin, n = Math.ceil(DUR * (1 - p)); c.hidden = !on; var sl = q('#jg-saltar'); if (sl) sl.hidden = !on || !!S.cmp; if (!on) return;
+    var c = q('#jg-cuenta'); if (!c) return; var on = !S.esperando && !S.fin, n = Math.ceil(DUR * (1 - p) / Math.max(0.25, S.vel || 1)); c.hidden = !on; var sl = q('#jg-saltar'); if (sl) sl.hidden = !on || !!S.cmp; if (!on) return;
     var t = Math.floor(n / 60) + ':' + (n % 60 < 10 ? '0' : '') + n % 60; if (c.lastChild.textContent !== t) c.lastChild.textContent = t; J.classList.toggle('apura', n <= 10);
   }
   var DIAS_DIC = ['Día 1 de 3 · empieza el pico: 4.000 lotes al día', 'Día 2 de 3 · el pico en lo más alto', 'Día 3 de 3 · último día de la auditoría', 'Día 4 · la molienda se alarga fuera del pico'];
   function reloj() {
+    if (S.fin && S.vista === 'fase') { relojMapa(); return; }
     var f = S.f, tm = A.enMin(f === 'final' ? 'campana' : f, S.t), dia = Math.floor(tm / 1440), h = Math.floor(tm % 1440 / 60), m = Math.floor(tm % 60);
     q('#jg-fecha').textContent = A.fechaCorta(Juego.ESCENA[f]) + (f === 'C' || f === 'D' ? (dia < 3 ? ' · día ' + (dia + 1) : ' · se vacía el patio') : f === 'final' ? (dia < 3 ? ' · día ' + (dia + 1) + ' de 3' : ' · día ' + (dia + 1) + ', fuera del pico') : '');
     if (f === 'final' && !S.esperando && !S.fin && S.diaAnt !== dia) { var primero = S.diaAnt == null; S.diaAnt = dia; if (!primero || dia === 0) aviso(DIAS_DIC[Math.min(dia, 3)]); J.setAttribute('data-dia', String(Math.min(dia, 3) + 1)); }
-    q('#jg-hora').textContent = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    /* no se muestra una hora que corre deprisa: arriba solo cuenta el tiempo real que queda (cuenta()) */
+    q('#jg-hora').textContent = '';
+    var fe = q('#jg-fecha'); fe.textContent += S.esperando ? ' · el día dura ' + Math.round(DUR / Math.max(0.25, S.vel || 1)) + ' s' : '';
   }
   /* cifras en vivo: operaciones y euros crecen con el día; espera y calidad, con los lotes ya pesados y molidos */
   function cuadroFinal() { return S.f === 'final' ? S.camp.cuadro : S.R[S.f].cuadro; }
@@ -10442,12 +10487,14 @@ var JuegoHUD = (function () {
   /* ---------- fin del día: informe centrado con la categoría y las cifras que ruedan ---------- */
   function finDia() {
     cerrarPop(); clearTimeout(avisoT); q('#jg-aviso').hidden = true; pararReloj(); S.fin = true; S.t = S.t1; tic(); marcaVivo(); J.classList.remove('apura');
+    if (p !== 'final' && S.manoOculta === p && manoVisible(p)) pintarBandeja();
+    var vv = llama('enVivo', true); relojMapa(); S.vivoTxt = !vv ? '' : vv.estado === 'abierta' ? 'Ya en tiempo real: la cooperativa trabaja ahora con tu estructura.' : vv.estado === 'antes' ? 'Ya en tiempo real: la cooperativa abre a las ' + vv.abre + '.' : 'Ya en tiempo real: la jornada terminó a las ' + vv.cierra + '; mañana vuelve a empezar.';
     var p = S.f, cat, txt;
     if (p === 'final') { cat = S.camp.objetivo.ok ? (denominacion() ? 'virgen_extra' : 'virgen') : 'lampante'; txt = S.camp.objetivo.texto; }
     else { cat = A.categoria(p); txt = S.R[p].objetivo.texto; }
     var nombre = p === 'final' && cat === 'virgen_extra' ? 'Denominación de origen' : CAT[cat];
     var est = q('#jg-est'); if (est) est.innerHTML = gota(cat) + ' <b>' + nombre + '</b>';
-    var pt = q('#jg-prog-t'); if (pt) pt.textContent = 'Simulación terminada';
+    var pt = q('#jg-prog-t'); if (pt) { pt.textContent = S.vivoTxt ? 'Día simulado · ahora, en tiempo real' : 'Simulación terminada'; pt.title = S.vivoTxt || ''; }
     if (cat !== 'lampante') { llama('celebrar', p === 'final' ? 'final' : p, cat); campana(cat); }
     if (S.cmp && p !== 'final') A.registrarEjecucion({ p: S.cmp.p, f: p, fecha: Date.now(), k: S.cmp.k, ops: Math.round(S.cmp.mine.ops), opsRef: Math.round(S.cmp.ref.ops), cat: cat, catRef: S.cmp.catRef, ms: S.cmp.ms || null });
     informe(p, cat, nombre, txt); marcarBotones();
@@ -10625,7 +10672,7 @@ var JuegoHUD = (function () {
   function informe(p, cat, nombre, txt) {
     var ord = { nada: 0, lampante: 0, virgen: 1 }, peor = p === 'final' && !A.soloLectura() ? FASES.filter(function (f) { return A.categoria(f) !== 'virgen_extra' && A.disponible(f); }).sort(function (a, b) { return (ord[A.categoria(a)] || 0) - (ord[A.categoria(b)] || 0); })[0] : null;
     var lc = cartasDia(p), paso = pasoInforme(p, cat, lc), cnd = p === 'final' ? S.camp && S.camp.objetivo && S.camp.objetivo.conds : S.R && S.R[p] && S.R[p].objetivo && S.R[p].objetivo.conds;
-    var box = q('#jg-informe'), i = PARTES.indexOf(p), sig = PARTES[i + 1], sigAb = sig && A.disponible(sig), cif = p === 'final' ? null : A.cifraClave(p, S.R), c = cuadroFinal();
+    var box = q('#jg-informe'), i = PARTES.indexOf(p), sig = PARTES[i + 1], sigAb = sig && faseAbierta(sig), cif = p === 'final' ? null : A.cifraClave(p, S.R), c = cuadroFinal();
     /* si todo sale igual que la campaña pasada, se dice una vez y no en cada indicador */
     var igualP = p !== 'final' && S.base && IND.every(function (I) { var v = c[I[0]], bv = S.base[I[0]]; return v == null || bv == null || fmt(I[0], v) === fmt(I[0], bv); });
     var sector = p === 'final' ? null : pagina(p).querySelector('.sector');
@@ -10642,7 +10689,7 @@ var JuegoHUD = (function () {
       (S.cmp && p !== 'final' ? '</details>' : '') +
       '<p class="inf-acc">' + (mejora ? '<button type="button" class="pri" data-acc="codigo" data-pr="' + S.cmp.p + '">' + ico(ICO_EJ) + 'Mejorar mi código</button>' : '') + (paso ? paso.b : '') + (sig ? '<button type="button"' + (mejora || paso ? '' : ' class="pri"') + ' data-ir="' + sig + '"' + (sigAb ? '' : ' aria-disabled="true"') + '>' + (sigAb ? 'Siguiente: ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) : 'La ' + (sig === 'final' ? 'campaña' : 'fase ' + sig) + ' está cerrada') + '</button>' : (peor ? '<button type="button" class="pri" data-ir="' + peor + '">Mejorar la fase ' + peor + '</button>' : '') + '<a class="boton' + (peor ? '' : ' pri') + '" href="#epilogo" data-salir>Ir al epílogo</a>') +
       (p !== 'final' && prLista(p) && !S.cmp ? '<button type="button"' + (A.fijada(p, CARTAS[p].ctl) ? ' class="pri"' : '') + ' data-acc="ejecutar">' + ico(ICO_EJ) + 'Ejecutar con mi código</button>' : '') + (otraE ? '<button type="button" data-acc="otra-carta">Probar otra estructura</button>' : '') + (paso ? '' : '<button type="button" data-acc="repetir">' + (S.cmp ? 'Ejecutar otra vez' : 'Repetir la simulación') + '</button>') + '<button type="button" data-acc="mapa">Volver al mapa</button></p>' +
-      (sig && !sigAb ? '<p class="nota">' + esc(A.cerradaTxt(sig)) + '</p>' : '');
+      (sig && !sigAb ? '<p class="nota">' + esc(cerradaTxt(sig)) + '</p>' : '');
     pliegue(box, (p === 'final' ? 'Campaña' : 'Fase ' + p) + ' · informe: ' + nombre); box.hidden = false; S.informe = true; J.classList.add('con-informe');
     rodar(box);
     var b = box.querySelector('.inf-acc [data-acc="ejecutar"].pri, .inf-acc .pri, .inf-acc button'); if (b && !enCajon()) b.focus({ preventScroll: true });
@@ -10760,7 +10807,7 @@ var JuegoHUD = (function () {
   function evEjecutar() { if (S.vista === 'fase' && prLista(S.f) && (!EC.p || EC.p === 'P0' || prActiva(S.f).p === EC.p)) ejecutar(); else if (S.vista === 'fase' && S.esperando) empezar(); /* sin su código, el día corre con la referencia: evAviso() lo dice */ }
   function evIr(p) {
     var f = Juego.PRACTICAS[p]; EC.p = p;
-    if (S.f !== f && A.disponible(f)) { irA(f); return; } /* fase() llama a evFase() */
+    if (S.f !== f && faseAbierta(f)) { irA(f); return; } /* fase() llama a evFase() */
     evPintar(); if (S.f === f && !S.cmp) evEjecutar();
   }
   function evCabecera() {
@@ -10832,7 +10879,7 @@ var JuegoHUD = (function () {
   function ejIr(n) { var c = ejDe(n); if (!c) return; otraPersona(c.id, function (ok) { if (ok) { ejPintar(c); ejArrancar(c); var b = EJ.querySelector('[data-ej="' + n + '"]'); if (b) b.focus({ preventScroll: true }); } }); }
   /* con una ejecución válida, el día corre con su código; sin ella, la escena se queda quieta y la ficha dice por qué */
   function ejArrancar(c) {
-    if (S.vista !== 'fase' || S.f !== c.f) { if (A.disponible(c.f)) irA(c.f); return; }
+    if (S.vista !== 'fase' || S.f !== c.f) { if (faseAbierta(c.f)) irA(c.f); return; }
     if (prLista(S.f)) ejecutar(); else { S.cmp = null; S.esperando = true; cerrarInforme(); arrancarDia(false); cerrarInicio(); }
   }
   function ejPintar(c) {
@@ -10892,7 +10939,7 @@ var JuegoHUD = (function () {
     if (J.classList.contains('menu-abierto') && !e.target.closest('.jg-mas')) menuMovil(false);
     var b = e.target.closest('button,a'); if (!b || !J.contains(b)) return;
     var cs = b.getAttribute('data-consulta'); if (cs) { var kc = CARTAS[S.f].c[cs], ku = CARTAS[S.f].c[A.JE().dec[S.f][CARTAS[S.f].ctl]]; aviso(kc[0] + ' · ' + kc[1] + '. Para consultar: en el curso se trabaja con «' + ku[0] + '»'); q('#jg-vivo').textContent = kc[0] + ': ' + kc[2] + ' No se puede activar: la configuración la fija el profesorado.'; return; }
-    if (b.getAttribute('aria-disabled') === 'true') { e.preventDefault(); var ir2 = b.getAttribute('data-ir'); if (ir2) q('#jg-vivo').textContent = A.cerradaTxt(ir2); return; }
+    if (b.getAttribute('aria-disabled') === 'true') { e.preventDefault(); var ir2 = b.getAttribute('data-ir'); if (ir2) q('#jg-vivo').textContent = cerradaTxt(ir2); return; }
     if (b.hasAttribute('data-salir')) { cerrarJuego(); return; }
     if (b.hasAttribute('data-manual-ir')) { e.preventDefault(); abrirManual(b.getAttribute('data-manual-ir')); return; }
     var pl = b.getAttribute('data-plegar'); if (pl) { var o = J.classList.toggle(pl + '-plegado'); b.setAttribute('aria-expanded', String(!o)); if (!o && MOVIL.matches) plegarUno(pl === 'obj' ? 'mando' : 'obj'); margenes(); return; }
@@ -10929,6 +10976,7 @@ var JuegoHUD = (function () {
       case 'mas': menuMovil(!J.classList.contains('menu-abierto')); return;
       case 'mis': misAbrir(); break;
       case 'semana': smAbierta() ? smCerrar() : smAbrir(); break;
+      case 'ver-todas': verTodas(); mapa(); aviso('Todas las fases a la vista'); break;
       case 'copia-guardar': copiaMsg(A.copiaGuardar() ? 'Copia guardada en tus descargas.' : 'Este navegador no deja guardar la copia.'); break;
       case 'copia-abrir': copiaElegir(); break;
       case 'copia-si': if (COPIA) try { COPIA.aplicar(); } catch (e) { copiaMsg('Este navegador no deja guardar la copia.'); } break;
@@ -10974,7 +11022,7 @@ var JuegoHUD = (function () {
     if (k === '?' && !/INPUT|SELECT|TEXTAREA/.test(t.tagName)) { e.preventDefault(); tourAbrir(); return; }
     if (k === 'Escape' && !S.manual && !J.classList.contains('aj-plegado') && MOVIL.matches) { e.preventDefault(); e.stopPropagation(); J.classList.add('aj-plegado'); return; }
     if (k === 'Escape' && !S.manual && !S.informe && llama('cerrarFicha')) { e.preventDefault(); e.stopPropagation(); return; }
-    if (k === 'Escape') { e.stopPropagation(); e.preventDefault(); if (S.manual) cerrarManual(); else if (S.informe) cerrarInforme(); else if (S.vista === 'fase') irA(null); else cerrarJuego(); return; }
+    if (k === 'Escape') { e.stopPropagation(); e.preventDefault(); if (S.manual) cerrarManual(); else if (S.informe) { cerrarInforme(); focoA(['[data-acc="pausa"]', '.jg-mano .carta.elegida', '.jg-mas', '.jg-acc button']); } else if (S.vista === 'fase') irA(null); else cerrarJuego(); return; }
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || t.isContentEditable) return;
     if (S.manual && $('hoja').contains(t)) return;
     var hecho = true, camara = S.vista === 'fase' && !S.manual && !J.classList.contains('con-inicio') && !S.informe && !(t.closest && t.closest('.mano, .panel')) && { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], '+': 0.8, '-': 1.25, '0': 1 }[k];
@@ -10991,7 +11039,7 @@ var JuegoHUD = (function () {
     document.querySelectorAll('[data-page]').forEach(function (pg) { pg.hidden = false; });
     document.body.insertBefore(el('<p class="manual-barra"><b>Manual de O(livo)</b> <button type="button" onclick="window.print()">Imprimir</button> <a href="index.html">Volver al juego</a></p>'), document.body.firstChild);
   }
-  function lugarCb(lugar) { var f = faseDeLugar(lugar); if (f && A.disponible(f)) irA(f); else if (f) q('#jg-vivo').textContent = A.cerradaTxt(f); }
+  function lugarCb(lugar) { var f = faseDeLugar(lugar); if (f && faseAbierta(f)) irA(f); else if (f) q('#jg-vivo').textContent = cerradaTxt(f); }
   function escenaListaSilenciosa() { montada(); if (tiene('onLugar') && !S.lugarOk) { S.lugarOk = true; llama('onLugar', lugarCb); } }
   function escenaLista() { if (!J || J.hidden) return; escenaListaSilenciosa(); if (S.vista === 'fase') { arrancarDia(false); } else if (S.vista === 'mapa') mapa(); }
   function init() {
@@ -10999,8 +11047,8 @@ var JuegoHUD = (function () {
     montar();
     if ((!location.hash || location.hash === '#') && !/[?&](ver|demo|ejemplo|evaluar|clase)=/.test(location.search)) { try { history.replaceState(null, '', location.pathname + location.search + '#jugar'); } catch (e) { /* visor sin historial */ } }
     var ps = $('port-seguir');
-    if (ps) ps.insertAdjacentHTML('beforebegin', '<p class="port-jugar"><a class="boton pri boton-jugar" href="#jugar">Jugar la campaña</a> <span class="nota">' + (A.modo() === 'curso' ? 'Modo curso: el profesorado abre cada fase.' : 'Modo libre: todas las fases abiertas.') + '</span></p>');
-    var cab = document.querySelector('.cab-dcha'); if (cab && A.modo() === 'libre') cab.insertAdjacentHTML('afterbegin', '<span class="cab-modo">Modo libre: todas las fases abiertas · </span>');
+    if (ps) ps.insertAdjacentHTML('beforebegin', '<p class="port-jugar"><a class="boton pri boton-jugar" href="#jugar">Jugar la campaña</a> <span class="nota">' + (A.modo() === 'curso' ? 'Modo curso: el profesorado abre cada fase.' : 'Modo libre: sin fechas de apertura.') + '</span></p>');
+    var cab = document.querySelector('.cab-dcha'); if (cab && A.modo() === 'libre') cab.insertAdjacentHTML('afterbegin', '<span class="cab-modo">Modo libre: sin fechas de apertura · </span>');
     A.cargarCurso(function () { if (S.vista === 'mapa') mapa(); });
     ruta();
   }
@@ -11469,6 +11517,6 @@ arrancarPlataforma(window, { omitir: JuegoUI.api.Almacen.tipo !== 'local' || /[?
 }
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="escena3d.js?v=201226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
+<script type="module" src="escena3d.js?v=221226" onload="window.JuegoUI && JuegoUI.escenaLista(); window.JuegoHUD && JuegoHUD.escenaLista()"></script>
 </body>
 </html>

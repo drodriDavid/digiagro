@@ -2593,7 +2593,7 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 @keyframes ini-pop{from{opacity:0}to{opacity:1}}
 .ini-voz{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;margin:12px 0}.ini-voz p{margin:0;font-size:16px;line-height:1.45}.ini-voz p b{display:block;font-size:14px;color:#6b5a2e}
 .ini-av{width:44px;height:44px;border-radius:50%;background:#2f5e2f;color:#fff;display:grid;place-items:center;font:700 14px 'Source Sans 3',sans-serif}
-.ini-din{background:#e6efd8;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px;line-height:1.45}.ini-din .ini-k{display:block}
+.ini-din{background:#e6efd8;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px;line-height:1.45}.ini-din .ini-k{display:block}.ini-trc{display:block;margin-top:4px}
 .ini-vuelve{margin:6px 0 0;text-align:center}.ini-vuelve .lnk{background:none;border:0;box-shadow:none;color:#5a5242;text-decoration:underline;font-size:14px;padding:4px}
 .jg-pop{position:absolute;z-index:47;right:84px;top:90px;width:min(380px,calc(100% - 24px));padding:12px 14px 12px!important;animation:ini-pop .25s ease-out}.jg-pop[hidden]{display:none}
 .jg-pop .ini-voz{margin:0 18px 0 0}.jg-pop .ini-voz p{font-size:15px}.pop-acc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 56px}.pop-acc button{font-size:14px;padding:6px 12px}
@@ -2628,6 +2628,13 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .inf-cta th:first-child,.inf-cta tbody th{text-align:left}.inf-cta thead th{font-weight:700;font-size:13px;color:#5a5242}
 .inf-cta .cta-g th,.inf-cta .cta-g td{font-weight:700;border-bottom:0;border-top:2px solid rgba(61,52,36,.35)}
 .inf-din>p{margin:0}
+.trc{margin:10px 0;padding:12px 14px;border-radius:12px;background:#fbf6e6;border:1px solid rgba(61,52,36,.15)}.trc p{margin:0}
+.trc-g{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.trc-g span{font-size:14px;color:#5a5242}.trc-g b{font-size:28px;line-height:1.1;color:#2f4a14;font-variant-numeric:tabular-nums}.trc-g small{flex-basis:100%;font-size:14px;color:#5a5242}
+.trc-f{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:10px 0 4px;max-width:420px}
+.trc-i{display:inline-block;aspect-ratio:4/3;min-width:12px;border-radius:3px 6px 2px 2px;background:#4f7a28;-webkit-mask:var(--trc) center/contain no-repeat;mask:var(--trc) center/contain no-repeat}.trc-f .trc-i{min-width:0;width:100%}.trc-i.no{background:#b5562b}.trc-i.fuera{background:#b9b0a0}
+.trc{--trc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M3 4h7l2 4h8a2 2 0 0 1 2 2v3H2V6a2 2 0 0 1 1-2z'/%3E%3Ccircle cx='7' cy='14' r='4'/%3E%3Ccircle cx='19' cy='15' r='3'/%3E%3C/svg%3E")}
+.trc-l{font-size:13px;color:#5a5242;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.trc-k{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.trc-l .trc-i{width:16px;min-width:16px}.trc-t{font-size:15px;line-height:1.45;margin-top:6px!important}
+@media (max-width:700px){.trc{padding:10px}.trc-g b{font-size:24px}.trc-f{gap:2px}.trc-t{font-size:14px}}
 /* móvil: todas las cartas a la vista, sin desplazarse ni cortarse */
 @media (max-width:700px){
   .jg-mano .mano:not(.mano-final){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible!important;gap:6px!important;padding:26px 8px 6px!important;scroll-snap-type:none}
@@ -9880,8 +9887,9 @@ var JuegoHUD = (function () {
   function enJuegoHTML(p) {
     var a = p !== 'final' && prActiva(p), eu = a && Guia[a.p] ? A.gDia() / Semana.PR.length : 0; if (!eu) return condHTML();
     var E = econ(a.estado === 'lista' ? a.k : null, a.estado === 'lista' ? a.vt : 1, a.p), u = E.euYo; eu = E.euR;
-    if (E.carga > 1) return condHTML() + '<p class="ini-din"><span class="ini-k">Lo que se juega la almazara</span>' + (a.estado === 'lista' ? 'Con tu código, la almazara asume hoy el ' + Math.round(100 * Math.min(1, E.fY)) + ' % del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b>; con uno como el de la referencia asumiría el ' + Math.round(100 * Math.min(1, E.fR)) + ' % y ganaría <b>' + nf(eu) + ' €</b>.' : 'Con el sistema antiguo, la almazara asume hoy el ' + Math.round(100 * Math.min(1, E.fY)) + ' % del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b>. Con un código como el de la referencia: <b>' + nf(eu) + ' €</b>.') + '</p>';
-    return condHTML() + '<p class="ini-din"><span class="ini-k">Lo que se juega la almazara</span>' + (a.estado === 'lista' ? 'Con tu código, la almazara gana con este proceso <b>' + nf(u) + ' € al día</b>' + (u < eu * 0.99 ? '; con uno como el de la referencia, <b>' + nf(Math.round(eu)) + ' €</b>.' : ', lo mismo que la referencia.') : 'Con el sistema antiguo, la almazara solo asume parte del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b> (ingresos menos costes). Con un buen código lo asumiría todo: <b>' + nf(Math.round(eu)) + ' €</b>.') + '</p>';
+    var T = tractores({ p: a.p, fY: E.fY, fR: E.fR }), trc = ' <span class="ini-trc">Llegan ' + nf(T.n) + ' ' + T.nom + ' al día; lo eficiente es que entren ' + (T.ef < T.n ? nf(T.ef) : 'todos') + '. ' + (a.estado === 'lista' ? 'Con tu código entran ' : 'Ahora entran ') + nf(T.yo) + '.</span>';
+    if (E.carga > 1) return condHTML() + '<p class="ini-din"><span class="ini-k">Lo que se juega la almazara</span>' + (a.estado === 'lista' ? 'Con tu código, la almazara asume hoy el ' + Math.round(100 * Math.min(1, E.fY)) + ' % del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b>; con uno como el de la referencia asumiría el ' + Math.round(100 * Math.min(1, E.fR)) + ' % y ganaría <b>' + nf(eu) + ' €</b>.' : 'Con el sistema antiguo, la almazara asume hoy el ' + Math.round(100 * Math.min(1, E.fY)) + ' % del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b>. Con un código como el de la referencia: <b>' + nf(eu) + ' €</b>.') + trc + '</p>';
+    return condHTML() + '<p class="ini-din"><span class="ini-k">Lo que se juega la almazara</span>' + (a.estado === 'lista' ? 'Con tu código, la almazara gana con este proceso <b>' + nf(u) + ' € al día</b>' + (u < eu * 0.99 ? '; con uno como el de la referencia, <b>' + nf(Math.round(eu)) + ' €</b>.' : ', lo mismo que la referencia.') : 'Con el sistema antiguo, la almazara solo asume parte del trabajo y gana con este proceso <b>' + nf(u) + ' € al día</b> (ingresos menos costes). Con un buen código lo asumiría todo: <b>' + nf(Math.round(eu)) + ' €</b>.') + trc + '</p>';
   }
   function inicio(p) {
     S.ini = { p: p, i: p !== 'final' && (prLista(p) || A.JE().ult[p]) ? 1 : 0 }; S.ini.d = S.ini.i;
@@ -10575,6 +10583,28 @@ var JuegoHUD = (function () {
       (rs ? lin(rs, 'cur-r') : '') + lin(yo, 'cur-y') + pts.map(function (x) { return '<text x="' + X(x.s).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + (p === 'P5' ? x.n + ' %' : nf(x.n)) + '</text>'; }).join('') + '</svg>' +
       '<p class="cur-l"><span class="cur-ly"></span>Tu código' + (p === 'P2' ? ' (pasos para añadir un lote)' : '') + (rs ? ' <span class="cur-lr"></span>' + (p === 'P2' ? 'La referencia, 1 paso' : 'Lo que crece la referencia (' + C[1] + ')') : '') + '</p><p>' + esc(txt) + '</p>';
   }
+  /* en tractores: cuántos llegan, cuántos sería eficiente que entraran (los que asume la referencia) y cuántos entran con tu código */
+  var TRC_NOM = { P1: 'tractores', P2: 'tractores', P4: 'tractores', P3: 'lotes', P5: 'lotes', P6: 'lotes' };
+  function tractores(c) {
+    var C = A.cond(), n = Math.round(Juego.SUPUESTOS.lotesDia.nov * C.carga), fY = c.fY != null ? c.fY : (c.eu ? c.euYo / c.eu : 1), fR = c.fR != null ? c.fR : 1;
+    return { n: n, ef: Math.round(n * Math.min(1, fR)), yo: Math.round(n * Math.min(1, fY)), extra: Math.max(0, Math.round(n * (fY - 1))), nom: TRC_NOM[c.p] || 'lotes' };
+  }
+  function trcFila(T, quien) {
+    var k = 20, u = T.n / k, h = '';
+    for (var i = 0; i < k; i++) { var dentro = (i + 0.5) * u <= T.yo, efic = (i + 0.5) * u <= T.ef; h += '<span class="trc-i ' + (dentro ? 'si' : efic ? 'no' : 'fuera') + '"></span>'; }
+    return '<div class="trc-f" aria-hidden="true">' + h + '</div><p class="trc-l"><span class="trc-k"><span class="trc-i si"></span>Entran con ' + quien + '</span>' + (T.yo < T.ef ? '<span class="trc-k"><span class="trc-i no"></span>Se quedan fuera</span>' : '') + (T.ef < T.n ? '<span class="trc-k"><span class="trc-i fuera"></span>No caben ni con la referencia</span>' : '') + '<span class="trc-k">Cada icono, ' + nf(Math.round(T.n / k)) + ' ' + T.nom + '</span></p>';
+  }
+  function trcAntiguo(p) {
+    var a = p !== 'final' && prActiva(p); if (!a || !Guia[a.p] || !A.gDia()) return '';
+    var E = econ(null, 1, a.p); return trcHTML({ p: a.p, fY: E.fY, fR: E.fR, euYo: E.euYo, eu: E.euR, antiguo: true });
+  }
+  function trcHTML(c) {
+    var T = tractores(c), quien = c.antiguo ? 'el sistema antiguo' : (A.soloLectura() ? 'su' : 'tu') + ' código', d = c.eu - c.euYo, h;
+    h = '<div class="trc"><p class="trc-g"><span>Hoy ha ganado</span><b>' + nf(c.euYo) + ' €</b><small>' + (d > c.eu * 0.01 ? 'de ' + nf(c.eu) + ' € posibles · deja de ganar ' + nf(d) + ' €' : d < -c.eu * 0.01 ? nf(-d) + ' € más que con la referencia' : 'lo mismo que con la referencia') + '</small></p>' + trcFila(T, quien) +
+      '<p class="trc-t">Llegan <b>' + nf(T.n) + ' ' + T.nom + '</b>. ' + (T.ef < T.n ? 'Lo eficiente hoy es que entren <b>' + nf(T.ef) + '</b>, los que asume la referencia con el mismo servidor.' : 'Lo eficiente es que entren <b>todos</b>, como con la referencia.') + ' ' +
+      (T.yo >= T.ef ? 'Con ' + quien + ' entran <b>' + nf(T.yo) + '</b>' + (T.extra ? ' y queda sitio para ' + nf(T.extra) + ' más de otras cooperativas.' : '.') : 'Con ' + quien + ' entran <b>' + nf(T.yo) + '</b>: los otros ' + nf(T.ef - T.yo) + (c.antiguo ? ' se acumulan sin atender. Con tu práctica entrarían todos.' : ' esperan al sistema antiguo y la almazara deja de ganar con ellos.')) + '</p></div>';
+    return h;
+  }
   /* lo que tu código le hace ganar o perder a la almazara: el mismo modelo que «Mi semana» */
   function dineroHTML(p, c) {
     if (!c.eu) return '';
@@ -10582,6 +10612,7 @@ var JuegoHUD = (function () {
     /* cuenta del proceso: ingresos por lo que asume, costes de procesarlo (60 % de los ingresos, supuesto del juego), ganancia */
     var f = c.fY != null ? c.fY : c.euYo / c.eu, fR = c.fR != null ? c.fR : 1, MG = 0.4, iR = c.eu / MG, iY = c.euYo / MG, asume = function (x) { return x > 1.005 ? 'todos los lotes y un ' + Math.round(100 * (x - 1)) + ' % más' : Math.round(100 * Math.min(1, x)) + ' %'; };
     var cuenta = '<table class="inf-cta"><thead><tr><th></th><th>' + T + ' código</th><th>Referencia</th></tr></thead><tbody>' +
+      '<tr><th>' + (TRC_NOM[c.p] === 'tractores' ? 'Tractores' : 'Lotes') + ' que entran al día</th><td>' + nf(tractores(c).yo + tractores(c).extra) + '</td><td>' + nf(tractores(c).ef) + '</td></tr>' +
       '<tr><th>Trabajo del día que asume</th><td>' + asume(f) + '</td><td>' + asume(fR) + '</td></tr>' +
       '<tr><th>Ingresos</th><td>' + nf(Math.round(iY)) + ' €</td><td>' + nf(Math.round(iR)) + ' €</td></tr>' +
       '<tr><th>Costes de procesarlo</th><td>−' + nf(Math.round(iY - c.euYo)) + ' €</td><td>−' + nf(Math.round(iR - c.eu)) + ' €</td></tr>' +
@@ -10591,7 +10622,7 @@ var JuegoHUD = (function () {
     else if (d < 0) h = (ob && ob.ok ? '<b>Aún hay margen frente a la referencia.</b> ' : '') + '<b>Con ' + t + ' código, la almazara solo puede asumir el ' + Math.round(100 * f) + ' % del trabajo del día.</b> Se ahorra los costes de lo que no procesa, pero pierde más en ingresos: gana <b>' + nf(-d) + ' € menos al día, ' + nf(-d * dias) + ' € en una semana</b>.';
     else h = '<b>' + T + ' código asume todo el trabajo del día y aún deja capacidad libre</b> para lotes de otras cooperativas: la almazara gana ' + nf(d) + ' € más al día que con la referencia (' + nf(d * dias) + ' € en una semana).';
     h += cuenta;
-    return condHTML() + '<div class="inf-din' + (d < -c.eu * 0.01 ? ' peor' : ' mejor') + '"><p>' + h.split('<table')[0] + (efectoTxt(c.p, c.k) ? ' <span class="inf-sat">En la almazara: ' + esc(efectoTxt(c.p, c.k)) + '.</span>' : '') + (sat ? ' <span class="inf-sat">El servidor no da abasto: ' + esc(sat) + '</span>' : '') + (picoTxt(c) ? ' <span class="inf-sat">' + esc(picoTxt(c)) + '</span>' : '') + '</p>' + (h.indexOf('<table') > 0 ? '<table' + h.split('<table')[1] : '') + '</div>';
+    return condHTML() + trcHTML(c) + '<div class="inf-din' + (d < -c.eu * 0.01 ? ' peor' : ' mejor') + '"><p>' + h.split('<table')[0] + (efectoTxt(c.p, c.k) ? ' <span class="inf-sat">En la almazara: ' + esc(efectoTxt(c.p, c.k)) + '.</span>' : '') + (sat ? ' <span class="inf-sat">El servidor no da abasto: ' + esc(sat) + '</span>' : '') + (picoTxt(c) ? ' <span class="inf-sat">' + esc(picoTxt(c)) + '</span>' : '') + '</p>' + (h.indexOf('<table') > 0 ? '<table' + h.split('<table')[1] : '') + '</div>';
   }
   /* las estructuras de la fase, con el resultado de las que ya se han jugado (con los ajustes actuales) */
   function cartasDia(p) {
@@ -10682,7 +10713,7 @@ var JuegoHUD = (function () {
       (S.cmp && p !== 'final' ? dineroHTML(p, S.cmp) + (A.soloLectura() ? '' : '<p class="nota">Desde ahora la cooperativa trabaja con este código, un día real detrás de otro. Si lo mejoras, ganará más desde ese momento.</p>') + aceitunasHTML(S.cmp) + curvaHTML(S.cmp) + '<details class="gu inf-mas"><summary>Más detalles de la simulación</summary>' : '') +
       (cnd ? condsHTML(cnd, cat) : (cif ? '<p class="inf-cifra"><b>' + numHTML(cif[0]) + '</b> ' + esc(cif[1]) + '</p>' : '') + '<p class="inf-obj' + (cat === 'lampante' ? ' inf-no' : '') + '">' + esc(txt) + '</p>') +
       (cnd ? '<details class="inf-mas4"><summary>Todos los indicadores del día, frente a la campaña pasada</summary>' : '') + '<ul class="inf-4">' + IND.filter(function (I) { var v = c[I[0]]; return v != null && !(I[0] === 'euros' && !v); }).map(function (I) { var k = I[0], v = c[k], bv = S.base && S.base[k], m = v != null && bv != null && Math.abs(v - bv) > Math.max(1e-9, 0.005 * Math.abs(bv)) ? ((k === 'calidad' || k === 'euros') ? v > bv : v < bv) : null; return '<li' + (m === true ? ' class="t-mejor"' : m === false ? ' class="t-peor"' : '') + '><span>' + (k === 'ops' && p !== 'final' ? 'Operaciones del día simulado' : I[1]) + '</span><b>' + (v == null ? '—' : numHTML(fmt(k, v))) + '</b>' + (bv != null && !igualP ? '<small>' + (m === null && fmt(k, v) === fmt(k, bv) ? 'igual que la campaña pasada' : 'campaña pasada: ' + esc(fmt(k, bv)) + (m === true ? ' · <b>mejor</b>' : m === false ? ' · <b>peor</b>' : '')) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (igualP ? '<p class="inf-igual">Igual que la campaña pasada en todos los indicadores. Para mejorarla, prueba otra estructura.</p>' : '') + (cnd ? '</details>' : '') + 
-      (p !== 'final' ? pierdeHTML(p) : '') + (p === 'final' ? momentoCampana(cat) : '') + cartasHTML(p, lc) + (S.cmp && p !== 'final' ? '' : infPractica(p)) +
+      (p !== 'final' ? (S.cmp ? '' : trcAntiguo(p)) + pierdeHTML(p) : '') + (p === 'final' ? momentoCampana(cat) : '') + cartasHTML(p, lc) + (S.cmp && p !== 'final' ? '' : infPractica(p)) +
       (p !== 'final' ? '<p class="inf-ent"><b>Entrega a la ' + (sig === 'final' ? 'campaña de diciembre' : 'fase ' + sig) + ':</b> ' + esc(cif[0] + ' ' + cif[1]) + '.' + (cat === 'lampante' ? ' La fase siguiente parte de este resultado; si vuelves aquí y lo mejoras, mejora también lo que viene después.' : '') + '</p>' : '') +
       (S.cmp && p !== 'final' ? fichaCmp(p, cat) : '') +
       (sec ? '<details class="inf-sector"><summary class="ini-k">En el sector: qué pasa en las almazaras de verdad</summary>' + sec + '</details>' : '') +

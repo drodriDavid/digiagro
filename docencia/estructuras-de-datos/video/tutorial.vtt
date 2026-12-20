@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:02.668
+Diciembre, pico de campaña.
+
+2
+00:00:02.668 --> 00:00:07.240
+A la báscula de la cooperativa llegan cuatro mil lotes de aceituna al día.
+
+3
+00:00:07.240 --> 00:00:12.800
+Y por cada lote, el sistema busca a su socio uno por uno, en una lista de dos mil nombres.
+
+4
+00:00:13.800 --> 00:00:19.328
+Cuatro mil lotes por dos mil comparaciones: ocho millones de operaciones. Cada día.
+
+5
+00:00:19.328 --> 00:00:20.660
+El sistema se ahoga.
+
+6
+00:00:21.810 --> 00:00:25.619
+Ahora, ordena el padrón una sola vez y busca por la mitad:
+
+7
+00:00:25.619 --> 00:00:28.837
+miras el centro, descartas media lista y repites.
+
+8
+00:00:28.837 --> 00:00:31.990
+Con dos mil socios, lo encuentras en once pasos.
+
+9
+00:00:32.990 --> 00:00:35.756
+Ocho millones contra unas sesenta y seis mil.
+
+10
+00:00:35.756 --> 00:00:39.320
+Ciento veinte veces menos trabajo, con el mismo ordenador.
+
+11
+00:00:39.320 --> 00:00:43.930
+Eso es elegir bien una estructura de datos. Y eso es lo que vas a aprender.
+
+12
+00:00:45.580 --> 00:00:51.427
+En O(livo) diriges la informática de la cooperativa Olivarera El Orden durante toda su campaña.
+
+13
+00:00:51.427 --> 00:00:54.320
+Ocho fases, una por tema, del campo al mercado.
+
+14
+00:00:55.320 --> 00:01:00.874
+Empiezas por la complejidad, en la recepción. Luego, vectores y listas en la báscula.
+
+15
+00:01:00.874 --> 00:01:04.990
+Pilas y colas en el patio. Árboles y montículos en la almazara.
+
+16
+00:01:04.990 --> 00:01:10.021
+Dispersión para la trazabilidad. Grafos en los depósitos. Mallas en el campo.
+
+17
+00:01:10.021 --> 00:01:11.720
+Y árboles B en el mercado.
+
+18
+00:01:13.170 --> 00:01:15.310
+¿Y cómo se juega? En cuatro pasos.
+
+19
+00:01:16.460 --> 00:01:19.313
+Paso uno: el encargo. Entra y mira el mapa.
+
+20
+00:01:19.313 --> 00:01:24.820
+El botón verde te dice siempre por dónde seguir. La primera vez pone: Empieza aquí.
+
+21
+00:01:25.820 --> 00:01:29.788
+Alguien de la cooperativa te cuenta el problema, y lo que se juega la almazara:
+
+22
+00:01:29.788 --> 00:01:32.300
+lo que gana con tu código, y lo que pierde sin él.
+
+23
+00:01:33.300 --> 00:01:34.599
+Paso dos: programa.
+
+24
+00:01:34.599 --> 00:01:39.999
+La ficha te dice qué hacer, y en el código, lo que falta está marcado con TODO.
+
+25
+00:01:39.999 --> 00:01:44.100
+Escribes C++ aquí mismo, en el navegador, sin instalar nada.
+
+26
+00:01:45.100 --> 00:01:48.584
+Cada comparación y cada movimiento los anotas con Contador.
+
+27
+00:01:48.584 --> 00:01:51.360
+Así el juego mide cuánto trabaja tu estructura.
+
+28
+00:01:52.200 --> 00:01:53.771
+¿Te equivocas? Es normal.
+
+29
+00:01:53.771 --> 00:01:57.980
+El compilador te dice qué falla, y con un clic te lleva a la línea.
+
+30
+00:01:58.980 --> 00:02:04.355
+Un consejo: antes de la primera clase, pulsa Preparar el compilador con buena conexión.
+
+31
+00:02:04.355 --> 00:02:05.900
+Se descarga una sola vez.
+
+32
+00:02:06.900 --> 00:02:12.290
+Paso tres: ejecuta. La almazara vive un día entero con tu código, en menos de un minuto.
+
+33
+00:02:12.290 --> 00:02:15.720
+Abajo ves tus operaciones frente a las de la referencia.
+
+34
+00:02:16.870 --> 00:02:20.332
+Al final, el informe califica tu solución como al aceite.
+
+35
+00:02:20.332 --> 00:02:25.616
+Si haces hasta un quince por ciento más de operaciones que la referencia, virgen extra.
+
+36
+00:02:25.616 --> 00:02:30.475
+Hasta un cincuenta por ciento más, virgen. Si te pasas, lampante. No es tu nota:
+
+37
+00:02:30.475 --> 00:02:33.390
+es lo que te falta para igualar a la referencia.
+
+38
+00:02:34.390 --> 00:02:37.710
+Y te dice, condición a condición, qué cumples y qué te falta.
+
+39
+00:02:38.710 --> 00:02:43.865
+Paso cuatro: compara. Se abren las cartas: otras estructuras para el mismo problema.
+
+40
+00:02:43.865 --> 00:02:46.687
+Pruébalas y mira cómo cambian las operaciones.
+
+41
+00:02:46.687 --> 00:02:49.510
+Ahí se entiende por qué una es mejor que otra.
+
+42
+00:02:50.350 --> 00:02:55.888
+Desde que entregas, la cooperativa trabaja con tu código cada día. Cuanto antes, más gana.
+
+43
+00:02:55.888 --> 00:02:59.950
+Y si vuelves y lo mejoras, el cambio llega a las fases siguientes.
+
+44
+00:03:01.300 --> 00:03:05.955
+Resumen: encargo, programa, ejecuta y compara. Y tres consejos:
+
+45
+00:03:05.955 --> 00:03:10.980
+prepara el compilador en casa, entrega pronto y vuelve para mejorar.
+
+46
+00:03:12.230 --> 00:03:16.136
+En diciembre llega el pico de campaña, con todas tus decisiones.
+
+47
+00:03:16.136 --> 00:03:19.370
+¿Llegarás al virgen extra? Empieza hoy por la fase A.

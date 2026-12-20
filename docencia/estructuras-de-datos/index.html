@@ -2556,6 +2556,7 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .menu-abierto .jg-aviso{display:none}
 
 .port-video{margin:0 0 28px;grid-column:1/-1}.port-video[hidden]{display:none}.port-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#1e4424}.port-video figcaption{margin-top:10px;color:#4d4a3c}@media print{.port-video{display:none}}
+.port-tuto{grid-column:1/-1;margin:0 0 28px;display:grid;gap:18px 32px;align-items:center;padding:20px;border:1px solid var(--filete);border-radius:22px;background:#f6f3e8}.port-tuto[hidden]{display:none}.port-tuto video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1e4424}.port-tuto h2{font:700 clamp(1.4rem,2.2vw,1.8rem)/1.1 var(--display);margin:0 0 .6rem;color:var(--uja)}.port-tuto p{margin:0 0 .5rem}.port-tuto ul{margin:0;padding-left:1.2rem}.port-tuto li{margin:.25rem 0}.port-tuto-d{display:inline-block;margin-left:.4rem;padding:.1rem .55rem;border-radius:99px;background:var(--uja);color:#fff;font-size:.8rem;font-weight:700;vertical-align:middle}@media(min-width:900px){.port-tuto{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding:24px}}@media print{.port-tuto{display:none}}
 
 /* la estructura del estudiante por dentro */
 .juego .jg-cmp.con-es{width:min(980px,calc(100% - 110px))!important;display:grid!important;grid-template-columns:330px 1fr;gap:20px;align-items:center}.juego .jg-cmp.con-es[hidden]{display:none!important}
@@ -2755,6 +2756,7 @@ body.jg-manual>.hoja .hereda:not(:has(table,p:not(:empty))){display:none}
       
     </div>
     <figure class="port-video" id="port-video"><video controls playsinline preload="metadata" poster="video/olivo.webp" aria-label="Vídeo: en qué consiste O(livo) y cómo se aprende con él"><source src="video/olivo.mp4" type="video/mp4" onerror="document.getElementById('port-video').hidden=true"><track kind="captions" srclang="es" label="Español" src="video/olivo.vtt"></video><figcaption>En qué consiste el juego y cómo se aprende con él, en menos de dos minutos.</figcaption></figure>
+    <section class="port-tuto" id="port-tutorial" aria-labelledby="tuto-tit"><div class="port-tuto-v"><video controls playsinline preload="none" poster="video/tutorial.webp" aria-label="Vídeo tutorial: cómo se juega O(livo), paso a paso"><source src="video/tutorial.mp4" type="video/mp4" onerror="document.getElementById('port-tutorial').hidden=true"><track kind="captions" srclang="es" label="Español" src="video/tutorial.vtt"></video></div><div class="port-tuto-t"><h2 id="tuto-tit">Tutorial: cómo se juega <span class="port-tuto-d">3 min</span></h2><p>Míralo antes de tu primera fase. Tiene subtítulos y explica:</p><ul><li>por qué la estructura de datos decide si el sistema aguanta el pico de campaña;</li><li>las 8 fases y la estructura que trabaja cada una;</li><li>los cuatro pasos de cada fase: encargo, programa, ejecuta y compara;</li><li>cómo leer el informe, que no es tu nota.</li></ul></div></section>
     <div class="prologo">
       <h2 class="prologo-tit">El juego</h2>
       <p>Diriges la informática de Olivarera El Orden, una cooperativa ficticia al pie de Sierra Mágina, durante su campaña de aceituna: cada fase es un tema de la asignatura y un eslabón de la cadena que va del campo al mercado.</p>
@@ -3716,6 +3718,7 @@ body.jg-manual>.hoja .hereda:not(:has(table,p:not(:empty))){display:none}
     <h1 id="cu-tit" tabindex="-1">Cómo se juega</h1>
     <p class="pag-meta">Mecánica, supuestos, criterios de calidad y manejo con teclado</p>
   </header>
+  <section class="port-tuto" id="cu-tutorial" aria-labelledby="cu-tuto-tit"><div class="port-tuto-v"><video controls playsinline preload="none" poster="video/tutorial.webp" aria-label="Vídeo tutorial: cómo se juega O(livo), paso a paso"><source src="video/tutorial.mp4" type="video/mp4" onerror="document.getElementById('cu-tutorial').hidden=true"><track kind="captions" srclang="es" label="Español" src="video/tutorial.vtt"></video></div><div class="port-tuto-t"><h2 id="cu-tuto-tit">Tutorial: cómo se juega <span class="port-tuto-d">3 min</span></h2><p>Este capítulo, resumido en vídeo. Tiene subtítulos y explica:</p><ul><li>por qué la estructura de datos decide si el sistema aguanta el pico de campaña;</li><li>las 8 fases y la estructura que trabaja cada una;</li><li>los cuatro pasos de cada fase: encargo, programa, ejecuta y compara;</li><li>cómo leer el informe, que no es tu nota.</li></ul></div></section>
   <section class="apartado primero" aria-labelledby="cu-1">
     <h2 id="cu-1">La mecánica: decidir y simular</h2>
     <ol>

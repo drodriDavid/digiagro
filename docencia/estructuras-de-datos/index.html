@@ -2629,12 +2629,14 @@ input[type=file]::file-selector-button:hover{background:#fff3d6}
 .inf-cta .cta-g th,.inf-cta .cta-g td{font-weight:700;border-bottom:0;border-top:2px solid rgba(61,52,36,.35)}
 .inf-din>p{margin:0}
 .trc{margin:10px 0;padding:12px 14px;border-radius:12px;background:#fbf6e6;border:1px solid rgba(61,52,36,.15)}.trc p{margin:0}
-.trc-g{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.trc-g span{font-size:14px;color:#5a5242}.trc-g b{font-size:28px;line-height:1.1;color:#2f4a14;font-variant-numeric:tabular-nums}.trc-g small{flex-basis:100%;font-size:14px;color:#5a5242}
+.trc-g{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.trc-g span{font-size:14px;color:#5a5242}.trc-g>b{font-size:28px;line-height:1.1;color:#2f4a14;font-variant-numeric:tabular-nums}.trc-g small b{color:#2f4a14}.trc-g small{flex-basis:100%;font-size:14px;color:#5a5242}
 .trc-f{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:10px 0 4px;max-width:420px}
 .trc-i{display:inline-block;aspect-ratio:4/3;min-width:12px;border-radius:3px 6px 2px 2px;background:#4f7a28;-webkit-mask:var(--trc) center/contain no-repeat;mask:var(--trc) center/contain no-repeat}.trc-f .trc-i{min-width:0;width:100%}.trc-i.no{background:#b5562b}.trc-i.fuera{background:#b9b0a0}
 .trc{--trc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M3 4h7l2 4h8a2 2 0 0 1 2 2v3H2V6a2 2 0 0 1 1-2z'/%3E%3Ccircle cx='7' cy='14' r='4'/%3E%3Ccircle cx='19' cy='15' r='3'/%3E%3C/svg%3E")}
-.trc-l{font-size:13px;color:#5a5242;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.trc-k{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.trc-l .trc-i{width:16px;min-width:16px}.trc-t{font-size:15px;line-height:1.45;margin-top:6px!important}
-@media (max-width:700px){.trc{padding:10px}.trc-g b{font-size:24px}.trc-f{gap:2px}.trc-t{font-size:14px}}
+.trc-l{font-size:13px;color:#5a5242;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.trc-k{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.trc-l .trc-i{width:16px;min-width:16px}.trc-t{font-size:15px;line-height:1.45;margin-top:6px!important}.trc-mas{color:#2f6b14}
+.trc-ee{margin:10px 0 6px}.trc-ee ul{list-style:none;margin:4px 0 0;padding:0}.trc-ee li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) auto;gap:10px;align-items:center;padding:4px 6px;border-radius:8px}.trc-ee li.uso{background:#eef3e2;box-shadow:inset 3px 0 0 #4f7a28}
+.ee-n b{display:block;font-size:14px}.ee-n small{display:block;font-size:12px;color:#5a5242}.ee-b{height:10px;border-radius:5px;background:rgba(61,52,36,.12);overflow:hidden}.ee-b span{display:block;height:100%;border-radius:5px;background:#4f7a28}.ee-e{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:#2f4a14;min-width:78px;text-align:right}.trc-n{font-size:12px;color:#5a5242;margin-top:4px!important}
+@media (max-width:700px){.trc{padding:10px}.trc-g>b{font-size:24px}.trc-f{gap:2px}.trc-t{font-size:14px}}
 /* móvil: todas las cartas a la vista, sin desplazarse ni cortarse */
 @media (max-width:700px){
   .jg-mano .mano:not(.mano-final){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible!important;gap:6px!important;padding:26px 8px 6px!important;scroll-snap-type:none}
@@ -9368,7 +9370,7 @@ var JuegoUI = (function () {
     api: {
       JE: function () { return JE; }, cadenaDe: cadenaDe, base: base, aplicar: aplicar, campana: campanaJuego, campanaRes: function () { return campanaRes; }, campanaOk: campanaOk,
       disponible: disponible, todas: todas, cerradaTxt: cerradaTxt, desbloquear: desbloquear, modo: function () { return MODO; }, cargarCurso: cargarCurso, categoria: categoria,
-      cifraClave: cifraClave, heredaHTML: heredaHTML, decTxt: decTxt, fmtVal: fmtVal, nf: nf, signo: signo, enMinutos: enMinutos, enMin: enMin, IND: IND, celda: celda, BASE_TXT: BASE_TXT, practicaDe: practicaDe, fechaCorta: fechaCorta, Almacen: Almacen, descargarEntrada: descargarEntrada, cargarPractica: cargarPractica, quitarPractica: quitarPractica, trazaPractica: trazaPractica, trazaCorta: trazaCorta, gDia: gDia, puedeCopia: puedeCopia, copiaGuardar: copiaGuardar, copiaLeer: copiaLeer, prepararCurso: prepararCurso,
+      cifraClave: cifraClave, heredaHTML: heredaHTML, decTxt: decTxt, fmtVal: fmtVal, nf: nf, signo: signo, enMinutos: enMinutos, enMin: enMin, IND: IND, celda: celda, BASE_TXT: BASE_TXT, practicaDe: practicaDe, fechaCorta: fechaCorta, Almacen: Almacen, descargarEntrada: descargarEntrada, cargarPractica: cargarPractica, quitarPractica: quitarPractica, trazaPractica: trazaPractica, trazaCorta: trazaCorta, gDia: gDia, decRef: function () { return CONF ? CONF.decisiones : ConfigCurso.porDefecto().decisiones; }, puedeCopia: puedeCopia, copiaGuardar: copiaGuardar, copiaLeer: copiaLeer, prepararCurso: prepararCurso,
       conf: function () { return CONF; }, cond: function () { return COND; }, condNormales: condNormales, fijada: fijada, objetivoCurso: objetivoCurso, encargoCurso: encargoCurso, cat: ConfigCurso.categoria, ejAnteriores: ejAnteriores,
       cadenaRef: cadenaRef, ejecuciones: ejecuciones, registrarEjecucion: registrarEjecucion, semana: semanaViva, aperturasPr: aperturasPr, notaSemana: notaSemana,
       plataforma: function () { return PLAT; }, soloLectura: function () { return !!(PLAT && PLAT.soloLectura); }, cerrarSesion: cerrarSesion
@@ -10594,15 +10596,45 @@ var JuegoHUD = (function () {
     for (var i = 0; i < k; i++) { var dentro = (i + 0.5) * u <= T.yo, efic = (i + 0.5) * u <= T.ef; h += '<span class="trc-i ' + (dentro ? 'si' : efic ? 'no' : 'fuera') + '"></span>'; }
     return '<div class="trc-f" aria-hidden="true">' + h + '</div><p class="trc-l"><span class="trc-k"><span class="trc-i si"></span>Entran con ' + quien + '</span>' + (T.yo < T.ef ? '<span class="trc-k"><span class="trc-i no"></span>Se quedan fuera</span>' : '') + (T.ef < T.n ? '<span class="trc-k"><span class="trc-i fuera"></span>No caben ni con la referencia</span>' : '') + '<span class="trc-k">Cada icono, ' + nf(Math.round(T.n / k)) + ' ' + T.nom + '</span></p>';
   }
+  /* lo que gana la almazara con la gestión de siempre (el sistema antiguo, sin estructuras de datos) */
+  function siempreDia(pr) { return econ(null, 1, pr).euYo; }
+  /* lo que aporta cada estructura de la fase frente a la gestión de siempre, programada tan bien como la referencia.
+     Dos efectos, los del propio juego: las operaciones (escala logarítmica entre la de siempre y la de referencia) o, si las operaciones
+     no cambian, el balance de la simulación (calidad del aceite, espera). Se reparte el salto entre la gestión de siempre y la referencia; supuestos del juego. */
+  var EEDD = {};
+  function eeddDe(pr) {
+    var f = Juego.PRACTICAS[pr], C = CARTAS[f]; if (!C) return null;
+    var JE = A.JE(), seed = JE.semilla || Juego.SEMILLA, ref = A.decRef(), k = seed + Juego.decsAStr(JE.dec) + Juego.decsAStr(ref) + f;
+    if (EEDD[k]) return EEDD[k];
+    var base = Juego.BASE[f][C.ctl], vr = ref[f][C.ctl], vs = Object.keys(C.c), m = {};
+    vs.forEach(function (v) { var d = Juego.copia(JE.dec); d[f] = Juego.copia(ref[f]); d[f][C.ctl] = v; d = Juego.normaliza(d);
+      var o = { ops: null, eu: null }; try { o.ops = Juego.practica(seed, d, pr).ops; } catch (e) {} try { o.eu = Juego.cadena(seed, d, f)[f].cuadro.euros; } catch (e) {} m[v] = o; });
+    var b = m[base], r = m[vr], fr = function (v, i) {
+      var x = m[v], l = [];
+      if (b.ops && r.ops && x.ops && Math.abs(b.ops - r.ops) > 0.02 * r.ops) l.push(Math.log(b.ops / x.ops) / Math.log(b.ops / r.ops));
+      if (!l.length && b.eu != null && r.eu != null && x.eu != null && Math.abs(b.eu - r.eu) > 1000) l.push((x.eu - b.eu) / (r.eu - b.eu));
+      if (!l.length) { var ib = vs.indexOf(base), ir = vs.indexOf(vr); l.push(ir === ib ? 1 : (i - ib) / (ir - ib)); }
+      var s = 0; l.forEach(function (z) { s += z; }); return Math.max(0, Math.min(1, s / l.length));
+    };
+    var E = econ(1, 1, pr), g0 = siempreDia(pr), top = E.euR;
+    return (EEDD[k] = vs.map(function (v, i) { var q = v === base ? 0 : v === vr ? 1 : fr(v, i); return { v: v, nom: C.c[v][0], coste: C.c[v][1], f: q, eu: Math.round(g0 + (top - g0) * q), mas: Math.round((top - g0) * q), base: v === base, ref: v === vr, uso: JE.dec[f][C.ctl] === v }; }));
+  }
+  function eeddHTML(c) {
+    var l = eeddDe(c.p); if (!l) return '';
+    var mx = Math.max.apply(null, l.map(function (o) { return o.mas; })) || 1;
+    return '<div class="trc-ee"><p class="ini-k">Cuánto suma cada estructura de datos, al día</p><ul>' + l.map(function (o) {
+      return '<li' + (o.uso ? ' class="uso"' : '') + '><span class="ee-n"><b>' + esc(o.nom) + '</b><small>' + esc(o.coste) + (o.base ? ' · la de siempre' : '') + (o.uso && !c.antiguo ? ' · en uso' : '') + '</small></span><span class="ee-b"><span style="width:' + Math.max(2, Math.round(100 * o.mas / mx)) + '%"></span></span><span class="ee-e">' + (o.mas >= 1 ? '+' + nf(o.mas) + ' €' : o.base ? '0 €' : 'no mejora') + '</span></li>';
+    }).join('') + '</ul><p class="trc-n">Frente a la gestión de siempre (' + nf(siempreDia(c.p)) + ' € al día), si la estructura está programada tan bien como la referencia. Supuestos del juego, no datos reales.</p></div>';
+  }
   function trcAntiguo(p) {
     var a = p !== 'final' && prActiva(p); if (!a || !Guia[a.p] || !A.gDia()) return '';
     var E = econ(null, 1, a.p); return trcHTML({ p: a.p, fY: E.fY, fR: E.fR, euYo: E.euYo, eu: E.euR, antiguo: true });
   }
   function trcHTML(c) {
-    var T = tractores(c), quien = c.antiguo ? 'el sistema antiguo' : (A.soloLectura() ? 'su' : 'tu') + ' código', d = c.eu - c.euYo, h;
-    h = '<div class="trc"><p class="trc-g"><span>Hoy ha ganado</span><b>' + nf(c.euYo) + ' €</b><small>' + (d > c.eu * 0.01 ? 'de ' + nf(c.eu) + ' € posibles · deja de ganar ' + nf(d) + ' €' : d < -c.eu * 0.01 ? nf(-d) + ' € más que con la referencia' : 'lo mismo que con la referencia') + '</small></p>' + trcFila(T, quien) +
+    var T = tractores(c), quien = c.antiguo ? 'la gestión de siempre' : (A.soloLectura() ? 'su' : 'tu') + ' código', g0 = siempreDia(c.p), mas = c.euYo - g0, h;
+    h = '<div class="trc"><p class="trc-g"><span>Hoy ha ganado</span><b>' + nf(c.euYo) + ' €</b><small>' + (c.antiguo ? 'Es la gestión de siempre de la cooperativa, sin estructuras de datos. Con una buena estructura, hasta <b>' + nf(c.eu) + ' €</b> al día: <b class="trc-mas">+' + nf(c.eu - c.euYo) + ' €</b>.' : 'Con la gestión de siempre ganaba ' + nf(g0) + ' €: ' + (mas >= 1 ? '<b class="trc-mas">+' + nf(mas) + ' € al día</b> (+' + Math.round(100 * mas / g0) + ' %) gracias a ' + (A.soloLectura() ? 'su' : 'tu') + ' estructura de datos.' : 'aún no la mejora.') + (c.eu - c.euYo > c.eu * 0.01 ? ' Con un código tan eficiente como el de la referencia, hasta ' + nf(c.eu) + ' €.' : '')) + '</small></p>' + eeddHTML(c) + trcFila(T, quien) +
       '<p class="trc-t">Llegan <b>' + nf(T.n) + ' ' + T.nom + '</b>. ' + (T.ef < T.n ? 'Lo eficiente hoy es que entren <b>' + nf(T.ef) + '</b>, los que asume la referencia con el mismo servidor.' : 'Lo eficiente es que entren <b>todos</b>, como con la referencia.') + ' ' +
-      (T.yo >= T.ef ? 'Con ' + quien + ' entran <b>' + nf(T.yo) + '</b>' + (T.extra ? ' y queda sitio para ' + nf(T.extra) + ' más de otras cooperativas.' : '.') : 'Con ' + quien + ' entran <b>' + nf(T.yo) + '</b>: los otros ' + nf(T.ef - T.yo) + (c.antiguo ? ' se acumulan sin atender. Con tu práctica entrarían todos.' : ' esperan al sistema antiguo y la almazara deja de ganar con ellos.')) + '</p></div>';
+      (T.yo >= T.ef ? 'Con ' + quien + ' entran <b>' + nf(T.yo) + '</b>' + (T.extra ? ' y queda sitio para ' + nf(T.extra) + ' más de otras cooperativas.' : '.') : 'Con ' + quien + ' entran <b>' + nf(T.yo) + '</b>: los otros ' + nf(T.ef - T.yo) + (c.antiguo ? ' se acumulan sin atender. Con tu estructura de datos entrarían todos.' : ' esperan al sistema antiguo y la almazara deja de ganar con ellos.')) + '</p></div>';
     return h;
   }
   /* lo que tu código le hace ganar o perder a la almazara: el mismo modelo que «Mi semana» */
